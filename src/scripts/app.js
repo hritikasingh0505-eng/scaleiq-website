@@ -385,17 +385,11 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sxStats()}
   ${sec(`<div class="wrap">${secHead('Our Companies', 'The companies keeping <em class="gold-t">energy running.</em>', '<p class="lead rv">ScaleIQ is a growing group of energy-technology companies, built by people who understand the industry from the inside, and trusted by operators who can\'t afford downtime.</p>')}
     <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running — trusted by public sector oil &amp; gas operators, drilling contractors, and service vendors across the industry.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">Find out more about Oges ${A}</a><a href="https://oges.co" target="_blank" rel="noopener">Visit oges.co ↗</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
   ${sxCases()}
-  ${sec(`<div class="wrap"><div class="lead-pair lp-img">
-<article class="lp-card"><a class="lp-media" href="#/about/overview" tabindex="-1" aria-hidden="true"><img src="img/lead-photo.jpg" width="1672" height="941" alt="" loading="lazy" decoding="async"></a>
-<div class="lp-body"><span class="eyebrow">Leadership</span><h2>Driven by people who've lived inside this industry.</h2><p>Built by energy industry veterans who understand the operational realities behind transformation.</p><a class="btn btn-lt" href="#/about/overview">More About Us ${A}</a></div></article>
-<article class="lp-card"><a class="lp-media" href="#/about/culture" tabindex="-1" aria-hidden="true"><img src="img/culture-photo.jpg" width="1672" height="941" alt="" loading="lazy" decoding="async"></a>
-<div class="lp-body"><span class="eyebrow">People &amp; Culture</span><h2>The strength of a group, the speed of a small team.</h2><p>Small, accountable teams. Shared expertise. A culture built around getting things done.</p><a class="btn btn-lt" href="#/about/culture">Our Culture ${A}</a></div></article>
-</div></div>`, { cls: 'lead-plain', scene: 'none', id: 'leaders' })}
-  ${sec(`<div class="orbit-r" style="width:60vw;height:60vw"></div><div class="orbit-r" style="width:90vw;height:90vw;opacity:.5"></div><div class="wrap" style="position:relative"><h2 class="rv">Rethink Your<br><em class="gold-t">Digital Roadmap</em></h2><p class="lead rv">For energy companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.</p><div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact">Start a Conversation ${A}</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' })}
+  ${sxLeadStats()}
+  ${sec(`<div class="rt-art" aria-hidden="true"><span class="rt-ring r1"></span><span class="rt-ring r2"></span><span class="rt-ring r3"></span><span class="rt-arc"></span><span class="rt-glow"></span></div><div class="wrap rt-in"><span class="rt-rule" aria-hidden="true"></span><h2>Rethink Your<br><em>Digital Roadmap</em></h2><p class="lead">For energy companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.</p><div class="hero-ctas"><a class="btn rt-btn" href="#/contact">Start a Conversation ${A}</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' })}
   ${cta()}`;
   return { title: 'ScaleIQ — AI Services Partner For Energy Industry', html, home: true };
 }

@@ -1,11 +1,3 @@
-const sxStats = () => {
-  const S = [['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech &amp; leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']];
-  return `<section class="sx sx-nums" id="numbers" data-scene="none" aria-label="ScaleIQ in numbers">
-  <div class="sx-nums-in">
-    <ul class="sx-nums-row">${S.map((s, i) => `<li style="--k:${i}"><span class="sxn-sr">${s[0]}+ ${s[1]}</span><strong aria-hidden="true"><span class="sxn-v" data-to="${s[0]}">${s[0]}</span>+</strong><span class="sxn-rail" aria-hidden="true"><i class="fill"></i><b class="head"></b><b class="bit"></b></span><span class="sx-nums-lbl" aria-hidden="true">${s[1]}</span></li>`).join('')}</ul>
-  </div>
-</section>`;
-};
 /* ScaleIQ in numbers (rev 6): each figure counts up from 0 once per visit when the section comes into view;
    its gold line draws left to right in step with the count; labels rise in after; afterwards a single data point
    travels the line now and then. Reduced motion: final values, no movement. */
@@ -14,7 +6,7 @@ function sxNumsInit() {
   // leaves the bottom of the screen, it quietly returns to its starting state (off screen, so nothing flickers),
   // ready to play again. Reduced motion: final values, no movement.
   const root = document.getElementById('numbers'); if (!root) return () => {};
-  const items = [...root.querySelectorAll('.sx-nums-row li')], reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const items = [...root.querySelectorAll('.sx-nums-row li, .lps-grid li')], reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const out = t => 1 - Math.pow(1 - t, 3.2);
   const DUR = 2000, STAG = 160; let raf = 0, state = 'ready';                    // ready → playing → done
   const paint = e => items.forEach((li, i) => { const v = li.querySelector('.sxn-v'), n = Math.round(+v.dataset.to * e(i)); if (v.textContent !== String(n)) v.textContent = n; li.style.setProperty('--c', e(i).toFixed(4)); });
