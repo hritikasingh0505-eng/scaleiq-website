@@ -530,3 +530,11 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
   .sxn-n { flex-direction: row; justify-content: flex-start; gap: 10px; border-radius: 999px; padding: 10px 14px; font-size: .875rem; text-align: left; min-height: 52px; }
   #view .sx-hero-visual .sxn-ic { width: 22px; }
 }
+
+/* V2 hero crop: the section ends just below the network and buttons (no empty foreground); the photo is shown crisper */
+@media (min-width: 1024px) {
+  #view .sx-hero-eco.sx-hero-photo .sx-stick { min-height: 0 !important; padding-top: clamp(150px, 17vh, 190px); padding-bottom: clamp(64px, 8vh, 96px); }
+  #view .sx-hero-photo .sx-hero-visual.net { margin-top: clamp(-80px, -6vh, -40px); }
+  .sxp-bg { background-position: 58% 34%; }
+}
+.sxp-bg { filter: saturate(1.06) contrast(1.05); }
