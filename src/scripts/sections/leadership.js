@@ -29,7 +29,7 @@ function sxLeadInit() {
   const root = document.getElementById('leaders'); if (!root || !root.classList.contains('lps')) return () => {};
   const panels = [...root.querySelectorAll('.lps-panel')], dots = [...root.querySelectorAll('.lps-dot')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const HOLD = 6500;                                                     // time each panel stays before the crossfade
+  const HOLD = 5000;                                                     // time each panel stays before the crossfade
   let cur = 0, timer = 0, onScreen = false, held = false, t0 = 0, left = HOLD;
   const show = i => { cur = i; panels.forEach((p, k) => { const on = k === i; p.classList.toggle('on', on); p.toggleAttribute('inert', !on); p.setAttribute('aria-hidden', String(!on)); });
     dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', String(k === i)); }); };
