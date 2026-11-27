@@ -389,3 +389,23 @@ footer .foot h5 { font-family: var(--f-display) !important; font-weight: 700 !im
 footer .foot a { color: rgba(255, 255, 255, .88) !important; }
 footer .foot a:hover { color: #D8B25A !important; }
 #view>section#rethink::before, #view>section#rethink::after { content: none !important; display: none !important; }
+
+/* ================= Buttons: restore the original website's hover effect =================
+   A colour fill slides up from the bottom, with a soft gold glow (as on the original site).
+   Primary (navy) fills gold; outline fills navy; the white closing button fills navy. */
+.btn, .nav-cta { position: relative; overflow: hidden; isolation: isolate;
+  transition: transform 120ms ease-out, color .35s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease !important; }
+.btn::before, .nav-cta::before { content: "" !important; display: block !important; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+  background: #D8B25A; transform: translateY(101%); transition: transform .5s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+.btn-line::before { background: #0A1726; }
+#view #rethink .rt-btn::before { background: #0A1726; }
+@media (hover: hover) {
+  .btn:hover::before, .nav-cta:hover::before { transform: none; }
+  .btn-gold:hover, .btn-white:hover, .btn-lt:hover, .nav-cta:hover { background: #0A1726 !important; color: #0A1726 !important; border-color: #D8B25A !important; box-shadow: 0 12px 32px -8px rgba(216, 178, 90, .55) !important; }
+  .btn-line:hover { background: #fff !important; color: #fff !important; border-color: #0A1726 !important; box-shadow: 0 12px 32px -8px rgba(10, 23, 38, .35) !important; }
+  #view #rethink .rt-btn:hover { background: #fff !important; color: #fff !important; box-shadow: 0 12px 32px -8px rgba(10, 23, 38, .45) !important; }
+}
+.btn:focus-visible::before, .nav-cta:focus-visible::before { transform: none; }
+.btn-gold:focus-visible, .btn-white:focus-visible, .btn-lt:focus-visible, .nav-cta:focus-visible { color: #0A1726 !important; }
+.btn-line:focus-visible, #view #rethink .rt-btn:focus-visible { color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { .btn::before, .nav-cta::before { transition: none; } }
