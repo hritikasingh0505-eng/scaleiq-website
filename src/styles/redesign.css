@@ -459,16 +459,14 @@ footer .foot a:hover { color: #D8B25A !important; }
 /* ================= V2 · Hero: refinery photograph + AI-connected industry network ================= */
 #view .sx-hero-photo { position: relative; background: #0A1726; isolation: isolate; overflow: clip; }
 .sxp-bg { position: absolute; inset: 0; z-index: -1; background: #0F2236 url(../img/hero/refinery-dusk.jpg) 60% 78% / cover no-repeat; }
-/* a subtle dark tint behind the words only — no white anywhere */
-.sxp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 23, 38, .55) 0%, rgba(10, 23, 38, .32) 34%, rgba(10, 23, 38, 0) 58%); }
-#view .sx-hero-photo .sx-hero-eyebrow { color: #D8B25A !important; }
-#view .sx-hero-photo h1 { color: #fff !important; -webkit-text-fill-color: #fff; text-shadow: 0 2px 24px rgba(10, 23, 38, .35); }
+/* a soft white shade behind the words (left), fading out before the network on the right */
+.sxp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .86) 30%, rgba(255, 255, 255, .45) 41%, rgba(255, 255, 255, 0) 52%); }
+#view .sx-hero-photo .sx-hero-eyebrow { color: #46586E !important; }
+#view .sx-hero-photo h1 { color: #0A1726 !important; -webkit-text-fill-color: #0A1726; text-shadow: none; }
 #view .sx-hero-photo h1 .sx-g { color: #D8B25A !important; -webkit-text-fill-color: #D8B25A; }
-#view .sx-hero-photo .sx-lede { color: rgba(255, 255, 255, .88) !important; text-shadow: 0 1px 14px rgba(10, 23, 38, .45); }
-#view .sx-hero-photo .btn-line { border-color: #D8B25A !important; }
-/* the menu bar is transparent at the top of the page: light text while it sits over the photograph */
-body.sx-photo-hero #nav:not(.solid) .links > li > a, body.sx-photo-hero #nav:not(.solid) .menu-btn { color: #fff !important; }
-body.sx-photo-hero #nav:not(.solid) .links > li > a svg { color: #fff; stroke: #fff; }
+#view .sx-hero-photo .sx-lede { color: #46586E !important; text-shadow: none; }
+/* the menu bar takes its frosted white material over the photograph, so the navy links stay readable */
+body.sx-photo-hero #nav:not(.solid) { background: rgba(255, 255, 255, .72) !important; backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 1px 0 rgba(10, 23, 38, .06); }
 
 html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; }
 .sx-hero-visual.net { display: flex; align-items: flex-start; justify-content: flex-end; min-width: 0; align-self: start; margin-top: clamp(-150px, -10vh, -40px); }
@@ -508,6 +506,7 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
 
 /* tablet: words first, the full network below */
 @media (max-width: 1023px) {
+  .sxp-bg::after { background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .9) 40%, rgba(255, 255, 255, 0) 56%); }
   #view .sx-hero-photo .sx-hero-grid { grid-template-columns: 1fr !important; }
   .sx-hero-visual.net { justify-content: center; }
   .sx-hero-visual.net { margin-top: 0; align-self: auto; }
@@ -518,7 +517,7 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
 /* phone: the arc and chip stay as the emblem; the six industries become a tidy 2 × 3 grid of the same frosted circles' pills */
 @media (max-width: 600px) {
   .sxp-bg { background-position: 70% 100%; }
-  .sxp-bg::after { background: linear-gradient(180deg, rgba(10, 23, 38, .5) 0%, rgba(10, 23, 38, .25) 55%, rgba(10, 23, 38, .45) 100%); }
+  .sxp-bg::after { background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .9) 52%, rgba(255, 255, 255, 0) 70%); }
   .sxn { aspect-ratio: auto; }
   #view .sx-hero-visual .sxn-svg { position: relative; display: block; height: auto; aspect-ratio: 1000 / 470; }
   .sxn-c, .sxn-j { display: none; }
