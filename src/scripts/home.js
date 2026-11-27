@@ -25,7 +25,7 @@ function initSxHome(page) {
   let G3 = null; try { G3 = (typeof SXGL !== 'undefined') ? SXGL.create(glCanvas, { thin: .5, joint: .62 }) : null; } catch (e) { G3 = null; }
   about.classList.toggle('sx-gl', !!G3);
   let gT = 0, gC = 0, gRun = false, snapped = false;
-  const gSize = () => { if (!G3) return; const r = glCanvas.getBoundingClientRect(); G3.resize(r.width || innerWidth, r.height || innerHeight, Math.min(1.75, devicePixelRatio || 1)); }; const shiftOf = P => SXGL.pw(P, [[0, 0], [.22, 0], [.36, .3], [.54, .3], [.76, -.3], [1, -.3]]);
+  const gSize = () => { if (!G3) return; const r = glCanvas.getBoundingClientRect(); G3.resize(r.width || innerWidth, r.height || innerHeight, Math.min(1.75, devicePixelRatio || 1)); }; const shiftOf = P => SXGL.pw(P, [[0, 0], [.22, 0], [.36, .42], [.54, .42], [.76, -.45], [1, -.45]]);   // investors: right of the text; clients: left of it
   const gTick = () => { gRun = false; if (!G3) return; gC += (gT - gC) * .16; if (Math.abs(gT - gC) < .0005) gC = gT; G3.setShift(innerWidth > 980 ? shiftOf(gC) * Math.min(1, innerWidth / 1440 + .2) : 0); G3.draw(gC); if (gC !== gT) { gRun = true; requestAnimationFrame(gTick); } };
   const gSet = P => { gT = P; if (!gRun) { gRun = true; requestAnimationFrame(gTick); } };
   const snap = () => { if (!G3 || snapped) return; snapped = true; G3.resize(960, 720, 1); G3.setShift(0);

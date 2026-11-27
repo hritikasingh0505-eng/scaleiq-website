@@ -10,20 +10,26 @@ const sxStats = () => {
    its gold line draws left to right in step with the count; labels rise in after; afterwards a single data point
    travels the line now and then. Reduced motion: final values, no movement. */
 function sxNumsInit() {
+  // Counts up from 0 whenever the section comes into view while scrolling down. When you scroll back up and it
+  // leaves the bottom of the screen, it quietly returns to its starting state (off screen, so nothing flickers),
+  // ready to play again. Reduced motion: final values, no movement.
   const root = document.getElementById('numbers'); if (!root) return () => {};
   const items = [...root.querySelectorAll('.sx-nums-row li')], reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const out = t => 1 - Math.pow(1 - t, 3.2);                        // eases into the final value: no last-moment jump
-  const DUR = 2000, STAG = 160; let raf = 0, io = null;
-  const finish = () => { items.forEach(li => { const v = li.querySelector('.sxn-v'); v.textContent = v.dataset.to; li.style.setProperty('--c', 1); }); root.classList.add('sxn-on', 'sxn-done'); };
-  if (reduce.matches || !('IntersectionObserver' in window)) { finish(); return () => {}; }
-  items.forEach(li => { li.querySelector('.sxn-v').textContent = '0'; li.style.setProperty('--c', 0); });
-  const run = () => { root.classList.add('sxn-on'); const t0 = performance.now();
-    const tick = now => { let all = true;
-      items.forEach((li, i) => { const v = li.querySelector('.sxn-v'), to = +v.dataset.to, t = Math.max(0, Math.min(1, (now - t0 - i * STAG) / DUR)), e = out(t);
-        const n = Math.round(to * e); if (v.textContent !== String(n)) v.textContent = n; li.style.setProperty('--c', e.toFixed(4)); if (t < 1) all = false; });
-      if (all) { raf = 0; root.classList.add('sxn-done'); } else raf = requestAnimationFrame(tick); };
+  const out = t => 1 - Math.pow(1 - t, 3.2);
+  const DUR = 2000, STAG = 160; let raf = 0, state = 'ready';                    // ready → playing → done
+  const paint = e => items.forEach((li, i) => { const v = li.querySelector('.sxn-v'), n = Math.round(+v.dataset.to * e(i)); if (v.textContent !== String(n)) v.textContent = n; li.style.setProperty('--c', e(i).toFixed(4)); });
+  const finish = () => { if (raf) cancelAnimationFrame(raf); raf = 0; paint(() => 1); root.classList.add('sxn-on', 'sxn-done'); state = 'done'; };
+  const reset = () => { if (raf) cancelAnimationFrame(raf); raf = 0; paint(() => 0); root.classList.remove('sxn-on', 'sxn-done'); state = 'ready'; };
+  const play = () => { if (state !== 'ready') return; state = 'playing'; root.classList.add('sxn-on'); const t0 = performance.now();
+    const tick = now => { let all = true; paint(i => { const t = Math.max(0, Math.min(1, (now - t0 - i * STAG) / DUR)); if (t < 1) all = false; return out(t); });
+      if (all) { raf = 0; root.classList.add('sxn-done'); state = 'done'; } else raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick); };
-  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); run(); } }), { threshold: .35 });
+  if (reduce.matches || !('IntersectionObserver' in window)) { finish(); return () => {}; }
+  reset();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio >= .35) play();
+    else if (!e.isIntersecting && e.boundingClientRect.top > 0) reset();            // left through the bottom = scrolled back up past it
+  }), { threshold: [0, .35] });
   io.observe(root);
-  return () => { if (io) io.disconnect(); if (raf) cancelAnimationFrame(raf); finish(); };
+  return () => { io.disconnect(); finish(); };
 }

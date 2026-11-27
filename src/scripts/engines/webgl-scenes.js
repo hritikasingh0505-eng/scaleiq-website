@@ -202,7 +202,7 @@ function create(canvas, opts = {}) {
     const fovY = (o.fit ? 2 * Math.atan(Math.tan(17 * Math.PI / 180) / Math.min(1, aspect)) : (aspect < 1 ? 46 : 34) * Math.PI / 180);   // fit mode keeps the whole structure in narrow frames
     const VP = mm(persp(fovY, aspect, .1, 80), look(eye, [0, 0, 0], [0, 1, 0]));
     const ry = o.ry != null ? o.ry : pw(P, [[0, -.7], [.24, .2], [.52, .95], [.78, -1.55], [1, -.85]]), rx = o.rx != null ? o.rx : pw(P, [[0, .3], [.24, .34], [.52, .42], [.78, .18], [1, .3]]), rz = o.rz != null ? o.rz : pw(P, [[0, .06], [.24, .02], [.52, -.05], [.78, .1], [1, .04]]);
-    const st = o.st != null ? o.st : 1 + .07 * Math.sin(P * Math.PI * 3), R = rot3(rx, ry, rz), sc = pw(m, [[0, 1], [2, 1], [3, .95]]);
+    const st = o.st != null ? o.st : 1 + .07 * Math.sin(P * Math.PI * 3), R = rot3(rx, ry, rz), sc = pw(m, [[0, 1], [2, 1], [3, .72]]);   // clients stage: a touch smaller so it sits clear of the text
     const a1 = st * sc, a2 = (2 - st) * sc, Mg = [R[0] * a1, R[1] * a1, R[2] * a1, 0, R[3] * a2, R[4] * a2, R[5] * a2, 0, R[6] * a1, R[7] * a1, R[8] * a1, 0, 0, 0, 0, 1];
     gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(un.uVP, false, VP); gl.uniformMatrix4fv(un.uM, false, Mg); gl.uniform3fv(un.uEye, eye);

@@ -55,10 +55,15 @@ function sxCasesInit() {
   // autoplay: the next card every 3 s (desktop) / 5 s (≤767px); paused while the pointer is over the carousel, while it is dragged or
   // keyboard-focused, while it is off screen or the tab is hidden; any manual move restarts the full interval.
   const mMobile = matchMedia('(max-width: 767px)'), AUTO_D = 3000, AUTO_M = 5000, TOUCH_REST = 6000;
-  const interval = () => mMobile.matches ? AUTO_M : AUTO_D; let auto = 0, hover = false, onScreen = false;
-  const kbFocus = () => { const a = document.activeElement; return !!(a && root.contains(a) && a.matches(':focus-visible')); };
-  const canAuto = () => !reduce.matches && onScreen && !hover && !drag && !document.hidden && !kbFocus() && sl.length > 1;
-  const schedule = (delay = interval()) => { clearTimeout(auto); auto = 0; if (canAuto()) auto = setTimeout(() => { auto = 0; if (canAuto()) set(cur >= sl.length - 1 ? 0 : cur + 1, { resp: cur >= sl.length - 1 ? .75 : .55 }); }, delay); };
+  const interval = () => mMobile.matches ? AUTO_M : AUTO_D; let auto = 0, onScreen = false, hoverCard = null, usingKeys = false;
+  // pause only while a mouse pointer is really over a card (checked live with :hover, so a stale state can't hold it)
+  const overCard = () => !!(hoverCard && hoverCard.matches(':hover'));
+  // keyboard focus pauses only when the keyboard is in use (a mouse click on an arrow never pauses it)
+  const kbFocus = () => { const a = document.activeElement; return usingKeys && !!(a && root.contains(a) && a !== document.body); };
+  const canAuto = () => !reduce.matches && onScreen && !overCard() && !drag && !document.hidden && !kbFocus() && sl.length > 1;
+  // one timer at a time; if it fires during a pause it checks again shortly instead of stopping for good
+  const schedule = (delay = interval()) => { clearTimeout(auto); auto = 0; if (reduce.matches || sl.length < 2) return;
+    auto = setTimeout(() => { auto = 0; if (canAuto()) set(cur >= sl.length - 1 ? 0 : cur + 1, { resp: cur >= sl.length - 1 ? .75 : .55 }); else if (onScreen) schedule(700); }, delay); };
   const set = (i, opts = {}) => { cur = Math.max(0, Math.min(sl.length - 1, i)); mark(); target = targetFor(cur);
     if (!opts.jump) { zeta = opts.zeta || 1; resp = opts.resp || .42; if (opts.v != null) v = opts.v; run(); } else { x = target; v = 0; apply(); }
     schedule(opts.rest || interval()); };
@@ -96,10 +101,13 @@ function sxCasesInit() {
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; if (e.isIntersecting) sl[cur].classList.add('seen'); schedule(); }), { threshold: .3 }) : null;
   if (io) io.observe(view); else { sl[cur].classList.add('seen'); onScreen = true; schedule(); }
   // pause while a mouse is over the carousel (cards, arrows, dots); resume when it leaves
-  const pIn = e => { if (e.pointerType === 'mouse') { hover = true; clearTimeout(auto); auto = 0; } }, pOut = e => { if (e.pointerType === 'mouse') { hover = false; schedule(); } };
+  const pIn = e => { if (e.pointerType === 'mouse') { hoverCard = e.currentTarget; clearTimeout(auto); auto = 0; } };
+  const pOut = e => { if (e.pointerType === 'mouse' && hoverCard === e.currentTarget) { hoverCard = null; schedule(); } };
+  const keyOn = e => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) usingKeys = true; }, keyOff = () => { usingKeys = false; };
   const fChange = () => setTimeout(() => schedule(), 0), vis = () => schedule();
-  root.addEventListener('pointerenter', pIn); root.addEventListener('pointerleave', pOut);
+  sl.forEach(c => { c.addEventListener('pointerenter', pIn); c.addEventListener('pointerleave', pOut); });
+  document.addEventListener('keydown', keyOn, true); document.addEventListener('pointerdown', keyOff, true);
   root.addEventListener('focusin', fChange); root.addEventListener('focusout', fChange); document.addEventListener('visibilitychange', vis);
   if (document.fonts) document.fonts.ready.then(onR);
-  return () => { clearTimeout(auto); document.removeEventListener('visibilitychange', vis); removeEventListener('resize', onR); if (ro) ro.disconnect(); if (io) io.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  return () => { clearTimeout(auto); document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', keyOn, true); document.removeEventListener('pointerdown', keyOff, true); removeEventListener('resize', onR); if (ro) ro.disconnect(); if (io) io.disconnect(); if (raf) cancelAnimationFrame(raf); };
 }
