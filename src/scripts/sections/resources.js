@@ -1,0 +1,122 @@
+/* Resources (V2): Case Studies and Blogs, matching scaleiqglobal.com/case-studies.
+   One page with two tabs (Case Studies | Blogs) that swap in place; the title, intro and breadcrumb follow the tab.
+   Case-study cards alternate on their own between the summary and the details (Category, Sub-Category,
+   Technologies Used, ROI) every ~4 s, each card on its own staggered clock — held while pointed at, paused off screen,
+   and switched by hover/focus instead when reduced motion is on.
+   Each case study has its own page: dark header (title, subtitle, Share, Print, photo), a sticky contents list that
+   follows the reading position, Overview · The Core Business Problem · The Solution · The Business Impact, a quote,
+   and a contact prompt. Content: window.SXCS (scripts/data/cases.js). */
+const SXRES = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const ARW = '<svg class="rx-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  const D = () => window.SXCS || { cards: [], detail: {}, blogs: [], base: '' };
+  const src = p => (/^https?:/.test(p) ? p : D().base + p);
+  // a local photo stands in if a remote image cannot load
+  const FALL = ['img/hero-plant.jpg', 'img/digital-plant.jpg', 'img/engineers.jpg', 'img/impact.jpg', 'img/refinery.jpg', 'img/oges.jpg'];
+  const img = (p, i, alt, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src(p))}" alt="${esc(alt || '')}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALL[i % FALL.length]}'">`;
+  const TABS = {
+    cases: { h: 'Case Studies', p: 'Deep-dive insights into how ScaleIQ solves complex transformation challenges across Energy, Oil &amp; Gas, and Digital Infrastructure.', path: '/resources/case-studies', title: 'Case Studies — ScaleIQ' },
+    blogs: { h: 'Blogs', p: 'Expert perspectives on AI, digital transformation, and operational excellence across Energy, Oil &amp; Gas, and Industrial sectors.', path: '/resources/blogs', title: 'Blogs — ScaleIQ' }
+  };
+  const detRow = (label, items) => `<div class="rx-dl"><h4>${label}</h4>${items.length > 1 ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(items[0] || '')}</p>`}</div>`;
+  const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}">
+      <div class="rx-img">${img(c.img, i, c.title)}</div>
+      <h3>${esc(c.title)}</h3>
+      <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
+        <div class="rx-det" aria-hidden="true">${detRow('Category', [c.cat])}${detRow('Sub-Category', [c.sub])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
+      <div class="rx-foot"><span class="rx-btn">Read Full Case Study ${ARW}</span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
+  const blogRow = (b, x, i) => `<a class="rx-blog rv" href="#/resources/blogs/${b.slug}">
+      <div class="rx-bimg">${img(x ? x.img : '', i + 2, '')}</div>
+      <div class="rx-bcopy"><p class="rx-meta"><span>${esc(b.mins)}</span><i>·</i><span>${esc(b.date)}</span><i>·</i><span>${esc(b.author)}</span></p>
+        <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="rx-btn">Read Full Blog ${ARW}</span></div></a>`;
+  function list(tab) {
+    const T = TABS[tab], C = window.CONTENT || {}, S = D();
+    const blogs = (C.blogs || []).map((b, i) => blogRow(b, S.blogs.find(x => x.slug === b.slug), i)).join('');
+    const html = `<section class="rx-head" data-scene="none"><div class="wrap">
+        <div class="rx-crumb rv" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><b class="rx-crumb-cur">${T.h}</b></div>
+        <h1 class="rx-h1 rv">${T.h}</h1><p class="rx-lead rv">${T.p}</p>
+        <div class="rx-tabs rv" role="tablist" aria-label="Resources">
+          <button type="button" role="tab" class="rx-tab${tab === 'cases' ? ' on' : ''}" aria-selected="${tab === 'cases'}" aria-controls="rx-p-cases" data-tab="cases">Case Studies</button>
+          <button type="button" role="tab" class="rx-tab${tab === 'blogs' ? ' on' : ''}" aria-selected="${tab === 'blogs'}" aria-controls="rx-p-blogs" data-tab="blogs">Blogs</button></div></div></section>
+      <section class="rx-body" data-scene="none"><div class="wrap">
+        <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}><div class="rx-grid">${S.cards.map(card).join('')}</div></div>
+        <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><div class="rx-blogs">${blogs}</div></div></div></section>`;
+    return { title: T.title, html };
+  }
+  const paras = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join('');
+  const SECS = [['overview', 'Overview'], ['problem', 'The Core Business Problem'], ['solution', 'The Solution'], ['impact', 'The Business Impact']];
+  function detail(slug) {
+    const d = D().detail[slug]; if (!d) return null;
+    const i = D().cards.findIndex(c => c.slug === slug);
+    const html = `<section class="rx-hero" data-scene="none"><div class="wrap rx-hero-in">
+        <div class="rx-hero-copy"><div class="rx-crumb" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><a href="#/resources/case-studies">Case Studies</a><span aria-hidden="true">›</span><b>${esc(d.title)}</b></div>
+          <p class="rx-kicker">Case Study</p><h1>${esc(d.title)}</h1><p class="rx-t2">${esc(d.title2)}</p><p class="rx-by">${esc(d.subtitle)}</p>
+          <div class="rx-acts"><button type="button" class="rx-act" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Share</span></button>
+            <button type="button" class="rx-act" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6h-3"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button></div></div>
+        <div class="rx-hero-img">${img(d.heroImage, i < 0 ? 0 : i, d.title)}</div></div></section>
+      <section class="rx-article" data-scene="none"><div class="wrap rx-art-in">
+        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
+        <div class="rx-prose">
+          <div id="rx-overview" class="rx-sec"><h2>Overview</h2>${paras(d.description)}${d.secondaryText ? `<p>${esc(d.secondaryText)}</p>` : ''}</div>
+          <div id="rx-problem" class="rx-sec"><h2>The Core Business Problem</h2>${paras(d.coreProblem)}<ul class="rx-ul">${[...new Set(d.problemBullets || [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul>${d.extraText ? `<p class="rx-note">${esc(d.extraText)}</p>` : ''}</div>
+          <div id="rx-solution" class="rx-sec"><h2>The Solution</h2>${paras(d.solutionIntro)}<div class="rx-groups">${(d.solutionGroups || []).map((g, k) => `<div class="rx-group"><span class="rx-gn">${String(k + 1).padStart(2, '0')}</span><div><h3>${esc(g.head)}</h3>${g.points.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`).join('')}</div></div>
+          <div id="rx-impact" class="rx-sec"><h2>The Business Impact</h2><ul class="rx-impact">${(d.businessImpact || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            ${d.sidebarQuote ? `<blockquote class="rx-quote"><p>“${esc(d.sidebarQuote)}”</p></blockquote>` : ''}</div>
+          <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-gold" href="#/contact">Visit Contact Page <span class="arrow"></span></a></div>
+        </div></div></section>`;
+    return { title: d.title + ' — ScaleIQ', html };
+  }
+  // ---------- behaviour ----------
+  function init() {
+    const off = [];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // tabs: swap in place, keep the address in step without re-rendering the page
+    const tabs = [...document.querySelectorAll('.rx-tab')];
+    const swap = key => {
+      const T = TABS[key]; if (!T) return;
+      tabs.forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      document.querySelectorAll('.rx-panel').forEach(p => { const on = p.id === 'rx-p-' + key; if (on) { p.hidden = false; p.classList.remove('rx-in'); void p.offsetWidth; p.classList.add('rx-in'); p.querySelectorAll('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; e.style.filter = 'none'; }); } else p.hidden = true; });
+      const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('.rx-crumb-cur');
+      if (h1) h1.innerHTML = T.h; if (lead) lead.innerHTML = T.p; if (cur) cur.innerHTML = T.h;
+      document.title = T.title;
+      if (location.hash !== '#' + T.path) { history.replaceState(null, '', '#' + T.path); window.__rxPath = T.path; }
+      if (window.ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
+    };
+    tabs.forEach((b, i) => { b.addEventListener('click', () => swap(b.dataset.tab));
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + 1) % tabs.length]; n.focus(); swap(n.dataset.tab); } }); });
+    // case-study cards: summary ⇄ details on each card's own clock
+    const cards = [...document.querySelectorAll('.rx-card')];
+    const st = cards.map(() => ({ det: false, t: 0, held: false, vis: false }));
+    const set = (k, det) => { const c = cards[k]; st[k].det = det; c.classList.toggle('det', det);
+      c.querySelector('.rx-sum').setAttribute('aria-hidden', det); c.querySelector('.rx-det').setAttribute('aria-hidden', !det); };
+    const arm = (k, first) => { clearTimeout(st[k].t); if (reduce || st[k].held || !st[k].vis || document.hidden) return;
+      st[k].t = setTimeout(() => { set(k, !st[k].det); arm(k); }, first ? 600 + ((k * 977) % 3000) : 3600 + ((k * 433) % 1000)); };
+    cards.forEach((c, k) => {
+      const hold = () => { st[k].held = true; clearTimeout(st[k].t); if (reduce) set(k, true); };
+      const go = () => { st[k].held = false; if (reduce) set(k, false); else arm(k); };
+      c.addEventListener('pointerenter', hold); c.addEventListener('pointerleave', go); c.addEventListener('focus', hold); c.addEventListener('blur', go);
+    });
+    const io = 'IntersectionObserver' in window && cards.length ? new IntersectionObserver(es => es.forEach(e => { const k = cards.indexOf(e.target); st[k].vis = e.isIntersecting; if (e.isIntersecting) { if (!st[k].t) arm(k, true); } else { clearTimeout(st[k].t); st[k].t = 0; } }), { threshold: .25 }) : null;
+    if (io) cards.forEach(c => io.observe(c)); else cards.forEach((c, k) => { st[k].vis = true; arm(k, true); });
+    const onVis = () => cards.forEach((c, k) => { clearTimeout(st[k].t); st[k].t = 0; if (!document.hidden) arm(k); });
+    document.addEventListener('visibilitychange', onVis);
+    off.push(() => { if (io) io.disconnect(); st.forEach(s => clearTimeout(s.t)); document.removeEventListener('visibilitychange', onVis); });
+    // case-study page: contents list follows the reading position; Share and Print
+    const toc = [...document.querySelectorAll('.rx-toc a')], secs = toc.map(a => document.getElementById(a.dataset.to));
+    toc.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.to); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 110, behavior: reduce ? 'auto' : 'smooth' }); }));
+    if (toc.length) {
+      let tk = false; const spy = () => { tk = false; const line = innerHeight * .35; let cur = 0; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= line) cur = k; }); toc.forEach((a, k) => a.classList.toggle('on', k === cur)); };
+      const onS = () => { if (!tk) { tk = true; requestAnimationFrame(spy); } }; addEventListener('scroll', onS, { passive: true }); spy();
+      off.push(() => removeEventListener('scroll', onS));
+    }
+    const sh = document.querySelector('[data-share]');
+    if (sh) sh.addEventListener('click', async () => { const url = location.href, t = document.title, lab = sh.querySelector('span');
+      try { if (navigator.share) { await navigator.share({ title: t, url }); return; } await navigator.clipboard.writeText(url); lab.textContent = 'Link copied'; } catch (e) { lab.textContent = 'Copy the address bar link'; }
+      setTimeout(() => { lab.textContent = 'Share'; }, 2200); });
+    const pr = document.querySelector('[data-print]'); if (pr) pr.addEventListener('click', () => window.print());
+    // light menu text while the menu bar sits over the dark case-study header
+    if (document.querySelector('.rx-hero')) { document.body.classList.add('sx-dark-top'); off.push(() => document.body.classList.remove('sx-dark-top')); }
+    return () => off.forEach(f => f());
+  }
+  return { list, detail, init };
+})();

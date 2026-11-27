@@ -30,9 +30,10 @@ function sxCasesInit() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // open each case study in the site's own case-study viewer (the page's [data-case] handler and window.__cases list)
   const data = (window.CONTENT && window.CONTENT.cases) || [];
-  root.querySelectorAll('[data-sx-case]').forEach(b => { const cs = data.find(x => x.title.startsWith(b.dataset.sxCase));
-    if (cs && Array.isArray(window.__cases)) { window.__cases.push(cs); b.dataset.case = window.__cases.length - 1; }
-    else b.addEventListener('click', () => { location.hash = '#/resources/case-studies'; }); });
+  // V2: each "Read case study" opens that case study's own page
+  const cards = (window.SXCS && window.SXCS.cards) || [];
+  root.querySelectorAll('[data-sx-case]').forEach(b => { const cs = cards.find(x => x.title.startsWith(b.dataset.sxCase));
+    b.addEventListener('click', () => { location.hash = cs ? '#/resources/case-studies/' + cs.slug : '#/resources/case-studies'; }); });
 
   /* Fluid carousel (Apple "Designing Fluid Interfaces"):
      - the track follows the pointer 1:1 from where it was grabbed, with rubber-band resistance past the ends;

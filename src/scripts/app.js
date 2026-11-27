@@ -533,20 +533,8 @@ function impact() {
 /* ---------- Resources ---------- */
 const caseImg = t => /^Udbhav/i.test(t) ? 'udbhav-case.jpg' : /HVMS/i.test(t) ? 'hvms.jpg' : /Reservoir/i.test(t) ? 'digital-plant.jpg' : /Upstream Command/i.test(t) ? 'ogesone.jpg' : /Drilling/i.test(t) ? 'hero-plant.jpg' : /Well Intervention/i.test(t) ? 'wipa.jpg' : /Completion/i.test(t) ? 'wipa.jpg' : /Safety|Risk/i.test(t) ? 'impact.jpg' : 'engineers.jpg';
 const BLOG_IMG = ['engineers.jpg', 'digital-plant.jpg', 'hero-plant.jpg', 'impact.jpg', 'ogesone.jpg', 'oges.jpg', 'udbhav-case.jpg'];
-function caseStudies() {
-  const cats = [...new Set(C.cases.map(c => c.cat))];
-  let h = phero({ crumb: [['Home', '/'], ['Resources'], ['Case Studies']], tag: 'Resources', title: ['Case Studies'], leads: ['Deep-dive insights into how ScaleIQ solves complex transformation challenges across Energy, Oil & Gas, and Digital Infrastructure.'], compact: true });
-  CASES = C.cases.slice();
-  h += sec(`<div class="wrap"><div class="filters rv"><button class="on" data-f="">All Categories</button>${cats.map(c => `<button data-f="${E(c)}">${E(c)}</button>`).join('')}</div><div class="cs-grid">${C.cases.map((c, i) => `<button class="cs rv" data-case="${i}" data-cat="${E(c.cat)}"><div class="pimg"><img src="img/${caseImg(c.title)}" alt="" loading="lazy"></div><span class="cat">${E(c.cat)}</span><h3>${E(c.title)}</h3><p>${E(c.text)}</p><span class="more">Read Full Case Study ${A}</span></button>`).join('')}</div></div>`);
-  h += cta();
-  return { title: 'Case Studies — ScaleIQ', html: h };
-}
-function blogs() {
-  let h = phero({ crumb: [['Home', '/'], ['Resources'], ['Blogs']], tag: 'Resources', title: ['Blogs'], leads: ['Perspectives from inside ScaleIQ, on digital transformation, energy technology, and what it takes to run complex operations well.'], compact: true });
-  h += sec(`<div class="wrap"><div class="blogs">${C.blogs.map((b, bi) => `<a class="blog-row rv" href="#/resources/blogs/${b.slug}"><div class="bimg"><img src="img/${BLOG_IMG[bi % BLOG_IMG.length]}" alt="" loading="lazy">${/Rajeev/.test(b.author) ? '<img class="av" src="img/rajeev.jpg" alt="Rajeev Sonthalia">' : ''}</div><div class="meta">${E(b.mins)}<br>${E(b.date)}<br>${E(b.author.replace(' | ScaleIQ', ''))}</div><div><h3>${E(b.title)}</h3><p>${E(b.sub)}</p></div><span class="more" style="margin:0">Read Full Blog ${A}</span></a>`).join('')}</div></div>`);
-  h += cta();
-  return { title: 'Blogs — ScaleIQ', html: h };
-}
+function caseStudies() { return SXRES.list('cases'); }   // V2: Case Studies and Blogs share one tabbed page (sections/resources.js)
+function blogs() { return SXRES.list('blogs'); }
 function blog(slug) {
   const b = C.blogs.find(x => x.slug === slug);
   if (!b) return notFound();
@@ -622,6 +610,7 @@ function resolve(path) {
   if (p === '/resources/case-studies') return caseStudies();
   if (p === '/resources/blogs') return blogs();
   if ((m = p.match(/^\/resources\/blogs\/([\w-]+)$/))) return blog(m[1]);
+  if ((m = p.match(/^\/resources\/case-studies\/([\w-]+)$/))) return SXRES.detail(m[1]) || notFound();
   if (p === '/contact') return contact();
   if (p === '/contact/investors') return investors();
   if (p === '/contact/partners') return partners();
@@ -677,6 +666,8 @@ async function navigate(first) {
 
 function initPage(page) {
   const S = window.Scene;
+  if (window.__rxOff) { window.__rxOff(); window.__rxOff = null; }
+  if (document.querySelector('.rx-head, .rx-hero')) window.__rxOff = SXRES.init();
   // reveals
   gsap.set('.rv', { y: 12 });
   ScrollTrigger.batch('.rv', { start: 'top 93%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, filter: 'blur(0px)', duration: reduce ? 0 : .9, stagger: .08, ease: 'power3.out', overwrite: true }) });
