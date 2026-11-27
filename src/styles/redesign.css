@@ -460,8 +460,12 @@ footer .foot a:hover { color: #D8B25A !important; }
 #view .sx-hero-photo { position: relative; background: #0A1726; isolation: isolate; overflow: clip; }
 .sxp-bg { position: absolute; inset: 0; z-index: -1; background: #0F2236 url(../img/hero/refinery-dusk.jpg) 60% 78% / cover no-repeat; }
 /* a soft white shade behind the words (left), fading out before the network on the right */
-.sxp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .86) 30%, rgba(255, 255, 255, .45) 41%, rgba(255, 255, 255, 0) 52%); }
-#view .sx-hero-photo .sx-hero-eyebrow { color: #46586E !important; }
+.sxp-bg::after { content: ""; position: absolute; inset: 0; background:
+    radial-gradient(ellipse 58% 46% at 6% 100%, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 100%),   /* morning mist along the ground */
+    radial-gradient(ellipse 50% 60% at 0% 12%, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 100%),                                 /* light haze in the upper sky */
+    linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .93) 22%, rgba(255, 255, 255, .8) 31%, rgba(255, 255, 255, .56) 40%, rgba(255, 255, 255, .3) 50%, rgba(255, 255, 255, .12) 60%, rgba(255, 255, 255, 0) 74%); }
+.sxp-bg { filter: saturate(.92) brightness(1.04); }
+#view .sx-hero-photo .sx-hero-eyebrow { color: #0A1726 !important; }
 #view .sx-hero-photo h1 { color: #0A1726 !important; -webkit-text-fill-color: #0A1726; text-shadow: none; }
 #view .sx-hero-photo h1 .sx-g { color: #D8B25A !important; -webkit-text-fill-color: #D8B25A; }
 #view .sx-hero-photo .sx-lede { color: #46586E !important; text-shadow: none; }
@@ -485,7 +489,7 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
 .sxn-nodes { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
 .sxn-nodes li { position: absolute; width: 14.4%; aspect-ratio: 1; transform: translate(-50%, -50%); margin: 0; }
 .sxn-n { width: 100%; height: 100%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5%; padding: 0 9%; box-sizing: border-box; text-align: center;
-  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .16), rgba(205, 215, 228, .06) 60%, rgba(10, 23, 38, .1)); border: 1px solid rgba(255, 255, 255, .45);
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .16), rgba(22, 48, 75, .22) 62%, rgba(10, 23, 38, .34)); border: 1px solid rgba(255, 255, 255, .45);
   backdrop-filter: blur(4px) saturate(.85); -webkit-backdrop-filter: blur(4px) saturate(.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 30px -16px rgba(5, 12, 22, .6);
   color: #fff; font: 600 clamp(11px, 1.85cqw, 15.5px)/1.2 var(--f-body); letter-spacing: -.005em; text-shadow: 0 1px 6px rgba(10, 23, 38, .45);
   transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease, transform 120ms ease-out; }
