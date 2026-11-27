@@ -25,7 +25,7 @@ Nothing is merged or pushed to `main` without your approval.
 | A homepage section's look | `src/styles/redesign.css` (latest designs) or `src/styles/sections.css` |
 | Colours, fonts, global spacing | `src/styles/base.css` (tokens), `src/styles/typography.css` (type scale) |
 | Homepage section order | `home()` in `src/scripts/app.js` |
-| Navigation and footer | `buildChrome()` and the `NAV` list in `src/scripts/app.js` |
+| Navigation menu and footer | the `MENU` list and `buildChrome()` in `src/scripts/app.js` |
 | 3D scenes (hero model, About structure, How-we-work) | `src/scripts/engines/webgl-scenes.js` |
 | Photos and illustrations | `src/img/` — keep file names, or update the reference |
 | Build, caching and security headers | `vercel.json` |
