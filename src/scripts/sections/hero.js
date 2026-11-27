@@ -9,8 +9,8 @@ const sxHero = () => `<section class="sx sx-hero sx-hero-eco" id="top" data-scen
   <div class="sx-hero-visual eco" aria-labelledby="eco-h">
     <p class="eyebrow eco-h" id="eco-h">Energy technology ecosystem</p>
     <div class="eco-stage"><canvas class="eco-cv" tabindex="0" role="img" aria-label="ScaleIQ's AI core at the centre, linked by fine gold lines to the six categories it serves, slowly revolving in 3D. Drag or use the arrow keys to turn it."></canvas>
-      <ol class="eco-labels">${SXECO_CATS.map(([k, n], i) => `<li><a class="eco-l" href="#/serve/${k}" data-i="${i}"><span class="ix">0${i + 1}</span><span class="nm">${n.replace('&', '&amp;')}</span></a></li>`).join('')}</ol></div>
-    <ol class="eco-list">${SXECO_CATS.map(([k, n], i) => `<li><a href="#/serve/${k}"><span class="ix">0${i + 1}</span>${n.replace('&', '&amp;')}</a></li>`).join('')}</ol>
+      <ol class="eco-labels">${SXECO_CATS.map(([k, n], i) => `<li><a class="eco-l" href="#/serve/${k}" data-i="${i}"><span class="nm">${n.replace('&', '&amp;')}</span></a></li>`).join('')}</ol></div>
+    <ol class="eco-list">${SXECO_CATS.map(([k, n], i) => `<li><a href="#/serve/${k}">${n.replace('&', '&amp;')}</a></li>`).join('')}</ol>
   </div></div>
 </div></section>`;
 function sxHeroInit() {

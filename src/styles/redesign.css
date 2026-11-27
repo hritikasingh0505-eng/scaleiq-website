@@ -27,8 +27,7 @@ html:not(.sx-linear) #view .sx-hero-gl { width: 100%; height: min(calc(100vh - 1
 .sxm-cv { display: block; width: 100%; height: clamp(380px, 44vw, 600px); cursor: grab; touch-action: pan-y; outline: none; border-radius: 20px; }
 .sxm-cv.dragging { cursor: grabbing; }
 .sxm-cv:focus-visible { box-shadow: 0 0 0 2px rgba(216, 178, 90, .7); }
-.sxm-hint { margin: 0 0 14px; text-align: center; font: 500 .8125rem/1 var(--f-body); letter-spacing: -.006em; color: #46586E; opacity: .8; }
-.sxm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; list-style: none; margin: 8px 0 0; padding: 0; }
+.sxm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; list-style: none; margin: 14px 0 0; padding: 0; }
 .sxm-legend li { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 16px 9px 12px; border: 1px solid rgba(70, 88, 110, .16); border-radius: 999px; background: #fff;
   font: 500 .9375rem/1.2 var(--f-body); letter-spacing: -.01em; color: #16304B; transition: border-color .3s, box-shadow .3s, opacity .3s; }
 .sxm-legend i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
@@ -278,8 +277,8 @@ footer a, footer small, footer p { font-family: var(--f-body); }
 @media (min-width: 768px) and (max-width: 1023px) {
   .sx-linear #view .sx-hero-eco .sx-stick { min-height: 0; padding-top: 96px; }
   .eco-stage { height: min(56vw, 480px); }
-  .eco-l { padding: 4px 7px; } .eco-l .nm { display: none; } .eco-l .ix { font-size: .75rem; }   /* the platforms carry their numbers… */
-  .eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; list-style: none; width: 100%; margin: 6px 0 0; padding: 0; }   /* …and the names sit underneath */
+  .eco-labels { display: none; }   /* on tablets the names sit in the list under the scene */
+  .eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; list-style: none; width: 100%; margin: 6px 0 0; padding: 0; }
   .eco-list li { margin: 0; }
   .eco-list a { display: flex; align-items: baseline; gap: 8px; padding: 6px 2px; border-bottom: 1px solid rgba(70, 88, 110, .14); font-family: var(--f-display); font-weight: 600; font-size: .9375rem; line-height: 1.2; color: #0A1726; }
   .eco-list .ix { font: 600 .6875rem/1 var(--f-body); letter-spacing: .1em; color: #B8923D; }

@@ -14,11 +14,14 @@ const SXBB = (() => {
   ];
   // six companies: distinct footprints (sides; 0 = round), heights and turns — each keeps its own identity
   const CO = [[0, 96], [3, 84], [4, 104], [5, 90], [6, 78], [4, 70]].map(([n, h], i) => ({ n, h, a: -Math.PI / 2 + i * TAU / 6, rot: n === 4 && i === 2 ? Math.PI / 4 : i * .3 }));
+  // Build turns each company into a modern office tower: [half-width, height, crown setback, podium]
+  const TOWER = [[27, 138, 1, 0], [24, 118, 0, 1], [29, 150, 1, 1], [26, 112, 0, 0], [23, 128, 1, 0], [28, 106, 0, 1]];
   function create(canvas, onStep, onLayer) {
     const ctx = canvas.getContext('2d'); if (!ctx) return null;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let W = 1, H = 1, dpr = 1, raf = 0, visible = false, last = 0;
     let yaw = -.35, vel = 0, drag = null, step = -1, stepT = 0, auto = null, idle = true;
+    let mNow = CO.map(() => 0), mFrom = mNow.slice();   // shape → tower morph per company, and its value when the step changed
     const pit = .5, cp = Math.cos(pit), sp = Math.sin(pit), F = 2600; let ca = 1, sa = 0, sc = 1, cx0 = 0, cy0 = 0;
     const pr = (x, y, z) => { const xr = ca * x + sa * z, zr = -sa * x + ca * z, yv = y - 60, dep = zr * cp - yv * sp, k = F / (F + dep);
       return [cx0 + xr * k * sc, cy0 - (yv * cp + zr * sp) * k * sc, dep, k]; };
@@ -46,6 +49,35 @@ const SXBB = (() => {
     const layerLift = (i, t) => step === 1 ? ease((t - .1 - i * .45) / .5) * (1 - ease((t - 1.9 - i * .45) / .7)) : 0;
     const layerLit = (i, t) => step === 1 ? ease((t - .1 - i * .45) / .4) : 0;
     const coLift = (i, t) => step === 2 ? ease((t - .1 - i * .1) / .6) : 0;
+    // Build: towers rise one after another while the platform expands; Stay independent: they stay (finish quickly if skipped to);
+    // Acquire (and the first view): the original shapes
+    const morph = (i, t) => step === 1 ? mFrom[i] + (1 - mFrom[i]) * ease((t - .35 - i * .16) / 1.1) : step === 2 ? mFrom[i] + (1 - mFrom[i]) * ease((t - i * .06) / .7) : 0;
+    // facade: floor lines and three mullions on each face that faces the camera
+    function facade(cx, cz, r, rot, y0, h, stroke, lw) {
+      const v = []; for (let k = 0; k < 4; k++) { const a = rot + k / 4 * TAU; v.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+      ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.beginPath();
+      for (let k = 0; k < 4; k++) { const p = v[k], q = v[(k + 1) % 4], mx = (p[0] + q[0]) / 2 - cx, mz = (p[1] + q[1]) / 2 - cz, l = Math.hypot(mx, mz) || 1;
+        if (!facing(mx / l, mz / l)) continue;
+        for (let y = y0 + 13; y < y0 + h - 4; y += 13) { const a = pr(p[0], y, p[1]), b = pr(q[0], y, q[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+        for (let j = 1; j < 4; j++) { const f = j / 4, x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, a = pr(x, y0 + 3, z), b = pr(x, y0 + h - 3, z); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+      ctx.stroke();
+    }
+    // a modern office tower on the company's base: optional podium, glass body with floors and mullions, optional setback crown.
+    // m = how far it has risen (0..1); g = the Stay-independent gold light (0..1)
+    function tower(o, spec, m, g) {
+      const [hw, H, crown, podium] = spec, rot = o.c.rot + Math.PI / 4, r = hw * Math.SQRT2, y0 = o.y + 8;
+      const edge = g > .02 ? `rgba(${GOLD},${(.55 + .45 * g).toFixed(2)})` : `rgba(${NAVY},.7)`;
+      const roof = g > .02 ? `rgba(${GOLD},${(.25 + .55 * g).toFixed(2)})` : '#FFFFFF';
+      let yb = y0;
+      if (podium) { const ph = 14 * Math.min(1, m * 3); prism(o.x, o.z, r * 1.32, yb, ph, 4, rot, { side: '#F4F6F9', top: '#FFFFFF', edge, lw: .8 }); yb += ph; }
+      const bh = Math.max(1, (H - (podium ? 14 : 0)) * m);
+      prism(o.x, o.z, r, yb, bh, 4, rot, { side: g > .02 ? `rgb(${Math.round(220 + 26 * g)},${Math.round(228 + 14 * g)},${Math.round(236 - 8 * g)})` : '#DCE4EC', top: m > .97 ? roof : '#EEF2F6', edge, lw: .9 });
+      facade(o.x, o.z, r, rot, yb, bh, g > .02 ? `rgba(${GOLD},${(.26 + .34 * g).toFixed(2)})` : `rgba(${NAVY},.26)`, .7);
+      if (crown && m > .97) { const ca2 = Math.min(1, (m - .97) / .03); ctx.globalAlpha *= ca2;
+        prism(o.x, o.z, r * .68, yb + bh, 10, 4, rot, { side: '#E8EDF2', top: roof, edge, lw: .8 });
+        const a = pr(o.x, yb + bh + 10, o.z), b = pr(o.x, yb + bh + 30, o.z); ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      if (g > .02 && m > .5) { glow(o.x, yb + bh * .55, o.z, 90, (.2 * g).toFixed(3)); glow(o.x, yb + bh + (crown ? 12 : 0), o.z, 70, (.35 * g).toFixed(3)); }
+    }
     function draw(now) {
       const t = step < 0 ? 99 : (now - stepT) / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -62,9 +94,12 @@ const SXBB = (() => {
       const company = o => { const { c } = o, base = { side: 'rgba(236,240,245,1)', top: '#fff', edge: `rgba(${NAVY},.35)` };
         ctx.globalAlpha = Math.min(1, .15 + o.k);
         prism(o.x, o.z, 58, o.y, 8, 0, 0, base);
-        const lift = coLift(o.i, t), st = { side: '#EEF2F6', top: lift > .02 ? `rgba(${GOLD},${(.25 + .55 * lift).toFixed(2)})` : '#FFFFFF', edge: `rgba(${NAVY},.8)`, lw: .95 };
-        prism(o.x, o.z, c.n === 3 ? 40 : 34, o.y + 8, c.h, c.n, c.rot, st);
-        if (lift > .02) glow(o.x, o.y + 8 + c.h, o.z, 70, (.35 * lift).toFixed(3));
+        const lift = coLift(o.i, t), m = mNow[o.i] = morph(o.i, t), a0 = ctx.globalAlpha;
+        if (m < .999) { const st = { side: '#EEF2F6', top: lift > .02 && m < .02 ? `rgba(${GOLD},${(.25 + .55 * lift).toFixed(2)})` : '#FFFFFF', edge: `rgba(${NAVY},.8)`, lw: .95 };
+          ctx.globalAlpha = a0 * (1 - ease(m * 1.4));                              // the original shape sinks away…
+          prism(o.x, o.z, c.n === 3 ? 40 : 34, o.y + 8, Math.max(1, c.h * (1 - m)), c.n, c.rot, st);
+          if (lift > .02 && m < .02) glow(o.x, o.y + 8 + c.h, o.z, 70, (.35 * lift).toFixed(3)); }
+        if (m > .001) { ctx.globalAlpha = a0 * Math.min(1, m * 2.5); tower(o, TOWER[o.i], m, lift); }   // …as the office tower rises in its place
         ctx.globalAlpha = 1; };
       back.forEach(link); back.forEach(company);
       // the platform: three stacked shared layers, then the ScaleIQ core
@@ -88,7 +123,7 @@ const SXBB = (() => {
       if (!drag) { if (Math.abs(vel) > .002) { yaw += vel * dt; vel *= Math.pow(.06, dt); } else if (idle && !reduce.matches) yaw += .05 * dt; }
       draw(now); raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
-    const setStep = (i, user) => { if (user && auto) { clearTimeout(auto); auto = null; } step = i; stepT = performance.now(); if (onStep) onStep(i); if (reduce.matches) { stepT -= 9e3; draw(performance.now()); } kick(); };
+    const setStep = (i, user) => { if (user && auto) { clearTimeout(auto); auto = null; } mFrom = mNow.slice(); step = i; stepT = performance.now(); if (onStep) onStep(i); if (reduce.matches) { stepT -= 9e3; draw(performance.now()); } kick(); };
     const play = () => { if (reduce.matches) { setStep(2); return; } let k = 0; const next = () => { if (k > 2) { auto = null; return; } setStep(k++); auto = setTimeout(next, 3400); }; next(); };
     // direct manipulation: horizontal drag turns the platform 1:1, release keeps its momentum
     canvas.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, h: [[performance.now(), e.clientX]], on: false }; vel = 0; });
@@ -116,8 +151,7 @@ const sxModel = () => {
   <div class="wrap">
     <div class="sxm-head"><span class="eyebrow">The buy-and-build model</span><h2 id="sxm-h">One group. Independent companies.</h2>
       <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire and build energy-technology companies, and back them for the long term.</p></div>
-    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Drag or use the arrow keys to turn it."></canvas>
-      <p class="sxm-hint" aria-hidden="true">Drag to turn the model</p></div>
+    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Drag or use the arrow keys to turn it."></canvas></div>
     <ul class="sxm-legend" aria-label="The three shared layers, from the base up">${SXBB.LAYERS.map((l, i) => `<li class="l${i}"><i aria-hidden="true"></i>${l.name}</li>`).join('')}</ul>
     <div class="sxm-steps" role="tablist" aria-label="How the model works">${STEPS.map((s, i) => `<button type="button" role="tab" class="sxm-step" id="sxm-t${i}" aria-selected="false"><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span><span class="sxm-sp">${s[2]}</span></button>`).join('')}</div>
   </div>
