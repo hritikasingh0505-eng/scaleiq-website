@@ -410,41 +410,6 @@ footer .foot a:hover { color: #D8B25A !important; }
 .btn-line:focus-visible, #view #rethink .rt-btn:focus-visible { color: #fff !important; }
 @media (prefers-reduced-motion: reduce) { .btn::before, .nav-cta::before { transition: none; } }
 
-/* ================= Buy-and-build: drag through the stages =================
-   The canvas owns vertical and horizontal gestures (no page scroll or text selection mid-drag).
-   Cards are labels, not buttons: the active one is marked; the gold bar on each fills with the drag (--f, set per frame). */
-.sxm-cv { touch-action: none !important; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; }
-.sxm-cv.dragging { cursor: grabbing; }
-.sxm-steps { list-style: none; padding: 0; margin-left: 0; margin-right: 0; }
-.sxm-steps .sxm-step { cursor: default; margin: 0; }
-.sxm-steps .sxm-step:hover { border-color: rgba(70, 88, 110, .16); }
-.sxm-steps .sxm-step.on:hover { border-color: rgba(216, 178, 90, .7); }
-.sxm-steps .sxm-step:active { transform: none; }
-.sxm-steps .sxm-step::before { transform: scaleX(var(--f, 0)) !important; transition: none !important; }
-.sxm-steps .sxm-step { transition: border-color .35s ease, box-shadow .35s ease, background-color .35s ease; }
-.sxm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-
-/* ================= V2 · Buy-and-build driven by scroll (replaces the About section's scroll film) ================= */
-.sxm-cv { touch-action: pan-y !important; }                      /* vertical gestures scroll the page; sideways turns the model */
-@media (min-width: 981px) {
-  .sxm-track { height: 290vh; position: relative; }
-  .sxm-pin { position: sticky; top: 0; height: 100vh; min-height: 620px; box-sizing: border-box; padding: 84px 0 clamp(16px, 3vh, 32px);
-    display: flex; flex-direction: column; justify-content: center; }
-  .sxm-vis { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .sxm-vis .sxm-stage { flex: 1 1 auto; min-height: 0; }
-  #view .sxm-vis .sxm-cv { height: 100% !important; max-height: 640px; min-height: 280px; margin: 0 auto; }
-  .sxm-pin .sxm-legend { margin-top: 8px; }
-  .sxm-pin .sxm-steps { margin-top: clamp(14px, 2.4vh, 28px); }
-  .sxm-pin .sxm-step { padding: clamp(16px, 2.2vh, 26px) clamp(18px, 1.8vw, 26px); gap: 8px; }
-}
-@media (min-width: 981px) and (max-height: 820px) { .sxm-pin .sxm-sp { font-size: .9375rem; line-height: 1.5; } .sxm-pin .sxm-legend li { padding-top: 7px; padding-bottom: 7px; } }
-@media (max-width: 980px) {
-  .sxm-vis { position: sticky; top: 76px; z-index: 2; background: #fff; padding-bottom: 10px; }
-  .sxm-pin .sxm-steps { grid-template-columns: 1fr; gap: 26vh; padding: 6vh 0 34vh; margin-top: 0; }
-}
-@media (max-width: 767px) { #view .sxm-vis .sxm-cv { height: 250px !important; } .sxm-vis .sxm-legend { gap: 6px 8px; margin-top: 6px; } .sxm-vis .sxm-legend li { font-size: .8125rem; padding: 6px 12px 6px 9px; } }
-#view section#model { overflow: clip !important; }   /* clip (not hidden) so the pinned stage can stick */
-
 /* ================= V2 · Hero: energy facility digital twin ================= */
 #view .sx-hero-fac .sx-hero-eyebrow { display: block; margin: 0 0 clamp(16px, 2vh, 24px) !important; }
 .sx-hero-visual.fac { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; width: 100%; }
@@ -538,23 +503,6 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
   .sxp-bg { background-position: 60% 62%; }
 }
 .sxp-bg { filter: saturate(1.06) contrast(1.05); }
-
-/* ================= V2 · Buy-and-build: one aligned spacing rhythm =================
-   G = equal breathing room above (below the menu bar) and below the pinned block.
-   model → legend: 12px (they belong together) · legend → cards: 28px (a new group) · intro → model: 40px */
-#view section#model .sxm-head .lead { margin-bottom: 0 !important; }
-@media (min-width: 981px) {
-  #view section#model { --G: clamp(20px, 3.2vh, 36px); }
-  #view section#model .sxm-track { margin-top: calc(-76px - var(--G) + 20px); }
-  #view section#model .sxm-pin { padding: calc(76px + var(--G)) 0 var(--G); }
-  #view section#model .sxm-pin .sxm-legend { margin-top: 12px; }
-  #view section#model .sxm-pin .sxm-steps { margin-top: 28px; }
-}
-@media (max-width: 980px) {
-  #view section#model .sxm-track { margin-top: 32px; }
-  #view section#model .sxm-vis .sxm-legend { margin-top: 12px; }
-  #view section#model .sxm-vis { padding-bottom: 16px; }
-}
 
 /* ================= V2 · one vertical rhythm for every content section =================
    Same space above and below each section (120px at 1440, scaling down on smaller screens).
@@ -691,3 +639,15 @@ body.sx-dark-top #nav:not(.solid) .nav-cta { border-color: rgba(216, 178, 90, .7
 }
 
 #view > section.rx-head::after, #view > section.rx-body::after, #view > section.rx-article::after, #view > section.rx-hero::after { display: none !important; }   /* plain grounds, as on the live site */
+
+/* ================= V2 · no grid patterns on any page ================= */
+main > section:not(.dark):not(.hero):not(.ai)::after { display: none !important; }
+.sx-grid-bg, .grid-bg, .de .grid-bg { display: none !important; }
+.lead-box::before, .wbox::before, .sx-how-stick::before { background-image: none !important; }
+/* the menu drawer: About is a single link */
+.dr-solo { display: block; padding: 14px 0; font-weight: 600; border-bottom: 1px solid rgba(10, 23, 38, .08); }
+
+/* ================= V2 · one type scale on every page (as on the home page) =================
+   Page title 72 · section heading 56 · card heading 28 · intro 20 (at 1440; all scale down on smaller screens) */
+#view > section:not(.rx-body):not(.rx-article):not(#rethink) h3:not(.rx-none) { font-size: clamp(1.375rem, 1.95vw, 1.75rem) !important; line-height: 1.2 !important; }
+#view .rx-head .rx-h1 { font-size: clamp(2.75rem, 5vw, 4.5rem) !important; }

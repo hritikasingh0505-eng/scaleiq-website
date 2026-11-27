@@ -21,15 +21,12 @@ const PROD_N = { ogesone: 'OgesOne', wipa: 'WIPA', hvms: 'HVMS', udbhav: 'Udbhav
 const DEG = { 'serve/oil-gas': 0, 'serve/oil-service': 20, 'serve/energy': 72, 'serve/renewables': 144, 'serve/gccs': 36, 'serve/energy-isvs': 36,
   'products/ogesone': 0, 'products/wipa': 0, 'products/hvms': 36, 'products/udbhav': 36, 'about/model': 36, 'about/companies': 0 };
 const MENU = [
-  { l: 'About', cols: [
-    { h: 'About', items: [['Overview', '/about/overview'], ['The ScaleIQ Model', '/about/model'], ['How We Grow', '/about/how-we-grow']] },
-    { h: 'People & Culture', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us'], ["Founder's Note", '/about/founders-note']] },
-    { h: 'Portfolio', items: [['Group Companies', '/about/companies'], ['Impact & Growth', '/about/impact']] }] },
-  { l: 'Whom We Serve', href: '/serve', items: SERVE.map(k => [SERVE_N[k], '/serve/' + k]) },
-  { l: 'Services', href: '/services', items: SVC.map(k => [SVC_N[k], '/services/' + k]) },
-  { l: 'Products', href: '/products', items: PROD.map(k => [PROD_N[k], '/products/' + k]) },
+  { l: 'About', href: '/about/overview' },
+  { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us']] },
+  { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
+  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve'], ['Our Services', '/services']] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
-  { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio Companies', '/contact/portfolio-companies']] }
+  { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio', '/contact/portfolio-companies']] }
 ];
 
 /* ---------- animated sector icons ---------- */
@@ -53,6 +50,8 @@ const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
+// the closing section (Rethink Your Digital Roadmap) — the same on every page; added once per page in navigate()
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">For energy companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.</p><a class="btn rt-btn" href="#/contact">Start a Conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -380,7 +379,7 @@ function home() {
   const spCase = C.serve['oil-service'].case;
   const html = `
   ${sxHero()}
-  
+  ${sxAbout()}
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
@@ -388,7 +387,7 @@ function home() {
     <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running — trusted by public sector oil &amp; gas operators, drilling contractors, and service vendors across the industry.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">Find out more about Oges ${A}</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
   ${sxCases()}
   ${sxLeadStats()}
-  ${sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">For energy companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.</p><a class="btn rt-btn" href="#/contact">Start a Conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' })}
+  ${rethink()}
   ${cta()}`;
   return { title: 'ScaleIQ — AI Services Partner For Energy Industry', html, home: true };
 }
@@ -622,9 +621,9 @@ function resolve(path) {
 function buildChrome() {
   const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#nav').innerHTML = `<div class="wrap nav-in"><a class="logo" href="#/" aria-label="ScaleIQ home">SCALEIQ</a>
-    <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${m.cols || m.items.length > 1 ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${m.items || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
+    <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
     <a class="btn btn-gold nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
-  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</details>`).join('')}`;
+  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</details>`).join('')}`;
   const col = (h, items) => `<div><h5>${h}</h5>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
     ${col('ABOUT', [['Home', '/'], ['Overview', '/about/overview'], ['The ScaleIQ Model', '/about/model'], ['Leadership', '/about/leadership'], ['Group Companies', '/about/companies']])}
@@ -634,9 +633,11 @@ function buildChrome() {
     <div class="copy"><a href="https://scaleiqglobal.com/terms" target="_blank" rel="noopener">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="https://scaleiqglobal.com/privacy" target="_blank" rel="noopener">Privacy Statement</a></div></div>`;
 }
 function markNav(path) {
-  const seg = path.split('/')[1] || '';
-  const map = { about: 0, serve: 1, services: 2, products: 3, resources: 4, contact: 5 };
-  $$('.links>li').forEach((li, i) => li.classList.toggle('act', map[seg] === i));
+  // the active top item is the one whose page or dropdown contains this page (sub-pages count: /serve/oil-gas → Our Work)
+  const hit = (m, p) => m.href === p || (m.items || []).some(it => p === it[1] || (it[1] !== '/' && p.indexOf(it[1] + '/') === 0));
+  let act = MENU.findIndex(m => hit(m, path));
+  if (act < 0 && /^\/about\//.test(path)) act = 0;
+  $$('.links>li').forEach((li, i) => li.classList.toggle('act', act === i));
   $$('.dd a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + path));
 }
 
@@ -650,7 +651,7 @@ async function navigate(first) {
   if (!first) { view.classList.add('out'); await sleep(reduce ? 0 : 200); }
   CASES = [];
   const page = resolve(path);
-  view.innerHTML = page.html;
+  view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
   document.title = page.title;
   ScrollTrigger.clearMatchMedia();

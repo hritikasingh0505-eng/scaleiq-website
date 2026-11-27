@@ -31,7 +31,7 @@ if (window.THREE) {
   /* island */
   world.add(solid(new THREE.CylinderGeometry(3.9,3.9,.3,80),CREAM,GOLD,10));
   const under=solid(new THREE.CylinderGeometry(3.9,1.1,1.7,80),NAVY,GOLD_L,10); under.position.y=-1; world.add(under);
-  const pgrid=new THREE.PolarGridHelper(3.85,12,8,80,GOLD,GOLD); pgrid.position.y=GY+.004; reg(pgrid.material,.3); world.add(pgrid);
+  const pgrid=new THREE.PolarGridHelper(3.85,12,8,80,GOLD,GOLD); pgrid.position.y=GY+.004; reg(pgrid.material,.3); pgrid.visible = false; world.add(pgrid);   // V2: no grid lines anywhere
 
   /* ===== OIL & GAS (0°) ===== */
   const oil=new THREE.Group(); {const [x,z]=polar(0,2.1); oil.position.set(x,GY,z); world.add(oil);}
