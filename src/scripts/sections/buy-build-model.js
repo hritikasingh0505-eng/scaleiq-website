@@ -14,14 +14,23 @@ const SXBB = (() => {
   ];
   // six companies: distinct footprints (sides; 0 = round), heights and turns — each keeps its own identity
   const CO = [[0, 96], [3, 84], [4, 104], [5, 90], [6, 78], [4, 70]].map(([n, h], i) => ({ n, h, a: -Math.PI / 2 + i * TAU / 6, rot: n === 4 && i === 2 ? Math.PI / 4 : i * .3 }));
-  // Build turns each company into a modern office tower: [half-width, height, crown setback, podium]
-  const TOWER = [[27, 138, 1, 0], [24, 118, 0, 1], [29, 150, 1, 1], [26, 112, 0, 0], [23, 128, 1, 0], [28, 106, 0, 1]];
+  // Build turns each company into an energy-technology structure: a stack of sections, bottom to top.
+  // Each section: [sides (0 = round), radius, height, side colour, structural bands, glass mullions]
+  const LT = '#E9EEF3', GL = '#D5DEE8', NV = '#16304B';
+  const STRUCT = [
+    { s: [[0, 34, 40, LT, 2], [0, 26, 46, GL, 2, 1], [0, 15, 18, NV, 1]], mast: 22 },          // energy column: base drum, glass core, navy crown
+    { s: [[4, 40, 20, NV, 1], [4, 30, 58, LT, 3], [4, 20, 22, GL, 1, 1]] },                    // modular block: navy podium, banded body, glass top
+    { s: [[6, 38, 34, LT, 2], [6, 30, 32, GL, 1, 1], [6, 21, 28, LT, 2], [6, 12, 10, NV, 0]] },  // stepped hexagonal tiers
+    { s: [[4, 38, 24, LT, 1], [4, 22, 76, NV, 4], [4, 31, 5, LT, 0]] },                        // service shaft with an elevated deck
+    { s: [[0, 36, 18, NV, 1], [0, 30, 56, GL, 2, 1], [0, 34, 6, LT, 0], [0, 18, 18, LT, 1]] },   // glass cylinder with a ring deck
+    { s: [[4, 40, 30, LT, 2], [4, 33, 24, GL, 1, 1], [4, 25, 22, NV, 1]] }                     // low modular facility, stepped
+  ];
   function create(canvas, onStep, onLayer) {
     const ctx = canvas.getContext('2d'); if (!ctx) return null;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let W = 1, H = 1, dpr = 1, raf = 0, visible = false, last = 0;
     let yaw = -.35, vel = 0, drag = null, step = -1, stepT = 0, auto = null, idle = true;
-    let mNow = CO.map(() => 0), mFrom = mNow.slice();   // shape → tower morph per company, and its value when the step changed
+    let mNow = CO.map(() => 0), mFrom = mNow.slice();   // shape → structure morph per company, and its value when the step changed
     const pit = .5, cp = Math.cos(pit), sp = Math.sin(pit), F = 2600; let ca = 1, sa = 0, sc = 1, cx0 = 0, cy0 = 0;
     const pr = (x, y, z) => { const xr = ca * x + sa * z, zr = -sa * x + ca * z, yv = y - 60, dep = zr * cp - yv * sp, k = F / (F + dep);
       return [cx0 + xr * k * sc, cy0 - (yv * cp + zr * sp) * k * sc, dep, k]; };
@@ -38,7 +47,7 @@ const SXBB = (() => {
         faces.push({ pts: [pr(p[0], y0, p[1]), pr(q[0], y0, q[1]), pr(q[0], y0 + h, q[1]), pr(p[0], y0 + h, p[1])], lit }); }
       faces.forEach(f => { poly(f.pts, st.side); if (st.shade !== false) poly(f.pts, `rgba(10,23,38,${(.16 * (1 - f.lit)).toFixed(3)})`); if (n) poly(f.pts, null, st.edge, st.lw || 1); });
       base.forEach(p => top.push(pr(p[0], y0 + h, p[1])));
-      poly(top, st.top, st.edge, st.lw || 1.2);
+      poly(top, st.top, st.topEdge || st.edge, st.topLw || st.lw || 1.2);
       if (!n) { ctx.strokeStyle = st.edge; ctx.lineWidth = st.lw || 1; const bot = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU; if (facing(Math.cos(a), Math.sin(a))) bot.push(pr(cx + r * Math.cos(a), y0, cz + r * Math.sin(a))); else if (bot.length) { ctx.beginPath(); bot.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); bot.length = 0; } }
         if (bot.length > 1) { ctx.beginPath(); bot.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); } }
       return top;
@@ -48,35 +57,33 @@ const SXBB = (() => {
     const coArrive = (i, t) => step === 0 ? ease((t - .15 - i * .14) / .9) : 1;
     const layerLift = (i, t) => step === 1 ? ease((t - .1 - i * .45) / .5) * (1 - ease((t - 1.9 - i * .45) / .7)) : 0;
     const layerLit = (i, t) => step === 1 ? ease((t - .1 - i * .45) / .4) : 0;
-    const coLift = (i, t) => step === 2 ? ease((t - .1 - i * .1) / .6) : 0;
-    // Build: towers rise one after another while the platform expands; Stay independent: they stay (finish quickly if skipped to);
+    const coLift = (i, t) => step === 2 ? ease((t - .1 - i * .1 - (mFrom[i] < .99 ? .9 : 0)) / .6) : 0;   // if not yet built, build first, then light
+    // Build: structures rise one after another while the platform expands; Stay independent: they stay (finish quickly if skipped to);
     // Acquire (and the first view): the original shapes
     const morph = (i, t) => step === 1 ? mFrom[i] + (1 - mFrom[i]) * ease((t - .35 - i * .16) / 1.1) : step === 2 ? mFrom[i] + (1 - mFrom[i]) * ease((t - i * .06) / .7) : 0;
-    // facade: floor lines and three mullions on each face that faces the camera
-    function facade(cx, cz, r, rot, y0, h, stroke, lw) {
-      const v = []; for (let k = 0; k < 4; k++) { const a = rot + k / 4 * TAU; v.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
-      ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.beginPath();
-      for (let k = 0; k < 4; k++) { const p = v[k], q = v[(k + 1) % 4], mx = (p[0] + q[0]) / 2 - cx, mz = (p[1] + q[1]) / 2 - cz, l = Math.hypot(mx, mz) || 1;
+    // structural lines on the faces that face the camera: horizontal bands, and (on glass) slim vertical mullions
+    function lines(cx, cz, r, n, rot, y0, h, bands, mull, stroke) {
+      const N = n || 40, v = []; for (let k = 0; k < N; k++) { const a = rot + k / N * TAU; v.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+      ctx.strokeStyle = stroke; ctx.lineWidth = .7; ctx.beginPath();
+      for (let k = 0; k < N; k++) { const p = v[k], q = v[(k + 1) % N], mx = (p[0] + q[0]) / 2 - cx, mz = (p[1] + q[1]) / 2 - cz, l = Math.hypot(mx, mz) || 1;
         if (!facing(mx / l, mz / l)) continue;
-        for (let y = y0 + 13; y < y0 + h - 4; y += 13) { const a = pr(p[0], y, p[1]), b = pr(q[0], y, q[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
-        for (let j = 1; j < 4; j++) { const f = j / 4, x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, a = pr(x, y0 + 3, z), b = pr(x, y0 + h - 3, z); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+        for (let j = 1; j <= bands; j++) { const y = y0 + h * j / (bands + 1), a = pr(p[0], y, p[1]), b = pr(q[0], y, q[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+        if (mull && (n ? true : k % 4 === 0)) { const fs = n ? [1 / 3, 2 / 3] : [0]; fs.forEach(f => { const x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, a = pr(x, y0 + 2, z), b = pr(x, y0 + h - 2, z); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }); } }
       ctx.stroke();
     }
-    // a modern office tower on the company's base: optional podium, glass body with floors and mullions, optional setback crown.
-    // m = how far it has risen (0..1); g = the Stay-independent gold light (0..1)
-    function tower(o, spec, m, g) {
-      const [hw, H, crown, podium] = spec, rot = o.c.rot + Math.PI / 4, r = hw * Math.SQRT2, y0 = o.y + 8;
-      const edge = g > .02 ? `rgba(${GOLD},${(.55 + .45 * g).toFixed(2)})` : `rgba(${NAVY},.7)`;
-      const roof = g > .02 ? `rgba(${GOLD},${(.25 + .55 * g).toFixed(2)})` : '#FFFFFF';
-      let yb = y0;
-      if (podium) { const ph = 14 * Math.min(1, m * 3); prism(o.x, o.z, r * 1.32, yb, ph, 4, rot, { side: '#F4F6F9', top: '#FFFFFF', edge, lw: .8 }); yb += ph; }
-      const bh = Math.max(1, (H - (podium ? 14 : 0)) * m);
-      prism(o.x, o.z, r, yb, bh, 4, rot, { side: g > .02 ? `rgb(${Math.round(220 + 26 * g)},${Math.round(228 + 14 * g)},${Math.round(236 - 8 * g)})` : '#DCE4EC', top: m > .97 ? roof : '#EEF2F6', edge, lw: .9 });
-      facade(o.x, o.z, r, rot, yb, bh, g > .02 ? `rgba(${GOLD},${(.26 + .34 * g).toFixed(2)})` : `rgba(${NAVY},.26)`, .7);
-      if (crown && m > .97) { const ca2 = Math.min(1, (m - .97) / .03); ctx.globalAlpha *= ca2;
-        prism(o.x, o.z, r * .68, yb + bh, 10, 4, rot, { side: '#E8EDF2', top: roof, edge, lw: .8 });
-        const a = pr(o.x, yb + bh + 10, o.z), b = pr(o.x, yb + bh + 30, o.z); ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-      if (g > .02 && m > .5) { glow(o.x, yb + bh * .55, o.z, 90, (.2 * g).toFixed(3)); glow(o.x, yb + bh + (crown ? 12 : 0), o.z, 70, (.35 * g).toFixed(3)); }
+    // an energy-technology structure on the company's base, rising section by section.
+    // m = how far it has risen (0..1); g = Stay-independent gold, applied ONLY to upward-facing top planes and their upper edges
+    function structure(o, spec, m, g) {
+      const rot = o.c.rot, total = spec.s.reduce((a, x) => a + x[2], 0); let y = o.y + 8, left = total * m, topY = y;
+      const goldTop = `rgba(${GOLD},${(.22 + .5 * g).toFixed(2)})`, goldEdge = `rgba(${GOLD},${(.55 + .45 * g).toFixed(2)})`;
+      for (const [n, r, h, side, bands, mull] of spec.s) {
+        if (left <= 0) break; const hh = Math.min(h, left), navy = side === NV, rr = n === 4 ? r * Math.SQRT2 : r, rt = n === 4 ? rot + Math.PI / 4 : rot;
+        prism(o.x, o.z, rr, y, hh, n, rt, { side, top: g > .02 ? goldTop : (navy ? '#1E3A5C' : '#F7F9FB'), edge: navy ? `rgba(${GOLD},.45)` : `rgba(${NAVY},.55)`, lw: .8,
+          topEdge: g > .02 ? goldEdge : null, topLw: g > .02 ? 1.2 : null });
+        if (hh > 8) lines(o.x, o.z, rr, n, rt, y, hh, hh >= h ? bands : Math.floor(bands * hh / h), mull && hh > 14, navy ? 'rgba(255,255,255,.22)' : `rgba(${NAVY},.22)`);
+        y += hh; left -= hh; topY = y; }
+      if (spec.mast && m > .98) { const a = pr(o.x, topY, o.z), b = pr(o.x, topY + spec.mast, o.z); ctx.strokeStyle = g > .02 ? goldEdge : `rgba(${NAVY},.55)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      if (g > .02 && m > .9) glow(o.x, topY + 2, o.z, 64, (.3 * g).toFixed(3));   // a soft, controlled glow just above the roof
     }
     function draw(now) {
       const t = step < 0 ? 99 : (now - stepT) / 1000;
@@ -94,12 +101,12 @@ const SXBB = (() => {
       const company = o => { const { c } = o, base = { side: 'rgba(236,240,245,1)', top: '#fff', edge: `rgba(${NAVY},.35)` };
         ctx.globalAlpha = Math.min(1, .15 + o.k);
         prism(o.x, o.z, 58, o.y, 8, 0, 0, base);
-        const lift = coLift(o.i, t), m = mNow[o.i] = morph(o.i, t), a0 = ctx.globalAlpha;
+        const m = mNow[o.i] = morph(o.i, t), lift = coLift(o.i, t), a0 = ctx.globalAlpha;
         if (m < .999) { const st = { side: '#EEF2F6', top: lift > .02 && m < .02 ? `rgba(${GOLD},${(.25 + .55 * lift).toFixed(2)})` : '#FFFFFF', edge: `rgba(${NAVY},.8)`, lw: .95 };
           ctx.globalAlpha = a0 * (1 - ease(m * 1.4));                              // the original shape sinks away…
           prism(o.x, o.z, c.n === 3 ? 40 : 34, o.y + 8, Math.max(1, c.h * (1 - m)), c.n, c.rot, st);
           if (lift > .02 && m < .02) glow(o.x, o.y + 8 + c.h, o.z, 70, (.35 * lift).toFixed(3)); }
-        if (m > .001) { ctx.globalAlpha = a0 * Math.min(1, m * 2.5); tower(o, TOWER[o.i], m, lift); }   // …as the office tower rises in its place
+        if (m > .001) { ctx.globalAlpha = a0 * Math.min(1, m * 2.5); structure(o, STRUCT[o.i], m, lift); }   // …as the energy-tech structure rises in its place
         ctx.globalAlpha = 1; };
       back.forEach(link); back.forEach(company);
       // the platform: three stacked shared layers, then the ScaleIQ core

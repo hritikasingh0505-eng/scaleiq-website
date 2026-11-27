@@ -17,30 +17,31 @@ const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scen
   </div>
 </div></section>`;
 function sxImpactInit() {
+  // Plays once, automatically, when the section comes into view (no scrolling, dragging or clicking needed):
+  // 01 appears → the gold line draws 01→02 → 02 appears → the line draws 02→03 → 03 appears → the completed state holds.
   const root = document.getElementById('impact-cmp'); if (!root) return () => {};
-  const track = root.querySelector('.sxf-track'), rail = root.querySelector('.sxf-rail'), st = [...root.querySelectorAll('.sxf-stage')], nodes = st.map(s => s.querySelector('.sxf-node'));
+  const rail = root.querySelector('.sxf-rail'), st = [...root.querySelectorAll('.sxf-stage')], nodes = st.map(s => s.querySelector('.sxf-node'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)'), vert = matchMedia('(max-width: 767px)');
-  const clamp = v => Math.max(0, Math.min(1, v));
-  let raf = 0, done = false, seen = false;
-  const update = () => { raf = 0;
-    if (reduce.matches) { root.style.setProperty('--p', 1); st.forEach(s => s.classList.add('on')); root.classList.add('sxf-done'); return; }
-    const r = track.getBoundingClientRect(), H = innerHeight, rr = rail.getBoundingClientRect();
-    // the path draws while the stages travel from low on the screen to the upper third
-    // desktop: the path draws while the stages travel from low on the screen to the upper third;
-    // phones: the path fills down to a reading line at 70% of the screen, and each stage wakes as it crosses it
-    const p = vert.matches ? clamp((H * .7 - rr.top) / Math.max(1, rr.height)) : clamp((H * .82 - r.top) / (H * .5));
-    const cur = Math.max(p, parseFloat(root.style.getPropertyValue('--p')) || 0);   // the path never undraws
-    root.style.setProperty('--p', cur.toFixed(4));
-    nodes.forEach((n, i) => { const b = n.getBoundingClientRect(); const f = vert.matches ? (b.top + b.height / 2 - rr.top) / Math.max(1, rr.height) : (b.left + b.width / 2 - rr.left) / Math.max(1, rr.width);
-      if (cur >= f - .015) st[i].classList.add('on'); });
-    if (cur >= .999 && !done) { done = true; root.classList.add('sxf-done'); }
-  };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!seen) { seen = true; root.classList.add('sxf-in'); } addEventListener('scroll', onScroll, { passive: true }); onScroll(); } else removeEventListener('scroll', onScroll); }), { threshold: 0 }) : null;
-  if (io) io.observe(root); else { root.classList.add('sxf-in'); root.style.setProperty('--p', 1); st.forEach(s => s.classList.add('on')); }
-  addEventListener('resize', onScroll);
-  // off screen, the quiet loops stop
-  const loopIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => root.classList.toggle('sxf-paused', !e.isIntersecting))) : null;
-  if (loopIO) loopIO.observe(root);
-  return () => { if (io) io.disconnect(); if (loopIO) loopIO.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  const T = { reveal: 600, pause: 500, line: 900 };
+  let started = false, raf = 0, p = 0; const timers = [];
+  const setP = v => { p = v; root.style.setProperty('--p', v.toFixed(4)); };
+  const at = i => { const rr = rail.getBoundingClientRect(), b = nodes[i].getBoundingClientRect();   // where node i sits along the line (0..1)
+    return Math.max(0, Math.min(1, vert.matches ? (b.top + b.height / 2 - rr.top) / Math.max(1, rr.height) : (b.left + b.width / 2 - rr.left) / Math.max(1, rr.width))); };
+  const on = i => st[i].classList.add('on');
+  const draw = (to, ms, done) => { const from = p, t0 = performance.now(), e = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // ease-in-out
+    const tick = now => { const k = Math.min(1, (now - t0) / ms); setP(from + (to - from) * e(k)); if (k < 1) raf = requestAnimationFrame(tick); else { raf = 0; if (done) done(); } };
+    raf = requestAnimationFrame(tick); };
+  const wait = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const finish = () => { st.forEach((s, i) => on(i)); setP(1); root.classList.add('sxf-done'); };
+  const play = () => {
+    if (started) return; started = true;                                           // one sequence per visit, never two at once
+    if (reduce.matches) { finish(); return; }
+    setP(at(0)); on(0);                                                            // Stage 01
+    wait(T.reveal + T.pause, () => draw(at(1), T.line, () => { on(1);              // line 01 → 02, Stage 02
+      wait(T.reveal + T.pause, () => draw(at(2), T.line, () => { on(2);            // line 02 → 03, Stage 03
+        wait(T.reveal, () => draw(1, 500, () => root.classList.add('sxf-done'))); })); })); };   // complete the line and hold
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); play(); } }), { threshold: .35 }) : null;
+  if (io) io.observe(root.querySelector('.sxf-track')); else finish();
+  const onR = () => { if (root.classList.contains('sxf-done')) setP(1); }; addEventListener('resize', onR);
+  return () => { if (io) io.disconnect(); timers.forEach(clearTimeout); if (raf) cancelAnimationFrame(raf); removeEventListener('resize', onR); };
 }
