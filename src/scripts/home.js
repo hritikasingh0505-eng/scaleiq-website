@@ -1,15 +1,15 @@
 function initSxHome(page) {
   if (window.__sxOff) { window.__sxOff(); window.__sxOff = null; }
   document.body.classList.toggle('sx-home', !!page.home);
-  const heroSvg = document.getElementById('sx-hero-svg');
+  const heroSvg = document.getElementById('top');   // the hero section (its visual is the 3D ecosystem, started by sxHeroInit)
   if (!page.home || !heroSvg) return;
-  const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
+  const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
-  const heroUpd = SX.heroScene(heroSvg);
+  const heroUpd = () => {};   // the hero no longer has a scroll-driven drawing
   // hero: the original energy-site model, rendered with the About section's 3D engine
   const heroCanvas = document.querySelector('.sx-hero-gl'); let HG = null;
-  try { HG = (typeof SXGL !== 'undefined') ? SXGL.createSite(heroCanvas) : null; } catch (e) { HG = null; }
+  // (the earlier energy-site model is retired; the hero is the ecosystem now)
   document.getElementById('top').classList.toggle('sx-gl-on', !!HG);
   let hT = 0, hC = 0, hRun = false;
   const hSize = () => { if (!HG) return; const r = heroCanvas.getBoundingClientRect(); HG.resize(r.width || 600, r.height || 560, Math.min(1.75, devicePixelRatio || 1)); HG.setShift(0); };
@@ -128,6 +128,6 @@ function initSxHome(page) {
   about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off); });
   linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; if (BP) BP.resize(); howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
-  window.__sxOff = () => { if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
+  window.__sxOff = () => { if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
 }
 

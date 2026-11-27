@@ -254,3 +254,45 @@ footer a, footer small, footer p { font-family: var(--f-body); }
 #view .sx-cs .cnav button svg path { stroke-width: 2; }
 #view .sx-cs .cnav button[disabled] { opacity: .4; }
 #view .sx-cs .cnav button:focus-visible { outline: 2px solid #0A1726; outline-offset: 3px; }
+
+/* ================= Hero: the energy-technology ecosystem (3D, revolving) ================= */
+#view .sx-hero-eco { height: auto !important; }
+#view .sx-hero-eco .sx-stick { position: relative; height: auto; min-height: max(640px, 100vh); display: flex; align-items: center; padding-bottom: clamp(24px, 4vh, 48px); overflow: visible; }
+#view .sx-hero-eco .sx-hero-grid { width: 100%; height: auto; }
+.sx-hero-visual.eco { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+#view .eco-h { margin: 0 0 4px !important; align-self: center; }
+.eco-stage { position: relative; width: 100%; height: clamp(460px, calc(100vh - 220px), 700px); }
+.eco-cv { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; outline: none; border-radius: 16px; }
+.eco-cv.dragging { cursor: grabbing; }
+.eco-cv:focus-visible { box-shadow: 0 0 0 2px rgba(216, 178, 90, .7); }
+.eco-labels { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+.eco-labels li { margin: 0; }
+.eco-l { position: absolute; left: 0; top: 0; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); white-space: nowrap; text-align: center; will-change: transform, opacity;
+  transition: background-color .25s, box-shadow .25s; }
+.eco-l .ix { font: 600 .6875rem/1 var(--f-body); letter-spacing: .12em; color: #B8923D; font-variant-numeric: tabular-nums; }
+.eco-l .nm { font-family: var(--f-display); font-weight: 600; font-size: 1rem; line-height: 1.15; letter-spacing: -.005em; color: #0A1726; }
+.eco-l:hover, .eco-l:focus-visible { background: #fff; box-shadow: 0 0 0 1px rgba(216, 178, 90, .8), 0 10px 24px -14px rgba(10, 23, 38, .45); outline: none; }
+.eco-list { display: none; }
+@media (max-width: 1023px) { .eco-l { padding: 4px 8px; } .eco-l .nm { font-size: .875rem; } .eco-l .ix { font-size: .625rem; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sx-linear #view .sx-hero-eco .sx-stick { min-height: 0; padding-top: 96px; }
+  .eco-stage { height: min(56vw, 480px); }
+  .eco-l { padding: 4px 7px; } .eco-l .nm { display: none; } .eco-l .ix { font-size: .75rem; }   /* the platforms carry their numbers… */
+  .eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; list-style: none; width: 100%; margin: 6px 0 0; padding: 0; }   /* …and the names sit underneath */
+  .eco-list li { margin: 0; }
+  .eco-list a { display: flex; align-items: baseline; gap: 8px; padding: 6px 2px; border-bottom: 1px solid rgba(70, 88, 110, .14); font-family: var(--f-display); font-weight: 600; font-size: .9375rem; line-height: 1.2; color: #0A1726; }
+  .eco-list .ix { font: 600 .6875rem/1 var(--f-body); letter-spacing: .1em; color: #B8923D; }
+}
+@media (max-width: 767px) {
+  .sx-linear #view .sx-hero-eco .sx-stick { min-height: 0; }
+  .eco-stage { height: min(86vw, 360px); }
+  .eco-labels { display: none; }
+  .eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; width: 100%; margin: 8px 0 0; padding: 0; counter-reset: none; }
+  .eco-list li { margin: 0; }
+  .eco-list a { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(70, 88, 110, .14); background: #fff;
+    font-family: var(--f-display); font-weight: 600; font-size: .9375rem; line-height: 1.2; color: #0A1726; }
+  .eco-list .ix { font: 600 .6875rem/1 var(--f-body); letter-spacing: .1em; color: #B8923D; }
+}
+.eco-static .eco-labels { display: none; }
+.eco-static .eco-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; }
