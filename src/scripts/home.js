@@ -17,21 +17,20 @@ function initSxHome(page) {
   const hTick = () => { hRun = false; if (!HG) return; hC += (hT - hC) * .16; if (Math.abs(hT - hC) < .0005) hC = hT; hDraw(hC); if (hC !== hT) { hRun = true; requestAnimationFrame(hTick); } };
   const hSet = p => { hT = p; if (!hRun) { hRun = true; requestAnimationFrame(hTick); } };
   const FILM = { S: 22, ox: 900, oy: 500 };
-  const filmUpd = SX.filmScene(document.getElementById('sx-film-svg'), 'sxf', FILM);
-  const figs = [['intro', .14], ['investors', .55], ['partners', 1]].map(([n, p]) => { const f = SX.filmScene(document.querySelector(`.sx-fig[data-fig="${n}"]`), 'sx' + n[0], FILM); f(p, false); return f; });
-  const hero = document.getElementById('top'), about = document.getElementById('about');
+  const hero = document.getElementById('top'), about = document.getElementById('about');   // V2: the About section is removed; everything below is guarded
+  const filmUpd = about ? SX.filmScene(document.getElementById('sx-film-svg'), 'sxf', FILM) : Object.assign(() => {}, { highlight() {} });
+  const figs = about ? [['intro', .14], ['investors', .55], ['partners', 1]].map(([n, p]) => { const f = SX.filmScene(document.querySelector(`.sx-fig[data-fig="${n}"]`), 'sx' + n[0], FILM); f(p, false); return f; }) : [];
   // real 3D film (WebGL2); the SVG film stays as the fallback when 3D is unavailable
-  const glCanvas = about.querySelector('.sx-film-gl'), figImgs = [...about.querySelectorAll('.sx-fig-img')];
-  let G3 = null; try { G3 = (typeof SXGL !== 'undefined') ? SXGL.create(glCanvas, { thin: .5, joint: .62 }) : null; } catch (e) { G3 = null; }
-  about.classList.toggle('sx-gl', !!G3);
+  const glCanvas = about ? about.querySelector('.sx-film-gl') : null, figImgs = about ? [...about.querySelectorAll('.sx-fig-img')] : [];
+  let G3 = null; if (about) { try { G3 = (typeof SXGL !== 'undefined') ? SXGL.create(glCanvas, { thin: .5, joint: .62 }) : null; } catch (e) { G3 = null; } about.classList.toggle('sx-gl', !!G3); }
   let gT = 0, gC = 0, gRun = false, snapped = false;
   const gSize = () => { if (!G3) return; const r = glCanvas.getBoundingClientRect(); G3.resize(r.width || innerWidth, r.height || innerHeight, Math.min(1.75, devicePixelRatio || 1)); }; const shiftOf = P => SXGL.pw(P, [[0, 0], [.22, 0], [.36, .42], [.54, .42], [.76, -.45], [1, -.45]]);   // investors: right of the text; clients: left of it
   const gTick = () => { gRun = false; if (!G3) return; gC += (gT - gC) * .16; if (Math.abs(gT - gC) < .0005) gC = gT; G3.setShift(innerWidth > 980 ? shiftOf(gC) * Math.min(1, innerWidth / 1440 + .2) : 0); G3.draw(gC); if (gC !== gT) { gRun = true; requestAnimationFrame(gTick); } };
   const gSet = P => { gT = P; if (!gRun) { gRun = true; requestAnimationFrame(gTick); } };
   const snap = () => { if (!G3 || snapped) return; snapped = true; G3.resize(960, 720, 1); G3.setShift(0);
     [.14, .46, .97].forEach((p, i) => { G3.draw(p); figImgs[i].src = glCanvas.toDataURL('image/jpeg', .9); }); gSize(); G3.setShift(shiftOf(gC)); G3.draw(gC); };
-    const rail = [...about.querySelectorAll('.sx-film-rail li')], railBars = rail.map(l => l.querySelector('i'));
-  const chs = ['intro', 'investors', 'partners'].map(n => about.querySelector(`.sx-ch[data-arm="${n}"]`));
+  const rail = about ? [...about.querySelectorAll('.sx-film-rail li')] : [], railBars = rail.map(l => l.querySelector('i'));
+  const chs = about ? ['intro', 'investors', 'partners'].map(n => about.querySelector(`.sx-ch[data-arm="${n}"]`)) : [];
   // How we work: heading converges, then cards travel an S-path with their own 3D scenes
   const how = document.getElementById('how');
   const hCards = how ? [...how.querySelectorAll('.sx-card')] : [];
@@ -106,7 +105,7 @@ function initSxHome(page) {
     else if (linear) { const r = heroSvg.getBoundingClientRect(); hp = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .5)); }
     else hp = prog(hero);
     if (HG) { const hr = hero.getBoundingClientRect(); if (hr.bottom > 0) hSet(hp); } else heroUpd(hp);
-    if (!linear) {
+    if (!linear && about) {
       const ap = prog(about);
       if (G3) { const r = about.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) gSet(ap); } else filmUpd(ap);
       // About ScaleIQ centred first; then For Investors alone (left); then For Partners alone (right)
@@ -125,7 +124,7 @@ function initSxHome(page) {
   let tk = false; const onScroll = () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; frame(); }); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
   mReduce.addEventListener('change', setMode); mNarrow.addEventListener('change', setMode);
-  about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
+  if (about) about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off); });
   linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; if (BP) BP.resize(); howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
   window.__sxOff = () => { if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };

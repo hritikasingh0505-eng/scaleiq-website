@@ -381,7 +381,6 @@ function home() {
   const html = `
   ${sxHero()}
   
-  ${sxAbout()}
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}

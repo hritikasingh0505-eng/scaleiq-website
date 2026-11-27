@@ -2,9 +2,10 @@
    Scene: ScaleIQ core standing on three stacked shared layers (permanent capital · group-wide business development ·
    network of peer founders); six portfolio companies, each a different shape on its own base, linked to the platform.
    One continuous stage value P (0 = Acquire, 1 = Build, 2 = Stay independent) drives the whole scene.
-   Drag DOWN to move forward through the stages, UP to go back; the model follows the finger 1:1, and on release
-   it projects the gesture's momentum and settles on the nearest stage with a critically damped spring.
-   Drag sideways to turn the platform (axis is locked after the first few pixels). Arrow keys do the same.
+   V2: SCROLL drives P, like the About section did. The model is pinned while the page scrolls through its track;
+   scrolling down moves Acquire → Build → Stay independent, scrolling up reverses it. P follows the scroll through a
+   critically damped spring (no snapping, never a jump). Sideways drag still turns the platform; vertical gestures
+   are left to the page so scrolling always works.
    Canvas 2D with a small perspective projection; paused off screen; one still frame for reduced motion.
    Content from ScaleIQ's own description — no figures, no company names. */
 const SXBB = (() => {
@@ -27,7 +28,8 @@ const SXBB = (() => {
     { s: [[0, 36, 18, NV, 1], [0, 30, 56, GL, 2, 1], [0, 34, 6, LT, 0], [0, 18, 18, LT, 1]] },   // glass cylinder with a ring deck
     { s: [[4, 40, 30, LT, 2], [4, 33, 24, GL, 1, 1], [4, 25, 22, NV, 1]] }                     // low modular facility, stepped
   ];
-  function create(canvas, onStep, onLayer) {
+  function create(canvas, onStep, onLayer, opts) {
+    const SCROLL = !!(opts && opts.scroll);
     const ctx = canvas.getContext('2d'); if (!ctx) return null;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let W = 1, H = 1, dpr = 1, raf = 0, visible = false, last = 0;
@@ -141,12 +143,13 @@ const SXBB = (() => {
       draw(now); raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
     const settle = (to, v) => { touched = true; nudgeT = -1; target = to; pv = v || 0; if (reduce.matches) { P = to; pv = 0; draw(performance.now()); } kick(); };
-    const play = () => { if (reduce.matches) { draw(performance.now()); return; } introT = performance.now(); if (!touched) nudgeT = introT + 2300; kick(); };
+    const play = () => { if (reduce.matches) { draw(performance.now()); return; } introT = performance.now(); if (!touched && !SCROLL) nudgeT = introT + 2300; kick(); };
     // direct manipulation. Vertical drag = stages (down = forward), horizontal drag = turn. Axis locks after 8 px.
     canvas.addEventListener('pointerdown', e => { if (e.button > 0) return; touched = true; nudgeT = -1;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, P0: P, h: [[performance.now(), e.clientX, e.clientY]], axis: null }; vel = 0; target = null; pv = 0; });
     canvas.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.axis) { if (Math.hypot(dx, dy) < 8) return; drag.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x'; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} canvas.classList.add('dragging');
+        if (drag.axis === 'y' && SCROLL) { try { canvas.releasePointerCapture(e.pointerId); } catch (_) {} canvas.classList.remove('dragging'); drag = null; return; }   // vertical = page scroll
         if (drag.axis === 'x') idle = false; else { drag.y = e.clientY; drag.P0 = P; } }
       if (e.cancelable) e.preventDefault();
       drag.h.push([performance.now(), e.clientX, e.clientY]); if (drag.h.length > 6) drag.h.shift();
@@ -155,7 +158,7 @@ const SXBB = (() => {
       if (reduce.matches || !raf) draw(performance.now()); });
     const up = e => { if (!drag || e.pointerId !== drag.id) return; const a = drag.h[0], b = drag.h[drag.h.length - 1], dt = (b[0] - a[0]) / 1000;
       if (drag.axis === 'x') { vel = dt > 0 ? -(b[1] - a[1]) / dt * .006 : 0; if (reduce.matches) vel = 0; }
-      if (drag.axis === 'y' || drag.axis === null) {
+      if (!SCROLL && (drag.axis === 'y' || drag.axis === null)) {
         const vy = drag.axis && dt > 0 && performance.now() - b[0] < 120 ? (b[2] - a[2]) / dt : 0;     // px/s at release (0 if the finger paused)
         const proj = P + (vy / 1000) * .99 / (1 - .99) / D();                                  // where the gesture is heading (Apple's projection)
         settle(Math.max(0, Math.min(2, Math.round(proj))), vy / D()); }                        // hand the finger's velocity to the spring
@@ -163,10 +166,11 @@ const SXBB = (() => {
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
     canvas.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); idle = false; vel = (e.key === 'ArrowLeft' ? 1 : -1) * 1.4; kick(); }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const base = target !== null ? target : Math.round(P); settle(Math.max(0, Math.min(2, base + (e.key === 'ArrowDown' ? 1 : -1))), pv); } });
+      if (!SCROLL && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const base = target !== null ? target : Math.round(P); settle(Math.max(0, Math.min(2, base + (e.key === 'ArrowDown' ? 1 : -1))), pv); } });
     function resize() { const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(W < 700 ? 1.5 : 2, devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); draw(performance.now()); }
     resize();
-    return { resize, play, show(v) { visible = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, dispose() { visible = false; if (raf) cancelAnimationFrame(raf); }, get progress() { return P; } };
+    return { resize, play, show(v) { visible = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, dispose() { visible = false; if (raf) cancelAnimationFrame(raf); }, get progress() { return P; },
+      scrub(p) { touched = true; nudgeT = -1; target = Math.max(0, Math.min(2, p)); if (reduce.matches || !visible) { P = target; pv = 0; draw(performance.now()); } kick(); } };
   }
   return { create, LAYERS };
 })();
@@ -181,9 +185,11 @@ const sxModel = () => {
   <div class="wrap">
     <div class="sxm-head"><span class="eyebrow">The buy-and-build model</span><h2 id="sxm-h">One group. Independent companies.</h2>
       <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire and build energy-technology companies, and back them for the long term.</p></div>
-    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Drag down or up, or use the up and down arrow keys, to move through the three stages; drag sideways or use the left and right arrow keys to turn it."></canvas><p class="sxm-live" aria-live="polite"></p></div>
-    <ul class="sxm-legend" aria-label="The three shared layers, from the base up">${SXBB.LAYERS.map((l, i) => `<li class="l${i}"><i aria-hidden="true"></i>${l.name}</li>`).join('')}</ul>
+    <div class="sxm-track"><div class="sxm-pin"><div class="sxm-vis">
+    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Scroll to move through the three stages; drag sideways or use the left and right arrow keys to turn it."></canvas><p class="sxm-live" aria-live="polite"></p></div>
+    <ul class="sxm-legend" aria-label="The three shared layers, from the base up">${SXBB.LAYERS.map((l, i) => `<li class="l${i}"><i aria-hidden="true"></i>${l.name}</li>`).join('')}</ul></div>
     <ol class="sxm-steps" aria-label="The three stages of the model">${STEPS.map((s, i) => `<li class="sxm-step" id="sxm-t${i}"><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span><span class="sxm-sp">${s[2]}</span></li>`).join('')}</ol>
+    </div></div>
   </div>
 </section>`;
 };
@@ -197,12 +203,24 @@ function sxModelInit() {
     if (changed && live && P !== 0) live.textContent = `Stage ${i + 1} of 3: ${NAMES[i]}`; };
   const lis = [...m.querySelectorAll('.sxm-legend li')]; let lk = '';
   const lay = on => { const k = on ? on.join() : ''; if (k === lk) return; lk = k; m.classList.toggle('sxm-building', !!on); lis.forEach((li, i) => li.classList.toggle('lit', !!(on && on[i]))); };
-  let E = null; try { E = SXBB.create(m.querySelector('.sxm-cv'), mark, lay); } catch (e) { E = null; }
+  let E = null; try { E = SXBB.create(m.querySelector('.sxm-cv'), mark, lay, { scroll: true }); } catch (e) { E = null; }
   if (!E) { m.classList.add('sxm-static'); return () => {}; }
   let played = false;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { E.show(e.isIntersecting); if (e.isIntersecting && !played && e.intersectionRatio > .35) { played = true; E.play(); } }), { threshold: [0, .35] }) : null;
   if (io) io.observe(m.querySelector('.sxm-stage')); else { E.show(true); E.play(); }
-  const onR = () => E.resize(); addEventListener('resize', onR); if (document.fonts) document.fonts.ready.then(onR);
-  return () => { if (io) io.disconnect(); removeEventListener('resize', onR); E.dispose(); };
+  // scroll → stage. Wide screens: the stage is pinned while the page scrolls through a tall track (like About).
+  // Narrow screens: the model stays pinned at the top while the three cards scroll past a reading line below it.
+  const track = m.querySelector('.sxm-track'), pin = m.querySelector('.sxm-pin'), stage = m.querySelector('.sxm-stage'), narrow = matchMedia('(max-width: 980px)');
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const progress = () => {
+    if (!narrow.matches) { const r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight; const a = span > 0 ? cl(-r.top / span) : 0; return 2 * cl((a - .06) / .86); }
+    const top = stage.getBoundingClientRect().bottom, line = top + (innerHeight - top) * .42;
+    const c = cards.map(el => { const r = el.getBoundingClientRect(); return r.top + Math.min(r.height / 2, 90); });
+    if (line <= c[0]) return 0; for (let k = 0; k < 2; k++) if (line <= c[k + 1]) return k + (line - c[k]) / (c[k + 1] - c[k]); return 2; };
+  let tk = false; const onS = () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; const r = m.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) E.scrub(progress()); }); };
+  addEventListener('scroll', onS, { passive: true });
+  const onR = () => { E.resize(); onS(); }; addEventListener('resize', onR); if (document.fonts) document.fonts.ready.then(onR); narrow.addEventListener('change', onR);
+  onS();
+  return () => { if (io) io.disconnect(); removeEventListener('resize', onR); removeEventListener('scroll', onS); narrow.removeEventListener('change', onR); E.dispose(); };
 }
 
