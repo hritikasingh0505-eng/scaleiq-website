@@ -368,23 +368,23 @@ footer a, footer small, footer p { font-family: var(--f-body); }
 
 #view section#leaders .lps-panel .lps-body h2 { font-size: clamp(1.625rem, 2.3vw, 2.25rem) !important; line-height: 1.14 !important; max-width: 24ch; }
 
-/* ================= Closing + footer: gold fading to black (matches scaleiqglobal.com, black instead of navy) ================= */
-#view>section#rethink { background: linear-gradient(180deg, #D8B25A 0%, #D8B25A 52%, #6E5A2E 100%) !important; color: #fff; position: relative; overflow: hidden;
+/* ================= Closing + footer: gold fading to brand navy (layout from scaleiqglobal.com) ================= */
+#view>section#rethink { background: linear-gradient(180deg, #D8B25A 0%, #D8B25A 52%, #716440 100%) !important; color: #fff; position: relative; overflow: hidden;
   padding: clamp(110px, 11vw, 160px) 0 clamp(90px, 9vw, 130px) !important; text-align: left; }
 #rethink .rt-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 110px); align-items: start; }
 #view #rethink h2 { font-family: var(--f-display) !important; font-weight: 700 !important; font-style: normal !important; color: #fff !important; -webkit-text-fill-color: #fff;
   background: none !important; font-size: clamp(2.75rem, 5vw, 4.5rem) !important; line-height: 1.08 !important; letter-spacing: -.02em !important; margin: 0 !important; max-width: none !important; }
 #view #rethink .lead { color: #fff !important; font-size: clamp(1.0625rem, 1.3vw, 1.375rem) !important; line-height: 1.5 !important; max-width: 34ch; margin: .35em 0 clamp(32px, 3vw, 44px) !important; }
-#view #rethink .rt-btn { background: #fff !important; color: #000 !important; border: 0 !important; border-radius: 999px !important; padding: 16px 38px !important;
+#view #rethink .rt-btn { background: #fff !important; color: #0A1726 !important; border: 0 !important; border-radius: 999px !important; padding: 16px 38px !important;
   font-weight: 600; box-shadow: none !important; transition: background-color .2s ease, transform .2s ease; }
 #view #rethink .rt-btn:hover { background: #F3F3F1 !important; }
 #view #rethink .rt-btn:active { transform: scale(.97); }
-#view #rethink .rt-btn:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+#view #rethink .rt-btn:focus-visible { outline: 2px solid #0A1726; outline-offset: 3px; }
 @media (max-width: 767px) { #rethink .rt-in { grid-template-columns: 1fr; gap: 20px; } }
 
-/* footer: black everywhere; on the home page it continues the gold fade */
-footer#footer { background: #000 !important; }
-body:has(#rethink) footer#footer { background: linear-gradient(180deg, #6E5A2E 0%, #241C0E 34%, #000 72%) !important; }
+/* footer: brand navy everywhere; on the home page it continues the gold fade */
+footer#footer { background: #0A1726 !important; }
+body:has(#rethink) footer#footer { background: linear-gradient(180deg, #716440 0%, #2B3338 34%, #0A1726 72%) !important; }
 footer .foot h5 { font-family: var(--f-display) !important; font-weight: 700 !important; font-size: 1rem !important; letter-spacing: 0 !important; color: #fff !important; }
 footer .foot a { color: rgba(255, 255, 255, .88) !important; }
 footer .foot a:hover { color: #D8B25A !important; }
