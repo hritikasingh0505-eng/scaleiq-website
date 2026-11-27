@@ -1,0 +1,26 @@
+# Runs on every pull request and every push to main.
+# A red ✗ here means the change would break the site — Vercel shows the same result on its deployment.
+name: Check and build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install
+      - name: Check (syntax, missing files, broken links)
+        run: npm run check
+      - name: Production build
+        run: npm run build

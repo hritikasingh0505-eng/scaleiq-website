@@ -1,0 +1,17 @@
+{
+  "name": "scaleiq-apple-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScaleIQ website (Apple-style redesign, navy & gold) — static HTML/CSS/JS, deployed on Vercel.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node tools/serve.mjs --dir src",
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs --dir dist",
+    "test": "npm run build"
+  }
+}

@@ -1,0 +1,87 @@
+/* ScaleIQ — type & alignment system (Apple-style copy only).
+   Fonts: Playfair Display = display headings, card titles, statistics · Inter = everything read or clicked, including number labels ·
+   Inter also sets the ScaleIQ wordmark (two typefaces only).
+   Tracking tightens as size grows (Inter values follow Inter's dynamic metrics); leading loosens as size shrinks. */
+:root {
+  --pad: clamp(20px, 4vw, 64px);                 /* side margin, desktop 64 → phone 20 */
+  --frame: 1280px;                               /* one content width for every section */
+  --t-display: clamp(2.75rem, 5vw, 4.5rem);      /* 72 / 44 */
+  --t-h2: clamp(2.25rem, 3.9vw, 3.5rem);         /* 56 / 36 */
+  --t-statement: clamp(1.75rem, 2.8vw, 2.5rem);  /* 40 / 28 */
+  --t-stat: clamp(3.5rem, 6.7vw, 6rem);          /* 96 / 56 */
+  --t-h3: clamp(1.5rem, 1.95vw, 1.75rem);        /* 28 / 24 */
+  --t-h4: clamp(1.125rem, 1.4vw, 1.25rem);       /* 20 / 18 */
+  --t-lead: clamp(1.125rem, 1.4vw, 1.25rem);     /* 20 / 18 */
+  --t-body: 1.0625rem;                           /* 17 */
+  --t-small: .875rem;                            /* 14 */
+  --t-label: .75rem;                             /* 12 */
+}
+
+/* ---------- 1. One content frame: every section's first letter on the same line ---------- */
+#view .wrap, nav .wrap, nav .nav-in {
+  max-width: calc(var(--frame) + 2 * var(--pad)) !important; margin-left: auto !important; margin-right: auto !important;
+  padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box;
+}
+#view .sx-imp-in, #view .sx-nums-in { width: auto !important; max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); box-sizing: border-box; }
+#view .sx-cs-head { max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box; }
+#view .sx-how-head { padding-left: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; padding-right: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; }
+#view .sx-nums-row li:first-child { padding-left: 0 !important; }
+
+/* ---------- 2. Display & headings (Playfair Display) ---------- */
+#view #sx-h1, #view h1 { font-family: var(--f-display); font-size: var(--t-display) !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-weight: 600; }
+#view #how .sx-how-head h2:not(#sx-nums-h) { font-size: var(--t-display) !important; letter-spacing: -.025em !important; line-height: 1.04 !important; }   /* the one headline that holds the screen alone */
+#view section h2:not(#sx-nums-h):not(.sx-statement), #view .sec-head h2, #view .sx-imp-head h2, #view .sx-cs-head h2 {
+  font-family: var(--f-display); font-size: var(--t-h2) !important; letter-spacing: -.02em !important; line-height: 1.08 !important; font-weight: 600; text-wrap: balance;
+}
+#oges .sec-head h2, #leaders h2, #impact-cmp .sx-imp-head h2, #case-studies .sx-cs-head h2 { max-width: 22ch; }
+#view #about h2:not(#sx-nums-h):not(.sx-statement) { font-size: var(--t-h2) !important; }
+#view .sx-statement, #view .sx-ch .sx-statement { font-size: var(--t-statement) !important; letter-spacing: -.015em !important; line-height: 1.25 !important; font-weight: 500 !important; }
+#view .sx-nums-row strong { font-size: var(--t-stat) !important; letter-spacing: -.03em !important; line-height: 1 !important; }
+
+/* card and panel titles */
+#view .sx-card h3, #view .sx-imp-l h3, #view .sx-cs .cslide h4, #view .oges h3, #view .lead-card h3, #view section .card h3 {
+  font-family: var(--f-display); font-size: var(--t-h3) !important; letter-spacing: -.01em !important; line-height: 1.2 !important; font-weight: 600;
+}
+/* small headings move to Inter */
+#view .sx-imp-c h4 { font-family: var(--f-body) !important; font-size: var(--t-h4) !important; font-weight: 600 !important; letter-spacing: -.017em !important; line-height: 1.3 !important; }
+
+/* ---------- 3. Reading text (Inter) ---------- */
+#view .lead, #view .sx-lede, #view .sx-imp-l p {
+  font-family: var(--f-body); font-size: var(--t-lead) !important; letter-spacing: -.017em !important; line-height: 1.55 !important; max-width: 60ch;
+}
+#view .sx-card p, #view .sx-imp-c li, #view .oges p, #view .lead-card p, #view .sx-cs .note2, #view .sx-nums-lbl, #view section .card p {
+  font-family: var(--f-body); font-size: var(--t-body) !important; letter-spacing: -.013em !important; line-height: 1.6 !important;
+}
+#view .sx-nums-lbl { line-height: 1.45 !important; font-weight: 500 !important; }
+#view .sx-cs .g1 small, #view .sx-imp-tabs button, #view .chip { font-size: var(--t-small) !important; letter-spacing: -.006em !important; }
+#view .sx-imp-tabs button { font-size: clamp(.875rem, 1.1vw, 1rem) !important; }
+
+/* buttons and menu */
+.btn, .nav-cta, #view .more { font-family: var(--f-body); font-size: 1rem !important; letter-spacing: -.01em !important; line-height: 1 !important; }
+#nav .links > li > a { font-family: var(--f-body); font-size: 1rem !important; letter-spacing: -.01em; font-weight: 500; }
+
+/* ---------- 4. Labels ---------- */
+/* section labels: Inter, small caps-style, one per section */
+#view .eyebrow, #view #sx-nums-h { font-family: var(--f-body) !important; font-size: .8125rem !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #46586E !important; line-height: 1 !important; }
+/* number labels: Inter with tabular figures */
+#view .sx-nums-idx, #view .sx-cs .cnt2, #view .sx-cs .pimg span, #view .sx-card-num, #view .sx-card-tab .n {
+  font-family: var(--f-body) !important; font-variant-numeric: tabular-nums; font-size: .8125rem !important; letter-spacing: .08em !important; line-height: 1 !important; font-weight: 600;
+}
+
+/* ---------- 5. Vertical rhythm (8px grid) ---------- */
+#view .sec-head h2, #view .sx-imp-head h2, #view .sx-cs-head h2 { margin-top: 16px !important; }          /* label → heading */
+#view .sec-head { margin-bottom: 48px !important; }                                                       /* intro → content */
+#view .sx-imp-head { margin-bottom: 48px !important; }
+#view section h2 + .lead, #view section h2 + p, #view .sx-imp-l h3 + p { margin-top: 24px; }            /* heading → intro */
+#view .sx-imp-l h3 { margin-bottom: 16px !important; }
+#impact-cmp, #oges, #leaders, #rethink { padding-top: clamp(72px, 8.4vw, 120px) !important; padding-bottom: clamp(72px, 8.4vw, 120px) !important; }
+#case-studies { padding-top: clamp(72px, 8.4vw, 120px) !important; padding-bottom: clamp(64px, 7vw, 104px) !important; }
+
+/* ---------- 6. Alignment: left by default; two deliberate centred moments (About statement, closing call to action) ---------- */
+#rethink h2 { margin-left: auto; margin-right: auto; }
+#rethink .lead { margin-left: auto; margin-right: auto; }
+
+/* line-break fixes */
+#impact-cmp .sx-imp-head h2 { max-width: 28ch !important; }
+#rethink h2 { max-width: none !important; }
+#rethink h2 em { white-space: nowrap; }
