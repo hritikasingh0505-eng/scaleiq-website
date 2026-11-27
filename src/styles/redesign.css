@@ -590,8 +590,7 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
 .rx-act:hover { background: #D8B25A; color: #0A1726; } .rx-act:active { transform: scale(.97); } .rx-act:focus-visible { outline: 2px solid #D8B25A; outline-offset: 3px; }
 .rx-hero-img { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); background: #16304B; }
 .rx-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-body.sx-dark-top #nav:not(.solid) .links > li > a, body.sx-dark-top #nav:not(.solid) .menu-btn { color: #fff !important; }
-body.sx-dark-top #nav:not(.solid) .nav-cta { border-color: rgba(216, 178, 90, .7) !important; }
+
 #view > section.rx-article { padding: clamp(56px, 6vw, 96px) 0 var(--sec, 120px) !important; background: #fff; }
 .rx-art-in { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
 .rx-toc { position: sticky; top: 110px; display: flex; flex-direction: column; }
@@ -651,3 +650,8 @@ main > section:not(.dark):not(.hero):not(.ai)::after { display: none !important;
    Page title 72 · section heading 56 · card heading 28 · intro 20 (at 1440; all scale down on smaller screens) */
 #view > section:not(.rx-body):not(.rx-article):not(#rethink) h3:not(.rx-none) { font-size: clamp(1.375rem, 1.95vw, 1.75rem) !important; line-height: 1.2 !important; }
 #view .rx-head .rx-h1 { font-size: clamp(2.75rem, 5vw, 4.5rem) !important; }
+
+/* ================= V2 · menu: navy links on every page, at every scroll position ================= */
+#nav .links > li > a, body #nav:not(.solid) .links > li > a, #nav .menu-btn, body #nav:not(.solid) .menu-btn { color: #16304B !important; }
+/* over the dark case-study header the bar takes its frosted white material, so the navy links stay readable */
+body.sx-dark-top #nav:not(.solid) { background: rgba(255, 255, 255, .72) !important; backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 1px 0 rgba(10, 23, 38, .06); }
