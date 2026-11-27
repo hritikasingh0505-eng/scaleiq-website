@@ -533,9 +533,9 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
 
 /* V2 hero crop: the section ends just below the network and buttons (no empty foreground); the photo is shown crisper */
 @media (min-width: 1024px) {
-  #view .sx-hero-eco.sx-hero-photo .sx-stick { min-height: 0 !important; padding-top: clamp(150px, 17vh, 190px); padding-bottom: clamp(64px, 8vh, 96px); }
+  #view .sx-hero-eco.sx-hero-photo .sx-stick { min-height: max(640px, 100vh) !important; min-height: max(640px, 100svh) !important; padding-top: 76px; padding-bottom: clamp(32px, 5vh, 56px); display: flex; align-items: center; }
   #view .sx-hero-photo .sx-hero-visual.net { margin-top: clamp(-80px, -6vh, -40px); }
-  .sxp-bg { background-position: 58% 34%; }
+  .sxp-bg { background-position: 60% 62%; }
 }
 .sxp-bg { filter: saturate(1.06) contrast(1.05); }
 
@@ -555,3 +555,14 @@ html:not(.sx-linear) #view .sx-hero-photo .sx-hero-grid { grid-template-columns:
   #view section#model .sxm-vis .sxm-legend { margin-top: 12px; }
   #view section#model .sxm-vis { padding-bottom: 16px; }
 }
+
+/* ================= V2 · one vertical rhythm for every content section =================
+   Same space above and below each section (120px at 1440, scaling down on smaller screens).
+   (The pinned "What it means" title stage and the hero are full-screen moments and keep their own layout.) */
+#view { --sec: clamp(72px, 8.4vw, 120px); }
+#view > section#model, #view > section#impact-cmp, #view > section#oges, #view > section#case-studies, #view > section#leaders, #view > section#rethink {
+  padding-top: var(--sec) !important; padding-bottom: var(--sec) !important; }
+/* intro paragraphs share one size */
+#view #rethink .lead { font-size: clamp(1.0625rem, 1.39vw, 1.25rem) !important; line-height: 1.55 !important; }
+/* the hero headline leads the page: one clear step above the 56px section headings */
+@media (min-width: 1024px) { #view #top #sx-h1 { font-size: clamp(56px, 5.6vw, 84px) !important; line-height: 1.04 !important; } }
