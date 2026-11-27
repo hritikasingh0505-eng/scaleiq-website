@@ -444,3 +444,14 @@ footer .foot a:hover { color: #D8B25A !important; }
 }
 @media (max-width: 767px) { #view .sxm-vis .sxm-cv { height: 250px !important; } .sxm-vis .sxm-legend { gap: 6px 8px; margin-top: 6px; } .sxm-vis .sxm-legend li { font-size: .8125rem; padding: 6px 12px 6px 9px; } }
 #view section#model { overflow: clip !important; }   /* clip (not hidden) so the pinned stage can stick */
+
+/* ================= V2 · Hero: energy facility digital twin ================= */
+#view .sx-hero-fac .sx-hero-eyebrow { display: block; margin: 0 0 clamp(16px, 2vh, 24px) !important; }
+.sx-hero-visual.fac { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; width: 100%; }
+.fac-stage { position: relative; width: 100%; aspect-ratio: 1.18; max-height: min(calc(100vh - 180px), 640px); min-height: 0; }
+.fac-cv { display: block; width: 100%; height: 100%; }
+@media (min-width: 768px) and (max-width: 1023px) { .fac-stage { aspect-ratio: 1.15; max-height: 460px; } }
+@media (max-width: 767px) {
+  #view .sx-hero-fac .sx-hero-grid { grid-template-columns: 1fr !important; }
+  .fac-stage { aspect-ratio: 1.15; max-height: none; margin-top: 8px; }
+}
