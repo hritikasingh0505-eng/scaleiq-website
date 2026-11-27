@@ -92,7 +92,7 @@ const SXBB = (() => {
     function draw(now) {
       now0 = now; B = cl(P); S = cl(P - 1);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ca = Math.cos(yaw); sa = Math.sin(yaw); sc = Math.min(W / 1120, H / 660) * (W < 700 ? 1.2 : 1); cx0 = W / 2; cy0 = H * .5;
+      ca = Math.cos(yaw); sa = Math.sin(yaw); sc = Math.min(W / 1120, H / 660) * (W < 700 ? 1.2 : 1); cx0 = W / 2; cy0 = H * .436;   // measured: the model's drawing (all stages) is centred in its frame with equal room above and below
       // soft floor shadow
       const sh = pr(0, 0, 0), rx = 520 * sh[3] * sc, g = ctx.createRadialGradient(sh[0], sh[1], 0, sh[0], sh[1], rx);
       g.addColorStop(0, `rgba(${NAVY},.12)`); g.addColorStop(1, `rgba(${NAVY},0)`); ctx.save(); ctx.translate(sh[0], sh[1]); ctx.scale(1, sp * 1.05); ctx.translate(-sh[0], -sh[1]); ctx.fillStyle = g; ctx.fillRect(sh[0] - rx, sh[1] - rx, rx * 2, rx * 2); ctx.restore();
@@ -183,7 +183,7 @@ const sxModel = () => {
   ];
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
-    <div class="sxm-head"><span class="eyebrow">The buy-and-build model</span><h2 id="sxm-h">One group. Independent companies.</h2>
+    <div class="sxm-head"><h2 id="sxm-h">One group. Independent companies.</h2>
       <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire and build energy-technology companies, and back them for the long term.</p></div>
     <div class="sxm-track"><div class="sxm-pin"><div class="sxm-vis">
     <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Scroll to move through the three stages; drag sideways or use the left and right arrow keys to turn it."></canvas><p class="sxm-live" aria-live="polite"></p></div>
