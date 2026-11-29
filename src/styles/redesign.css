@@ -867,3 +867,22 @@ section.dark .pg-three h3{color:#fff}
 #view .sx-hero-proof b{color:#0A1726;font-weight:600}
 #view .sx-about .sx-ch .sx-note{margin:22px 0 0;font-size:.98rem}
 #view .sx-about .sx-ch .sx-note a{font-weight:600;color:#D8B25A;white-space:nowrap}
+
+/* Leadership page (as on ogesone): founder feature card, then four leader cards */
+.ld-ph{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(160deg,#16304B,#0A1726)}
+.ld-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1}
+.ld-ph i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:'Playfair Display',Georgia,serif;color:#D8B25A;font-size:2.4rem}
+.ld-founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,2.5vw,32px);border-radius:28px;background:linear-gradient(135deg,#F7F5F1,#fff 60%);border:1px solid rgba(10,23,38,.07);margin-bottom:clamp(32px,4vw,56px)}
+.ld-founder .ld-ph{aspect-ratio:1/1.05}
+.ld-founder .ld-ph i{font-size:4rem}
+.ld-founder h2{font-size:clamp(2rem,3.6vw,3.2rem)}
+.ld-founder .pg-k{color:#B8913F}
+.ld-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.ld-card{text-align:center}
+.ld-card .ld-ph{aspect-ratio:1/1.08;margin-bottom:20px;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.ld-card:hover .ld-ph{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(10,23,38,.5)}
+.ld-card h3{font-size:1.35rem;margin-bottom:8px}
+.ld-card .pg-k{color:#46586E;margin:0;line-height:1.5}
+@media (max-width:980px){.ld-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ld-founder{grid-template-columns:1fr}.ld-founder .ld-ph{max-width:360px}}
+@media (prefers-reduced-motion:reduce){.ld-card .ld-ph{transition:none}}

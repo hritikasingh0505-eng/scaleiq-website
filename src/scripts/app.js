@@ -523,11 +523,12 @@ const pgIni = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
 const pgPhoto = n => PG().leadership.photos[n];
 const pgFace = n => `<span class="pg-face" title="${E(n)}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(n))}</i></span>`;
 function leadership() {
-  const l = C.leadership, L = PG().leadership;
+  const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders;
+  const ph = (n, cls) => `<div class="${cls}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="${E(n)}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i aria-hidden="true">${E(pgIni(n))}</i></div>`;
   let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Leadership']], tag: 'People & Culture', title: [L.h], leads: [L.p] });
-  h += sec(`<div class="wrap"><div class="pg-leaders">${l.leaders.map((p, i) => `<article class="pg-leader rv${i ? '' : ' first'}"><div class="pg-leader-ph">${pgPhoto(p[0]) ? `<img src="${E(pgPhoto(p[0]))}" alt="${E(p[0])}" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(p[0]))}</i></div><div><span class="pg-k">${E(p[1])}</span><h3>${E(p[0])}</h3></div></article>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap">${secHead('', 'How we lead: three principles')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See careers at ScaleIQ ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', 'Our core team')}<div class="people">${l.team.map(p => `<div class="person rv"><div class="avatar">${E(pgIni(p[0]))}</div><h4>${E(p[0])}</h4><p>${E(p[1])}</p></div>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap"><article class="ld-founder rv">${ph(f[0], 'ld-ph')}<div><span class="pg-k">${E(f[1])}</span><h2>${E(f[0])}</h2></div></article>
+    <div class="ld-grid">${rest.map(p => `<article class="ld-card rv">${ph(p[0], 'ld-ph')}<h3>${E(p[0])}</h3><span class="pg-k">${E(p[1])}</span></article>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 function culture() {

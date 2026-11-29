@@ -48,12 +48,7 @@
   set(C.founder, { h: 'Three decades in energy show where the real gaps are.' });
 
   /* ---------- People & Culture ---------- */
-  set(P.leadership, { h: 'Our leadership team: energy industry veterans',
-    p: 'Our leaders have spent their careers inside energy and energy technology. That experience shapes every company we back and every project we take on.' });
-  P.leadership.approach = [
-    { t: 'Each company keeps its own leaders', d: 'Every company we back keeps its leadership team. Decisions are made close to the market, not from a distance.' },
-    { t: 'People learn across the group', d: 'Teams across ScaleIQ and its portfolio companies share what they learn as they work.' },
-    { t: 'Close to customers', d: 'We stay close to customers and share what works across every company, instead of chasing trends.' }];
+  /* Leadership page: wording as on scaleiqglobal.ogesone.com/people-culture/leadership (kept from pages.js) */
   set(C.culture, { h: 'Our culture: small teams with the backing of a group',
     p: ['We work in an industry where mistakes are expensive and downtime is not an option.', 'That shapes how we work every day.'],
     items: [{ n: '01', t: 'Small, accountable teams', d: 'Ownership stays with the people doing the work.' },

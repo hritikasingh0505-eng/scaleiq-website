@@ -5,7 +5,7 @@
    Right: the four figures in a 2×2 grid, with the same count-up + drawing gold line as the Numbers section
    (sxNumsInit in numbers.js drives both; it replays whenever you scroll back down to it). */
 const SXLEAD = [
-  { k: 'Leadership', team: true, img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people who have worked inside energy',
+  { k: 'Leadership', img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people who have worked inside energy',
     p: 'Our leaders are energy industry veterans who know how operations really work.', cta: ['Meet our leadership', '#/about/leadership'] },
   { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'Small teams with the backing of a group',
     p: 'Small, accountable teams with shared expertise, focused on getting things done.', cta: ['Read about our culture', '#/about/culture'] }
