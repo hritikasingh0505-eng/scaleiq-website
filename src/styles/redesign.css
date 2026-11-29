@@ -863,8 +863,6 @@ section.dark .pg-three h3{color:#fff}
 /* Home hero: support line and client line */
 #view .sx-hero-small{margin:22px 0 0;font-size:.95rem;color:#46586E}
 #view .sx-hero-small a{color:#0A1726;font-weight:600;border-bottom:1.5px solid #D8B25A;padding-bottom:1px}
-#view .sx-hero-proof{margin:26px 0 0;padding-top:18px;border-top:1px solid #E3E7EC;font-size:.92rem;color:#46586E;max-width:52ch}
-#view .sx-hero-proof b{color:#0A1726;font-weight:600}
 #view .sx-about .sx-ch .sx-note{margin:22px 0 0;font-size:.98rem}
 #view .sx-about .sx-ch .sx-note a{font-weight:600;color:#D8B25A;white-space:nowrap}
 
@@ -892,3 +890,7 @@ section.dark .pg-three h3{color:#fff}
 #view section.dark p.lead.pg-pull{color:#D8B25A}
 #view #rethink h2{font-weight:600!important}
 #view #rethink .lead{font-size:clamp(1.125rem,1.39vw,1.25rem)!important}
+
+/* About ScaleIQ (home): list points in regular, light text */
+#view .sx-about .sx-points li{font-weight:300!important}
+#view .sx-about.sx-gl .sx-points li{color:rgba(255,255,255,.86)}

@@ -7,8 +7,7 @@ const sxHero = () => `<section class="sx sx-hero" id="top" data-scene="none" ari
     <h1 id="sx-h1">Investing today, <span class="sx-g">building for tomorrow</span></h1>
     <p class="sx-lede">Many energy technology companies struggle to grow alone. ScaleIQ gives them long-term capital, energy customers and engineering teams, and keeps them independent.</p>
     <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/portfolio-companies">Discuss joining ScaleIQ <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div>
-    <p class="sx-hero-small">Need help with a technology project for your energy business? <a href="#/contact">Talk to our team &rarr;</a></p>
-    <p class="sx-hero-proof">Our companies' software runs at <b>ONGC</b>, <b>OIL India</b> and <b>Cairn</b>.</p></div>
+    <p class="sx-hero-small">Need help with a technology project for your energy business? <a href="#/contact">Talk to our team &rarr;</a></p></div>
   <div class="sx-hero-visual"><canvas class="sx-hero-gl" role="img" aria-label="A 3D engineering model of an energy site develops into a digital twin with a simulation grid, then connects to an AI compute module"></canvas><svg id="sx-hero-svg" viewBox="0 0 580 560" role="img" aria-label="An engineering model of an energy facility develops into a digital twin with a simulation grid, then connects to an AI compute module"></svg>
 </div></div>
 </div></section>`;
