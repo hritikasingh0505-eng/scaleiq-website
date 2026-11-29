@@ -27,8 +27,8 @@ window.SXPG = {
   leadership: {
     h: 'Guided by industry veterans, not generalists learning as they go.',
     p: 'ScaleIQ is led by people who\'ve spent their careers inside energy and energy technology, not observing it from a distance. That experience shapes every company we back and every project we take on.',
-    // portraits load from the ogesone site; initials show if a photo can't load
-    photos: { 'Rajeev Sonthalia': 'img/rajeev.jpg', 'Chitwan Garg': 'https://scaleiqglobal.ogesone.com/assets/chitwan-9AGW7rjZ.png', 'Amit Ranjan': 'https://scaleiqglobal.ogesone.com/assets/amit-C_87BbKl.png', 'Kapil Tyagi': 'https://scaleiqglobal.ogesone.com/assets/kapil-BUBqK-5A.jpg', 'Rajvardhan Singh': 'https://scaleiqglobal.ogesone.com/assets/rajvardhan-B8zPb_Il.png' },
+    // portraits from scaleiqglobal.ogesone.com/people-culture/leadership, stored with the site
+    photos: { 'Rajeev Sonthalia': 'img/rajeev.jpg', 'Chitwan Garg': 'img/leaders/chitwan.jpg', 'Amit Ranjan': 'img/leaders/amit.jpg', 'Kapil Tyagi': 'img/leaders/kapil.jpg', 'Rajvardhan Singh': 'img/leaders/rajvardhan.jpg' },
     approach: [
       { t: 'Autonomous Leadership', d: 'Every company we back keeps its own leadership team, empowered to make decisions closest to the market they serve, not managed from a distance.' },
       { t: 'Investment in Talent', d: 'People across ScaleIQ and its portfolio companies learn from each other in real time, not siloed into separate organizations that never compare notes.' },
