@@ -63,19 +63,7 @@
   P.join[1].b = ['Evaluate energy-technology companies and their founders.', 'Build long-term relationships across the industry.', 'Combine financial judgment with domain expertise.'];
 
   /* ---------- Portfolio ---------- */
-  set(C.companies.oges, {
-    intro: 'ScaleIQ invests in energy-technology companies with strong products, loyal customers and leaders ready to grow. Oges is the first company in the portfolio.',
-    d: 'Oges builds software that keeps oil and gas operations running. Public sector operators, drilling contractors and service vendors use it.',
-    built_h: 'Oges products: four tools for four operational problems',
-    built_d: 'Each product solves one specific operational problem.',
-    change_h: 'What changes when a company joins ScaleIQ, and what stays',
-    change_p: ['Growing an energy-technology company usually means a hard choice: give up control for outside capital, or grow slowly on your own cash.',
-      'Joining ScaleIQ removes that choice. Companies keep their name, leaders and customers. They gain capital without a boardroom takeover, engineers who know energy, and peer companies that have solved the same problems.',
-      'Founders who join ScaleIQ keep their company and gain a partner.'] });
-  P.products[0].d = 'OgesOne is the core suite: one platform for upstream drilling, production, maintenance, logistics and safety. It combines geology, drilling and production analytics, and connects to the systems operators already run.';
-  P.products[1].d = 'WIPA turns well intervention planning from a spreadsheet exercise into a tracked process. Teams capture opportunities, plan service units across wells, and report results to improve the next plan.';
-  P.products[2].d = 'HVMS replaces reactive, spreadsheet-based fleet decisions. It adds real-time tracking, data-driven dispatch and cost per kilometer for a distributed heavy vehicle fleet.';
-  P.products[3].d = "Udbhav turns a workforce's domain knowledge into a pipeline of AI-ready ideas. It pairs a governed intake-to-prototype process with a competitive, hackathon-style format.";
+  /* Our Companies page: wording as on scaleiqglobal.ogesone.com/portfolio/our-companies (kept from content.js / pages.js) */
   set(C.impact, {
     h: 'Impact and growth: what ScaleIQ changes for companies and for energy',
     p: 'This page covers two things: what changes for a company that joins ScaleIQ, and what that adds up to for the energy industry.',
@@ -167,7 +155,7 @@
     '/about/culture': ['Our Culture: Small, Accountable Teams | ScaleIQ', 'How ScaleIQ works: small accountable teams, depth over breadth, and people who work across investing and engineering.'],
     '/about/join-us': ['Careers in Energy Technology | ScaleIQ', 'Engineering, investing and business development roles at ScaleIQ. No openings right now; get in touch to be considered.'],
     '/about/founders-note': ["Founder's Note from Rajeev Sonthalia | ScaleIQ", 'Why ScaleIQ exists, in the words of founder and CEO Rajeev Sonthalia, after three decades in the energy industry.'],
-    '/about/companies': ['Our Portfolio Companies: Oges | ScaleIQ', 'Oges, the first ScaleIQ portfolio company, and its products OgesOne, WIPA, HVMS and Udbhav for oil and gas operations.'],
+    '/about/companies': ['Our Companies | ScaleIQ', 'Oges, the first ScaleIQ portfolio company, and its products OgesOne, WIPA, HVMS and Udbhav for oil and gas operations.'],
     '/about/impact': ['Impact and Growth | ScaleIQ', 'What changes for a company after it joins ScaleIQ, projects delivered across energy operations, and the support every company gets.'],
     '/serve': ['Industries We Serve in Energy | ScaleIQ', 'ScaleIQ serves oil and gas companies, GCCs, energy companies, renewables and utilities, energy ISVs and oil service companies.'],
     '/services': ['Engineering, AI and Consulting Services for Energy | ScaleIQ', 'Application development, AI enablement, staff augmentation, product engineering, professional services and technical consulting for energy.'],

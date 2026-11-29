@@ -894,3 +894,30 @@ section.dark .pg-three h3{color:#fff}
 /* About ScaleIQ (home): list points in regular, light text */
 #view .sx-about .sx-points li{font-weight:300!important}
 #view .sx-about.sx-gl .sx-points li{color:rgba(255,255,255,.86)}
+/* no closing rule under the last point in "Why energy technology companies struggle to grow" */
+#view .sx-about.sx-gl .sx-ch[data-arm="investors"] .sx-points li:last-child{border-bottom:0}
+
+/* Our Companies (as on ogesone): Oges card text-left/picture-right, product tabs with picture + text, full case cards */
+.oc-oges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px);border-radius:28px;background:#F7F5F1;border-top:2px solid #D8B25A;box-shadow:0 30px 60px -44px rgba(10,23,38,.45)}
+.oc-chip{display:inline-block;padding:7px 12px;border-radius:6px;background:rgba(216,178,90,.22);color:#8A6A24;font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+#view .oc-oges h2{font-size:clamp(2rem,3.2vw,2.8rem);margin-bottom:18px}
+.oc-oges p{color:#46586E;font-size:1.06rem;line-height:1.65;margin-bottom:26px;max-width:46ch}
+.oc-visit{font-weight:600;color:#0A1726;border-bottom:1.5px solid #D8B25A;padding-bottom:2px}
+.oc-img{border-radius:20px;overflow:hidden;aspect-ratio:802/447;background:#0F2236}
+.oc-img img{width:100%;height:100%;object-fit:cover}
+.oc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:34px}
+.oc-head .lead{margin:0}
+.oc-tabs .pg-tablist{margin-bottom:26px}
+.oc-prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(24px,3.5vw,44px);border-radius:28px;background:#F7F5F1;border-top:2px solid #D8B25A}
+.oc-pimg{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0F2236;box-shadow:0 30px 50px -30px rgba(10,23,38,.55)}
+.oc-pimg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.oc-prod h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:16px}
+.oc-prod p{color:#46586E;font-size:1.04rem;line-height:1.7;margin-bottom:22px}
+.oc-dots{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.oc-dots li{position:relative;padding-left:20px;color:#0A1726;font-weight:500;line-height:1.5}
+.oc-dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#D8B25A}
+#view .pg-case p.oc-full{-webkit-line-clamp:unset;display:block;overflow:visible}
+.oc-read{margin-top:auto;align-self:flex-start;pointer-events:none}
+.pg-case-body .oc-read{margin-top:auto}
+#view .pg-case p.oc-full{margin-bottom:24px}
+@media (max-width:860px){.oc-oges,.oc-head,.oc-prod{grid-template-columns:1fr}.oc-img{order:-1}}
