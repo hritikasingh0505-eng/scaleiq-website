@@ -865,3 +865,5 @@ section.dark .pg-three h3{color:#fff}
 #view .sx-hero-small a{color:#0A1726;font-weight:600;border-bottom:1.5px solid #D8B25A;padding-bottom:1px}
 #view .sx-hero-proof{margin:26px 0 0;padding-top:18px;border-top:1px solid #E3E7EC;font-size:.92rem;color:#46586E;max-width:52ch}
 #view .sx-hero-proof b{color:#0A1726;font-weight:600}
+#view .sx-about .sx-ch .sx-note{margin:22px 0 0;font-size:.98rem}
+#view .sx-about .sx-ch .sx-note a{font-weight:600;color:#D8B25A;white-space:nowrap}
