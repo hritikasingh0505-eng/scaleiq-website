@@ -894,8 +894,8 @@ section.dark .pg-three h3{color:#fff}
 /* About ScaleIQ (home): list points in regular, light text */
 #view .sx-about .sx-points li{font-weight:300!important}
 #view .sx-about.sx-gl .sx-points li{color:rgba(255,255,255,.86)}
-/* no closing rule under the last point in "Why energy technology companies struggle to grow" */
-#view .sx-about.sx-gl .sx-ch[data-arm="investors"] .sx-points li:last-child{border-bottom:0}
+/* About ScaleIQ (home): no closing rule under the last point of either list */
+#view .sx-about .sx-ch .sx-points li:last-child{border-bottom:0!important}
 
 /* Our Companies (as on ogesone): Oges card text-left/picture-right, product tabs with picture + text, full case cards */
 .oc-oges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px);border-radius:28px;background:#F7F5F1;border-top:2px solid #D8B25A;box-shadow:0 30px 60px -44px rgba(10,23,38,.45)}
