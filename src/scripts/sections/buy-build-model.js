@@ -150,14 +150,14 @@ const SXBB = (() => {
 
 const sxModel = () => {
   const STEPS = [
-    ['01', 'Acquire', 'We acquire energy-technology companies and bring them into the ScaleIQ group.'],
-    ['02', 'Build', 'Each company gains permanent capital, group-wide business development and a network of peer founders.'],
-    ['03', 'Stay independent', 'Portfolio companies keep their names, their leadership and their operational independence.']
+    ['01', 'Acquire', 'We acquire energy-technology companies into the ScaleIQ group.'],
+    ['02', 'Build', 'Each company gains permanent capital, group-wide business development and peer founders.'],
+    ['03', 'Stay independent', 'Companies keep their name, leadership and independence.']
   ];
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
-    <div class="sxm-head"><h2 id="sxm-h">One group. Independent companies.</h2>
-      <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire and build energy-technology companies, and back them for the long term.</p></div>
+    <div class="sxm-head"><h2 id="sxm-h">How we grow companies: acquire, build, stay independent</h2>
+      <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire companies and back them for the long term.</p></div>
     <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D model: the ScaleIQ core stands on three shared layers — permanent capital, group-wide business development and a network of peer founders — linked to six portfolio companies, each a different shape on its own base. Drag or use the arrow keys to turn it."></canvas></div>
     <ul class="sxm-legend" aria-label="The three shared layers, from the base up">${SXBB.LAYERS.map((l, i) => `<li class="l${i}"><i aria-hidden="true"></i>${l.name}</li>`).join('')}</ul>
     <div class="sxm-steps" role="tablist" aria-label="How the model works">${STEPS.map((s, i) => `<button type="button" role="tab" class="sxm-step" id="sxm-t${i}" aria-selected="false"><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span><span class="sxm-sp">${s[2]}</span></button>`).join('')}</div>

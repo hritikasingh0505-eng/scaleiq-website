@@ -51,7 +51,7 @@ const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
 // the closing section (Rethink Your Digital Roadmap) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">For energy companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.</p><a class="btn rt-btn" href="#/contact">Start a Conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">Planning your digital transformation? Talk to us in confidence about your roadmap.</p><a class="btn rt-btn" href="#/contact">Book a confidential conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -383,13 +383,13 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('Our Companies', 'The companies keeping <em class="gold-t">energy running.</em>', '<p class="lead rv">ScaleIQ is a growing group of energy-technology companies, built by people who understand the industry from the inside, and trusted by operators who can\'t afford downtime.</p>')}
-    <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running — trusted by public sector oil &amp; gas operators, drilling contractors, and service vendors across the industry.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">Find out more about Oges ${A}</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
+  ${sec(`<div class="wrap">${secHead('Our Companies', 'Our portfolio companies, <em class="gold-t">starting with Oges</em>', '<p class="lead rv">ScaleIQ is a growing group of energy-technology companies, trusted by operators who can\'t afford downtime.</p>')}
+    <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running. Public sector operators, drilling contractors and service vendors use it.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">See Oges and its products ${A}</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
   ${sxCases()}
   ${sxLeadStats()}
   ${rethink()}
   ${cta()}`;
-  return { title: 'ScaleIQ — AI Services Partner For Energy Industry', html, home: true };
+  return { title: 'AI Services Partner for the Energy Industry | ScaleIQ', html, home: true };
 }
 
 function topic(kind, key) {
@@ -407,14 +407,14 @@ function topic(kind, key) {
   if (d.quote) h += quote(d.quote.text, d.quote.by, true);
   h += pager(list, names, '/' + base, key);
   h += cta();
-  return { title: `${d.name} — ScaleIQ`, html: h, deg: DEG[base + '/' + key] };
+  return { title: `${d.name} | ScaleIQ`, html: h, deg: DEG[base + '/' + key] };
 }
 
 function productIndex() {
-  let h = phero({ crumb: [['Home', '/'], ['Products']], tag: 'Products', title: ['Products &', 'Platforms'], leads: ['Suite of industry-leading products that support critical oil & gas sector workflows, analytics, and operational decision-making.'] });
-  h += sec(`<div class="wrap"><div class="idx dk" style="background:none">${PROD.map((k, i) => { const p = C.products[k]; return `<a class="rv" href="#/products/${k}" style="color:var(--navy);background:#fff;border-color:rgba(216,178,90,.4)"><div class="pimg"><img src="img/${k}.jpg" alt="${E(p.name)}"></div><span class="n" style="color:var(--gold-dk)">${E(p.tag)}</span><div><h3>${E(p.name)}</h3><p style="color:var(--muted)">${E(p.desc.split('. ')[0])}.</p></div><span class="more" style="color:var(--gold-deep)">Learn More ${A}</span></a>`; }).join('')}</div></div>`);
+  let h = phero({ crumb: [['Home', '/'], ['Products']], tag: 'Products', title: ['Products for', 'oil and gas operations'], leads: ['Four products for oil and gas workflows, analytics and operational decisions.'] });
+  h += sec(`<div class="wrap"><div class="idx dk" style="background:none">${PROD.map((k, i) => { const p = C.products[k]; return `<a class="rv" href="#/products/${k}" style="color:var(--navy);background:#fff;border-color:rgba(216,178,90,.4)"><div class="pimg"><img src="img/${k}.jpg" alt="${E(p.name)}"></div><span class="n" style="color:var(--gold-dk)">${E(p.tag)}</span><div><h3>${E(p.name)}</h3><p style="color:var(--muted)">${E(p.desc.split('. ')[0])}.</p></div><span class="more" style="color:var(--gold-deep)">See product details ${A}</span></a>`; }).join('')}</div></div>`);
   h += cta();
-  return { title: 'Products — ScaleIQ', html: h, deg: 0 };
+  return { title: 'Products | ScaleIQ', html: h, deg: 0 };
 }
 
 function product(key) {
@@ -429,7 +429,7 @@ function product(key) {
   h += sec(`<div class="wrap">${secHead('', E(p.ctitle))}${cardsGrid(p.cards)}</div>`);
   h += pager(PROD, PROD_N, '/products', key);
   h += cta();
-  return { title: `${p.name} — ScaleIQ`, html: h, deg: DEG['products/' + key] };
+  return { title: `${p.name} | ScaleIQ`, html: h, deg: DEG['products/' + key] };
 }
 
 /* ---------- About ---------- */
@@ -439,7 +439,7 @@ function model() {
   h += chips(m.pills);
   h += sec(`<div class="wrap"><div class="longs">${m.cards.map((c, i) => `<article class="rv"><div><span class="n">${pad(i + 1)}</span><h3>${E(c.t)}</h3></div><p>${E(c.d)}</p></article>`).join('')}</div></div>`);
   h += cta();
-  return { title: 'The ScaleIQ Model — ScaleIQ', html: h, deg: 36 };
+  return { title: 'The ScaleIQ Model | ScaleIQ', html: h, deg: 36 };
 }
 function grow() {
   const g = C.grow;
@@ -449,12 +449,12 @@ function grow() {
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,4vw,3.4rem)">${E(g.talk_h)}</blockquote><p class="lead" style="margin:26px auto 34px">${E(g.talk_p)}</p><a class="btn btn-gold" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div></div>`);
-  return { title: 'How We Grow — ScaleIQ', html: h };
+  return { title: 'How We Grow | ScaleIQ', html: h };
 }
 function founder() {
   const f = C.founder;
   let h = sec(`<div class="wrap" style="padding-top:150px">${crumb([['Home', '/'], ['People & Culture'], ["Founder's Note"]])}<div class="letter" style="margin-top:50px">${f.p.map(x => `<p class="rv">${E(x)}</p>`).join('')}<div class="sign rv"><strong>${E(f.by)}</strong><span>${E(f.role)}</span></div><div class="hero-ctas rv" style="margin-top:40px"><a class="btn btn-gold" href="#/about/leadership">Meet the rest of our leadership ${A}</a><a class="btn btn-line" href="#/about/overview">More about ScaleIQ</a></div></div></div>`, { scene: 'phero' });
-  return { title: "Founder's Note — ScaleIQ", html: h };
+  return { title: "Founder's Note | ScaleIQ", html: h };
 }
 /* ---------- Resources ---------- */
 const caseImg = t => /^Udbhav/i.test(t) ? 'udbhav-case.jpg' : /HVMS/i.test(t) ? 'hvms.jpg' : /Reservoir/i.test(t) ? 'digital-plant.jpg' : /Upstream Command/i.test(t) ? 'ogesone.jpg' : /Drilling/i.test(t) ? 'hero-plant.jpg' : /Well Intervention/i.test(t) ? 'wipa.jpg' : /Completion/i.test(t) ? 'wipa.jpg' : /Safety|Risk/i.test(t) ? 'impact.jpg' : 'engineers.jpg';
@@ -469,7 +469,7 @@ function blog(slug) {
   h = h.replace('</div></section>', `<div class="byline rv"><b>${E(b.author)}</b><span>·</span><span>${E(b.date)}</span><span>·</span><span>${E(b.mins)}</span></div></div></section>`);
   h += sec(`<div class="wrap article"><aside class="toc"><h5>IN THIS BLOG</h5>${b.toc.map(t => `<a href="#" data-to="${id(t)}">${E(t)}</a>`).join('')}</aside><div class="prose">${b.sections.map(s => `<h2 id="${id(s.h)}" class="rv">${E(s.h)}</h2>${s.p.map(p => `<p class="rv">${E(p)}</p>`).join('')}`).join('')}</div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact">Talk to us ${A}</a><a class="btn btn-line" href="#/services">See our services</a></div></div></div>`);
-  return { title: b.title + ' — ScaleIQ', html: h };
+  return { title: b.title + ' | ScaleIQ', html: h };
 }
 
 /* ---------- Contact ---------- */
@@ -478,10 +478,10 @@ function portco() {
   let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Portfolio Companies']], tag: 'For Portfolio Companies', title: [v.h], leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><span class="eyebrow rv" style="margin-bottom:30px">${E(v.k)}</span><div style="border-top:1px solid var(--line)">${v.faq.map((f, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(f.t)}</span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(f.d)}</p></div></div></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company Name', 'company'), fld('Your Role / Title', 'role'), fld('Company Website or LinkedIn (optional)', 'site', { full: 1 }), fld('What does your company do? (optional)', 'does', { full: 1, area: 1 }), fld("What's prompting this conversation? (optional)", 'why', { full: 1, area: 1 }), fld('Phone (optional)', 'phone', { full: 1 })], 'Start the Conversation', 'Portfolio company conversation', v.note)}</div>`, { cls: 'dark', scene: 'none' });
-  return { title: 'For Portfolio Companies — ScaleIQ', html: h };
+  return { title: 'For Portfolio Companies | ScaleIQ', html: h };
 }
 function notFound() {
-  return { title: 'Not found — ScaleIQ', html: sec(`<div class="wrap" style="padding-top:200px;text-align:center"><h1>Page not found</h1><p class="lead" style="margin:24px auto 36px">That page isn't part of this site.</p><a class="btn btn-gold" href="#/">Back to Home ${A}</a></div>`, { scene: 'phero' }) };
+  return { title: 'Not found | ScaleIQ', html: sec(`<div class="wrap" style="padding-top:200px;text-align:center"><h1>Page not found</h1><p class="lead" style="margin:24px auto 36px">That page isn't part of this site.</p><a class="btn btn-gold" href="#/">Back to Home ${A}</a></div>`, { scene: 'phero' }) };
 }
 
 /* ---------- V2 inner pages (content: scaleiqglobal.ogesone.com via window.SXPG) ---------- */
@@ -490,7 +490,7 @@ const pgImgFall = "this.onerror=null;this.src='img/hero-plant.jpg'";
 const pgCase = slug => { const S = window.SXCS || { cards: [], base: '' }, c = S.cards.find(x => x.slug === slug), m = PG().cases[slug]; if (!c || !m) return '';
   const src = /^https?:/.test(c.img) ? c.img : S.base + c.img;
   return `<a class="pg-case rv" href="#/resources/case-studies/${slug}"><div class="pg-case-img"><img src="${E(src)}" alt="" loading="lazy" decoding="async" onerror="${pgImgFall}"></div><div class="pg-case-body"><span class="pg-k">${E(m[0])}</span><h3>${E(c.title)}</h3><p>${E(m[1])}</p><span class="pg-more">Read full case study ${A}</span></div></a>`; };
-const pgCases = (h, slugs) => sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${h}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${slugs.map(pgCase).join('')}</div></div>`, { cls: 'pg-cases-sec' });
+const pgCases = (h, slugs) => sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${h}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all 17 case studies ${A}</a></div><div class="pg-cases">${slugs.map(pgCase).join('')}</div></div>`, { cls: 'pg-cases-sec' });
 const pgChecks = arr => `<ul class="checks">${arr.map(x => `<li>${E(x)}</li>`).join('')}</ul>`;
 // horizontal tabs: items [{t,...}], panel(item, i) -> html (no .rv inside panels: hidden panels never reveal)
 const pgTabs = (id, items, panel, cls = '') => `<div class="pg-tabs ${cls}" data-tabs><div class="pg-tablist" role="tablist">${items.map((x, i) => `<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}"${x.model ? ` data-model="${x.model}"` : ''}>${E(x.t)}</button>`).join('')}</div>${items.map((x, i) => `<div class="pg-panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i ? ' hidden' : ''}>${panel(x, i)}</div>`).join('')}</div>`;
@@ -502,10 +502,10 @@ const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><b
 /* About — one page: purpose, model, what we do, how we grow, leadership, founder's note */
 function overview() {
   const w = C.who, wd = C.whatwedo, g = C.grow, f = C.founder, ab = PG().about, pur = w.sections[0];
-  let h = phero({ crumb: [['Home', '/'], ['About']], tag: 'About ScaleIQ', title: ['Energy keeps the world running.', 'We make sure its technology never falls behind.'], leads: [wd.h] });
+  let h = phero({ crumb: [['Home', '/'], ['About']], tag: 'About ScaleIQ', title: ['About ScaleIQ:', 'permanent capital for energy technology.'], leads: [wd.h] });
   h += `<div class="pg-subnav" role="navigation" aria-label="On this page"><div class="wrap">${ab.nav.map((n, i) => `<button type="button" data-to="ab-${n[0]}"${i ? '' : ' class="on"'}>${E(n[1])}</button>`).join('')}</div></div>`;
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Our Purpose</span><h2 class="rv">${E(pur.h)}</h2></div><div>${pur.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div>`, { id: 'ab-purpose' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2></div><p class="lead rv">${E(ab.model_p)}</p></div>${pgFlow(ab.flow)}<div class="rv" style="margin-top:44px"><button type="button" class="btn btn-line" data-to="ab-grow">See how we grow ${A}</button></div></div>`, { id: 'ab-model' });
+  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2></div><p class="lead rv">${E(ab.model_p)}</p></div>${pgFlow(ab.flow)}<div class="rv" style="margin-top:44px"><button type="button" class="btn btn-line" data-to="ab-grow">See how we grow companies ${A}</button></div></div>`, { id: 'ab-model' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div><p class="pg-std rv">${E(wd.std)}</p></div>`, { id: 'ab-what' });
   h += pgQuote(ab.proof[0], ab.proof[1]);
   h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">How We Grow</span><h2 class="rv">${E(g.h)}</h2></div><div><h3 class="rv pg-h3">${E(g.gm_h)}</h3><p class="lead rv">${E(g.gm_p)}</p></div></div>
@@ -514,9 +514,9 @@ function overview() {
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><div class="rv">${pgChecks(g.why)}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Our Leadership</span><h2 class="rv">${E(ab.lead_h)}</h2></div><div><p class="lead rv">${E(ab.lead_p)}</p><div class="pg-faces rv">${C.leadership.leaders.map(p => pgFace(p[0])).join('')}</div><a class="btn btn-line rv" href="#/about/leadership">Meet our leadership ${A}</a></div></div>`, { id: 'ab-leaders' });
-  h += sec(`<div class="wrap"><div class="pg-note"><div class="pg-note-photo rv"><img src="img/rajeev.jpg" alt="Rajeev Sonthalia, Founder and CEO" loading="lazy"></div><div><span class="eyebrow rv">Founder's Note</span><h2 class="rv">Why this, and why now.</h2><p class="lead rv">${E(f.h)}</p><p class="lead rv">${E(f.p[0])}</p><div class="sign rv"><strong>${E(f.by)}</strong><span>${E(f.role)}</span></div><a class="btn btn-gold rv" href="#/about/founders-note">Read the founder's note ${A}</a></div></div></div>`, { id: 'ab-founder' });
+  h += sec(`<div class="wrap"><div class="pg-note"><div class="pg-note-photo rv"><img src="img/rajeev.jpg" alt="Rajeev Sonthalia, Founder and CEO" loading="lazy"></div><div><span class="eyebrow rv">Founder's Note</span><h2 class="rv">Founder's note: why ScaleIQ, and why now</h2><p class="lead rv">${E(f.h)}</p><p class="lead rv">${E(f.p[0])}</p><div class="sign rv"><strong>${E(f.by)}</strong><span>${E(f.role)}</span></div><a class="btn btn-gold rv" href="#/about/founders-note">Read the full founder's note ${A}</a></div></div></div>`, { id: 'ab-founder' });
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,4vw,3.4rem)">${E(g.talk_h)}</blockquote><p class="lead" style="margin:26px auto 34px">${E(g.talk_p)}</p><a class="btn btn-gold" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div></div>`);
-  return { title: 'About — ScaleIQ', html: h };
+  return { title: 'About | ScaleIQ', html: h };
 }
 
 const pgIni = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
@@ -526,9 +526,9 @@ function leadership() {
   const l = C.leadership, L = PG().leadership;
   let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Leadership']], tag: 'People & Culture', title: [L.h], leads: [L.p] });
   h += sec(`<div class="wrap"><div class="pg-leaders">${l.leaders.map((p, i) => `<article class="pg-leader rv${i ? '' : ' first'}"><div class="pg-leader-ph">${pgPhoto(p[0]) ? `<img src="${E(pgPhoto(p[0]))}" alt="${E(p[0])}" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(p[0]))}</i></div><div><span class="pg-k">${E(p[1])}</span><h3>${E(p[0])}</h3></div></article>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap">${secHead('', 'Our Approach to Leadership')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', 'Our Core Team')}<div class="people">${l.team.map(p => `<div class="person rv"><div class="avatar">${E(pgIni(p[0]))}</div><h4>${E(p[0])}</h4><p>${E(p[1])}</p></div>`).join('')}</div></div>`);
-  return { title: 'Leadership — ScaleIQ', html: h };
+  h += sec(`<div class="wrap">${secHead('', 'How we lead: three principles')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See careers at ScaleIQ ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap">${secHead('', 'Our core team')}<div class="people">${l.team.map(p => `<div class="person rv"><div class="avatar">${E(pgIni(p[0]))}</div><h4>${E(p[0])}</h4><p>${E(p[1])}</p></div>`).join('')}</div></div>`);
+  return { title: 'Leadership | ScaleIQ', html: h };
 }
 function culture() {
   const c = C.culture;
@@ -537,28 +537,28 @@ function culture() {
   h += sec(`<div class="wrap"><div class="big-list">${c.items.map(i => `<div class="rv"><b>${E(i.n)}</b><h3>${E(i.t)}</h3><p>${E(i.d)}</p></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap" style="margin-bottom:40px"><span class="eyebrow rv">${E(c.life_h)}</span></div><div class="life rv"><div class="life-t">${[...c.life, ...c.life, ...c.life, ...c.life].map(x => `<span>${E(x)}</span>`).join('')}</div></div>`);
   h += quote(c.quote, c.by, true);
-  return { title: 'Our Culture — ScaleIQ', html: h };
+  return { title: 'Our Culture | ScaleIQ', html: h };
 }
 function join() {
   const j = C.join;
   let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p] });
   h += sec(`<div class="wrap"><div class="rv">${pgTabs('job', PG().join, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.t)}</span><h3>${E(x.h)}</h3></div><div>${pgChecks(x.b)}</div></div>
-    <div class="pg-none"><div><b>No specific openings posted right now.</b><p>We're a small team and roles open infrequently — reach out directly and we'll keep you in mind for ${E(x.none)}.</p></div><a class="btn btn-gold" href="#/contact">Get in touch ${A}</a></div>`)}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_h)}</span><h2 class="rv">The same standard, whichever side you work on.</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
-  return { title: 'Join Us — ScaleIQ', html: h };
+    <div class="pg-none"><div><b>No specific openings posted right now.</b><p>We're a small team and roles open infrequently — reach out directly and we'll keep you in mind for ${E(x.none)}.</p></div><a class="btn btn-gold" href="#/contact">Contact us about a role ${A}</a></div>`)}</div></div>`);
+  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_h)}</span><h2 class="rv">What every role at ScaleIQ offers</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
+  return { title: 'Join Us | ScaleIQ', html: h };
 }
 
 /* Portfolio */
 function companies() {
   const o = C.companies.oges, P = PG();
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], tag: 'Portfolio', title: ['Companies that keep their name,', 'and gain everything else.'], leads: [o.intro] });
-  h += sec(`<div class="wrap"><article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">${E(o.tag)}</span><h3>${E(o.name)}</h3><p>${E(o.d)}</p><div class="l2"><a href="https://oges.co" target="_blank" rel="noopener">Visit oges.co ${A}</a></div></div></article></div>`, { id: 'oges' });
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], tag: 'Portfolio', title: ['Our portfolio companies,', 'starting with Oges.'], leads: [o.intro] });
+  h += sec(`<div class="wrap"><article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">${E(o.tag)}</span><h3>${E(o.name)}</h3><p>${E(o.d)}</p><div class="l2"><a href="https://oges.co" target="_blank" rel="noopener">Visit the Oges website ${A}</a></div></div></article></div>`, { id: 'oges' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${E(o.built_h)}</h2></div><p class="lead rv">${E(o.built_d)}</p></div>
-    ${pgVTabs('prod', P.products.map(p => ({ t: p.n, p })), x => { const p = x.p; return `<div class="pg-ppanel"><div class="pg-pimg"><img src="img/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><span class="pg-k">${E(p.full)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p>${p.flow ? pgFlow(p.flow, 'mini') : ''}${pgChecks(p.b)}<a class="btn btn-line" href="#/products/${p.k}">Explore ${E(p.n)} ${A}</a></div>`; })}</div>`);
+    ${pgVTabs('prod', P.products.map(p => ({ t: p.n, p })), x => { const p = x.p; return `<div class="pg-ppanel"><div class="pg-pimg"><img src="img/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><span class="pg-k">${E(p.full)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p>${p.flow ? pgFlow(p.flow, 'mini') : ''}${pgChecks(p.b)}<a class="btn btn-line" href="#/products/${p.k}">See the ${E(p.n)} product page ${A}</a></div>`; })}</div>`);
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv"${i === o.change_p.length - 1 ? ' style="color:var(--gold-lt);font-family:var(--f-display);font-size:1.6rem;line-height:1.3"' : ''}>${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
-  h += pgCases('Proof, not a pitch deck', ['hvms-heavy-vehicle-management', 'udbhav-ai-innovation-ecosystem', 'well-intervention-planning-unit-utilization']);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">See what's next for your company.</blockquote><div class="hero-ctas" style="justify-content:center;margin-top:34px"><a class="btn btn-gold" href="#/contact/portfolio-companies">Start a conversation ${A}</a></div></div></div>`);
-  return { title: 'Our Companies — ScaleIQ', html: h, deg: 0 };
+  h += pgCases('Case studies from Oges products', ['hvms-heavy-vehicle-management', 'udbhav-ai-innovation-ecosystem', 'well-intervention-planning-unit-utilization']);
+  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">Thinking about joining ScaleIQ?</blockquote><div class="hero-ctas" style="justify-content:center;margin-top:34px"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a></div></div></div>`);
+  return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
 function impact() {
   const m = C.impact, P = PG(), mx = 5;
@@ -567,8 +567,8 @@ function impact() {
   h += sec(`<div class="wrap">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}<div class="pg-cats">${m.cats.map(c => { const n = parseInt(c.n, 10) || 0; return `<article class="rv"><h3>${E(c.t)}</h3><p>${E(c.d)}</p><div class="pg-meter" role="img" aria-label="${E(c.n)}">${Array.from({ length: mx }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div><span class="pg-k">${E(c.n)}</span></article>`; }).join('')}</div></div>`);
   h += sec(`<div class="wrap">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}<div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact">Start a conversation ${A}</a><a class="btn btn-line" href="#/resources/case-studies">See every case study ${A}</a></div></div></div>`);
-  return { title: 'Impact & Growth — ScaleIQ', html: h };
+  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
+  return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 
 /* Our Work — Whom We Serve / Our Services */
@@ -576,17 +576,17 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p] });
-  h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">Explore ${E(x.t)} ${A}</a></div>`, wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
+  h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
   if (isServe) {
     const w = P.serve_why;
     h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv" style="color:var(--navy);font-family:var(--f-display);font-size:1.5rem;line-height:1.3">${E(w.close)}</p></div></div>`);
     h += pgQuote(w.quote[0], w.quote[1]);
-    h += pgCases('Proof, not promises', ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
+    h += pgCases('Case studies from these industries', ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv" style="margin-top:48px;max-width:70ch">${E(P.services_close)}</p></div>`, { cls: 'dark', scene: 'none' });
-    h += pgCases('What this looks like in practice', ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
+    h += pgCases('Case studies from these services', ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
   }
-  return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' — ScaleIQ', html: h };
+  return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' | ScaleIQ', html: h };
 }
 
 /* Contact */
@@ -602,24 +602,24 @@ function contact() {
     <div class="rv"><h5>Email Us</h5><a href="mailto:${E(c.email)}">${E(c.email)}</a></div>
     <div class="rv"><h5>Call Us</h5><a href="tel:+919821106466">${E(c.phone)}</a></div>
     <div class="rv"><h5>Global Headquarters</h5><p style="font-size:1.2rem">${c.hq.map(E).join('<br>')}</p></div></div>
-    ${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company (optional)', 'company'), fld('Phone', 'phone', { type: 'tel' }), fld('Position (optional)', 'position'), fld('What is this about? (optional)', 'type', { select: types }), fld('Message', 'message', { full: 1, area: 1 })], 'Send Message', 'Enquiry via scaleiqglobal')}</div>`);
-  return { title: 'Contact — ScaleIQ', html: h };
+    ${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company (optional)', 'company'), fld('Phone', 'phone', { type: 'tel' }), fld('Position (optional)', 'position'), fld('What is this about? (optional)', 'type', { select: types }), fld('Message', 'message', { full: 1, area: 1 })], 'Send message', 'Enquiry via scaleiqglobal')}</div>`);
+  return { title: 'Contact | ScaleIQ', html: h };
 }
 function investors() {
   const v = C.investors;
   let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', title: [v.h], leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><div class="stats4">${[['378', '+', 'Projects delivered by Oges'], ['17', '', 'Public case studies with measured outcomes'], ['715', '+', 'Energy-technology specialists in the group'], ['171', '+', 'Customers in the group']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>${s[1]}</strong><span>${E(s[2])}</span></div>`).join('')}</div></div>`, { cls: 'pg-tight' });
   h += sec(`<div class="wrap"><div class="longs">${v.blocks.map((b, i) => `<article class="rv"><div><span class="n">${pad(i + 1)}</span><h3>${E(b.t)}</h3></div><p>${E(b.d)}</p></article>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the Investor Deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
-  return { title: 'For Investors — ScaleIQ', html: h };
+  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
+  return { title: 'For Investors | ScaleIQ', html: h };
 }
 function partners() {
   const v = C.partners;
   const ic = ['<path d="M4 12h6l2-3 2 6 2-3h4"/>', '<path d="M8 8h8v8H8zM4 12h4M16 12h4M12 4v4M12 16v4"/>', '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2"/>'];
   let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Partners']], tag: 'For Partners', title: [v.h], leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><div class="pg-three light">${v.blocks.map((b, i) => `<div class="rv"><svg class="pg-ic" viewBox="0 0 24 24" aria-hidden="true">${ic[i % 3]}</svg><h3>${E(b.t)}</h3><p>${E(b.d)}</p></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Name', 'name', { req: 1 }), fld('Organization', 'org'), fld('Email', 'email', { type: 'email', req: 1, full: 1 }), fld('Tell us about the opportunity (optional)', 'msg', { full: 1, area: 1 })], 'Start the Conversation', 'Partnership enquiry')}</div>`, { cls: 'dark', scene: 'none' });
-  return { title: 'For Partners — ScaleIQ', html: h };
+  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Name', 'name', { req: 1 }), fld('Organization', 'org'), fld('Email', 'email', { type: 'email', req: 1, full: 1 }), fld('Tell us about the opportunity (optional)', 'msg', { full: 1, area: 1 })], 'Send partnership enquiry', 'Partnership enquiry')}</div>`, { cls: 'dark', scene: 'none' });
+  return { title: 'For Partners | ScaleIQ', html: h };
 }
 
 /* tabs, About sub-navigation, flows and the compounding cycle */
@@ -710,7 +710,9 @@ async function navigate(first) {
   const page = resolve(path);
   view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
-  document.title = page.title;
+  const meta = (window.SXMETA || {})[path];
+  document.title = meta ? meta[0] : page.title;
+  const md = document.querySelector('meta[name="description"]'); if (md) { const cs = !meta && /^\/resources\/case-studies\//.test(path) && window.SXCS && SXCS.detail[path.split('/').pop()]; md.setAttribute('content', meta ? meta[1] : cs && cs.description ? String(cs.description).replace(/<[^>]+>/g, '') : (window.SXMETA && SXMETA['/'] ? SXMETA['/'][1] : '')); }
   ScrollTrigger.clearMatchMedia();
   ScrollTrigger.getAll().forEach(t => t.kill());
   window.scrollTo(0, 0);

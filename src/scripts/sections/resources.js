@@ -15,8 +15,8 @@ const SXRES = (() => {
   const FALL = ['img/hero-plant.jpg', 'img/digital-plant.jpg', 'img/engineers.jpg', 'img/impact.jpg', 'img/refinery.jpg', 'img/oges.jpg'];
   const img = (p, i, alt, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src(p))}" alt="${esc(alt || '')}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALL[i % FALL.length]}'">`;
   const TABS = {
-    cases: { h: 'Case Studies', p: 'Deep-dive insights into how ScaleIQ solves complex transformation challenges across Energy, Oil &amp; Gas, and Digital Infrastructure.', path: '/resources/case-studies', title: 'Case Studies — ScaleIQ' },
-    blogs: { h: 'Blogs', p: 'Expert perspectives on AI, digital transformation, and operational excellence across Energy, Oil &amp; Gas, and Industrial sectors.', path: '/resources/blogs', title: 'Blogs — ScaleIQ' }
+    cases: { h: 'Case Studies', p: 'Case studies from live energy operations: the problem, what was built, and the results.', path: '/resources/case-studies', title: 'Case Studies | ScaleIQ' },
+    blogs: { h: 'Blogs', p: 'Articles on AI, digital transformation and engineering in the energy industry.', path: '/resources/blogs', title: 'Blogs | ScaleIQ' }
   };
   const detRow = (label, items) => `<div class="rx-dl"><h4>${label}</h4>${items.length > 1 ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(items[0] || '')}</p>`}</div>`;
   const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}">
@@ -64,7 +64,7 @@ const SXRES = (() => {
             ${d.sidebarQuote ? `<blockquote class="rx-quote"><p>“${esc(d.sidebarQuote)}”</p></blockquote>` : ''}</div>
           <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-gold" href="#/contact">Visit Contact Page <span class="arrow"></span></a></div>
         </div></div></section>`;
-    return { title: d.title + ' — ScaleIQ', html };
+    return { title: d.title + ' | ScaleIQ', html };
   }
   // ---------- behaviour ----------
   function init() {

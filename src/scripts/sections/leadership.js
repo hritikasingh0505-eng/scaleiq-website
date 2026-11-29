@@ -5,17 +5,20 @@
    Right: the four figures in a 2×2 grid, with the same count-up + drawing gold line as the Numbers section
    (sxNumsInit in numbers.js drives both; it replays whenever you scroll back down to it). */
 const SXLEAD = [
-  { k: 'Leadership', img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Driven by people who&#39;ve lived inside this industry.',
-    p: 'Built by energy industry veterans who understand the operational realities behind transformation.', cta: ['More About Us', '#/about/overview'] },
-  { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'The strength of a group, the speed of a small team.',
-    p: 'Small, accountable teams. Shared expertise. A culture built around getting things done.', cta: ['Our Culture', '#/about/culture'] }
+  { k: 'Leadership', team: true, img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people who have worked inside energy',
+    p: 'Our leaders are energy industry veterans who know how operations really work.', cta: ['Meet our leadership', '#/about/leadership'] },
+  { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'Small teams with the backing of a group',
+    p: 'Small, accountable teams with shared expertise, focused on getting things done.', cta: ['Read about our culture', '#/about/culture'] }
 ];
+// Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
+const sxLeadTeam = () => { const L = (window.CONTENT && CONTENT.leadership.leaders) || [], ph = (window.SXPG && SXPG.leadership.photos) || {};
+  return `<ul class="lps-team" aria-label="Leadership team">${L.map(([n, r], i) => `<li class="${i ? '' : 'lead'}"><span class="lps-ph">${ph[n] ? `<img src="${ph[n]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i aria-hidden="true">${n.split(' ').map(w => w[0]).join('')}</i></span><span class="lps-cap"><b>${n}</b><small>${r.replace('&', '&amp;')}</small></span></li>`).join('')}</ul>`; };
 const SXLEAD_STATS = [['715', 'Global Energy Experts'], ['250', 'Years of cumulative energy tech and leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']];
 const sxLeadStats = () => `<section class="sx lps" id="leaders" data-scene="none" aria-label="Leadership, people and culture, and ScaleIQ in numbers">
   <div class="lps-in">
     <div class="lps-left">
       <div class="lps-stack" aria-live="off">${SXLEAD.map((d, i) => `<article class="lps-panel${i ? '' : ' on'}" id="lps-p${i}"${i ? ' inert aria-hidden="true"' : ''}>
-        <div class="lps-media"><img src="${d.img}" alt="" width="1672" height="941" loading="lazy" decoding="async" style="object-position:${d.pos}"></div>
+        <div class="lps-media">${d.team ? sxLeadTeam() : `<img src="${d.img}" alt="" width="1672" height="941" loading="lazy" decoding="async" style="object-position:${d.pos}">`}</div>
         <div class="lps-body"><span class="eyebrow">${d.k}</span><h2>${d.h}</h2><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></div>
       </article>`).join('')}</div>
       <div class="lps-ind" role="group" aria-label="Choose a panel">${SXLEAD.map((d, i) => `<button type="button" class="lps-dot${i ? '' : ' on'}" aria-controls="lps-p${i}" aria-pressed="${!i}"><span class="lps-fill"></span><span class="lps-dl">${d.k}</span></button>`).join('')}</div>
