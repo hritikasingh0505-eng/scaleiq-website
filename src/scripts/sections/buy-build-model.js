@@ -120,7 +120,7 @@ const SXBB = (() => {
       const coreTop = prism(0, 0, 66, 54, 104, 0, 0, { side: '#0F2236', top: '#16304B', edge: `rgba(${GOLD},.9)`, lw: 1 });
       prism(0, 0, 66, 158, 4, 0, 0, { side: `rgba(${GOLD},.9)`, top: '#1E3A5C', edge: `rgba(${GOLD},1)`, lw: 1.2, shade: false });
       const cp0 = pr(0, 162, 0); ctx.fillStyle = '#D8B25A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `600 ${Math.max(13, 22 * sc * cp0[3]).toFixed(1)}px 'Playfair Display', Georgia, serif`; ctx.fillText('ScaleIQ', cp0[0], cp0[1]);
+      ctx.font = `600 ${Math.max(13, 22 * sc * cp0[3]).toFixed(1)}px 'Inter',system-ui,sans-serif`; ctx.fillText('ScaleIQ', cp0[0], cp0[1]);
       front.forEach(link); front.forEach(company);
       // layer names live in the HTML legend; it lights up in step with Build
       if (onLayer) onLayer(step === 1 ? LAYERS.map((_, i) => layerLit(i, t) > .5) : null);

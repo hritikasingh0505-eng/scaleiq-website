@@ -1,5 +1,5 @@
 /* ScaleIQ — type & alignment system (Apple-style copy only).
-   Fonts: Playfair Display = display headings, card titles, statistics · Inter = everything read or clicked, including number labels ·
+   Fonts: Inter for all text (headings, body, labels) · Orbitron for the logo only ·
    Inter also sets the ScaleIQ wordmark (two typefaces only).
    Tracking tightens as size grows (Inter values follow Inter's dynamic metrics); leading loosens as size shrinks. */
 :root {
@@ -27,7 +27,7 @@
 #view .sx-how-head { padding-left: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; padding-right: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; }
 #view .sx-nums-row li:first-child { padding-left: 0 !important; }
 
-/* ---------- 2. Display & headings (Playfair Display) ---------- */
+/* ---------- 2. Display & headings (Inter) ---------- */
 #view #sx-h1, #view h1 { font-family: var(--f-display); font-size: var(--t-display) !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-weight: 600; }
 #view #how .sx-how-head h2:not(#sx-nums-h) { font-size: var(--t-display) !important; letter-spacing: -.025em !important; line-height: 1.04 !important; }   /* the one headline that holds the screen alone */
 #view section h2:not(#sx-nums-h):not(.sx-statement), #view .sec-head h2, #view .sx-imp-head h2, #view .sx-cs-head h2 {

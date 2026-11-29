@@ -4,7 +4,7 @@
    it plays as the page scrolls. Driven from home.js. */
 const sxHero = () => `<section class="sx sx-hero" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="sx-stick"><div class="sx-grid-bg" aria-hidden="true"></div>
   <div class="wrap sx-hero-grid"><div class="sx-hero-copy">
-    <h1 id="sx-h1">We buy and grow <span class="sx-g">energy technology</span> companies</h1>
+    <h1 id="sx-h1">Investing today, <span class="sx-g">building for tomorrow</span></h1>
     <p class="sx-lede">Many energy technology companies struggle to grow alone. ScaleIQ gives them long-term capital, energy customers and engineering teams, and keeps them independent.</p>
     <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/portfolio-companies">Discuss joining ScaleIQ <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div>
     <p class="sx-hero-small">Need help with a technology project for your energy business? <a href="#/contact">Talk to our team &rarr;</a></p>

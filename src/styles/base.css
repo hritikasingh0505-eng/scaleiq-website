@@ -10,7 +10,7 @@
   --duration-stagger:40ms; --duration-quick:150ms; --duration-fast:250ms; --duration-medium:350ms; --duration-slow:400ms; --duration-very-slow:500ms;
   --ease-smooth-out:cubic-bezier(.22,1,.36,1); --ease-in-out:ease-in-out; --ease-bounce:cubic-bezier(.34,1.36,.64,1);
   --distance-medium:12px; --distance-base:8px; --blur-medium:3px; --blur-small:2px;
-  --f-display:'Times New Roman',Times,serif; --f-body:'Times New Roman',Times,serif; --f-mono:'Times New Roman',Times,serif; --f-logo:'Orbitron',sans-serif;
+  --f-display:'Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'Inter',system-ui,sans-serif; --f-logo:'Orbitron',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
