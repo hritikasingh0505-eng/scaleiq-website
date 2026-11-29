@@ -903,7 +903,7 @@ section.dark .pg-three h3{color:#fff}
 #view .oc-oges h2{font-size:clamp(2rem,3.2vw,2.8rem);margin-bottom:18px}
 .oc-oges p{color:#46586E;font-size:1.06rem;line-height:1.65;margin-bottom:26px;max-width:46ch}
 .oc-visit{font-weight:600;color:#0A1726;border-bottom:1.5px solid #D8B25A;padding-bottom:2px}
-.oc-img{border-radius:20px;overflow:hidden;aspect-ratio:802/447;background:#0F2236}
+.oc-img{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#0F2236}
 .oc-img img{width:100%;height:100%;object-fit:cover}
 .oc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:34px}
 .oc-head .lead{margin:0}
@@ -921,3 +921,7 @@ section.dark .pg-three h3{color:#fff}
 .pg-case-body .oc-read{margin-top:auto}
 #view .pg-case p.oc-full{margin-bottom:24px}
 @media (max-width:860px){.oc-oges,.oc-head,.oc-prod{grid-template-columns:1fr}.oc-img{order:-1}}
+
+/* About ScaleIQ (home), stacked layout on narrower screens: no divider line between the three parts */
+.sx-linear #view .sx-about .sx-ch+.sx-ch,#view .sx-linear .sx-about .sx-ch+.sx-ch{border-top:0!important;padding-top:24px!important}
+.sx-linear #view .sx-about .sx-ch,#view .sx-linear .sx-about .sx-ch{padding-bottom:40px!important}
