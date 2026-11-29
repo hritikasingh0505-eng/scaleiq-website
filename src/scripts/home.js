@@ -1,15 +1,15 @@
 function initSxHome(page) {
   if (window.__sxOff) { window.__sxOff(); window.__sxOff = null; }
   document.body.classList.toggle('sx-home', !!page.home);
-  const heroSvg = document.getElementById('top');   // the hero section (its visual is the 3D ecosystem, started by sxHeroInit)
+  const heroSvg = document.getElementById('sx-hero-svg');
   if (!page.home || !heroSvg) return;
   const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
-  const heroUpd = () => {};   // the hero no longer has a scroll-driven drawing
+  const heroUpd = SX.heroScene(heroSvg);
   // hero: the original energy-site model, rendered with the About section's 3D engine
   const heroCanvas = document.querySelector('.sx-hero-gl'); let HG = null;
-  // (the earlier energy-site model is retired; the hero is the ecosystem now)
+  try { HG = (typeof SXGL !== 'undefined') ? SXGL.createSite(heroCanvas) : null; } catch (e) { HG = null; }
   document.getElementById('top').classList.toggle('sx-gl-on', !!HG);
   let hT = 0, hC = 0, hRun = false;
   const hSize = () => { if (!HG) return; const r = heroCanvas.getBoundingClientRect(); HG.resize(r.width || 600, r.height || 560, Math.min(1.75, devicePixelRatio || 1)); HG.setShift(0); };
