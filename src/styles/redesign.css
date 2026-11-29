@@ -863,7 +863,7 @@ section.dark .pg-three h3{color:#fff}
 /* Home hero: support line and client line */
 #view .sx-hero-small{margin:22px 0 0;font-size:.95rem;color:#46586E}
 #view .sx-hero-small a{color:#0A1726;font-weight:600;border-bottom:1.5px solid #D8B25A;padding-bottom:1px}
-#view .sx-about .sx-ch .sx-note{margin:22px 0 0;font-size:.98rem}
+#view .sx-about .sx-ch .sx-note{margin:44px 0 0!important;font-size:.98rem}
 #view .sx-about .sx-ch .sx-note a{font-weight:600;color:#D8B25A;white-space:nowrap}
 
 /* Leadership page (as on ogesone): founder feature card, then four leader cards */
