@@ -1266,3 +1266,9 @@ window.SXCS = {
 }
 ]
 };
+
+/* Case-study pictures: the images used on scaleiqglobal.ogesone.com/resources/case-studies (same picture on the card and the detail page). */
+(function (S) {
+  var u = 'https://scaleiqglobal.ogesone.com/images/casestudies/';
+  S.cards.forEach(function (c) { c.img = u + c.slug + '.png'; if (S.detail[c.slug]) S.detail[c.slug].heroImage = u + c.slug + '.png'; });
+})(window.SXCS);
