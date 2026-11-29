@@ -859,3 +859,9 @@ section.dark .pg-three h3{color:#fff}
 .lps-team li.lead .lps-cap b{font-size:1rem}
 .lps-team li.lead .lps-cap small{font-size:.74rem}
 @media (max-width:520px){.lps-cap small{display:none}.lps-team li.lead .lps-cap small{display:block}}
+
+/* Home hero: support line and client line */
+#view .sx-hero-small{margin:22px 0 0;font-size:.95rem;color:#46586E}
+#view .sx-hero-small a{color:#0A1726;font-weight:600;border-bottom:1.5px solid #D8B25A;padding-bottom:1px}
+#view .sx-hero-proof{margin:26px 0 0;padding-top:18px;border-top:1px solid #E3E7EC;font-size:.92rem;color:#46586E;max-width:52ch}
+#view .sx-hero-proof b{color:#0A1726;font-weight:600}
