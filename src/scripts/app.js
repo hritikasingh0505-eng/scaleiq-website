@@ -556,7 +556,7 @@ function companies() {
   h += sec(`<div class="wrap"><article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">${E(o.tag)}</span><h3>${E(o.name)}</h3><p>${E(o.d)}</p><div class="l2"><a href="https://oges.co" target="_blank" rel="noopener">Visit the Oges website ${A}</a></div></div></article></div>`, { id: 'oges' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${E(o.built_h)}</h2></div><p class="lead rv">${E(o.built_d)}</p></div>
     ${pgVTabs('prod', P.products.map(p => ({ t: p.n, p })), x => { const p = x.p; return `<div class="pg-ppanel"><div class="pg-pimg"><img src="img/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><span class="pg-k">${E(p.full)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p>${p.flow ? pgFlow(p.flow, 'mini') : ''}${pgChecks(p.b)}<a class="btn btn-line" href="#/products/${p.k}">See the ${E(p.n)} product page ${A}</a></div>`; })}</div>`);
-  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv"${i === o.change_p.length - 1 ? ' style="color:var(--gold-lt);font-family:var(--f-display);font-size:1.6rem;line-height:1.3"' : ''}>${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += pgCases('Case studies from Oges products', ['hvms-heavy-vehicle-management', 'udbhav-ai-innovation-ecosystem', 'well-intervention-planning-unit-utilization']);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">Thinking about joining ScaleIQ?</blockquote><div class="hero-ctas" style="justify-content:center;margin-top:34px"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a></div></div></div>`);
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
@@ -580,7 +580,7 @@ function indexPage(kind) {
   h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
   if (isServe) {
     const w = P.serve_why;
-    h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv" style="color:var(--navy);font-family:var(--f-display);font-size:1.5rem;line-height:1.3">${E(w.close)}</p></div></div>`);
+    h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
     h += pgQuote(w.quote[0], w.quote[1]);
     h += pgCases('Case studies from these industries', ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {

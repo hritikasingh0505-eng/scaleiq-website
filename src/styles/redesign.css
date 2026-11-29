@@ -886,3 +886,9 @@ section.dark .pg-three h3{color:#fff}
 @media (max-width:980px){.ld-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ld-founder{grid-template-columns:1fr}.ld-founder .ld-ph{max-width:360px}}
 @media (prefers-reduced-motion:reduce){.ld-card .ld-ph{transition:none}}
+
+/* Type scale consistency */
+#view p.lead.pg-pull{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(1.375rem,1.95vw,1.75rem)!important;line-height:1.3!important;letter-spacing:-.01em!important;font-weight:500;color:#0A1726}
+#view section.dark p.lead.pg-pull{color:#D8B25A}
+#view #rethink h2{font-weight:600!important}
+#view #rethink .lead{font-size:clamp(1.125rem,1.39vw,1.25rem)!important}
