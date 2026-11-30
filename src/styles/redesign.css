@@ -1623,3 +1623,12 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 .cx-pic::after{background:linear-gradient(0deg,#fff 0%,#fff 38%,rgba(255,255,255,.88) 60%,rgba(255,255,255,0) 100%)}
 .cx-n{color:#9A7520}
 #view .cx-pic h3{color:#0A1726}
+/* Our Culture: careers section without the navy background */
+[data-grp] #view#view>section.cx-close{background:#fff!important}
+#view .cx-close h2{color:#0A1726}
+#view .cx-close .lead{color:#46586E}
+/* Our Culture card line art: gold and navy lines alternating */
+.cx-art path{stroke:rgba(10,23,38,.55)}
+.cx-art path:nth-child(odd){stroke:#C9A24A}
+.cx-art path:nth-child(odd){stroke:rgba(10,23,38,.55)}
+.cx-art path:nth-child(4n+1),.cx-art path:nth-child(4n+2){stroke:#C9A24A}

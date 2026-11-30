@@ -574,7 +574,7 @@ function culture() {
       <figure class="cx-state-ph rv"><img src="img/rajeev.jpg" alt="Rajeev Sonthalia, Founder and CEO of ScaleIQ" loading="lazy"></figure></div>`, { cls: 'dark cx-state-sec', scene: 'none' });
   h += sec(`<div class="wrap"><div class="cx-life-head"><h2 class="rv">${E(c.life_h)}</h2></div></div>
     <div class="cx-life" aria-label="${E(c.life_h)}"><div class="cx-life-track">${cards}<div class="cx-life-dup" aria-hidden="true">${cards}</div></div></div>`, { cls: 'cx-life-sec' });
-  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(j.h)}</h2><p class="lead rv">${E(j.p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
+  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(j.h)}</h2><p class="lead rv">${E(j.p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'vs-close-sec cx-close' });
   h = goldWords(h, ['small teams', 'ScaleIQ'], 'h[123]|blockquote');
   return { title: 'Our Culture | ScaleIQ', html: h };
 }
