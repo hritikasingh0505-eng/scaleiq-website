@@ -567,6 +567,7 @@ function companies() {
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-gold oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
     <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/portfolio-companies">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
+  if (typeof SXSCH !== 'undefined') h = SXSCH.portfolioBg() + h;   // faint industrial frame behind the page
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
 function impact() {
@@ -578,6 +579,7 @@ function impact() {
   h += sec(`<div class="wrap">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}<div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
+  if (typeof SXSCH !== 'undefined') h = SXSCH.portfolioBg() + h;   // faint industrial frame behind the page
   return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 

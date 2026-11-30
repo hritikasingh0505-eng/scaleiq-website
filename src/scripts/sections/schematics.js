@@ -296,6 +296,49 @@ const SXSCH = (() => {
     return wrap('0 0 600 540', b, 'Animation: on its own, a company has its own cash, builds alone, relies on its own team and has no peers to learn from; with ScaleIQ the same company gets permanent capital, shared infrastructure, group business development and peer companies', 'sch-panel sch-label').replace('data-sch>', 'data-sch data-fit data-replay>');
   }
 
+  /* ---------- Portfolio pages: a faint industrial frame — an offshore platform on the left edge, a refinery on the
+     right, slow gold engineering waves along the bottom. Shaded SVG, shown at very low opacity behind the content. ---------- */
+  function portfolioBg() {
+    const g = (id, a, b, x2 = 1, y2 = 0) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    const steel = 'url(#pbS)', side = 'url(#pbD)', top = '#E8EDF3', ln = '#0A1726';
+    // ---- offshore platform (viewBox 420 x 760)
+    let p = '';
+    p += `<path d="M0 640Q105 628 210 640T420 640V760H0Z" fill="url(#pbW)"/>`;
+    [[70, 300], [150, 300], [270, 300], [350, 300]].forEach(([x]) => { p += `<path d="M${x - 14} 690L${x - 9} 390H${x + 9}L${x + 14} 690Z" fill="${steel}" stroke="${ln}" stroke-width=".8"/>`; });
+    p += `<path d="M64 520L156 560M156 520L64 560M264 520L356 560M356 520L264 560M64 600L156 640M156 600L64 640M264 600L356 640M356 600L264 640" stroke="${ln}" stroke-width="1.4"/>`;
+    p += `<path d="M40 390H380L400 372H60Z" fill="${top}" stroke="${ln}" stroke-width=".8"/><path d="M40 390H380V418H40Z" fill="${side}" stroke="${ln}" stroke-width=".8"/>`;
+    p += `<path d="M58 330H362L380 314H76Z" fill="${top}" stroke="${ln}" stroke-width=".8"/><path d="M58 330H362V372H58Z" fill="url(#pbF)" stroke="${ln}" stroke-width=".8"/>`;
+    for (let x = 74; x < 352; x += 26) p += `<rect x="${x}" y="340" width="16" height="12" fill="#3A5677" opacity=".6"/>`;
+    p += `<path d="M90 314H250V268H90Z" fill="url(#pbF)" stroke="${ln}" stroke-width=".8"/><path d="M90 268H250L264 256H104Z" fill="${top}" stroke="${ln}" stroke-width=".8"/>`;
+    // derrick lattice
+    p += `<path d="M268 314L292 90H312L336 314" fill="none" stroke="${ln}" stroke-width="2.2"/>`;
+    for (let k = 0; k < 7; k++) { const y1 = 314 - k * 32, y2 = y1 - 32, w1 = 34 - k * 3.2, w2 = 34 - (k + 1) * 3.2; p += `<path d="M${302 - w1} ${y1}L${302 + w2} ${y2}M${302 + w1} ${y1}L${302 - w2} ${y2}M${302 - w2} ${y2}H${302 + w2}" stroke="${ln}" stroke-width="1"/>`; }
+    p += `<path d="M296 90V64M308 90V64" stroke="${ln}" stroke-width="1.6"/>`;
+    // crane, helideck, flare boom
+    p += `<path d="M120 256V200M120 200L30 120M120 200L104 160L30 120" stroke="${ln}" stroke-width="1.8" fill="none"/><path d="M30 120V170" stroke="${ln}" stroke-width=".8"/>`;
+    p += `<ellipse cx="360" cy="300" rx="52" ry="12" fill="${top}" stroke="${ln}" stroke-width=".8"/><path d="M340 300L352 330M380 300L368 330" stroke="${ln}" stroke-width="1"/>`;
+    p += `<path d="M60 372L-10 250" stroke="${ln}" stroke-width="2"/><path d="M-14 244q-6 -16 4 -28q2 12 10 14q-2 8 -14 14z" fill="#D8B25A"/>`;
+    // ---- refinery (viewBox 440 x 760)
+    let r = '';
+    r += `<path d="M0 690H440" stroke="${ln}" stroke-width="1.2"/>`;
+    const col = (x, w, h, rings) => { let o = `<path d="M${x} 690V${690 - h}Q${x + w / 2} ${680 - h} ${x + w} ${690 - h}V690Z" fill="${steel}" stroke="${ln}" stroke-width=".9"/>`;
+      rings.forEach(y => { o += `<path d="M${x - 6} ${690 - y}H${x + w + 6}" stroke="${ln}" stroke-width="2"/><path d="M${x - 6} ${690 - y}V${676 - y}M${x + w + 6} ${690 - y}V${676 - y}" stroke="${ln}" stroke-width=".8"/>`; }); return o + `<path d="M${x + w / 2} ${684 - h}V${650 - h}" stroke="${ln}" stroke-width="1.4"/>`; };
+    r += col(70, 44, 420, [120, 220, 320]) + col(140, 34, 340, [100, 200, 280]) + col(196, 26, 250, [90, 170]);
+    const tank = (cx, rx, h) => `<path d="M${cx - rx} 690V${690 - h}A${rx} ${rx * .28} 0 0 1 ${cx + rx} ${690 - h}V690Z" fill="url(#pbT)" stroke="${ln}" stroke-width=".9"/><ellipse cx="${cx}" cy="${690 - h}" rx="${rx}" ry="${rx * .28}" fill="${top}" stroke="${ln}" stroke-width=".9"/><path d="M${cx - rx} ${690 - h * .5}H${cx + rx}" stroke="${ln}" stroke-width=".6" opacity=".6"/>`;
+    r += tank(300, 58, 90) + tank(400, 46, 74);
+    r += `<path d="M10 600H260M10 612H260" stroke="${ln}" stroke-width="3"/>`;
+    for (let x = 20; x < 260; x += 40) r += `<path d="M${x} 600V690M${x + 10} 612V690" stroke="${ln}" stroke-width="1"/>`;
+    r += `<path d="M114 470H160M174 520H196M222 560H260V600" stroke="${ln}" stroke-width="2.4" fill="none"/>`;
+    r += `<path d="M380 690V180" stroke="${ln}" stroke-width="3"/><path d="M372 180h16l-4 -16h-8z" fill="${ln}"/><path d="M380 164q-8 -22 4 -40q2 16 12 20q-2 12 -16 20z" fill="#D8B25A"/>`;
+    // ---- gold engineering waves (bottom)
+    let w = '';
+    for (let k = 0; k < 4; k++) { const y = 70 + k * 18, a = 14 - k * 2.5; w += `<path d="M0 ${y}${Array.from({ length: 12 }, (_, i) => `q60 ${i % 2 ? a : -a} 120 0`).join('')}" stroke="#D8B25A" stroke-width="${1.4 - k * .2}" fill="none" opacity="${.9 - k * .18}"/>`; }
+    const defs = `<defs>${g('pbS', '#F3F5F8', '#9AAABD')}${g('pbD', '#B9C4D1', '#7E8EA2')}${g('pbF', '#DCE3EA', '#AEBBCA')}${g('pbT', '#EEF1F5', '#A7B4C4')}${g('pbW', '#C9D6E3', '#FFFFFF', 0, 1)}</defs>`;
+    return `<div class="pf-bg" aria-hidden="true"><svg class="pf-l" viewBox="-20 40 440 720" preserveAspectRatio="xMinYMin meet">${defs}${p}</svg>`
+      + `<svg class="pf-r" viewBox="0 120 440 640" preserveAspectRatio="xMaxYMin meet">${defs.replace(/pb([SDFTW])/g, 'pr$1')}${r.replace(/#pb/g, '#pr')}</svg>`
+      + `<div class="pf-w"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg></div></div>`;
+  }
+
   /* ---------- behaviour ---------- */
   let io = null;
   function mount(root) {
@@ -327,5 +370,5 @@ const SXSCH = (() => {
   function show(set, i) {
     [...set.children].forEach((s, j) => { s.hidden = j !== i; const sc = s.firstElementChild; if (j === i && sc) { sc.classList.remove('on'); void sc.getBoundingClientRect(); sc.classList.add('on', 'run'); } });
   }
-  return { resources, serve, services, why, leaders, career, portfolio, growth, service, serviceSet, mount, show };
+  return { resources, serve, services, why, leaders, career, portfolio, growth, portfolioBg, service, serviceSet, mount, show };
 })();
