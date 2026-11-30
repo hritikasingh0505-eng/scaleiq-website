@@ -737,6 +737,10 @@ function ecoInit() {
 }
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
+  // equal spacing: a section that sits on the same background as the one before it drops its top padding,
+  // so the gap between two sections is always one spacing step (see "Section rhythm" in redesign.css)
+  { const bgOf = s => { const c = getComputedStyle(s); return c.backgroundImage !== 'none' ? 'img:' + s.className : (c.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'page' : c.backgroundColor); };
+    let prev = null; $$('#view > section').forEach(s => { s.classList.remove('sp-join'); const b = bgOf(s); if (prev && b === prev && !s.matches('.phero,.wr-strip-sec,.band,.rx-body')) s.classList.add('sp-join'); prev = b; }); }
   $$('[data-tabs]').forEach(t => {
     const bs = $$('[role="tab"]', t), ps = $$('[role="tabpanel"]', t), cv = $('canvas.wire', t);
     const act = (i, focus) => { bs.forEach((b, j) => { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
@@ -834,7 +838,7 @@ async function navigate(first) {
   const page = resolve(path);
   view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
-  const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp;
+  const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp; document.body.dataset.route = path.replace(/\/+$/, '') || '/';
   addTraces(view, grp);
   const meta = (window.SXMETA || {})[path];
   document.title = meta ? meta[0] : page.title;

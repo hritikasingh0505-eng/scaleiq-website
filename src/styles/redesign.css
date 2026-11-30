@@ -1560,3 +1560,16 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 #view .cx-state .eyebrow{justify-content:flex-start}
 #view .cx-state blockquote{margin:26px 0 0;max-width:30ch;text-align:left}
 #view .cx-state .trace{margin-left:0!important;margin-right:0!important}
+
+/* ===== Section rhythm: one spacing step after every section, on every inner page ===== */
+:root{--sp:clamp(56px,6vw,88px)}
+body:not([data-route="/"]) #view#view>section:not(.phero):not(.wr-strip-sec):not(.band):not(.rx-head):not(.vs-hero-sec):not(.lx-head-sec){padding-top:var(--sp)!important;padding-bottom:var(--sp)!important}
+body:not([data-route="/"]) #view#view#view>section.sp-join{padding-top:0!important}
+/* page titles: the same step below the title block */
+body:not([data-route="/"]) #view#view>section.phero,body:not([data-route="/"]) #view#view>section.vs-hero-sec,body:not([data-route="/"]) #view#view>section.lx-head-sec{padding-bottom:var(--sp)!important}
+#view>section.rx-body{padding-top:clamp(32px,3vw,48px)!important}
+/* first and last items inside a section add no extra space of their own */
+body:not([data-route="/"]) #view#view>section>.wrap>:first-child{margin-top:0!important}
+body:not([data-route="/"]) #view#view>section>.wrap>:last-child{margin-bottom:0!important}
+body:not([data-route="/"]) #view#view>section>.wrap{padding-top:0!important;padding-bottom:0!important}
+body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr-head)>div>:first-child{margin-top:0!important}
