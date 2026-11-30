@@ -754,7 +754,109 @@ function createEcosystem(canvas, opts = {}) {
   return { draw: t => st.render(scene(still ? 24 : ((t % P) + P) % P)), resize: st.resize, dispose: st.dispose, period: P };
 }
 
-return { create, createSite, createWorks, createGlobe, createEcosystem, seg, pw };
+/* Shared loop helpers for the build-up scenes below: parts rise in, hold, and settle back in reverse before the loop restarts */
+function buildLoop(st, P, opts) {
+  const parts = [], still = !!opts.still;
+  // part(fn, ax, ay, colour, t0, metal, diffuse, lift): geometry is drawn from z = 0 and lifted to 'lift'
+  const part = (fn, ax, ay, col, t0, metal = .5, diff = 3.2, lift = 0) => parts.push([st.mesh(fn, ax, ay), col, metal, diff, t0, lift]);
+  const up = (t, t0, d = 1.4) => Math.min(sm(seg(t, t0, t0 + d)), 1 - sm(seg(t, P - 3.4 + (18 - t0) * .06, P - 1.8 + (18 - t0) * .06)));
+  const drawParts = t => parts.forEach(([g, c, m, d, t0, lift]) => { const w = up(t, t0); if (w > .002) st.F.solid(g, w, c, m, d, 0, lift); });
+  const time = t => still ? P * .72 : ((t % P) + P) % P;
+  return { part, up, drawParts, time };
+}
+const ix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const BASE = [.07, .13, .22], STEEL = [.6, .66, .74], RACK = [.12, .2, .32];
+
+/* Our Companies: the ScaleIQ group as one campus — a central platform, and around it company sites that each keep their
+   own shape: Oges first (offices, engineering hall, server racks, an energy unit), the next companies built in turn,
+   and one plot still marked out for the company that joins next. Gold links carry data from the centre to each site. */
+function createGroup(canvas, opts = {}) {
+  const st = makeStage(canvas); if (!st) return null;
+  const C = CW, Z = .8, P = 30, L = buildLoop(st, P, opts), part = L.part;
+  const plate = st.mesh(B => B.box(0, 0, 0, 64, 42, Z), 32, 21);
+  // centre: the ScaleIQ platform and its core
+  part(B => { B.cyl(32, 21, Z, 5.4, .7, 40); }, 32, 21, C.light, .8);
+  part(B => { B.cyl(32, 21, Z + .7, 2.4, 5.5, 28); B.cyl(32, 21, Z + 6.2, 2.7, .3, 28); B.cyl(32, 21, Z + 6.5, 1.7, 2.2, 24); }, 32, 21, C.white, 1.3);
+  const site = (x, y, t0) => part(B => B.box(x - 8, y - 5.5, Z, 16, 11, .35), x, y, C.light, t0, .35, 3.4);
+  // Oges (front left): offices, an engineering hall with server racks, a control screen, and an energy unit
+  site(12, 31, 2.2);
+  part(B => { B.box(5.5, 27, Z + .35, 6, 4.5, 4.8); B.box(6.5, 27.8, Z + 5.15, 4, 3, 1.4); }, 8.5, 29.2, C.white, 3);
+  part(B => B.box(12.5, 27, Z + .35, 6.5, 4.4, 2.4), 15.7, 29.2, C.light, 3.4);
+  part(B => { for (let i = 0; i < 6; i++) B.box(12.8 + i * 1.05, 32.4, Z + .35, .7, 1.8, 2.6); }, 15.7, 33.3, RACK, 3.8, .85, 1.6);
+  part(B => { B.cyl(17.6, 34.2, Z + .35, .55, 7, 16); B.cyl(19.2, 34.2, Z + .35, 1.1, 1.6, 22); }, 18.4, 34.2, C.white, 4.2);
+  // second company (front right): two towers and a data hall
+  site(52, 31, 6);
+  part(B => { B.box(45, 27, Z + .35, 4, 4, 7.6); B.box(49.6, 27.6, Z + .35, 3.4, 3.4, 5.2); }, 48.6, 29, C.white, 6.8);
+  part(B => { B.box(54.5, 27, Z + .35, 6, 4.4, 2.2); for (let i = 0; i < 5; i++) B.box(45.2 + i * 1.1, 32.6, Z + .35, .75, 1.8, 2.4); }, 52, 30.4, RACK, 7.3, .85, 1.6);
+  // third company (back left): a long engineering hall and storage
+  site(12, 11, 9);
+  part(B => { B.box(5, 7.5, Z + .35, 10, 4.5, 2.8); B.box(6, 8.2, Z + 3.15, 8, 3, .8); }, 10, 9.7, C.white, 9.8);
+  part(B => { B.cyl(17.2, 9, Z + .35, 1.5, 2.2, 24); B.cyl(17.2, 13, Z + .35, 1.5, 2.2, 24); B.box(5.5, 12.8, Z + .35, 8, 1.4, 1.2); }, 14, 11, C.light, 10.4);
+  // the next company (back right): a plot marked out, nothing built yet
+  site(52, 11, 12);
+  const SITES = [[12, 31], [52, 31], [12, 11], [52, 11]], CORE = [32, 21, Z + 4];
+  const ARR = [[12, 31, 3.6], [52, 31, 7.4], [12, 11, 10.6], [52, 11, 12.8]];
+  const FRAME = [[0, 0, 0], [64, 0, 0], [64, 42, 0], [0, 42, 0], [0, 0, 12], [64, 0, 12], [64, 42, 9], [0, 42, 9]];
+  const scene = t => {
+    const F = st.F, up = L.up;
+    F.solid(plate, 1, BASE, .55, 2.2);
+    for (let x = 0; x <= 64; x += 8) F.beam([x, 0, Z + .01], [x, 42, Z + .01], .04, [.2, .3, .44]);
+    for (let y = 0; y <= 42; y += 7) F.beam([0, y, Z + .01], [64, y, Z + .01], .04, [.2, .3, .44]);
+    L.drawParts(t);
+    // gold links from the core to each company, and light travelling along them
+    ARR.forEach(([x, y, t0], k) => { const w = up(t, t0, 1.6); if (w <= .002) return; const a = CORE, b = [x + (x < 32 ? 6 : -6), y + (y < 21 ? 4 : -4), Z + 1.2];
+      F.beam(a, b, .1, C.gold, w); if (w > .9) { const q = ((t * .22 + k * .27) % 1); F.node(ix3(a, b, q), .3, C.gold); } });
+    // the plot for the next company: gold corner posts and an outline, waiting
+    const o = up(t, 13.2, 1.6); if (o > .002) { [[44, 5.5], [60, 5.5], [60, 16.5], [44, 16.5]].forEach(([x, y], k, a) => { F.beam([x, y, Z + .36], [x, y, Z + .36 + 2.6 * o], .22, C.gold); const n2 = a[(k + 1) % 4]; F.beam([x, y, Z + .42], [n2[0], n2[1], Z + .42], .14, C.gold, o); }); }
+    // the core's gold crown
+    const c = up(t, 1.6); if (c > .002) F.node([32, 21, Z + 9.2], .75 * c, C.gold);
+    const ph = (t / P) * Math.PI * 2;
+    return { target: [32, 21, 3], dist: 60, el: .55 + .04 * Math.sin(ph), az: opts.still ? -.6 : -.6 + .3 * Math.sin(ph), pts: FRAME, zoom: 1.08 };
+  };
+  return { draw: t => st.render(scene(L.time(t))), resize: st.resize, dispose: st.dispose, period: P };
+}
+
+/* Impact & Growth: digital engineering on top of real operations — field equipment on the ground, an engineering
+   platform above it with server racks, and six columns rising from it, one for each area of energy operations the
+   group has delivered projects in (heights follow the number of projects). Gold links carry data up through the layers. */
+function createGrowth(canvas, opts = {}) {
+  const st = makeStage(canvas); if (!st) return null;
+  const C = CW, Z = .8, H = 8.5, P = 30, L = buildLoop(st, P, opts), part = L.part;
+  const plate = st.mesh(B => B.box(0, 0, 0, 50, 34, Z), 25, 17);
+  // ground: field equipment
+  part(B => { B.cyl(9, 26, Z, 1.1, 7, 20); B.cyl(12, 25, Z, .8, 5.2, 18); for (let r = 2; r < 7; r += 2) B.cyl(9, 26, Z + r, 1.4, .12, 20); }, 10.5, 25.5, C.white, .8);
+  part(B => { B.cyl(38, 27, Z, 2.3, 2.6, 30); B.cyl(43.5, 27.5, Z, 2, 2.3, 30); }, 40.7, 27.2, C.white, 1.2);
+  part(B => { B.box(18, 24, Z, 7, 4, 2.4); B.box(27, 25, Z, 5, 3, 1.6); }, 24, 26, C.light, 1.5);
+  // the engineering platform, raised on columns
+  part(B => B.box(8, 3, 0, 34, 15, .55), 25, 10.5, C.light, 3.2, .35, 3.4, H);
+  const PLAT = [8, 3];   // platform corner in plan
+  // server racks along the back of the platform
+  part(B => { for (let i = 0; i < 10; i++) B.box(11 + i * 2.8, 4, 0, 1.6, 2.2, 2.6); }, 24.4, 5.1, RACK, 4.2, .85, 1.6, H + .55);
+  // six columns, one per area, heights by projects delivered (1, 5, 2, 5, 3, 1)
+  const N = [1, 5, 2, 5, 3, 1];
+  const colXY = i => [PLAT[0] + 5 + i * 4.8, PLAT[1] + 10];
+  N.forEach((k, i) => { const [x, y] = colXY(i); part(B => B.box(x - 1.3, y - 1.3, 0, 2.6, 2.6, 2.2 + k * 1.6), x, y, C.white, 5.2 + i * .45, .5, 3.2, H + .55); });
+  const FRAME = [[0, 0, 0], [50, 0, 0], [50, 34, 0], [0, 34, 0], [8, 3, H + 12], [42, 3, H + 12], [42, 18, H + 12], [8, 18, H + 12]];
+  const scene = t => {
+    const F = st.F, up = L.up;
+    F.solid(plate, 1, BASE, .55, 2.2);
+    for (let x = 0; x <= 50; x += 6.25) F.beam([x, 0, Z + .01], [x, 34, Z + .01], .04, [.2, .3, .44]);
+    for (let y = 0; y <= 34; y += 6.8) F.beam([0, y, Z + .01], [50, y, Z + .01], .04, [.2, .3, .44]);
+    // platform legs
+    const lg = up(t, 2.6, 1.2); if (lg > .002) [[8.6, 3.6], [41.4, 3.6], [41.4, 17.4], [8.6, 17.4]].forEach(([x, y]) => F.beam([x, y, Z], [x, y, Z + (H - Z) * lg], .34, STEEL));
+    L.drawParts(t);
+    // gold data links: from the field equipment up to the platform, and from the racks to each column
+    const src = [[9, 26, Z + 7], [21.5, 24, Z + 2.4], [38, 27, Z + 2.6]], dst = [[13, 18, H + .3], [25, 18, H + .3], [37, 18, H + .3]];
+    src.forEach((a, k) => { const w = up(t, 7.8 + k * .3, 1.6); if (w <= .002) return; F.beam(a, dst[k], .09, C.gold, w); if (w > .9) F.node(ix3(a, dst[k], ((t * .25 + k * .3) % 1)), .28, C.gold); });
+    N.forEach((k, i) => { const [x, y] = colXY(i), w = up(t, 9.4 + i * .2, 1.2); if (w <= .002) return; const top = [x, y, H + .55 + 2.2 + k * 1.6];
+      F.beam([x, 6.2, H + 3.2], [x, y - 1.3, H + 2], .07, C.gold, w); F.node(top, .55 * w, C.gold); });
+    const ph = (t / P) * Math.PI * 2;
+    return { target: [25, 15, 6], dist: 60, el: .42 + .05 * Math.sin(ph), az: opts.still ? -.55 : -.55 + .3 * Math.sin(ph), pts: FRAME, zoom: 1.38 };
+  };
+  return { draw: t => st.render(scene(L.time(t))), resize: st.resize, dispose: st.dispose, period: P };
+}
+
+return { create, createSite, createWorks, createGlobe, createEcosystem, createGroup, createGrowth, seg, pw };
 })();
 
 
