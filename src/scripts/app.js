@@ -509,7 +509,7 @@ function overview() {
   let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">About ScaleIQ</span>
     <div class="vs-split"><h1 class="rv">About ScaleIQ: permanent capital for energy technology.</h1><p class="lead rv">${E(wd.h)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
   h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">Our Purpose</span><h2>${E(pur.h)}</h2>${pur.p.map(x => `<p>${E(x)}</p>`).join('')}</div>
-    <div class="vs-who-img rv"><img src="img/engineers.jpg" alt="Engineers reviewing plans at a solar and wind site" loading="lazy"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+    <div class="vs-who-img rv"><img src="img/purpose-offshore.jpg" alt="An engineer in a hard hat looking out at a lit offshore platform, overlaid with digital lines" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div><p class="lead rv">${E(wd.std)}</p></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div></div>`, { id: 'ab-what', cls: 'vs-sec vs-what' });
   h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2><p class="lead rv">${E(ab.model_p)}</p>
       <button type="button" class="btn btn-gold rv" data-to="ab-grow">See how we grow companies ${A}</button></div>
