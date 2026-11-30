@@ -45,7 +45,7 @@
   set(P.about.what_tabs[1], { k: 'For companies we build for', h: 'Technology built by teams who know energy',
     p: 'You run an oil and gas company, a GCC, an energy major, or a renewables or utilities business. Our portfolio companies deliver technology built around how your operations really work. Their teams already know upstream, midstream and downstream workflows.',
     link: ['See our services', '/services'] });
-  set(C.founder, { h: 'Three decades in energy show where the real gaps are.' });
+  set(C.founder, { h: 'Three decades inside the energy industry teaches you where the real gaps are.' });   // reference wording
 
   /* ---------- People & Culture ---------- */
   /* Leadership page: wording as on scaleiqglobal.ogesone.com/people-culture/leadership (kept from pages.js) */

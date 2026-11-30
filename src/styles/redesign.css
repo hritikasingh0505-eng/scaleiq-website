@@ -1020,3 +1020,25 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
   .sch .fl{opacity:.6;animation:none!important}
   .sch .pu,.sch .rot{animation:none!important}
 }
+
+/* ---------- Structure & format pass (all pages) ---------- */
+/* Founder's Note: a title and the opening line, then the letter in reading size */
+#view .letter h1.letter-h{font-size:clamp(2.5rem,4.4vw,3.75rem)!important;line-height:1.06!important;letter-spacing:-.02em!important;font-weight:600;color:#0A1726;margin:0 0 22px}
+#view .letter p.letter-open{font-family:var(--f-display);font-size:clamp(1.5rem,2.2vw,2rem)!important;line-height:1.25!important;letter-spacing:-.01em;color:#0A1726;margin-bottom:40px}
+.letter p:first-child{font-size:inherit}
+.letter p.letter-open~p{font-family:var(--f-body);font-size:1.15rem;line-height:1.75;color:#46586E}
+/* Blog articles: a title sized for long headlines, the article's own illustration, reading-size section headings */
+#view .blog-hero h1{font-size:clamp(2.25rem,3.6vw,3.25rem)!important;line-height:1.1!important;max-width:16em!important}
+.blog-hero .ph-grid{align-items:center}
+.blog-viz{border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#0A1726;box-shadow:0 30px 60px -30px rgba(10,23,38,.45)}
+.blog-viz img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-hero .byline{margin-top:28px!important}
+#view section .article .prose h2:not(#sx-nums-h):not(.sx-statement){font-size:clamp(1.6rem,2.2vw,2.1rem)!important;line-height:1.18!important;letter-spacing:-.01em;margin:56px 0 18px!important}
+.article .prose h2:first-child{margin-top:0!important}
+/* Products: four products on one row (two on tablets), no orphan card */
+.idx.idx4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1180px){.idx.idx4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.idx.idx4{grid-template-columns:1fr}}
+/* form notes read as a sentence, not a caps label */
+.form .note{font-family:var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important;line-height:1.5;color:#46586E!important}
+#view section.phero.blog-hero{min-height:0!important;padding-bottom:clamp(40px,5vw,72px)!important}
