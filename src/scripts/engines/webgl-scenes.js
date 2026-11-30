@@ -657,8 +657,8 @@ function createGlobe(canvas, opts = {}) {
   const EQ = ringPts(t => [DR * Math.cos(t), DR * Math.sin(t), .02], 72);
 
   const wOf = (f, i, d) => { const s = d * .14, a = i === 0 ? 1 : sm(seg(f, i - .62 + s, i - .28 + s)), b = i === N - 1 ? 1 : 1 - sm(seg(f, i + .24 + s, i + .56 + s)); return a * b; };
-  const scene = q => {
-    const F = st.F, f = (N - 1) * sm(seg(q, .03, .93));
+  const scene = (q, fx) => {
+    const F = st.F, f = fx != null ? fx : (N - 1) * sm(seg(q, .03, .93));
     F.solid(plate, 1, C.light, .35, 3.4); F.solid(plateTop, 1, C.white, .3, 3.6);
     EQ.forEach((p, k) => k && F.beam(EQ[k - 1], p, .09, C.gold));
     [...LAT, ...MER].forEach(r => r.forEach((p, k) => k && F.beam(r[k - 1], p, .045, C.pale)));
@@ -670,7 +670,10 @@ function createGlobe(canvas, opts = {}) {
     return { target: [0, 0, CZ - .6], dist: 21, el: .36, az: still ? -.62 : -.95 + f * .14 };
   };
   let last = 0;
-  return { draw: q => { last = clamp(q); st.render(scene(last)); }, resize: st.resize, dispose: st.dispose, setShift: () => {},
+  return { draw: q => { last = clamp(q); st.render(scene(last)); },
+    // show industry position f directly (0 = Oil & Gas … N-1); fractional values blend between neighbours
+    drawAt: f => st.render(scene(0, Math.max(0, Math.min(N - 1, f)))),
+    resize: st.resize, dispose: st.dispose, setShift: () => {},
     index: q => Math.round((N - 1) * sm(seg(clamp(q), .03, .93))), names: GLOBE_INDUSTRIES };
 }
 

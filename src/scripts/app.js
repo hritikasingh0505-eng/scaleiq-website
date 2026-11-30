@@ -45,7 +45,7 @@ const sec = (inner, o = {}) => `<section class="${o.cls || ''}" data-scene="${o.
 let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
 const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? `<a href="#${x[1]}">${E(x[0])}</a><i></i>` : `<b>${E(x[0])}</b>`).join('')}</div>`;
-const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div><div class="ph-viz rv">${wireBox(modelFor(VIZ_PATH))}</div></div>`, { cls: 'phero' + (o.compact ? ' compact' : ''), scene: 'phero' });
+const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div><div class="ph-viz rv">${o.viz || wireBox(modelFor(VIZ_PATH))}</div></div>`, { cls: 'phero' + (o.compact ? ' compact' : ''), scene: 'phero' });
 const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div></div>`, { cls: 'band' + (dark ? ' dark' : ''), scene: dark ? 'none' : 'page' });
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
@@ -580,16 +580,20 @@ function impact() {
 function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p] });
-  h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
+  const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: SCH ? (isServe ? SCH.serve() : SCH.services()) : '' });
+  // beside the tabs: Whom We Serve turns the industry globe to the chosen industry; Our Services draws a diagram of each service
+  const tabViz = isServe ? `<div class="pg-gviz"><canvas class="pg-globe" role="img" aria-label="3D model of ${E(items[0].t)} infrastructure on a globe"></canvas>${SCH ? `<div class="pg-gfall">${SCH.serve()}</div>` : ''}</div>`
+    : (SCH ? SCH.serviceSet() : wireBox(items[0].model, 'big'));
+  h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, tabViz)}</div>`, { cls: 'eng-sec' });
   if (isServe) {
     const w = P.serve_why;
     h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
     h += pgQuote(w.quote[0], w.quote[1]);
-    h += pgCases('Case studies from these industries', ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
+    h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv" style="margin-top:48px;max-width:70ch">${E(P.services_close)}</p></div>`, { cls: 'dark', scene: 'none' });
-    h += pgCases('Case studies from these services', ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
+    h += pgCases(E(ix.closing || 'What this looks like in practice'), ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
   }
   return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' | ScaleIQ', html: h };
 }
@@ -627,18 +631,44 @@ function partners() {
   return { title: 'For Partners | ScaleIQ', html: h };
 }
 
+/* Whom We Serve: the hero's industry globe beside the tabs, turning smoothly to the chosen industry */
+let PGG = null;
+function pgGlobeInit() {
+  if (PGG) { PGG.stop(); PGG = null; }
+  const cv = $('canvas.pg-globe'); if (!cv) return;
+  const box = cv.parentElement, tabs = cv.closest('[data-tabs]');
+  let G = null; try { G = (typeof SXGL !== 'undefined' && SXGL.createGlobe) ? SXGL.createGlobe(cv, { still: reduce }) : null; } catch (e) { G = null; }
+  if (!G || !G.drawAt) { box.classList.add('pg-gnone'); return; }
+  box.classList.add('pg-gon');
+  let f = 0, to = 0, raf = 0, last = 0, onScreen = true, alive = true;
+  const size = () => { const r = cv.getBoundingClientRect(); G.resize(r.width || 400, r.height || 400, Math.min(1.75, devicePixelRatio || 1)); G.drawAt(f); };
+  const tick = now => { raf = 0; if (!alive || !cv.isConnected) return stop();
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+    f += (to - f) * (1 - Math.exp(-dt / .16));                       // critically damped ease to the chosen industry
+    if (Math.abs(to - f) < .002) f = to; G.drawAt(f);
+    if (f !== to && onScreen) raf = requestAnimationFrame(tick); else last = 0; };
+  const go = () => { if (!raf && onScreen) raf = requestAnimationFrame(tick); };
+  tabs.pgGlobe = (i, name) => { to = i; cv.setAttribute('aria-label', '3D model of ' + name.trim() + ' infrastructure on a globe'); if (reduce) { f = to; G.drawAt(f); } else go(); };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null; if (ro) ro.observe(cv); size();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) go(); }) : null; if (io) io.observe(cv);
+  function stop() { alive = false; if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); try { G.dispose(); } catch (e) {} }
+  PGG = { stop };
+}
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
   $$('[data-tabs]').forEach(t => {
     const bs = $$('[role="tab"]', t), ps = $$('[role="tabpanel"]', t), cv = $('canvas.wire', t);
     const act = (i, focus) => { bs.forEach((b, j) => { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
       ps.forEach((p, j) => { if (j === i) { p.hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); } else p.hidden = true; });
-      if (focus) bs[i].focus(); if (cv && bs[i].dataset.model) W3.set(cv, bs[i].dataset.model); };
+      if (focus) bs[i].focus(); if (cv && bs[i].dataset.model) W3.set(cv, bs[i].dataset.model);
+      const set = $('.sch-set', t); if (set) SXSCH.show(set, i); if (t.pgGlobe) t.pgGlobe(i, bs[i].textContent.replace(/^\d+/, '')); };
     const vert = !!$('[aria-orientation="vertical"]', t);
     bs.forEach((b, i) => { b.addEventListener('click', () => act(i));
       b.addEventListener('keydown', e => { const nx = (vert ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight']).includes(e.key) ? 1 : (vert ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft']).includes(e.key) ? -1 : 0;
         if (nx) { e.preventDefault(); act((i + nx + bs.length) % bs.length, true); } else if (e.key === 'Home') { e.preventDefault(); act(0, true); } else if (e.key === 'End') { e.preventDefault(); act(bs.length - 1, true); } }); });
   });
+  if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
+  pgGlobeInit();
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
   const sub = $('.pg-subnav'); if (sub) $$('.pg-subnav button').forEach(b => { const s = document.getElementById(b.dataset.to); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => { if (st.isActive) $$('.pg-subnav button').forEach(o => o.classList.toggle('on', o === b)); } }); });
@@ -720,14 +750,19 @@ async function navigate(first) {
   const md = document.querySelector('meta[name="description"]'); if (md) { const cs = !meta && /^\/resources\/case-studies\//.test(path) && window.SXCS && SXCS.detail[path.split('/').pop()]; md.setAttribute('content', meta ? meta[1] : cs && cs.description ? String(cs.description).replace(/<[^>]+>/g, '') : (window.SXMETA && SXMETA['/'] ? SXMETA['/'][1] : '')); }
   ScrollTrigger.clearMatchMedia();
   ScrollTrigger.getAll().forEach(t => t.kill());
-  window.scrollTo(0, 0);
+  toTop();
   $('#drawer').classList.remove('open');
   markNav(path);
   window.__cases = CASES;
   initPage(page);
-  requestAnimationFrame(() => { view.classList.remove('out'); ScrollTrigger.refresh(); });
+  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); });
   navigating = false;
+  // a link clicked while this page was being swapped in: open it now
+  if ((location.hash.slice(1) || '/') !== curPath) navigate(false);
 }
+// every newly opened page starts at the top, instantly (the site's smooth scrolling is for in-page links only)
+function toTop() { const de = document.documentElement, b = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.scrollTop = 0; document.body.scrollTop = 0; de.style.scrollBehavior = b; }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 function initPage(page) {
   const S = window.Scene;

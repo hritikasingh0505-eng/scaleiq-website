@@ -84,15 +84,7 @@
   P.compound_short = ['Shared infrastructure', 'Peer network', 'Business development', 'Engineering standards'];
 
   /* ---------- Our Work ---------- */
-  set(C.serve_index, { h: 'Industries we serve: six parts of the energy sector',
-    p: 'Our portfolio companies have built digital systems for energy for over a decade. We serve oil and gas companies, GCCs, energy companies, renewables and utilities, energy ISVs, and oil service companies.' });
-  set(P.serve_why, { h: 'Why energy companies choose ScaleIQ',
-    p: ['Our portfolio companies already know upstream, midstream and downstream workflows, your compliance standards and the systems you run. In energy, downtime costs money and can affect safety.',
-      'We hold every client project to the same standard as our own portfolio companies. There is no B-team.'],
-    close: 'You work with people who know your industry from day one.' });
-  set(C.services_index, { h: 'Our services: engineering, AI and consulting for energy',
-    p: 'Our companies cover six services, from application development and AI enablement to staff augmentation and technical consulting. Every project meets the same standard as our own portfolio companies.' });
-  P.services_close = 'From a short staff augmentation contract to a multi-year product build, you work with engineers who know energy workflows.';
+  // Whom We Serve and Our Services index pages use the reference copy (scaleiqglobal.ogesone.com/our-work) unchanged.
 
   /* detail pages: shorter intros, plain headings */
   const sv = {

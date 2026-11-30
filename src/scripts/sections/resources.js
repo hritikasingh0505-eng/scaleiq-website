@@ -10,7 +10,7 @@ const SXRES = (() => {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ARW = '<svg class="rx-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
   const D = () => window.SXCS || { cards: [], detail: {}, blogs: [], base: '' };
-  const src = p => (/^https?:/.test(p) ? p : D().base + p);
+  const src = p => (/^(https?:|img\/)/.test(p) ? p : D().base + p);   // img/… = a local picture
   // a local photo stands in if a remote image cannot load
   const FALL = ['img/hero-plant.jpg', 'img/digital-plant.jpg', 'img/engineers.jpg', 'img/impact.jpg', 'img/refinery.jpg', 'img/oges.jpg'];
   const img = (p, i, alt, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src(p))}" alt="${esc(alt || '')}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALL[i % FALL.length]}'">`;
@@ -34,6 +34,7 @@ const SXRES = (() => {
     const blogs = (C.blogs || []).map((b, i) => blogRow(b, S.blogs.find(x => x.slug === b.slug), i)).join('');
     const html = `<section class="rx-head" data-scene="none"><div class="wrap">
         <div class="rx-crumb rv" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><b class="rx-crumb-cur">${T.h}</b></div>
+        ${typeof SXSCH !== 'undefined' ? `<div class="rx-sch" aria-hidden="false">${SXSCH.resources()}</div>` : ''}
         <h1 class="rx-h1 rv">${T.h}</h1><p class="rx-lead rv">${T.p}</p>
         <div class="rx-tabs rv" role="tablist" aria-label="Resources">
           <button type="button" role="tab" class="rx-tab${tab === 'cases' ? ' on' : ''}" aria-selected="${tab === 'cases'}" aria-controls="rx-p-cases" data-tab="cases">Case Studies</button>
