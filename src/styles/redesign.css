@@ -1617,3 +1617,9 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 #view .wr-tags{max-width:100%}
 /* Blogs list: the excerpt runs to the same right edge as the title and meta line */
 #view .rx-bcopy .rx-ex{max-width:none}
+/* Our Culture cards: white with a gold border, navy line art and navy titles */
+#view .cx-pic{background:#fff;border:1px solid #D8B25A;box-shadow:0 18px 40px -28px rgba(10,23,38,.35)}
+.cx-art path{stroke:rgba(10,23,38,.55);stroke-width:.8}
+.cx-pic::after{background:linear-gradient(0deg,#fff 0%,#fff 38%,rgba(255,255,255,.88) 60%,rgba(255,255,255,0) 100%)}
+.cx-n{color:#9A7520}
+#view .cx-pic h3{color:#0A1726}
