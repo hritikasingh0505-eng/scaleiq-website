@@ -1746,3 +1746,15 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Industries / Services / Why rows: text and tags run to the page's right edge, like the "Why teams choose" header */
 #view .wr-body{max-width:none}
 #view .wr-body p{max-width:none}
+/* Whom We Serve header: text left, multi-energy photo right */
+[data-grp=work] #view .phero.wr-hero-pic .ph-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+[data-grp=work] #view .phero.wr-hero-pic .ph-copy{display:block}
+[data-grp=work] #view .phero.wr-hero-pic .ph-copy>.lead{max-width:56ch!important;margin:0 0 28px}
+[data-grp=work] #view .phero.wr-hero-pic .ph-copy>.phero-btns{margin:0;justify-self:auto}
+[data-grp=work] #view .phero.wr-hero-pic .ph-viz{max-width:none;width:100%}
+.wr-hero-fig{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/4.4;border:1px solid rgba(216,178,90,.4);box-shadow:0 30px 60px -30px rgba(10,23,38,.45)}
+.wr-hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+@media (max-width:900px){[data-grp=work] #view .phero.wr-hero-pic .ph-grid{grid-template-columns:1fr}.wr-hero-fig{aspect-ratio:4/3}}
+[data-grp=work] #view .phero.wr-hero-pic .ph-grid{direction:ltr}
+[data-grp=work] #view .phero.wr-hero-pic .ph-copy{order:1}
+[data-grp=work] #view .phero.wr-hero-pic .ph-viz{order:2}
