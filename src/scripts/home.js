@@ -9,11 +9,16 @@ function initSxHome(page) {
   const heroUpd = SX.heroScene(heroSvg);
   // hero: the original energy-site model, rendered with the About section's 3D engine
   const heroCanvas = document.querySelector('.sx-hero-gl'); let HG = null;
-  try { HG = (typeof SXGL !== 'undefined') ? SXGL.createSite(heroCanvas) : null; } catch (e) { HG = null; }
+  try { HG = (typeof SXGL !== 'undefined' && SXGL.createGlobe) ? SXGL.createGlobe(heroCanvas, { still: mReduce.matches }) : null; } catch (e) { HG = null; }
+  // industry label beside the globe follows the same scroll progress as the 3D scene
+  const gUI = document.querySelector('.sx-globe-ui'), gName = gUI && gUI.querySelector('.sx-globe-name'), gNum = gUI && gUI.querySelector('.sx-globe-n'), gTicks = gUI ? [...gUI.querySelectorAll('.sx-globe-ticks li')] : [];
+  const GN = ['Oil & Gas', 'GCCs', 'Energy Companies', 'Renewables & Utilities', 'Energy ISVs', 'Oil Service', 'Thermal & Power']; let gIdx = -1;
+  const gLabel = p => { if (!gUI) return; const i = Math.round((GN.length - 1) * SX.ease(seg(p, .03, .93))); if (i === gIdx) return; gIdx = i; gName.classList.remove('in'); void gName.offsetWidth; gName.textContent = GN[i]; gName.classList.add('in'); gNum.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(GN.length).padStart(2, '0'); gTicks.forEach((t, k) => t.classList.toggle('on', k <= i)); };
+  const gTrack = document.querySelector('.sx-globe-track');
   document.getElementById('top').classList.toggle('sx-gl-on', !!HG);
   let hT = 0, hC = 0, hRun = false;
   const hSize = () => { if (!HG) return; const r = heroCanvas.getBoundingClientRect(); HG.resize(r.width || 600, r.height || 560, Math.min(1.75, devicePixelRatio || 1)); HG.setShift(0); };
-  const hDraw = p => HG.draw(p);
+  const hDraw = p => { HG.draw(p); gLabel(p); };
   const hTick = () => { hRun = false; if (!HG) return; hC += (hT - hC) * .16; if (Math.abs(hT - hC) < .0005) hC = hT; hDraw(hC); if (hC !== hT) { hRun = true; requestAnimationFrame(hTick); } };
   const hSet = p => { hT = p; if (!hRun) { hRun = true; requestAnimationFrame(hTick); } };
   const FILM = { S: 22, ox: 900, oy: 500 };
@@ -101,10 +106,9 @@ function initSxHome(page) {
   function frame() {
     if (!document.body.contains(heroSvg)) return;
     let hp;
-    if (mReduce.matches) hp = 1;
-    else if (linear) { const r = heroSvg.getBoundingClientRect(); hp = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .5)); }
+    if (linear && gTrack) { const r = gTrack.getBoundingClientRect(), pin = gTrack.firstElementChild, top = parseFloat(getComputedStyle(pin).top) || 0, span = gTrack.offsetHeight - pin.offsetHeight; hp = span > 0 ? clamp((top - r.top) / span) : 0; }
     else hp = prog(hero);
-    if (HG) { const hr = hero.getBoundingClientRect(); if (hr.bottom > 0) hSet(hp); } else heroUpd(hp);
+    if (HG) { const hr = hero.getBoundingClientRect(); if (hr.bottom > 0) hSet(hp); } else { heroUpd(hp); gLabel(hp); }
     if (!linear && about) {
       const ap = prog(about);
       if (G3) { const r = about.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) gSet(ap); } else filmUpd(ap);

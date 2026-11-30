@@ -557,7 +557,124 @@ function createWorks(canvas, kind) {
   return { draw: q => st.render(scene(clamp(q))), resize: st.resize, dispose: st.dispose };
 }
 
-return { create, createSite, createWorks, seg, pw };
+/* ---------- Hero — industry globe: seven miniature energy environments on one plate inside a wire globe.
+   draw(q), q = scroll progress 0..1. Each environment rises from the plate as the previous one sinks into it,
+   in a wave from the centre outwards; the globe turns slowly. Fully reversible: every frame is a pure function of q. */
+const GLOBE_INDUSTRIES = ['Oil & Gas', 'GCCs', 'Energy Companies', 'Renewables & Utilities', 'Energy ISVs', 'Oil Service', 'Thermal & Power'];
+function createGlobe(canvas, opts = {}) {
+  const st = makeStage(canvas); if (!st) return null;
+  const C = CW, R = 12.6, CZ = 1.9, DR = 11.6, N = GLOBE_INDUSTRIES.length, still = !!opts.still;
+  const glass = [.70, .76, .84], steel = [.78, .82, .87], dark = [.09, .15, .25];
+  const plate = st.mesh(B => B.cyl(0, 0, -1.2, DR, 1.2, 72));
+  const plateTop = st.mesh(B => B.cyl(0, 0, 0, DR - .45, .05, 72));
+  const P = [], L = [];
+  // part: geometry (world plan coords) that scales about its base point (ax, ay); i = industry index
+  const part = (i, ax, ay, col, fn, metal = .5, diff = 3.2) => P.push({ i, g: st.mesh(fn, ax, ay), col, metal, diff, d: clamp(Math.hypot(ax, ay) / DR) });
+  const line = (i, a, b, t, c) => L.push({ i, a, b, t, c, d: clamp(Math.hypot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) / DR) });
+  const dome = (B, cx, cy, z, r, n = 7) => { for (let k = 0; k < n; k++) { const a0 = k / n * Math.PI / 2, a1 = (k + 1) / n * Math.PI / 2; B.cyl(cx, cy, z + r * Math.sin(a0), r * Math.cos((a0 + a1) / 2), r * (Math.sin(a1) - Math.sin(a0)) + .01, 28); } };
+  const sphere = (B, cx, cy, z, r) => { for (let k = -6; k < 6; k++) { const a0 = k / 6 * Math.PI / 2, a1 = (k + 1) / 6 * Math.PI / 2; B.cyl(cx, cy, z + r * Math.sin(a0), r * Math.cos((a0 + a1) / 2), r * (Math.sin(a1) - Math.sin(a0)) + .01, 28); } };
+  const hyper = (B, cx, cy, r0, h) => { const n = 12; for (let k = 0; k < n; k++) { const t = (k + .5) / n, r = r0 * (0.62 + .38 * Math.pow(Math.abs(t - .72) / .72, 1.6) * (t < .72 ? 1 : .9)); B.cyl(cx, cy, k / n * h, r, h / n + .01, 30); } };
+  const lattice = (i, x, y, h, w, c) => { const b = w / 2, top = .35; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy], k, A) => { const [nx, ny] = A[(k + 1) % 4]; line(i, [x + sx * b, y + sy * b, 0], [x + sx * top, y + sy * top, h], .1, c);
+      for (let z = 0; z < h - 1; z += h / 6) { const f0 = z / h, f1 = Math.min(1, (z + h / 6) / h), w0 = b + (top - b) * f0, w1 = b + (top - b) * f1; line(i, [x + sx * w0, y + sy * w0, z], [x + nx * w1, y + ny * w1, z + h / 6], .045, c); } }); };
+
+  /* 01 Oil & Gas — distillation columns, storage tanks, process unit, pipe rack, flare */
+  part(0, -4, -2, C.white, B => { B.cyl(-4, -2, 0, .95, 9.5); B.cyl(-4, -2, 9.5, .55, 1.4); [2, 4, 6, 8].forEach(z => B.cyl(-4, -2, z, 1.12, .14)); });
+  part(0, -1.6, -3.4, C.white, B => { B.cyl(-1.6, -3.4, 0, .72, 7.2); [2.4, 4.8].forEach(z => B.cyl(-1.6, -3.4, z, .86, .12)); });
+  part(0, -2.2, .4, C.light, B => { B.cyl(-2.2, .4, 0, .55, 5.6); });
+  part(0, 4.4, 3.4, C.white, B => { B.cyl(4.4, 3.4, 0, 2.1, 2.3, 32); B.cyl(4.4, 3.4, 2.3, 2.15, .12, 32); });
+  part(0, 4.6, -1.6, C.white, B => { B.cyl(4.6, -1.6, 0, 2.1, 2.3, 32); B.cyl(4.6, -1.6, 2.3, 2.15, .12, 32); });
+  part(0, 8.2, 1, C.white, B => { B.cyl(8.2, 1, 0, 1.4, 1.9, 28); });
+  part(0, -6.4, 3.6, C.light, B => { B.box(-8.6, 2.2, 0, 4.6, 3, 2.1); B.box(-8.2, 2.6, 2.1, 1.6, 1.6, 1.2); });
+  part(0, -1, 4.4, dark, B => { B.box(-5, 4, 1.7, 8.4, .7, .22); [-4.6, -2.6, -.6, 1.4, 3].forEach(x => B.box(x, 4, 0, .2, .7, 1.7)); }, .8, 1.4);
+  part(0, -6.8, -5.2, steel, B => { B.cyl(-6.8, -5.2, 0, .22, 10.5); });
+  [[[-4, -2, .9], [-1.6, -3.4, .9]], [[-1.6, -3.4, .6], [2.5, -1.6, .6]], [[-2.2, .4, .7], [2.4, 3.4, .7]], [[-6.4, 2.6, 1.2], [-4, -1.1, 1.2]], [[-4, 4.4, 1.95], [3.3, 4.4, 1.95]]]
+    .forEach(([a, b]) => line(0, a, b, .2, C.pipe));
+  line(0, [-6.8, -5.2, 10.5], [-6.8, -5.2, 10.9], .5, C.gold);
+
+  /* 02 GCCs — capability-centre campus: office towers with floor bands, podium, engineering block */
+  part(1, -3.4, -2.6, glass, B => B.box(-5.4, -4.6, 0, 4, 4, 10.5), .7, 2.6);
+  part(1, -3.4, -2.6, C.white, B => { for (let z = 1.2; z < 10.5; z += 1.3) B.box(-5.5, -4.7, z, 4.2, 4.2, .2); B.box(-5.6, -4.8, 10.5, 4.4, 4.4, .35); });
+  part(1, 2.8, -3.6, glass, B => B.box(1.1, -5.3, 0, 3.4, 3.4, 7.6), .7, 2.6);
+  part(1, 2.8, -3.6, C.white, B => { for (let z = 1.1; z < 7.6; z += 1.3) B.box(1, -5.4, z, 3.6, 3.6, .2); B.box(.9, -5.5, 7.6, 3.8, 3.8, .3); });
+  part(1, 3.4, 2.6, C.light, B => { B.box(.4, 1, 0, 6.4, 3.2, 3.6); B.box(.2, .8, 3.6, 6.8, 3.6, .3); });
+  part(1, 3.4, 2.6, glass, B => { [1.2, 2.4].forEach(z => B.box(.35, .95, z, 6.5, 3.3, .5)); }, .7, 2.6);
+  part(1, -4.6, 3.6, C.white, B => { B.box(-8, 2.2, 0, 6.8, 3.4, 1.6); B.box(-7.6, 2.6, 1.6, 2.2, 2.6, 1.6); });
+  part(1, -.4, 6.4, steel, B => { [-3, -1.2, .6, 2.4].forEach(x => B.cyl(x, 6.6, 0, .45, 1)); });
+  line(1, [-8.6, .4, .08], [7.6, .4, .08], .14, C.gold);
+
+  /* 03 Energy Companies — gas processing terminal: spherical storage, process trains, control building, export line */
+  part(2, -4.2, -2.4, C.white, B => { sphere(B, -4.2, -2.4, 3, 2.3); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => B.cyl(-4.2 + a * 1.4, -2.4 + b * 1.4, 0, .16, 2.4, 10)); });
+  part(2, .6, -4.4, C.white, B => { sphere(B, .6, -4.4, 2.6, 2); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => B.cyl(.6 + a * 1.2, -4.4 + b * 1.2, 0, .14, 2, 10)); });
+  part(2, 4.4, 1.6, C.light, B => { B.box(2, -.4, 0, 5, 4, 2.6); B.cyl(3, .6, 2.6, .5, 3.4); B.cyl(5.4, 1.8, 2.6, .5, 2.2); B.box(6.6, -.2, 0, 1.6, 1.6, 4.2); });
+  part(2, -3.4, 4.6, C.white, B => { B.box(-6, 3.4, 0, 5.2, 2.4, 3); B.box(-5.6, 3.8, 3, 1.4, 1.4, .9); });
+  part(2, 1.4, 5.4, dark, B => { B.box(0, 4.6, 0, 3, 1.6, 1.2); }, .8, 1.4);
+  part(2, -7.6, .6, steel, B => { B.cyl(-7.6, .6, 0, .35, 8.6); });
+  [[[-4.2, -2.4, .5], [2, 1.2, .5]], [[.6, -4.4, .5], [3, -.4, .5]], [[7, 1.6, .9], [9.8, 1.6, .9]], [[-2.2, -1, .5], [-3.4, 3.4, .5]]].forEach(([a, b]) => line(2, a, b, .2, C.pipe));
+
+  /* 04 Renewables & Utilities — wind turbines, solar farm, substation, transmission line */
+  const TURB = [[-5.6, -4.4, 10], [-1.4, -6.6, 8.6], [-7.6, .6, 9]];
+  TURB.forEach(([x, y, h]) => { part(3, x, y, C.white, B => { B.cyl(x, y, 0, .3, h, 18); B.cyl(x, y, h - .15, .17, .1, 12); B.box(x - .45, y - .2, h - .1, 1.6, .8, .7); }); });
+  part(3, 3.6, -1.6, dark, B => { for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) B.box(.6 + c * 3.4, -5.6 + r * 1.55, .6, 3, 1, .1); }, .85, 1.2);
+  part(3, 3.6, -1.6, steel, B => { for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) B.box(1.9 + c * 3.4, -5.3 + r * 1.55, 0, .15, .15, .6); });
+  part(3, 3.4, 4.6, C.light, B => { B.box(1.6, 3.4, 0, 3.6, 2.6, .3); [2.4, 3.6, 4.8].forEach(x => B.cyl(x, 4.7, .3, .45, 1.4)); B.box(5.6, 3.8, 0, 1.8, 1.4, 1.8); });
+  lattice(3, -1.8, 5.6, 7, 1.4, C.navy); lattice(3, -6.4, 6.2, 6.4, 1.3, C.navy);
+  line(3, [-1.8, 5.6, 6.6], [-6.4, 6.2, 6], .05, C.navy); line(3, [-1.8, 5.6, 6.6], [3.4, 4.6, 1.7], .05, C.navy);
+
+  /* 05 Energy ISVs — data centre halls with rooftop cooling, software engineering office, comms mast, fibre */
+  part(4, -3.6, -3, C.white, B => { B.box(-7.4, -5, 0, 7.6, 4, 2.6); B.box(-7.4, -.4, 0, 7.6, 3, 2.2); });
+  part(4, -3.6, -3, dark, B => { for (let k = 0; k < 5; k++) B.box(-6.9 + k * 1.45, -4.3, 2.6, 1, 2.6, .5); for (let k = 0; k < 5; k++) B.box(-6.9 + k * 1.45, .2, 2.2, 1, 1.8, .4); }, .8, 1.4);
+  part(4, 4, 2.4, glass, B => B.box(2, .4, 0, 4.2, 4, 6.4), .7, 2.6);
+  part(4, 4, 2.4, C.white, B => { for (let z = 1.2; z < 6.4; z += 1.3) B.box(1.9, .3, z, 4.4, 4.2, .18); B.box(1.8, .2, 6.4, 4.6, 4.4, .3); });
+  part(4, 4.2, -4, C.light, B => { [[2.6, -5.4], [4.4, -5.4], [2.6, -3.4], [4.4, -3.4]].forEach(([x, y]) => B.cyl(x, y, 0, .75, 1.4)); });
+  lattice(4, 7.4, -1, 9, 1, C.navy);
+  [[[-3.6, -1, .08], [2, 2.4, .08]], [[-3.6, -1, .08], [3.4, -4.4, .08]], [[6, 2.4, .08], [7.4, -1, .08]], [[-7.6, 1.6, .08], [-3.6, -1, .08]]].forEach(([a, b]) => line(4, a, b, .12, C.gold));
+
+  /* 06 Oil Service — drilling rig with derrick, pipe yard, mud tanks, service sheds, field trucks */
+  part(5, -1.4, -1.4, C.light, B => { B.box(-3.4, -3.4, 0, 4, 4, 1.8); B.box(-3.8, -3.8, 1.8, 4.8, 4.8, .3); B.box(-.4, -2.8, 2.1, 1.4, 1.2, 1); });
+  lattice(5, -1.4, -1.4, 12, 3.2, C.navy);
+  line(5, [-1.4, -1.4, 12], [-1.4, -1.4, 12.6], .3, C.gold);
+  part(5, 4.6, -3, steel, B => { for (let r = 0; r < 3; r++) for (let k = 0; k < 4 - r; k++) B.box(2.4 + r * .25, -4.6 + k * .55 + r * .27, r * .42, 4.6, .42, .4); });
+  part(5, 3.8, 2.8, C.white, B => { [1.6, 3.4, 5.2].forEach(x => B.box(x, 2, 0, 1.5, 2.6, 1.5)); });
+  part(5, -5.6, 3.6, C.white, B => { B.box(-8, 2.4, 0, 4.8, 2.8, 2.4); B.box(-8.2, 2.2, 2.4, 5.2, 3.2, .25); });
+  part(5, -6.4, -4.6, dark, B => { B.box(-7.6, -5, 0, 1.2, 1, 1.1); B.box(-6.3, -5, 0, 2.8, 1, 1.2); }, .8, 1.4);
+  part(5, 1.6, 6.2, dark, B => { B.box(.6, 5.8, 0, 1.1, 1, 1.1); B.box(1.8, 5.8, 0, 2.6, 1, 1.3); }, .8, 1.4);
+  [[[-1.4, -1.4, .3], [3.4, 2.4, .3]], [[.6, 1.2, .2], [1.6, 3, .2]]].forEach(([a, b]) => line(5, a, b, .18, C.pipe));
+
+  /* 07 Thermal & Power — cooling towers, turbine hall, boiler house, chimney, transmission pylons */
+  part(6, -4.4, -3.4, C.white, B => hyper(B, -4.4, -3.4, 2.6, 8));
+  part(6, .8, -5.2, C.white, B => hyper(B, .8, -5.2, 2.3, 7));
+  part(6, 3.6, .8, C.light, B => { B.box(1, -1.2, 0, 6.4, 3.6, 3.4); B.box(1, 2.4, 0, 3, 3, 6.2); B.box(.9, 2.3, 6.2, 3.2, 3.2, .3); });
+  part(6, 6.8, 3.6, steel, B => { B.cyl(6.8, 3.6, 0, .55, 11); B.cyl(6.8, 3.6, 10.4, .62, .3); });
+  part(6, -4.4, 3.2, dark, B => { B.box(-6.4, 2, 0, 4, 2.4, .3); [-5.6, -4.2, -2.8].forEach(x => B.box(x, 2.5, .3, .9, 1.4, 1.3)); }, .8, 1.4);
+  lattice(6, -7.6, 6, 7, 1.4, C.navy); lattice(6, -1.4, 6.6, 7.4, 1.4, C.navy);
+  line(6, [-7.6, 6, 6.6], [-1.4, 6.6, 7], .05, C.navy); line(6, [-1.4, 6.6, 7], [3.6, 2.6, 3.4], .05, C.navy);
+  line(6, [-4.4, 3.2, .6], [1, -.4, .6], .2, C.pipe);
+
+  // globe: latitude rings and meridians (rotation-invariant, so the turning camera reads as the globe turning)
+  const ringPts = (f, n = 56) => { const o = []; for (let k = 0; k <= n; k++) o.push(f(k / n * Math.PI * 2)); return o; };
+  const LAT = [-.62, -.3, .3, .62, .9].map(a => ringPts(t => [R * Math.cos(a) * Math.cos(t), R * Math.cos(a) * Math.sin(t), CZ + R * Math.sin(a)]));
+  const MER = Array.from({ length: 8 }, (_, m) => { const ph = m / 8 * Math.PI; return ringPts(t => [R * Math.cos(t) * Math.cos(ph), R * Math.cos(t) * Math.sin(ph), CZ + R * Math.sin(t)]); });
+  const EQ = ringPts(t => [DR * Math.cos(t), DR * Math.sin(t), .02], 72);
+
+  const wOf = (f, i, d) => { const s = d * .14, a = i === 0 ? 1 : sm(seg(f, i - .62 + s, i - .28 + s)), b = i === N - 1 ? 1 : 1 - sm(seg(f, i + .24 + s, i + .56 + s)); return a * b; };
+  const scene = q => {
+    const F = st.F, f = (N - 1) * sm(seg(q, .03, .93));
+    F.solid(plate, 1, C.light, .35, 3.4); F.solid(plateTop, 1, C.white, .3, 3.6);
+    EQ.forEach((p, k) => k && F.beam(EQ[k - 1], p, .09, C.gold));
+    [...LAT, ...MER].forEach(r => r.forEach((p, k) => k && F.beam(r[k - 1], p, .045, C.pale)));
+    P.forEach(o => { const w = wOf(f, o.i, o.d); if (w > .002) F.solid(o.g, w, o.col, o.metal, o.diff); });
+    L.forEach(o => { const w = wOf(f, o.i, o.d); if (w > .002) F.beam(o.a, o.b, o.t * (.4 + .6 * w), o.c, w); });
+    // turbine blades turn with scroll
+    const wt = wOf(f, 3, .5); if (wt > .002) TURB.forEach(([x, y, h], k) => { const hub = [x - .55, y + .2, h + .25]; F.node(hub, .5 * wt, C.white);
+      for (let b = 0; b < 3; b++) { const a = f * 2.2 + k * .7 + b * 2.094; F.beam(hub, [hub[0], hub[1] + Math.cos(a) * 3.6 * wt, hub[2] + Math.sin(a) * 3.6 * wt], .16 * wt, C.white); } });
+    return { target: [0, 0, CZ - .6], dist: 21, el: .36, az: still ? -.62 : -.95 + f * .14 };
+  };
+  let last = 0;
+  return { draw: q => { last = clamp(q); st.render(scene(last)); }, resize: st.resize, dispose: st.dispose, setShift: () => {},
+    index: q => Math.round((N - 1) * sm(seg(clamp(q), .03, .93))), names: GLOBE_INDUSTRIES };
+}
+
+return { create, createSite, createWorks, createGlobe, seg, pw };
 })();
 
 

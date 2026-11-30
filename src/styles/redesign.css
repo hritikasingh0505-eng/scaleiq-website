@@ -925,3 +925,46 @@ section.dark .pg-three h3{color:#fff}
 /* About ScaleIQ (home), stacked layout on narrower screens: no divider line between the three parts */
 .sx-linear #view .sx-about .sx-ch+.sx-ch,#view .sx-linear .sx-about .sx-ch+.sx-ch{border-top:0!important;padding-top:24px!important}
 .sx-linear #view .sx-about .sx-ch,#view .sx-linear .sx-about .sx-ch{padding-bottom:40px!important}
+
+/* ================= Hero: scroll-driven industry globe ================= */
+.sx-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* desktop: the whole hero is pinned while the seven industries play; the last one holds before the next section */
+html:not(.sx-linear) #view .sx-hero{height:560vh!important}
+html:not(.sx-linear) #view .sx-globe-track,html:not(.sx-linear) #view .sx-globe-pin{height:100%;width:100%}
+#view .sx-globe .sx-globe-pin{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html:not(.sx-linear) #view .sx-globe .sx-hero-gl{height:min(calc(100vh - 230px),680px)!important;min-height:340px!important}
+#view .sx-hero.sx-gl-on #sx-hero-svg{display:none}
+/* industry label under the globe */
+.sx-globe-ui{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(4px,1vh,14px);text-align:center;pointer-events:none}
+.sx-globe-n{font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:#8A6A24}
+.sx-globe-name{font:600 clamp(1.35rem,1.9vw,1.75rem)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em;color:#0A1726}
+.sx-globe-name.in{animation:sxGlobeIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes sxGlobeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sx-globe-ticks{list-style:none;display:flex;gap:6px;margin:6px 0 0;padding:0}
+.sx-globe-ticks li{width:22px;height:3px;border-radius:2px;background:rgba(10,23,38,.12);transition:background-color .35s ease}
+.sx-globe-ticks li.on{background:#D8B25A}
+@media (prefers-reduced-motion:reduce){.sx-globe-name.in{animation:sxGlobeFade .2s ease}@keyframes sxGlobeFade{from{opacity:0}to{opacity:1}}.sx-globe-ticks li{transition:none}}
+/* tablets and phones: the text scrolls normally, then the globe pins below it for the industry sequence */
+.sx-linear #view .sx-hero-grid{grid-template-columns:1fr!important}
+.sx-linear #view .sx-globe-track{height:460vh;width:100%}
+.sx-linear #view .sx-globe-pin{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px)}
+.sx-linear #view .sx-globe .sx-hero-gl,.sx-linear #view .sx-hero.sx-gl-on .sx-globe .sx-hero-gl{width:100%;height:min(calc(100svh - 210px),100vw,560px)!important;min-height:0!important}
+.sx-linear #view .sx-hero .sx-stick{padding-bottom:0}
+html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24px,7vh,72px))}
+
+/* ================= Buy-and-Build: the whole composition in one desktop screen =================
+   heading + paragraph (centred) → 3D model (takes the remaining height) → three layer labels → three equal cards */
+@media (min-width: 981px) and (min-height: 620px) {
+  #view > section#model { padding-top: clamp(16px, 2.6vh, 30px) !important; padding-bottom: clamp(16px, 2.6vh, 30px) !important;
+    height: calc(100vh - 76px); height: calc(100svh - 76px); min-height: 560px; max-height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+  #view > section#model > .wrap { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  #view #model .sxm-head { max-width: 1180px; margin: 0 auto; flex: none; }
+  #view #model .sxm-head h2 { margin: 0 auto !important; }
+  #view #model .sxm-head .lead { margin: 10px auto 0 !important; }
+  #view #model .sxm-stage { flex: 1 1 auto; min-height: 0; display: flex; margin-top: clamp(4px, 1vh, 12px); }
+  #view #model .sxm-cv { flex: 1 1 auto; height: auto !important; min-height: 240px; }
+  #view #model .sxm-legend { flex: none; margin: 6px 0 0; }
+  #view #model .sxm-steps { flex: none; margin-top: clamp(12px, 1.8vh, 20px); align-items: stretch; }
+  #view #model .sxm-step { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 6px; padding: clamp(14px, 1.9vh, 20px) 22px; }
+  #view #model .sxm-step .sxm-sp { grid-column: 1 / -1; font-size: 1rem; line-height: 1.5; }
+}
