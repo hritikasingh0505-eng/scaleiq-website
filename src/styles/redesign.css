@@ -1847,3 +1847,12 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Our Services header: picture fainter so the text reads more clearly */
 [data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.87),rgba(10,23,38,.87)),url("../img/services-hero-bg.jpg") center 60%/cover no-repeat !important}
 @media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.9),rgba(10,23,38,.9)),url("../img/services-hero-bg.jpg") 60% 50%/cover no-repeat !important}}
+/* Our Services header: white shade over the picture, dark text (same top spacing as the other pages) */
+[data-grp=work] #view section.phero.wr-hero-dark{margin-top:0;padding-top:150px!important;background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url("../img/services-hero-bg.jpg") center 60%/cover no-repeat !important}
+[data-grp=work] #view .phero.wr-hero-dark .lead{color:#46586E}
+[data-grp=work] #view .phero.wr-hero-dark .crumb,[data-grp=work] #view .phero.wr-hero-dark .crumb a{color:#46586E}
+[data-grp=work] #view .phero.wr-hero-dark .crumb b,[data-grp=work] #view .phero.wr-hero-dark .crumb span:last-child{color:#0A1726}
+[data-grp=work] #view .phero.wr-hero-dark .tagline{color:#0A1726}
+[data-grp=work] #view .phero.wr-hero-dark .btn-gold{background:#0A1726;color:#D8B25A;border-color:#0A1726}
+@media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-dark{padding-top:110px!important;background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),url("../img/services-hero-bg.jpg") 60% 50%/cover no-repeat !important}}
+[data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(180deg,rgba(255,255,255,0) 70%,#fff 100%),linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url("../img/services-hero-bg.jpg") center 60%/cover no-repeat !important}
