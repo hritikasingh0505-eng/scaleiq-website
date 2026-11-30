@@ -1875,3 +1875,7 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 [data-grp=work] #view .phero.wr-hero-dark h1,[data-grp=work] #view .phero.wr-hero-dark h1 *{-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
 /* Our Services header: same layout as Whom We Serve (text left, framed picture right), heading in navy */
 [data-grp=work] #view .phero.wr-hero-svc2 h1,[data-grp=work] #view .phero.wr-hero-svc2 h1 *{background:none!important;-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
+/* Our Services metrics: every figure on one line at the same size, labels start on the same line */
+#view .pg-stats3>div strong{font-size:clamp(1.9rem,2.9vw,2.9rem)!important;line-height:1.1!important;white-space:nowrap;display:block;margin-bottom:14px}
+#view .pg-stats3>div{display:flex;flex-direction:column;justify-content:flex-start}
+@media (max-width:760px){#view .pg-stats3>div strong{white-space:normal}}
