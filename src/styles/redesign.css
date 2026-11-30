@@ -1758,3 +1758,42 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 [data-grp=work] #view .phero.wr-hero-pic .ph-grid{direction:ltr}
 [data-grp=work] #view .phero.wr-hero-pic .ph-copy{order:1}
 [data-grp=work] #view .phero.wr-hero-pic .ph-viz{order:2}
+
+/* ===== Whom We Serve: engineering details around the photo and the industry list ===== */
+.wr-hero-stage{position:relative;padding:22px 0 22px 22px}
+/* blueprint grid offset behind the photo */
+.wr-bp{position:absolute;left:0;top:0;right:22px;bottom:0;border-radius:18px;
+  background-image:linear-gradient(rgba(201,162,74,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.22) 1px,transparent 1px),linear-gradient(rgba(10,23,38,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,23,38,.05) 1px,transparent 1px);
+  background-size:48px 48px,48px 48px,12px 12px,12px 12px;-webkit-mask-image:linear-gradient(135deg,#000 30%,transparent 80%);mask-image:linear-gradient(135deg,#000 30%,transparent 80%)}
+.wr-hero-stage .wr-hero-fig{position:relative;z-index:1}
+/* technical-drawing corner marks */
+.wr-crop{position:absolute;z-index:2;width:26px;height:26px;border-color:#C9A24A;border-style:solid}
+.wr-crop.tl{left:8px;top:8px;border-width:2px 0 0 2px}
+.wr-crop.br{right:-14px;bottom:8px;border-width:0 2px 2px 0}
+/* glass status chip over the photo */
+.wr-chip{position:absolute;z-index:3;left:-10px;bottom:56px;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 14px 30px -12px rgba(10,23,38,.35);font:600 .8rem/1 'Inter',system-ui,sans-serif;color:#0A1726;white-space:nowrap}
+.wr-chip i{width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:wrPulse 2.4s ease-out infinite}
+@keyframes wrPulse{70%{box-shadow:0 0 0 8px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+/* gold circuit trace running out of the photo */
+.wr-trace{position:absolute;z-index:0;left:-150px;bottom:-18px;width:200px;height:120px;overflow:visible}
+.wr-trace path{fill:none;stroke:#C9A24A;stroke-width:1.5;stroke-dasharray:4 5}
+.wr-trace circle{fill:#D8B25A}
+@media (prefers-reduced-transparency:reduce){.wr-chip{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.wr-chip i{animation:none}}
+@media (max-width:900px){.wr-trace{display:none}.wr-hero-stage{padding:14px 0 14px 14px}.wr-chip{left:4px;bottom:30px;font-size:.72rem}}
+/* industry list: a dashed gold circuit line joins the icon tiles from top to bottom */
+.wr-rows{position:relative}
+[data-route="/serve"] .wr-sec .wr-rows::before,[data-route="/services"] .wr-sec .wr-rows::before{content:"";position:absolute;left:41px;top:60px;bottom:120px;border-left:2px dashed rgba(201,162,74,.55);z-index:0}
+.wr-logo{position:relative;z-index:1}
+.wr-logo .wr-tile{background-color:#fff}
+/* faint blueprint grid on the right of the industry list */
+[data-route="/serve"] #view section.wr-sec:not(.wr-why){background-image:linear-gradient(rgba(10,23,38,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(10,23,38,.04) 1px,transparent 1px);background-size:32px 32px;
+  -webkit-mask-image:none}
+[data-route="/serve"] #view section.wr-sec:not(.wr-why)::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 45%,rgba(255,255,255,.55) 100%);pointer-events:none}
+[data-route="/serve"] #view section.wr-sec:not(.wr-why){position:relative}
+[data-route="/serve"] #view section.wr-sec:not(.wr-why)>.wrap{position:relative;z-index:1}
+@media (max-width:820px){[data-route="/serve"] .wr-sec .wr-rows::before,[data-route="/services"] .wr-sec .wr-rows::before{left:31px}}
+@media (max-width:480px){[data-route="/serve"] .wr-sec .wr-rows::before,[data-route="/services"] .wr-sec .wr-rows::before{display:none}}
+.wr-crop.bl{left:8px;bottom:8px;border-width:0 0 2px 2px}
