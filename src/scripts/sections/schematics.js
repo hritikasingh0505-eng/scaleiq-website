@@ -7,10 +7,10 @@ const SXSCH = (() => {
   const n = v => Math.round(v * 10) / 10;
   const rr = (x, y, w, h, r = 8) => `M${n(x + r)} ${n(y)}H${n(x + w - r)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + r)}V${n(y + h - r)}Q${n(x + w)} ${n(y + h)} ${n(x + w - r)} ${n(y + h)}H${n(x + r)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - r)}V${n(y + r)}Q${n(x)} ${n(y)} ${n(x + r)} ${n(y)}Z`;
   const ci = (cx, cy, r) => `M${n(cx - r)} ${n(cy)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  let T = 0;   // running delay, so a drawing builds in reading order
-  const at = d => (d == null ? (T = Math.min(T + .035, 1.1)) : d);   // drawings finish within ~2.5 s
+  let T = 0, CAP = 1.1;   // running delay, so a drawing builds in reading order
+  const at = d => (d == null ? (T = Math.min(T + .035, CAP)) : d);   // drawings finish within ~2.5 s
   // drawn line · fade-in fill · flowing data line · travelling pulse
-  const D = (d, o = {}) => `<path class="d${o.g ? ' g' : ''}${o.w ? ' w' : ''}" pathLength="1" d="${d}" style="--d:${at(o.t).toFixed(2)}s${o.sw ? `;stroke-width:${o.sw}` : ''}"/>`;
+  const D = (d, o = {}) => `<path class="d${o.g ? ' g' : ''}${o.w ? ' w' : ''}" pathLength="1" d="${d}" style="--d:${at(o.t).toFixed(2)}s${o.sw ? `;stroke-width:${o.sw}` : ''}${o.dur ? `;--dur:${o.dur}s` : ''}"/>`;
   const Fi = (d, cls = '', t) => `<path class="fi ${cls}" d="${d}" style="--d:${at(t).toFixed(2)}s"/>`;
   const Fl = (d, t) => `<path class="fl" pathLength="1" d="${d}" style="--d:${(t == null ? T : t).toFixed(2)}s"/>`;
   const Pu = (d, t, dur = 4.8) => `<path class="pu" pathLength="1" d="${d}" style="--d:${t.toFixed(2)}s;--u:${dur}s"/>`;
@@ -222,6 +222,31 @@ const SXSCH = (() => {
     return `<div class="ldv sch sch-light" data-sch data-replay role="img" aria-label="${esc(label)}"><svg viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>${faces}${chips}<span class="ldv-ring" aria-hidden="true"></span></div>`;
   }
 
+  /* ---------- Leadership hero: one continuous gold path through a career inside energy —
+     drilling, refining, pipelines, power, renewables, digital — each stage drawing itself as the path reaches it ---------- */
+  function career() {
+    T = 0; CAP = 6;
+    const PATH = 'M60 140H500A80 80 0 0 1 500 300H100A80 80 0 0 0 100 460H540', LEN = 1782, T0 = .3, DUR = 3.6;
+    const reach = s => T0 + s / LEN * DUR;            // when the drawing path reaches distance s
+    const at0 = s => { T = reach(s) - .035; };          // the next pictogram starts there
+    let b = '';
+    // faint guide rails for the three rows
+    [140, 300, 460].forEach(y => { b += `<path class="gl" d="M40 ${y + 22}H560"/>`; });
+    b += D(PATH, { g: 1, sw: 2.2, t: T0, dur: DUR });
+    // stations (pictogram + a gold point on the path)
+    const node = (x, y, s) => Fi(ci(x, y, 5.5), 'gold', reach(s) + .1);
+    at0(90);  b += derrick(150, 140, 104, 46) + node(150, 140, 90);
+    at0(300); b += column(340, 140, 92, 22) + column(368, 140, 66, 16) + tank(410, 140, 22, 26) + node(368, 140, 300);
+    at0(771); b += D('M352 288H488M352 274H488', { sw: 2.2 }) + D('M378 268V294M384 268V294M456 268V294M462 268V294') + D('M420 274V254') + D(ci(420, 246, 9)) + D('M411 246H429M420 237V255', { sw: 1.2 }) + node(420, 300, 771);
+    at0(991); b += pylon(200, 300, 110) + node(200, 300, 991);
+    at0(1432); b += turbine(170, 460, 104) + solar(214, 460, 56) + node(190, 460, 1432);
+    at0(1662); b += screen(372, 384, 104, 66, [.35, .55, .42, .74]) + D('M424 450V460M404 460H444') + node(424, 460, 1662);
+    // after the path is complete, light keeps travelling along it
+    b += Pu(PATH, T0 + DUR + .4, 9);
+    CAP = 1.1;
+    return wrap('0 0 600 560', b, 'Animation: a single gold path winds through drilling, refining, pipelines, power, renewables and digital technology, the parts of the energy industry the ScaleIQ leadership team has worked in', 'sch-panel sch-career').replace('data-sch>', 'data-sch data-fit data-replay>');
+  }
+
   /* ---------- behaviour ---------- */
   let io = null;
   function mount(root) {
@@ -253,5 +278,5 @@ const SXSCH = (() => {
   function show(set, i) {
     [...set.children].forEach((s, j) => { s.hidden = j !== i; const sc = s.firstElementChild; if (j === i && sc) { sc.classList.remove('on'); void sc.getBoundingClientRect(); sc.classList.add('on', 'run'); } });
   }
-  return { resources, serve, services, why, leaders, service, serviceSet, mount, show };
+  return { resources, serve, services, why, leaders, career, service, serviceSet, mount, show };
 })();
