@@ -1542,3 +1542,14 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 .cx-pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(0deg,#0A1726 0%,#0A1726 38%,rgba(10,23,38,.85) 60%,rgba(10,23,38,0) 100%);pointer-events:none}
 .cx-n,#view .cx-pic h3{z-index:1}
 #view .cx-pic h3{text-shadow:none}
+
+/* ===== Alignment pass (Whom We Serve, Our Services, About, Leadership, Culture) ===== */
+/* Leadership: founder card and portrait grid use the same left/right edges as the header (logo ... Talk to us) */
+.lx-founder,.lx-grid{max-width:none}
+/* the same gap under the header on every page in this group: on phones the title starts 110px from the top, like Whom We Serve and Our Services */
+@media (max-width:760px){
+  #view section.vs-hero-sec,#view section.lx-head-sec{padding-top:110px!important}
+  .vs-hero .crumb,.lx-head .crumb{margin-bottom:28px}
+}
+/* small labels on dark sections were grey on navy; make them gold so they read */
+#view section.dark .eyebrow{color:#D8B25A!important}
