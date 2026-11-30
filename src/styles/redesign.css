@@ -1279,3 +1279,14 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 #view .oc-head.stack-head .lead{max-width:62ch}
 #view .split.stack-head{grid-template-columns:1fr;gap:28px}
 #view .split.stack-head>div:last-child{max-width:72ch}
+/* Our Companies: text runs the full content width (left and right edges line up with the headings and cards),
+   and the space between sections is tightened */
+#view .phero.stack-head .ph-copy>.lead,#view .oc-head.stack-head .lead,#view .split.stack-head>div:last-child{max-width:none!important}
+#view:has(.phero.stack-head)>section:not(.phero):not(.rethink){padding-top:clamp(48px,5.5vw,76px)!important;padding-bottom:clamp(48px,5.5vw,76px)!important}
+#view:has(.phero.stack-head)>section.phero{padding-bottom:clamp(28px,3vw,44px)!important}
+#view:has(.phero.stack-head)>section.phero+section{padding-top:0!important}
+#view:has(.phero.stack-head)>section.phero+section>.wrap{padding-top:clamp(28px,3vw,40px);padding-bottom:clamp(28px,3vw,40px)}
+#view:has(.phero.stack-head)>section.dark{padding-top:clamp(56px,6vw,88px)!important;padding-bottom:clamp(56px,6vw,88px)!important}
+#view:has(.phero.stack-head) .oc-head.stack-head{margin-bottom:24px}
+#view:has(.phero.stack-head)>section#oges{padding-top:0!important;padding-bottom:clamp(48px,5.5vw,76px)!important}
+#view .split.stack-head .lead{max-width:none!important}
