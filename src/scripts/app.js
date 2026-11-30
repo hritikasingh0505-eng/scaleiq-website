@@ -503,21 +503,29 @@ const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><b
 
 /* About — one page: purpose, model, what we do, how we grow, leadership, founder's note */
 function overview() {
+  // Layout follows valsoftcorp.com/about-us: split hero, purpose panel (navy card + photo), split heading + wide feature,
+  // a dark section whose left column stays put while numbered cards stack over each other on scroll, link cards, closing band.
   const w = C.who, wd = C.whatwedo, g = C.grow, f = C.founder, ab = PG().about, pur = w.sections[0];
-  let h = phero({ crumb: [['Home', '/'], ['About']], tag: 'About ScaleIQ', title: ['About ScaleIQ:', 'permanent capital for energy technology.'], leads: [wd.h], viz: scene3d('digital', DIG_LABEL, 'wide') });
-  h += `<div class="pg-subnav" role="navigation" aria-label="On this page"><div class="wrap">${ab.nav.map((n, i) => `<button type="button" data-to="ab-${n[0]}"${i ? '' : ' class="on"'}>${E(n[1])}</button>`).join('')}</div></div>`;
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Our Purpose</span><h2 class="rv">${E(pur.h)}</h2></div><div>${pur.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div>`, { id: 'ab-purpose' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2></div><p class="lead rv">${E(ab.model_p)}</p></div>${pgFlow(ab.flow)}<div class="rv" style="margin-top:44px"><button type="button" class="btn btn-line" data-to="ab-grow">See how we grow companies ${A}</button></div></div>`, { id: 'ab-model' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div><p class="pg-std rv">${E(wd.std)}</p></div>`, { id: 'ab-what' });
-  h += pgQuote(ab.proof[0], ab.proof[1]);
+  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">About ScaleIQ</span>
+    <div class="vs-split"><h1 class="rv">About ScaleIQ: permanent capital for energy technology.</h1><p class="lead rv">${E(wd.h)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
+  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">Our Purpose</span><h2>${E(pur.h)}</h2>${pur.p.map(x => `<p>${E(x)}</p>`).join('')}</div>
+    <div class="vs-who-img rv"><img src="img/engineers.jpg" alt="Engineers reviewing plans at a solar and wind site" loading="lazy"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div><p class="lead rv">${E(wd.std)}</p></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div></div>`, { id: 'ab-what', cls: 'vs-sec vs-what' });
+  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2><p class="lead rv">${E(ab.model_p)}</p>
+      <button type="button" class="btn btn-gold rv" data-to="ab-grow">See how we grow companies ${A}</button></div>
+    <div class="vs-stack-r">${ab.flow.map((x, i) => `<article class="vs-card" style="--i:${i}"><span class="vs-n">${pad(i + 1)}</span><h3>${E(x[0])}</h3><p>${E(x[1])}</p></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">How We Grow</span><h2 class="rv">${E(g.h)}</h2></div><div><h3 class="rv pg-h3">${E(g.gm_h)}</h3><p class="lead rv">${E(g.gm_p)}</p></div></div>
     <div class="pg-fit rv"><h3>${E(g.look_h)}</h3><div class="pg-fit-row">${g.look.map(x => `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>${E(x)}</b></div>`).join('')}</div></div></div>`, { id: 'ab-grow' });
   h += sec(`<div class="wrap">${secHead('Our Principles', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><div class="rv">${pgChecks(g.why)}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Our Leadership</span><h2 class="rv">${E(ab.lead_h)}</h2></div><div><p class="lead rv">${E(ab.lead_p)}</p><div class="pg-faces rv">${C.leadership.leaders.map(p => pgFace(p[0])).join('')}</div><a class="btn btn-line rv" href="#/about/leadership">Meet our leadership ${A}</a></div></div>`, { id: 'ab-leaders' });
-  h += sec(`<div class="wrap"><div class="pg-note"><div class="pg-note-photo rv"><img src="img/rajeev.jpg" alt="Rajeev Sonthalia, Founder and CEO" loading="lazy"></div><div><span class="eyebrow rv">Founder's Note</span><h2 class="rv">Founder's note: why ScaleIQ, and why now</h2><p class="lead rv">${E(f.h)}</p><p class="lead rv">${E(f.p[0])}</p><div class="sign rv"><strong>${E(f.by)}</strong><span>${E(f.role)}</span></div><a class="btn btn-gold rv" href="#/about/founders-note">Read the full founder's note ${A}</a></div></div></div>`, { id: 'ab-founder' });
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,4vw,3.4rem)">${E(g.talk_h)}</blockquote><p class="lead" style="margin:26px auto 34px">${E(g.talk_p)}</p><a class="btn btn-gold" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div></div>`);
+  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><div class="rv">${pgChecks(g.why)}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += pgQuote(ab.proof[0], ab.proof[1]);
+  h += sec(`<div class="wrap"><div class="vs-split vs-head"><div><span class="eyebrow rv">Our Leadership</span><h2 class="rv">${E(ab.lead_h)}</h2></div><p class="lead rv">${E(ab.lead_p)}</p></div>
+    <div class="vs-links">
+      <a class="vs-link rv" href="#/about/leadership"><img src="img/lead-photo.jpg" alt="" loading="lazy"><span class="vs-link-t"><span class="eyebrow">Leadership</span><b>Meet our leadership</b></span></a>
+      <a class="vs-link rv" href="#/about/founders-note"><img src="img/rajeev.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="vs-link-t"><span class="eyebrow">Founder's Note</span><b>Why ScaleIQ, and why now</b></span></a>
+    </div></div>`, { id: 'ab-leaders', cls: 'vs-sec' });
+  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(g.talk_h)}</h2><p class="lead rv">${E(g.talk_p)}</p><a class="btn btn-gold rv" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
   return { title: 'About | ScaleIQ', html: h };
 }
 
@@ -676,7 +684,7 @@ function addTraces(view, grp) {
     + '<path class="pu" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:1.6s;--u:3.6s"/></g></svg></span>';
   [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
     let host = h.previousElementSibling && h.previousElementSibling.classList.contains('eyebrow') ? h.previousElementSibling : h;
-    if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split,.wr-head2')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
+    if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split,.wr-head2,.vs-split')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
     host.insertAdjacentHTML('beforebegin', tr); });
 }
 /* Whom We Serve hero: the energy-site animation (engines/webgl-scenes.js createEcosystem), a continuous loop that runs only while on screen */
