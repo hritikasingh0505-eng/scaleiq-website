@@ -1102,3 +1102,30 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 #view .ws-why .sch-why{flex:1 1 0;min-height:240px;max-width:none;margin:clamp(32px,3.5vw,48px) 0 0}
 #view .ws-why .sch-why svg{display:block;width:100%;height:100%}
 @media (max-width:980px){#view .ws-why .sch-why{flex:none;min-height:0;max-width:540px;margin:28px 0 8px}#view .ws-why .sch-why svg{height:auto}}
+
+/* ---------- Leadership hero: team at the centre, linked to the energy industry ---------- */
+.ldv{position:relative;aspect-ratio:1/1;border-radius:24px;background:radial-gradient(90% 90% at 50% 45%,#FFFFFF,#F3F4F6 65%,#E9EDF1);box-shadow:0 30px 60px -36px rgba(10,23,38,.35);overflow:hidden}
+.ldv>svg{position:absolute;inset:0;width:100%;height:100%}
+.ldv-p{position:absolute;margin:0;width:15.5%;transform:translate(-50%,-50%);text-align:center;opacity:0}
+.ldv-p.big{width:21%}
+.ldv-p img,.ldv-p i{display:block;width:100%;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 24px -10px rgba(10,23,38,.45),0 0 0 1px rgba(216,178,90,.55)}
+.ldv-p i{display:grid;place-items:center;background:linear-gradient(160deg,#16304B,#0A1726);color:#D8B25A;font:600 clamp(.8rem,1.3vw,1.05rem)/1 'Inter',system-ui,sans-serif;font-style:normal}
+.ldv-p figcaption{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;font:600 clamp(.6rem,.82vw,.74rem)/1.25 'Inter',system-ui,sans-serif;color:#0A1726;letter-spacing:0}
+.ldv-p figcaption span{display:block;font-weight:500;color:#7A5C17;font-size:.92em}
+.ldv-p.big figcaption{font-size:clamp(.68rem,.95vw,.84rem)}
+/* a soft gold ring that breathes round the founder */
+.ldv-ring{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1/1;border-radius:50%;transform:translate(-50%,-50%) scale(.96);border:1px solid rgba(216,178,90,.6);opacity:0;pointer-events:none}
+.ldv.on .ldv-p{animation:ldvIn .7s cubic-bezier(.22,1,.36,1) forwards}
+.ldv.on .ldv-p.big{animation-delay:.1s}
+.ldv.on .ldv-p:nth-of-type(2){animation-delay:.55s}.ldv.on .ldv-p:nth-of-type(3){animation-delay:.65s}.ldv.on .ldv-p:nth-of-type(4){animation-delay:.75s}.ldv.on .ldv-p:nth-of-type(5){animation-delay:.85s}
+@keyframes ldvIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ldv.on.run .ldv-ring{animation:ldvRing 6s ease-in-out 1.6s infinite}
+@keyframes ldvRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.96)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.ldv-p{opacity:1;animation:none!important}.ldv-ring{display:none}}
+/* the parts of the industry on the outer ring, as small labels */
+.ldv-d{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid rgba(70,88,110,.28);border-radius:999px;padding:5px 11px;font:500 clamp(.62rem,.8vw,.74rem)/1 'Inter',system-ui,sans-serif;color:#0A1726;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(10,23,38,.35);opacity:0}
+.ldv.on .ldv-d{animation:ldvChip .6s ease-out calc(1s + var(--k) * .08s) forwards}
+@keyframes ldvChip{to{opacity:1}}
+.ldv-p figcaption{background:rgba(255,255,255,.92);padding:3px 7px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.ldv-d{opacity:1;animation:none!important}}
+@media (max-width:600px){.ldv-d{padding:4px 8px;font-size:.58rem}}

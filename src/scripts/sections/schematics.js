@@ -188,6 +188,40 @@ const SXSCH = (() => {
     return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
   }
 
+  /* ---------- Leadership hero: the leadership team at the centre, linked to the parts of the energy industry they've worked in ---------- */
+  function leaders(people) {
+    T = 0;
+    const C0 = [300, 300], RL = 146, RD = 236;
+    const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const LP = [210, 330, 30, 150].map(a => [C0[0] + RL * Math.cos(a * Math.PI / 180), C0[1] + RL * Math.sin(a * Math.PI / 180)]);
+    // six parts of the energy industry, each a small line pictogram on a white chip
+    const DOM = [
+      ['Drilling', (x, y) => `M${x - 9} ${y + 11}L${x - 2} ${y - 12}H${x + 2}L${x + 9} ${y + 11}M${x - 6} ${y + 2}H${x + 6}M${x - 4} ${y - 5}H${x + 4}`],
+      ['Refining', (x, y) => `M${x - 10} ${y + 11}V${y - 8}a3 3 0 0 1 6 0V${y + 11}M${x - 1} ${y + 11}V${y - 1}a3 3 0 0 1 6 0V${y + 11}M${x + 5} ${y + 11}h6V${y + 3}h-6M${x - 12} ${y + 11}H${x + 12}`],
+      ['Pipelines', (x, y) => `M${x - 12} ${y - 3}H${x + 12}M${x - 12} ${y + 4}H${x + 12}M${x - 5} ${y - 6}V${y + 7}M${x + 5} ${y - 6}V${y + 7}`],
+      ['Power', (x, y) => `M${x - 7} ${y + 12}L${x} ${y - 12}L${x + 7} ${y + 12}M${x - 10} ${y - 4}H${x + 10}M${x - 7} ${y + 2}H${x + 7}`],
+      ['Renewables', (x, y) => `M${x} ${y + 12}V${y - 2}M${x} ${y - 2}L${x} ${y - 13}M${x} ${y - 2}L${x + 10} ${y + 4}M${x} ${y - 2}L${x - 10} ${y + 4}`],
+      ['Digital', (x, y) => `M${x - 11} ${y - 8}h22v14h-22zM${x - 4} ${y + 10}h8M${x - 7} ${y + 2}l4 -4 4 3 6 -6`]];
+    const DP = DOM.map((_, i) => { const a = (-120 + i * 60) * Math.PI / 180; return [C0[0] + RD * Math.cos(a), C0[1] + RD * Math.sin(a)]; });
+    // which industries each leader is linked to (two each, so every part of the ring is reached)
+    const REACH = [[5, 0], [1, 2], [2, 3], [4, 5]];
+    let b = '';
+    b += D(ci(C0[0], C0[1], RD), { sw: 1 }) + D(ci(C0[0], C0[1], RL), { sw: .8 });
+    LP.forEach(p => { b += D(`M${n(C0[0])} ${n(C0[1])}L${n(p[0])} ${n(p[1])}`, { g: 1, sw: 1.4, t: .6 }); });
+    const links = [];
+    REACH.forEach((ds, i) => ds.forEach(d => { const a = LP[i], z = DP[d], m = [(a[0] + z[0]) / 2 + (C0[0] - (a[0] + z[0]) / 2) * -.18, (a[1] + z[1]) / 2 + (C0[1] - (a[1] + z[1]) / 2) * -.18];
+      links.push(`M${n(a[0])} ${n(a[1])}Q${n(m[0])} ${n(m[1])} ${n(z[0])} ${n(z[1])}`); }));
+    b += links.map((d, i) => D(d, { g: 1, sw: 1.1, t: 1 + i * .06 })).join('') + links.map((d, i) => Pu(d, 2.4 + i * .7, 4.2)).join('');
+    DP.forEach(p => { b += Fi(ci(p[0], p[1], 4.5), 'gold'); });
+    const pct = v => (v / 6).toFixed(3) + '%';
+    const face = (p, x, y, big, up) => `<figure class="ldv-p${big ? ' big' : ''}${up ? ' up' : ''}" style="left:${pct(x)};top:${pct(y)}">${p[2] ? `<img src="${esc(p[2])}" alt="" decoding="async">` : `<i>${esc(p[0].split(' ').map(w => w[0]).slice(0, 2).join(''))}</i>`}<figcaption><b>${esc(p[0])}</b>${big ? `<span>${esc(p[1])}</span>` : ''}</figcaption></figure>`;
+    const [f, ...rest] = people;
+    const faces = face(f, C0[0], C0[1], 1) + rest.slice(0, 4).map((p, i) => face(p, LP[i][0], LP[i][1])).join('');
+    const chips = DOM.map((d, i) => `<span class="ldv-d" style="left:${pct(DP[i][0])};top:${pct(DP[i][1])};--k:${i}">${d[0]}</span>`).join('');
+    const label = 'The ScaleIQ leadership team, ' + people.map(p => p[0]).join(', ') + ', linked to the parts of the energy industry they have worked in: ' + DOM.map(d => d[0].toLowerCase()).join(', ');
+    return `<div class="ldv sch sch-light" data-sch data-replay role="img" aria-label="${esc(label)}"><svg viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>${faces}${chips}<span class="ldv-ring" aria-hidden="true"></span></div>`;
+  }
+
   /* ---------- behaviour ---------- */
   let io = null;
   function mount(root) {
@@ -219,5 +253,5 @@ const SXSCH = (() => {
   function show(set, i) {
     [...set.children].forEach((s, j) => { s.hidden = j !== i; const sc = s.firstElementChild; if (j === i && sc) { sc.classList.remove('on'); void sc.getBoundingClientRect(); sc.classList.add('on', 'run'); } });
   }
-  return { resources, serve, services, why, service, serviceSet, mount, show };
+  return { resources, serve, services, why, leaders, service, serviceSet, mount, show };
 })();
