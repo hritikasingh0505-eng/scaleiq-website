@@ -298,7 +298,7 @@ const SXSCH = (() => {
 
   /* ---------- Portfolio pages: a faint industrial frame — an offshore platform on the left edge, a refinery on the
      right, slow gold engineering waves along the bottom. Shaded SVG, shown at very low opacity behind the content. ---------- */
-  function portfolioBg() {
+  function portfolioBg(left = 'offshore-platform', right = 'refinery', cls = '') {
     const g = (id, a, b, x2 = 1, y2 = 0) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
     const steel = 'url(#pbS)', side = 'url(#pbD)', top = '#E8EDF3', ln = '#0A1726';
     // ---- offshore platform (viewBox 420 x 760)
@@ -335,7 +335,7 @@ const SXSCH = (() => {
     for (let k = 0; k < 4; k++) { const y = 70 + k * 18, a = 14 - k * 2.5; w += `<path d="M0 ${y}${Array.from({ length: 12 }, (_, i) => `q60 ${i % 2 ? a : -a} 120 0`).join('')}" stroke="#D8B25A" stroke-width="${1.4 - k * .2}" fill="none" opacity="${.9 - k * .18}"/>`; }
     const defs = `<defs>${g('pbS', '#F3F5F8', '#9AAABD')}${g('pbD', '#B9C4D1', '#7E8EA2')}${g('pbF', '#DCE3EA', '#AEBBCA')}${g('pbT', '#EEF1F5', '#A7B4C4')}${g('pbW', '#C9D6E3', '#FFFFFF', 0, 1)}</defs>`;
     // the two structures are pictures (img/bg/), from the reference the client supplied; the drawn versions above stay as a fallback-free source
-    return `<div class="pf-bg" aria-hidden="true"><img class="pf-l" src="img/bg/offshore-platform.jpg" alt="" decoding="async"><img class="pf-r" src="img/bg/refinery.jpg" alt="" decoding="async">`
+    return `<div class="pf-bg${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="pf-l" src="img/bg/${left}.jpg" alt="" decoding="async"><img class="pf-r" src="img/bg/${right}.jpg" alt="" decoding="async">`
       + `<div class="pf-w"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg></div></div>`;
   }
 

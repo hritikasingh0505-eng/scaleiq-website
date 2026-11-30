@@ -608,6 +608,7 @@ function indexPage(kind) {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv" style="margin-top:48px;max-width:70ch">${E(P.services_close)}</p></div>`, { cls: 'dark', scene: 'none' });
     h += pgCases(E(ix.closing || 'What this looks like in practice'), ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
   }
+  if (typeof SXSCH !== 'undefined') h = SXSCH.portfolioBg('power-plant', 'renewables', 'pf-work') + h;   // same faint frame as Portfolio: power station left, wind, solar and pipelines right
   return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' | ScaleIQ', html: h };
 }
 
