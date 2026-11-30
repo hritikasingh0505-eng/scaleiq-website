@@ -856,7 +856,53 @@ function createGrowth(canvas, opts = {}) {
   return { draw: t => st.render(scene(L.time(t))), resize: st.resize, dispose: st.dispose, period: P };
 }
 
-return { create, createSite, createWorks, createGlobe, createEcosystem, createGroup, createGrowth, seg, pw };
+/* Digital engineering centre: an engineering floor (desks with screens and a video wall), a server hall, and the field
+   assets they run (a drilling rig, a refinery unit, tanks), joined by gold data links. Variants frame different parts:
+   'wide' (whole site, panoramic), 'team' (the engineering floor), 'hall' (the server hall), 'stack' (field to hall). */
+function createDigital(canvas, opts = {}) {
+  const st = makeStage(canvas); if (!st) return null;
+  const C = CW, Z = .8, P = 30, L = buildLoop(st, P, opts), part = L.part, v = opts.variant || 'wide';
+  const plate = st.mesh(B => B.box(0, 0, 0, 66, 36, Z), 33, 18);
+  // engineering floor (left): a floor slab, four rows of desks with twin screens, and a video wall
+  part(B => B.box(3, 4, Z, 22, 18, .3), 14, 13, C.light, .8, .35, 3.4);
+  for (let r = 0; r < 4; r++) part(B => { for (let c = 0; c < 3; c++) { const x = 5 + c * 6.6, y = 8 + r * 3.6; B.box(x, y, Z + .3, 4.6, 1.4, .9); B.box(x + .5, y + .1, Z + 1.2, 1.6, .16, 1.1); B.box(x + 2.4, y + .1, Z + 1.2, 1.6, .16, 1.1); } }, 13, 8.7 + r * 3.6, C.white, 1.6 + r * .3);
+  part(B => { B.box(5, 4.6, Z + .3, 17, .5, 4.8); }, 13.5, 4.85, RACK, 1.3, .85, 1.6);
+  // server hall (centre back): a building with rows of racks inside, cooling units on the roof
+  part(B => { B.box(29, 3, Z, 15, 11, .3); }, 36.5, 8.5, C.light, 2.6, .35, 3.4);
+  for (let r = 0; r < 3; r++) part(B => { for (let c = 0; c < 6; c++) B.box(30.2 + c * 2.25, 4.4 + r * 3.3, Z + .3, 1.5, 2.2, 3.4); }, 36.5, 5.5 + r * 3.3, RACK, 3.2 + r * .3, .85, 1.6);
+  part(B => { B.box(29, 14.6, Z, 15, 3.2, 2.4); B.cyl(32, 16.2, Z + 2.4, .9, .8, 16); B.cyl(36.5, 16.2, Z + 2.4, .9, .8, 16); B.cyl(41, 16.2, Z + 2.4, .9, .8, 16); }, 36.5, 16.2, C.white, 4.2);
+  // field (right): drilling rig, refinery unit, tanks
+  part(B => { B.cyl(54, 8, Z, 1.2, 9, 22); B.cyl(57, 7, Z, .9, 6.5, 18); [3, 6].forEach(h => B.cyl(54, 8, Z + h, 1.5, .14, 22)); B.box(52, 11, Z, 7, 3.6, 2.2); }, 55, 9.5, C.white, 5.6);
+  part(B => { B.cyl(52, 26, Z, 2.4, 2.6, 30); B.cyl(58, 27, Z, 2.1, 2.3, 30); }, 55, 26.5, C.white, 6.2);
+  const RIG = [62, 18];
+  const FR = { wide: [[0, 0, 0], [66, 0, 0], [66, 36, 0], [0, 36, 0], [0, 0, 10], [66, 0, 14], [66, 36, 8], [0, 36, 6]],
+    team: [[2, 3, 0], [26, 3, 0], [26, 23, 0], [2, 23, 0], [2, 3, 6], [26, 3, 6], [26, 23, 3], [2, 23, 3]],
+    hall: [[27, 1, 0], [46, 1, 0], [46, 19, 0], [27, 19, 0], [27, 1, 7], [46, 1, 7], [46, 19, 6], [27, 19, 6]],
+    stack: [[26, 0, 0], [66, 0, 0], [66, 34, 0], [26, 34, 0], [26, 0, 9], [66, 0, 15], [66, 34, 8], [26, 34, 8]] }[v] || null;
+  const CAM = { wide: [-.62, .4, 1.5], team: [-.5, .55, 1.75], hall: [-.75, .55, 1.75], stack: [-.9, .48, 1.35] }[v] || [-.62, .4, 1.5];
+  const links = [[[54, 8, Z + 9], [36.5, 10, Z + 4.6]], [[55, 26.5, Z + 2.6], [40, 14, Z + 3.5]], [[RIG[0], RIG[1], Z + 12], [44, 9, Z + 4]], [[30, 9, Z + 4], [14, 5, Z + 5]], [[31, 13, Z + 3.6], [20, 16, Z + 2.4]]];
+  const scene = t => {
+    const F = st.F, up = L.up;
+    F.solid(plate, 1, BASE, .55, 2.2);
+    for (let x = 0; x <= 66; x += 6) F.beam([x, 0, Z + .01], [x, 36, Z + .01], .04, [.2, .3, .44]);
+    for (let y = 0; y <= 36; y += 6) F.beam([0, y, Z + .01], [66, y, Z + .01], .04, [.2, .3, .44]);
+    L.drawParts(t);
+    // drilling rig: a lattice mast built from beams
+    const rw = up(t, 5, 1.6); if (rw > .002) { const [x, y] = RIG, h = 12 * rw, top = [x, y, Z + h];
+      [[-1.6, -1.6], [1.6, -1.6], [1.6, 1.6], [-1.6, 1.6]].forEach(([dx, dy]) => F.beam([x + dx, y + dy, Z], top, .16, C.white));
+      [.3, .55, .78].forEach(f => { const s2 = 1.6 * (1 - f); F.beam([x - s2, y - s2, Z + h * f], [x + s2, y - s2, Z + h * f], .1, C.white); F.beam([x - s2, y + s2, Z + h * f], [x + s2, y + s2, Z + h * f], .1, C.white); }); }
+    // pipe rack from the field to the hall
+    const pr = up(t, 6.6, 1.6); if (pr > .002) { F.beam([47, 20, Z + 1.4], [62, 20, Z + 1.4], .3, STEEL, pr); F.beam([47, 21, Z + 1], [62, 21, Z + 1], .3, STEEL, pr); }
+    // gold data links, then light along them
+    links.forEach(([a, b], k) => { const w = up(t, 8 + k * .4, 1.5); if (w <= .002) return; F.beam(a, b, .09, C.gold, w); if (w > .9) F.node(ix3(a, b, ((t * .22 + k * .23) % 1)), .3, C.gold); });
+    const vw = up(t, 10, 1); if (vw > .002) F.beam([5.6, 4.6, Z + 5.4], [21.4, 4.6, Z + 5.4], .08, C.gold, vw);   // the video wall's gold edge
+    const ph = (t / P) * Math.PI * 2;
+    return { target: [33, 18, 3], dist: 60, el: CAM[1] + .04 * Math.sin(ph), az: opts.still ? CAM[0] : CAM[0] + .28 * Math.sin(ph), pts: FR, zoom: CAM[2] };
+  };
+  return { draw: t => st.render(scene(L.time(t))), resize: st.resize, dispose: st.dispose, period: P };
+}
+
+return { create, createSite, createWorks, createGlobe, createEcosystem, createGroup, createGrowth, createDigital, seg, pw };
 })();
 
 

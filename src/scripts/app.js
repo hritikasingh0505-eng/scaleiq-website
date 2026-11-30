@@ -396,7 +396,8 @@ function topic(kind, key) {
   const d = C[kind][key], isServe = kind === 'serve';
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
   const ai = key === 'ai-enablement';
-  let h = phero({ crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: d.name, title: d.title, leads: d.intro });
+  let h = phero({ crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: d.name, title: d.title, leads: d.intro,
+    viz: isServe ? scene3d('eco', '3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, wind and solar, linked by gold lines to the digital systems that run them') : scene3d('digital', DIG_LABEL, 'stack') });
   h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
     <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`);
@@ -503,7 +504,7 @@ const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><b
 /* About — one page: purpose, model, what we do, how we grow, leadership, founder's note */
 function overview() {
   const w = C.who, wd = C.whatwedo, g = C.grow, f = C.founder, ab = PG().about, pur = w.sections[0];
-  let h = phero({ crumb: [['Home', '/'], ['About']], tag: 'About ScaleIQ', title: ['About ScaleIQ:', 'permanent capital for energy technology.'], leads: [wd.h] });
+  let h = phero({ crumb: [['Home', '/'], ['About']], tag: 'About ScaleIQ', title: ['About ScaleIQ:', 'permanent capital for energy technology.'], leads: [wd.h], viz: scene3d('digital', DIG_LABEL, 'wide') });
   h += `<div class="pg-subnav" role="navigation" aria-label="On this page"><div class="wrap">${ab.nav.map((n, i) => `<button type="button" data-to="ab-${n[0]}"${i ? '' : ' class="on"'}>${E(n[1])}</button>`).join('')}</div></div>`;
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Our Purpose</span><h2 class="rv">${E(pur.h)}</h2></div><div>${pur.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div>`, { id: 'ab-purpose' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2></div><p class="lead rv">${E(ab.model_p)}</p></div>${pgFlow(ab.flow)}<div class="rv" style="margin-top:44px"><button type="button" class="btn btn-line" data-to="ab-grow">See how we grow companies ${A}</button></div></div>`, { id: 'ab-model' });
@@ -535,7 +536,7 @@ function leadership() {
 }
 function culture() {
   const c = C.culture;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Our Culture']], tag: 'People & Culture', title: [c.h], leads: c.p });
+  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Our Culture']], tag: 'People & Culture', title: [c.h], leads: c.p, viz: scene3d('digital', '3D animation of an engineering floor: rows of desks with screens and a video wall, linked by gold data lines to a server hall and the field operations it supports', 'team') });
   h += sec(`<div class="wrap"><div class="pg-band rv"><img src="img/culture-photo.jpg" alt="A ScaleIQ team in a working session" loading="lazy"></div></div>`, { cls: 'pg-tight' });
   h += sec(`<div class="wrap"><h2 class="sx-vh">How we work</h2><div class="big-list">${c.items.map(i => `<div class="rv"><b>${E(i.n)}</b><h3>${E(i.t)}</h3><p>${E(i.d)}</p></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap" style="margin-bottom:40px"><span class="eyebrow rv">${E(c.life_h)}</span></div><div class="life rv"><div class="life-t">${[...c.life, ...c.life, ...c.life, ...c.life].map(x => `<span>${E(x)}</span>`).join('')}</div></div>`);
@@ -544,7 +545,7 @@ function culture() {
 }
 function join() {
   const j = C.join;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p] });
+  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], viz: scene3d('digital', '3D animation of a server hall with rows of racks, linked by gold data lines to an engineering floor and to field operations', 'hall') });
   h += sec(`<div class="wrap"><div class="rv">${pgTabs('job', PG().join, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.t)}</span><h3>${E(x.h)}</h3></div><div>${pgChecks(x.b)}</div></div>
     <div class="pg-none"><div><b>No specific openings posted right now.</b><p>We're a small team and roles open infrequently — reach out directly and we'll keep you in mind for ${E(x.none)}.</p></div><a class="btn btn-gold" href="#/contact">Contact us about a role ${A}</a></div>`)}</div></div>`);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_h)}</span><h2 class="rv">What every role at ScaleIQ offers</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
@@ -594,7 +595,7 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="eco"><canvas class="eco-gl" role="img" aria-label="3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, transmission line, wind turbines and solar panels, linked by gold lines to the digital systems that run them"></canvas></div>` : (SCH ? SCH.services() : '') });
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="eco"><canvas class="eco-gl" role="img" aria-label="3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, transmission line, wind turbines and solar panels, linked by gold lines to the digital systems that run them"></canvas></div>` : scene3d('digital', DIG_LABEL, 'stack') });
   if (isServe) h += sec(`<div class="wrap">${wsTabs(items)}</div>`, { cls: 'eng-sec ws-sec' });
   // Our Services: the same tabs-and-panel layout, with each service's own diagram in place of a photograph
   else h += sec(`<div class="wrap">${wsTabs(items, 'services', SCH ? i => SCH.service(i) : null)}</div>`, { cls: 'eng-sec ws-sec' });
@@ -643,14 +644,26 @@ function partners() {
   return { title: 'For Partners | ScaleIQ', html: h };
 }
 
+/* a small gold circuit line that draws itself in above each section heading on the grouped pages */
+function addTraces(view, grp) {
+  if (!grp) return;
+  const tr = '<span class="trace sch" data-sch data-replay aria-hidden="true"><svg viewBox="0 0 168 16" focusable="false"><g fill="none" stroke-linecap="round">'
+    + '<path class="d g" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:.1s;--dur:1.1s"/><path class="d" pathLength="1" d="M66 2V14M104 2V14" style="--d:.7s;--dur:.5s"/>'
+    + '<path class="fi gold" d="M2 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:.1s"/><path class="fi gold" d="M166 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:1s"/>'
+    + '<path class="pu" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:1.6s;--u:3.6s"/></g></svg></span>';
+  [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
+    let host = h.previousElementSibling && h.previousElementSibling.classList.contains('eyebrow') ? h.previousElementSibling : h;
+    if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
+    host.insertAdjacentHTML('beforebegin', tr); });
+}
 /* Whom We Serve hero: the energy-site animation (engines/webgl-scenes.js createEcosystem), a continuous loop that runs only while on screen */
 let ECO = null;
 function ecoInit() {
   if (ECO) { ECO.stop(); ECO = null; }
   const cv = $('canvas.eco-gl'); if (!cv) return;
   const box = cv.parentElement;
-  const make = { group: 'createGroup', growth: 'createGrowth' }[cv.dataset.scene] || 'createEcosystem';
-  let G = null; try { G = (typeof SXGL !== 'undefined' && SXGL[make]) ? SXGL[make](cv, { still: reduce }) : null; } catch (e) { G = null; }
+  const make = { group: 'createGroup', growth: 'createGrowth', digital: 'createDigital' }[cv.dataset.scene] || 'createEcosystem';
+  let G = null; try { G = (typeof SXGL !== 'undefined' && SXGL[make]) ? SXGL[make](cv, { still: reduce, variant: cv.dataset.variant }) : null; } catch (e) { G = null; }
   if (!G) { box.classList.add('eco-none'); return; }
   box.classList.add('eco-on');
   let raf = 0, t0 = 0, acc = 0, onScreen = true, alive = true;
@@ -689,6 +702,12 @@ function initPg() {
 }
 
 /* ---------- router ---------- */
+/* page groups: each has its own layout (styles: redesign.css "Page-group layouts"). Home, Resources and Contact have none. */
+const grpOf = p => /^\/about\/overview/.test(p) ? 'about' : /^\/about\/(leadership|culture|join-us|founders-note)/.test(p) ? 'people'
+  : /^\/about\/(companies|impact)/.test(p) ? 'portfolio' : /^\/(serve|services)(\/|$)/.test(p) ? 'work' : '';
+// a 3D hero scene (engines/webgl-scenes.js), started by ecoInit()
+const scene3d = (scene, label, variant) => `<div class="eco"><canvas class="eco-gl" data-scene="${scene}"${variant ? ` data-variant="${variant}"` : ''} role="img" aria-label="${E(label)}"></canvas></div>`;
+const DIG_LABEL = '3D animation of a digital engineering centre: an engineering floor with desks, screens and a video wall, a server hall, and the drilling rig, refinery unit and tanks it supports, joined by gold data links';
 function resolve(path) {
   const p = path.replace(/\/+$/, '') || '/';
   VIZ_PATH = p;
@@ -756,6 +775,8 @@ async function navigate(first) {
   const page = resolve(path);
   view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
+  const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp;
+  addTraces(view, grp);
   const meta = (window.SXMETA || {})[path];
   document.title = meta ? meta[0] : page.title;
   const md = document.querySelector('meta[name="description"]'); if (md) { const cs = !meta && /^\/resources\/case-studies\//.test(path) && window.SXCS && SXCS.detail[path.split('/').pop()]; md.setAttribute('content', meta ? meta[1] : cs && cs.description ? String(cs.description).replace(/<[^>]+>/g, '') : (window.SXMETA && SXMETA['/'] ? SXMETA['/'][1] : '')); }
