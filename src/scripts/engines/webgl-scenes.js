@@ -418,11 +418,11 @@ function makeStage(canvas) {
       gl.viewport(0, 0, Wd, Hd); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       let VP = mm(persp(fovY, aspect, .1, 200), look(eye, tg, [0, 1, 0]));
       // auto-frame: project every part of the finished composition and zoom/centre it so nothing is ever cut off
-      { const pts = []; beams.forEach(b => { pts.push(b[0], b[1]); }); nodes.forEach(nd => pts.push(nd[0]));
-        solids.forEach(([g, a, sc, , , , ry]) => { const c = Math.cos(ry), sn = Math.sin(ry); (g.bb || []).forEach(v => pts.push([a[0] + (c * v[0] + sn * v[2]) * sc, a[1] + v[1] * sc, a[2] + (-sn * v[0] + c * v[2]) * sc])); });
+      { const pts = []; if (cam.pts) cam.pts.forEach(p => pts.push(W(...p))); else { beams.forEach(b => { pts.push(b[0], b[1]); }); nodes.forEach(nd => pts.push(nd[0])); }
+        if (!cam.pts) solids.forEach(([g, a, sc, , , , ry]) => { const c = Math.cos(ry), sn = Math.sin(ry); (g.bb || []).forEach(v => pts.push([a[0] + (c * v[0] + sn * v[2]) * sc, a[1] + v[1] * sc, a[2] + (-sn * v[0] + c * v[2]) * sc])); });
         let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
         pts.forEach(p => { const w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15]; if (w <= .01) return; const x = (VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12]) / w, y = (VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13]) / w; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
-        if (x1 > x0 && y1 > y0) { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, mx = .84, my = .8, z = clamp(Math.min(mx / ((x1 - x0) / 2), my / ((y1 - y0) / 2)), .45, 1.7);
+        if (x1 > x0 && y1 > y0) { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, mx = .84, my = .8, z = clamp(Math.min(mx / ((x1 - x0) / 2), my / ((y1 - y0) / 2)), .45, 1.7) * (cam.zoom || 1);
           VP = mm([z, 0, 0, 0, 0, z, 0, 0, 0, 0, 1, 0, -z * cx, -z * cy, 0, 1], VP); } }
       gl.uniformMatrix4fv(un.uVP, false, VP); gl.uniformMatrix4fv(un.uM, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
       gl.uniform3fv(un.uEye, eye); gl.uniform1f(un.uShift, 0); gl.uniform2f(un.uFog, d + 4, d + 40); gl.uniform3f(un.uEmit, 0, 0, 0);
@@ -677,7 +677,84 @@ function createGlobe(canvas, opts = {}) {
     index: q => Math.round((N - 1) * sm(seg(clamp(q), .03, .93))), names: GLOBE_INDUSTRIES };
 }
 
-return { create, createSite, createWorks, createGlobe, seg, pw };
+
+/* Whom We Serve hero: one energy site that builds itself — refinery, processing plant, pipelines, power station,
+   transmission line, wind and solar — then lights up the gold links of the digital systems that run it, while the
+   camera drifts round the finished site. Loops every P seconds; draw(t) is a pure function of time. */
+function createEcosystem(canvas, opts = {}) {
+  const st = makeStage(canvas); if (!st) return null;
+  const C = CW, Z = 1, P = 32, still = !!opts.still, BASE = [.07, .13, .22], STEEL = [.6, .66, .74], PANEL = [.16, .26, .4];
+  const parts = [];          // [mesh, colour, metal, diffuse, start, end]
+  const part = (fn, ax, ay, col, t0, metal = .5, diff = 3.2) => parts.push([st.mesh(fn, ax, ay), col, metal, diff, t0]);
+  // site plate
+  const plate = st.mesh(B => B.box(0, 0, 0, 64, 38, Z), 32, 19);
+  // refinery: columns with platforms, a process unit, storage tanks, a flare
+  part(B => { B.cyl(6, 7, Z, 1.25, 10, 28); [3, 6, 8.5].forEach(h => B.cyl(6, 7, Z + h, 1.55, .14, 28)); B.cyl(6, 7, Z + 10, .45, 1.8, 14); }, 6, 7, C.white, 1.6);
+  part(B => { B.cyl(9.6, 5.6, Z, .95, 7.6, 24); [2.6, 5.2].forEach(h => B.cyl(9.6, 5.6, Z + h, 1.22, .14, 24)); }, 9.6, 5.6, C.white, 1.9);
+  part(B => { B.box(4, 10.5, Z, 8, 4.4, 2.6); B.box(5.4, 11.2, Z + 2.6, 4, 3, 1.4); }, 8, 12.7, C.light, 2.3);
+  part(B => B.cyl(2.2, 15.5, Z, .22, 13, 10), 2.2, 15.5, C.white, 2.6);
+  part(B => { B.cyl(16, 6, Z, 2.3, 2.9, 32); B.cyl(16, 6, Z + 2.9, 2.36, .12, 32); }, 16, 6, C.white, 2.8);
+  part(B => { B.cyl(21, 6, Z, 2.1, 2.6, 32); B.cyl(21, 6, Z + 2.6, 2.16, .12, 32); }, 21, 6, C.white, 3.1);
+  part(B => { B.cyl(16, 11.8, Z, 1.6, 2.2, 28); }, 16, 11.8, C.white, 3.3);
+  // processing facility: two halls, a stack, and equipment skids
+  part(B => { B.box(27, 4, Z, 9, 7, 4.2); B.box(27.6, 4.6, Z + 4.2, 4, 3, 1.2); }, 31.5, 7.5, C.light, 3.6);
+  part(B => { B.box(27, 12.6, Z, 6, 4, 2.6); B.cyl(34.6, 14.4, Z, .55, 9, 14); }, 30, 14.6, C.white, 4.1);
+  part(B => { [0, 2.4, 4.8].forEach(d => B.box(37.4, 4.2 + d, Z, 1.8, 1.6, 1.3)); }, 38.3, 6.8, STEEL, 4.5, .7, 2);
+  // power station: turbine hall, chimney, two cooling towers
+  part(B => { B.box(42, 4, Z, 8, 6, 5.2); B.box(42, 10, Z, 4, 3, 3); }, 46, 7, C.light, 7.4);
+  part(B => B.cyl(51.5, 6, Z, .75, 15, 16), 51.5, 6, C.white, 7.8);
+  [[56, 6.6, 8.2], [56.6, 13.4, 8.6]].forEach(([x, y, t0]) => part(B => { [[2.9, 0], [2.55, 1.3], [2.3, 2.6], [2.2, 3.9], [2.3, 5.2], [2.5, 6.3]].forEach(([r, z]) => B.cyl(x, y, Z + z, r, 1.3, 36)); }, x, y, C.white, t0));
+  // solar field
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) part(B => { B.box(37 + c * 4.6, 26 + r * 2.6, Z + .7, 4, 1.6, .16); B.box(38.8 + c * 4.6, 26.6 + r * 2.6, Z, .2, .2, .7); }, 39 + c * 4.6, 26.8 + r * 2.6, PANEL, 9.6 + (r * 3 + c) * .08, .85, 1.6);
+  // wind turbine towers and nacelles (blades are drawn as moving beams)
+  const TURB = [[7, 28, 13], [15.5, 31.5, 14], [24, 27.5, 13.5]];
+  TURB.forEach(([x, y, h], k) => part(B => { B.cyl(x, y, Z, .3, h, 14); B.box(x - .5, y - .35, Z + h - .2, 1.6, .7, .7); }, x, y, C.white, 10.4 + k * .35));
+  const ix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  // pipelines (navy): a rack along the site, with branches into each unit
+  const PIPE = [
+    [[4, 19, Z + 1.2], [60, 19, Z + 1.2]], [[4, 19.8, Z + .8], [60, 19.8, Z + .8]],
+    [[8, 14.9, Z + 1.2], [8, 19, Z + 1.2]], [[16, 8.3, Z + 1.2], [16, 19, Z + 1.2]], [[21, 8.1, Z + 1.2], [21, 19, Z + 1.2]],
+    [[30, 16.6, Z + 1.2], [30, 19, Z + 1.2]], [[38.3, 11, Z + .8], [38.3, 19.8, Z + .8]], [[46, 13, Z + 1.2], [46, 19, Z + 1.2]]];
+  const RACK = []; for (let x = 6; x <= 58; x += 4) RACK.push(x);
+  // transmission line from the power station out to the grid edge
+  const PYL = [[48, 33], [55, 33], [62, 33]];
+  // digital layer: a gold network above the site, linked down to every facility
+  const NET = [[8, 9, 17], [18, 7, 15], [31, 9, 16], [46, 8, 17], [56, 10, 16], [16, 30, 16], [43, 30, 15]];
+  const LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [5, 6], [6, 3], [2, 6]];
+  const DROPS = [[[6, 7, Z + 11.8], 0], [[16, 6, Z + 3], 1], [[31.5, 7.5, Z + 5.4], 2], [[51.5, 6, Z + 15], 3], [[56, 6.6, Z + 7.6], 4], [[15.5, 31.5, Z + 12.4], 5], [[43, 29, Z + .9], 6]];
+  const FRAME = [[0, 0, 0], [64, 0, 0], [64, 38, 0], [0, 38, 0], [0, 0, 18], [64, 0, 18], [64, 38, 12], [0, 38, 12]];
+  // timeline helpers: build in, hold, settle back (in reverse order) at the end of the loop
+  const up = (t, t0, d = 1.4) => { const a = sm(seg(t, t0, t0 + d)), b = 1 - sm(seg(t, P - 3.6 + (20 - t0) * .06, P - 2 + (20 - t0) * .06)); return Math.min(a, b); };   // settles in reverse: digital links first, refinery last
+  const scene = t => {
+    const F = st.F;
+    F.solid(plate, 1, BASE, .55, 2.2);
+    // survey grid on the plate (always there: the clean starting environment)
+    for (let x = 0; x <= 64; x += 8) F.beam([x, 0, Z + .01], [x, 38, Z + .01], .04, [.2, .3, .44]);
+    for (let y = 0; y <= 38; y += 6.33) F.beam([0, y, Z + .01], [64, y, Z + .01], .04, [.2, .3, .44]);
+    parts.forEach(([g, c, m, d, t0]) => { const w = up(t, t0); if (w > .002) F.solid(g, w, c, m, d); });
+    const pw = k => up(t, 5.2 + k * .35, 1.6);
+    PIPE.forEach(([a, b], k) => { const w = pw(k); if (w > .002) F.beam(a, b, .34, STEEL, w); });
+    RACK.forEach((x, k) => { const w = up(t, 5 + k * .05, 1); if (w > .002) { F.beam([x, 18.6, Z], [x, 18.6, Z + 1.5 * w], .12, STEEL); F.beam([x, 20.2, Z], [x, 20.2, Z + 1.5 * w], .12, STEEL); F.beam([x, 18.6, Z + 1.5 * w], [x, 20.2, Z + 1.5 * w], .1, STEEL); } });
+    PYL.forEach(([x, y], k) => { const w = up(t, 9 + k * .3, 1.2); if (w <= .002) return; const h = 9 * w, top = [x, y, Z + h];
+      [[-1.2, -1.2], [1.2, -1.2], [1.2, 1.2], [-1.2, 1.2]].forEach(([dx, dy]) => F.beam([x + dx, y + dy, Z], top, .12, C.white));
+      F.beam([x, y - 2.4, Z + h * .78], [x, y + 2.4, Z + h * .78], .14, C.white); F.beam([x, y - 1.8, Z + h * .55], [x, y + 1.8, Z + h * .55], .12, C.white); });
+    const wire = up(t, 10.6, 1.4); if (wire > .002) [[51.5, 18.8, Z + 4]].concat(PYL.map(([x, y]) => [x, y - 2.4, Z + 9 * .78])).forEach((p, k, a) => { if (k) F.beam(a[k - 1], p, .05, STEEL, wire); });
+    // turbine blades, turning slowly (their rotation never stops, so the loop has no seam)
+    TURB.forEach(([x, y, h], k) => { const w = up(t, 10.4 + k * .35); if (w <= .02) return; const hub = [x - .6, y, Z + h * w + .15]; F.node(hub, .4 * w, C.white);
+      for (let b = 0; b < 3; b++) { const a = (t / P) * Math.PI * 2 * 3 + k * .9 + b * 2.094; F.beam(hub, [hub[0], hub[1] + Math.cos(a) * 5.4 * w, hub[2] + Math.sin(a) * 5.4 * w], .3 * w, C.white); } });
+    // gold: the digital systems light up last, link by link, then a slow pulse runs along them
+    NET.forEach((p, k) => { const w = up(t, 14 + k * .2, 1); if (w > .002) F.node(p, .62 * w, C.gold); });
+    LINKS.forEach(([a, b], k) => { const w = up(t, 14.6 + k * .22, 1.3); if (w > .002) F.beam(NET[a], NET[b], .1, C.gold, w); });
+    DROPS.forEach(([p, k], i) => { const w = up(t, 16 + i * .25, 1.4); if (w > .002) F.beam(p, NET[k], .07, C.gold, w); });
+    const lit = up(t, 18.5, 1); if (lit > .02) LINKS.forEach(([a, b], k) => { const q = ((t * .16 + k * .37) % 1); F.node(ix(NET[a], NET[b], q), .34 * lit, C.gold); });
+    // camera: a slow drift round the site, closing in a little once it is complete
+    const ph = (t / P) * Math.PI * 2;
+    return { target: [32, 19, 4], dist: 60, el: .52 + .05 * Math.sin(ph), az: still ? -.72 : -.72 + .34 * Math.sin(ph), pts: FRAME, zoom: 1.14 + .06 * sm(seg(t, 12, 22)) * (1 - sm(seg(t, P - 4, P))) };
+  };
+  return { draw: t => st.render(scene(still ? 24 : ((t % P) + P) % P)), resize: st.resize, dispose: st.dispose, period: P };
+}
+
+return { create, createSite, createWorks, createGlobe, createEcosystem, seg, pw };
 })();
 
 

@@ -185,7 +185,7 @@ const SXSCH = (() => {
     const sheen = `<defs><linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="220"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>
       <animateTransform attributeName="gradientTransform" type="translate" values="-700 0;-700 0;700 0" keyTimes="0;.45;1" dur="9s" repeatCount="indefinite"/></linearGradient></defs>`;
     b += `<g class="sheen" style="fill:url(#${uid})">${faces.map(d => `<path d="${d}"/>`).join('')}</g>`;
-    return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
+    return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
   }
 
   /* ---------- behaviour ---------- */
@@ -201,7 +201,7 @@ const SXSCH = (() => {
     }), { threshold: .15 }) : null;
     tilt(els.filter(el => 'tilt' in el.dataset));
     // fit drawings marked data-fit to their own content, so no empty margin is left around them
-    els.filter(el => 'fit' in el.dataset).forEach(el => { const sv = el.querySelector('svg'), g = sv && sv.querySelector('g[fill]'); if (!g) return; try { const bb = g.getBBox(), pd = 8; if (bb.width) sv.setAttribute('viewBox', `${n(bb.x - pd)} ${n(bb.y - pd)} ${n(bb.width + pd * 2)} ${n(bb.height + pd * 2)}`); } catch (e) {} });
+    els.filter(el => 'fit' in el.dataset).forEach(el => { const sv = el.querySelector('svg'), g = sv && sv.querySelector('g[fill]'); if (!g) return; try { const bb = g.getBBox(), pd = 2; if (bb.width) sv.setAttribute('viewBox', `${n(bb.x - pd)} ${n(bb.y - pd)} ${n(bb.width + pd * 2)} ${n(bb.height + pd * 2)}`); } catch (e) {} });
     els.forEach(el => io ? io.observe(el) : el.classList.add('on', 'run'));
   }
   // drawings that settle into place as their section scrolls into view (progress 0 → 1 written to --p)

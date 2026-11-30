@@ -591,7 +591,7 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: SCH ? (isServe ? SCH.serve() : SCH.services()) : '' });
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="eco"><canvas class="eco-gl" role="img" aria-label="3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, transmission line, wind turbines and solar panels, linked by gold lines to the digital systems that run them"></canvas></div>` : (SCH ? SCH.services() : '') });
   if (isServe) h += sec(`<div class="wrap">${wsTabs(items)}</div>`, { cls: 'eng-sec ws-sec' });
   // Our Services: the same tabs-and-panel layout, with each service's own diagram in place of a photograph
   else h += sec(`<div class="wrap">${wsTabs(items, 'services', SCH ? i => SCH.service(i) : null)}</div>`, { cls: 'eng-sec ws-sec' });
@@ -640,28 +640,26 @@ function partners() {
   return { title: 'For Partners | ScaleIQ', html: h };
 }
 
-/* Whom We Serve: the hero's industry globe beside the tabs, turning smoothly to the chosen industry */
-let PGG = null;
-function pgGlobeInit() {
-  if (PGG) { PGG.stop(); PGG = null; }
-  const cv = $('canvas.pg-globe'); if (!cv) return;
-  const box = cv.parentElement, tabs = cv.closest('[data-tabs]');
-  let G = null; try { G = (typeof SXGL !== 'undefined' && SXGL.createGlobe) ? SXGL.createGlobe(cv, { still: reduce }) : null; } catch (e) { G = null; }
-  if (!G || !G.drawAt) { box.classList.add('pg-gnone'); return; }
-  box.classList.add('pg-gon');
-  let f = 0, to = 0, raf = 0, last = 0, onScreen = true, alive = true;
-  const size = () => { const r = cv.getBoundingClientRect(); G.resize(r.width || 400, r.height || 400, Math.min(1.75, devicePixelRatio || 1)); G.drawAt(f); };
+/* Whom We Serve hero: the energy-site animation (engines/webgl-scenes.js createEcosystem), a continuous loop that runs only while on screen */
+let ECO = null;
+function ecoInit() {
+  if (ECO) { ECO.stop(); ECO = null; }
+  const cv = $('canvas.eco-gl'); if (!cv) return;
+  const box = cv.parentElement;
+  let G = null; try { G = (typeof SXGL !== 'undefined' && SXGL.createEcosystem) ? SXGL.createEcosystem(cv, { still: reduce }) : null; } catch (e) { G = null; }
+  if (!G) { box.classList.add('eco-none'); return; }
+  box.classList.add('eco-on');
+  let raf = 0, t0 = 0, acc = 0, onScreen = true, alive = true;
+  const size = () => { const r = cv.getBoundingClientRect(); G.resize(r.width || 600, r.height || 375, Math.min(innerWidth < 700 ? 1.5 : 2, devicePixelRatio || 1)); G.draw(acc); };
   const tick = now => { raf = 0; if (!alive || !cv.isConnected) return stop();
-    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-    f += (to - f) * (1 - Math.exp(-dt / .16));                       // critically damped ease to the chosen industry
-    if (Math.abs(to - f) < .002) f = to; G.drawAt(f);
-    if (f !== to && onScreen) raf = requestAnimationFrame(tick); else last = 0; };
-  const go = () => { if (!raf && onScreen) raf = requestAnimationFrame(tick); };
-  tabs.pgGlobe = (i, name) => { to = i; cv.setAttribute('aria-label', '3D model of ' + name.trim() + ' infrastructure on a globe'); if (reduce) { f = to; G.drawAt(f); } else go(); };
+    if (t0) acc += Math.min(.1, (now - t0) / 1000); t0 = now; G.draw(acc);
+    if (onScreen && !document.hidden) raf = requestAnimationFrame(tick); else t0 = 0; };
+  const go = () => { if (!raf && !reduce && onScreen && !document.hidden) raf = requestAnimationFrame(tick); };
   const ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null; if (ro) ro.observe(cv); size();
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) go(); }) : null; if (io) io.observe(cv);
-  function stop() { alive = false; if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); try { G.dispose(); } catch (e) {} }
-  PGG = { stop };
+  const vis = () => go(); document.addEventListener('visibilitychange', vis);
+  function stop() { alive = false; if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); document.removeEventListener('visibilitychange', vis); try { G.dispose(); } catch (e) {} }
+  ECO = { stop }; go();
 }
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
@@ -677,7 +675,7 @@ function initPg() {
         if (nx) { e.preventDefault(); act((i + nx + bs.length) % bs.length, true); } else if (e.key === 'Home') { e.preventDefault(); act(0, true); } else if (e.key === 'End') { e.preventDefault(); act(bs.length - 1, true); } }); });
   });
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
-  pgGlobeInit();
+  ecoInit();
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
   const sub = $('.pg-subnav'); if (sub) $$('.pg-subnav button').forEach(b => { const s = document.getElementById(b.dataset.to); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => { if (st.isActive) $$('.pg-subnav button').forEach(o => o.classList.toggle('on', o === b)); } }); });
