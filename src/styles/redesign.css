@@ -1797,3 +1797,19 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 @media (max-width:820px){[data-route="/serve"] .wr-sec .wr-rows::before,[data-route="/services"] .wr-sec .wr-rows::before{left:31px}}
 @media (max-width:480px){[data-route="/serve"] .wr-sec .wr-rows::before,[data-route="/services"] .wr-sec .wr-rows::before{display:none}}
 .wr-crop.bl{left:8px;bottom:8px;border-width:0 0 2px 2px}
+/* Our Services header: digital-plant image behind, faded to white under the text, blueprint grid on top */
+[data-grp=work] #view section.phero.wr-hero-bg{position:relative;overflow:hidden;isolation:isolate}
+[data-grp=work] #view section.phero.wr-hero-bg::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:url("../img/digital-plant.jpg") right 35%/cover no-repeat;opacity:.9}
+[data-grp=work] #view section.phero.wr-hero-bg::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,.82) 58%,rgba(255,255,255,.25) 100%),linear-gradient(180deg,rgba(255,255,255,.55) 0%,transparent 30%,transparent 75%,#fff 100%),
+    linear-gradient(rgba(201,162,74,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.10) 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px}
+@media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-bg::after{background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.88) 70%,#fff 100%)}}
+[data-grp=work] #view section.phero.wr-hero-bg::before{opacity:1;background:
+  linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.84) 56%,rgba(255,255,255,.3) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,#fff 100%),
+  linear-gradient(rgba(201,162,74,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.12) 1px,transparent 1px),
+  url("../img/digital-plant.jpg") right 35%/cover no-repeat;
+  background-size:auto,auto,48px 48px,48px 48px,cover}
+@media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-bg::before{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.88) 70%,#fff),url("../img/digital-plant.jpg") 70% 50%/cover no-repeat}}
