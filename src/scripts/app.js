@@ -683,7 +683,7 @@ function indexPage(kind) {
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
   let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: false, cls: 'stack-head wr-hero', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
-  h += sec(`<div>${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
+  h += sec(`<div class="wrap">${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
   h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${isServe ? 'Industries we serve' : 'Services we offer'}</h2></div>${wrRows(kind, items, isServe ? 'Industry' : 'Service')}</div>`, { cls: 'wr-sec' });
   if (isServe) {
     const w = P.serve_why;

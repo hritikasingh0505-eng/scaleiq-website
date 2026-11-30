@@ -1741,3 +1741,5 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 #view .wr-body .wr-k{margin-top:4px}
 @media (max-width:820px){.wr-row{grid-template-columns:64px minmax(0,1fr);gap:18px}}
 @media (max-width:480px){.wr-row{grid-template-columns:1fr}}
+/* strip sits inside the page edges (logo ... Talk to us), boxed */
+#view .wr-strip{border:1px solid #E6E3DD;border-radius:14px;overflow:hidden;background:#fff}
