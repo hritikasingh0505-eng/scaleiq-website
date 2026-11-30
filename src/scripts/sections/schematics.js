@@ -185,7 +185,7 @@ const SXSCH = (() => {
     const sheen = `<defs><linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="220"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>
       <animateTransform attributeName="gradientTransform" type="translate" values="-700 0;-700 0;700 0" keyTimes="0;.45;1" dur="9s" repeatCount="indefinite"/></linearGradient></defs>`;
     b += `<g class="sheen" style="fill:url(#${uid})">${faces.map(d => `<path d="${d}"/>`).join('')}</g>`;
-    return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
+    return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
   }
 
   /* ---------- Leadership hero: the leadership team at the centre, linked to the parts of the energy industry they've worked in ---------- */
