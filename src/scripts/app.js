@@ -595,7 +595,7 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="eco"><canvas class="eco-gl" role="img" aria-label="3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, transmission line, wind turbines and solar panels, linked by gold lines to the digital systems that run them"></canvas></div>` : scene3d('digital', DIG_LABEL, 'stack') });
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: false, cls: 'stack-head' });
   if (isServe) h += sec(`<div class="wrap">${wsTabs(items)}</div>`, { cls: 'eng-sec ws-sec' });
   // Our Services: the same tabs-and-panel layout, with each service's own diagram in place of a photograph
   else h += sec(`<div class="wrap">${wsTabs(items, 'services', SCH ? i => SCH.service(i) : null)}</div>`, { cls: 'eng-sec ws-sec' });
