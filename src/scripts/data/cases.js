@@ -1270,8 +1270,8 @@ window.SXCS = {
 /* Case-study pictures: the images used on scaleiqglobal.ogesone.com/resources/case-studies (same picture on the card and the detail page). */
 (function (S) {
   var u = 'https://scaleiqglobal.ogesone.com/images/casestudies/';
-  // the same pictures, kept in the project for the case studies shown on Whom We Serve and Our Services (they load even without the internet)
-  var local = ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization', 'ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management'];
+  // the same pictures, kept in the project (img/cases/<slug>.jpg) so they load even without the internet
+  var local = S.cards.map(function (c) { return c.slug; });   // every case-study picture is kept in the project
   S.cards.forEach(function (c) { var p = local.indexOf(c.slug) > -1 ? 'img/cases/' + c.slug + '.jpg' : u + c.slug + '.png'; c.img = p; if (S.detail[c.slug]) S.detail[c.slug].heroImage = p; });
 })(window.SXCS);
 
