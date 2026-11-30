@@ -655,7 +655,23 @@ const WR_ICON = {
   'why-know': 'M8 10h13a3 3 0 0 1 3 3v29a3 3 0 0 0-3-3H8zM40 10H27a3 3 0 0 0-3 3v29a3 3 0 0 1 3-3h13zM12 18h7M12 24h7M29 18h7M29 24h7', 'why-std': 'M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11zM17 24l5 5 9-10',
   'professional-services': 'M18 6v10M30 6v10M14 16h20v8a10 10 0 0 1-20 0zM24 34v8', 'technical-consulting': 'M6 38h36M10 38V28M18 38V22M26 38V16M34 38V10M10 28l8-6 8-6 8-6'
 };
-const wrIcon = k => `<svg class="wr-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${WR_ICON[k] || 'M8 8h32v32H8z'}"/></svg>`;
+/* Engineering icon tiles: navy tile with a faint circuit grid, a white line drawing (b) and gold accents (a) */
+const WR_ICON2 = {
+  'oil-gas': { b: 'M17 40L22 10h4l5 30M19 30h10M20.5 21h7M24 10V6M12 40h24M33 40v-6h6v6', a: 'M24 40v-6M22 34h4l-2-4zM36 31a3 3 0 1 0 0 .1' },
+  gccs: { b: 'M9 40V15l12-5v30M21 40V20h12v20M13 18h4M13 24h4M13 30h4M25 25h4M25 31h4M6 40h30', a: 'M38 22a7 7 0 1 0 0 .1M31 22h14M38 15c-3 4-3 10 0 14M38 15c3 4 3 10 0 14' },
+  energy: { b: 'M8 40V14h5v26M18 40c2-9 2-16-1-22h14c-3 6-3 13-1 22M5 40h31', a: 'M38 10l-5 9h5l-4 9M19 12c2-3 5-3 7 0' },
+  renewables: { b: 'M16 40V19M16 19l-2-12M16 19l11 4M16 19l-9 7M11 40h10M24 40l4-10h14l-4 10z', a: 'M16 19a2 2 0 1 0 0 .1M38 10a4 4 0 1 0 0 .1M38 3v2M38 15v2M43 10h2M31 10h2M27 35h13' },
+  'energy-isvs': { b: 'M5 9h34v22H5zM15 39h14M22 31v8M14 16l-4 4 4 4M30 16l4 4-4 4', a: 'M36 30h9v9h-9zM38 28v2M43 28v2M38 39v2M43 39v2M19 25l6-10' },
+  'oil-service': { b: 'M8 38l13-13M21 25l4-4a7 7 0 0 0 9-9l-5 5-4-1-1-4 5-5a7 7 0 0 0-9 9l-4 4M8 38l2 2', a: 'M37 34a4 4 0 1 0 0 .1M37 27v3M37 38v3M30 34h3M41 34h3M32 29l2 2M40 37l2 2M42 29l-2 2M34 37l-2 2' },
+  'application-development-management': { b: 'M5 8h38v30H5zM5 15h38M9 11.5h.1M13 11.5h.1M17 11.5h.1M10 21h12M10 27h8M10 33h10', a: 'M27 20h12v13H27zM27 25h12' },
+  'ai-enablement': { b: 'M9 12a3 3 0 1 0 0 .1M9 36a3 3 0 1 0 0 .1M39 12a3 3 0 1 0 0 .1M39 36a3 3 0 1 0 0 .1M11 14l9 7M11 34l9-7M37 14l-9 7M37 34l-9-7', a: 'M18 18h12v12H18zM22 14v4M26 14v4M22 30v4M26 30v4M14 22h4M14 26h4M30 22h4M30 26h4' },
+  'staff-augmentation': { b: 'M15 15a5 5 0 1 0 0 .1M29 15a5 5 0 1 0 0 .1M5 39c0-8 4-12 10-12s10 4 10 12M21 39c1-7 4-12 8-12 3 0 6 1 7 4', a: 'M39 30v12M33 36h12' },
+  'product-eng': { b: 'M24 5l16 9v18l-16 9-16-9V14zM24 23v18M24 23L8 14', a: 'M24 5l16 9-16 9-16-9zM40 14v18' },
+  'professional-services': { b: 'M6 16h36v22H6zM17 16v-5h14v5M6 25h36', a: 'M18 31l4 4 8-8' },
+  'technical-consulting': { b: 'M6 40h36M10 40V30M18 40V24M26 40V28M34 40V18', a: 'M8 26l10-8 8 5 14-13M34 10h6v6' }
+};
+const wrIcon = k => { const d = WR_ICON2[k] || { b: WR_ICON[k] || 'M8 8h32v32H8z', a: '' };
+  return `<span class="wr-tile" aria-hidden="true"><svg class="wr-ic2" viewBox="0 0 48 48"><path class="b" d="${d.b}"/><path class="a" d="${d.a}"/></svg></span>`; };
 const wrStrip = (kind, items) => `<div class="wr-strip" role="list">${items.map((x, i) => `<button type="button" role="listitem" class="wr-cell rv" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button>`).join('')}</div>`;
 const wrRows = (kind, items, label) => `<div class="wr-rows">${items.map((x, i) => `<article class="wr-row rv" id="wr-${x.k}">
     <div class="wr-logo">${wrIcon(x.k)}</div>
