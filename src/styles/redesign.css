@@ -1537,3 +1537,8 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 }
 #view .cx-life-item img{height:auto!important;aspect-ratio:11/8!important;max-height:none!important}
 #view .vs-close .trace{margin-left:auto!important;margin-right:auto!important}
+/* Our Culture cards: keep the line art clear of the title — art sits in the upper part, a navy fade sits under the text */
+.cx-art{inset:0 0 18% 0;height:82%}
+.cx-pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(0deg,#0A1726 0%,#0A1726 38%,rgba(10,23,38,.85) 60%,rgba(10,23,38,0) 100%);pointer-events:none}
+.cx-n,#view .cx-pic h3{z-index:1}
+#view .cx-pic h3{text-shadow:none}
