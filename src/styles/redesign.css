@@ -1290,3 +1290,6 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 #view:has(.phero.stack-head) .oc-head.stack-head{margin-bottom:24px}
 #view:has(.phero.stack-head)>section#oges{padding-top:0!important;padding-bottom:clamp(48px,5.5vw,76px)!important}
 #view .split.stack-head .lead{max-width:none!important}
+/* Our Companies heading: the gold words continue on the same line instead of always starting a new one */
+#view .phero.stack-head h1 .ln{display:inline}
+#view .phero.stack-head h1 .ln+.ln::before{content:" "}
