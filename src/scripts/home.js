@@ -62,14 +62,15 @@ function initSxHome(page) {
   }
   function howLayout(P) {
     P *= .84;   // the sequence completes (card 04 + buttons) just before the pin releases; normal scrolling then carries it on
+    const E = .84 * innerHeight / Math.max(1, how.offsetHeight - innerHeight);   // P runs from -E (section top at the bottom of the screen) to 0 (pinned)
     const w1 = how.querySelector('.sx-w1'), w2 = how.querySelector('.sx-w2'), w3 = how.querySelector('.sx-w3'), head = how.querySelector('.sx-how-head');
-    const hin = ease(seg(P, 0, .12)), hout = ease(seg(P, .15, .22));
-    w1.style.transform = `translateX(${(-62 * (1 - hin)).toFixed(2)}vw)`; w3.style.transform = `translateX(${(62 * (1 - hin)).toFixed(2)}vw)`; w2.style.opacity = ease(seg(P, .05, .12)).toFixed(3);
+    const hin = ease(seg(P, -E * .85, .03)), hout = ease(seg(P, .1, .16));   // the headline slides in while the section scrolls into view, so the screen is never blank
+    w1.style.transform = `translateX(${(-62 * (1 - hin)).toFixed(2)}vw)`; w3.style.transform = `translateX(${(62 * (1 - hin)).toFixed(2)}vw)`; w2.style.opacity = ease(seg(P, -E * .25, .04)).toFixed(3);
     head.style.opacity = (1 - hout).toFixed(3); head.style.transform = `translateY(${(-6 * hout).toFixed(2)}vh)`; head.style.visibility = hout > .99 ? 'hidden' : 'visible';
     // featured card slides in (01 L, 02 R, 03 L, 04 R) to one position; the card it replaces scales down and tucks in
     // ABOVE it, behind, leaving its numbered tab visible. Older cards sit higher and slightly smaller.
     const H = innerHeight, X = innerWidth * .78, { TAB, Tf, hc } = HL, cyF = Tf + hc / 2;
-    const st = hCards.map((c, i) => { const u = (P - (.27 + i * .16)) / .12; return { u, enter: ease(clamp((u + 1) / .7)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
+    const st = hCards.map((c, i) => { const u = (P - (.2 + i * .16)) / .12; return { u, enter: ease(clamp((u + 1) / .7)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
     const out = 0;
     hCards.forEach((c, i) => {
       const s = i % 2 ? 1 : -1, e = st[i].enter, k = st[i].stack;
@@ -84,7 +85,7 @@ function initSxHome(page) {
       if (vis) hwDraw(i);
     });
     // the two buttons settle under card 04 once it is in place, then leave with the stack
-    const cta = how.querySelector('.sx-how-cta'), ct = ease(seg(P, .74, .8));
+    const cta = how.querySelector('.sx-how-cta'), ct = ease(seg(P, .67, .73));
     cta.style.top = (Tf + hc + 24).toFixed(0) + 'px';
     cta.style.opacity = ct.toFixed(3); cta.style.transform = `translate(-50%, ${(14 * (1 - ct) - out * H * .6).toFixed(1)}px)`; cta.style.visibility = ct < .01 ? 'hidden' : 'visible'; cta.inert = ct < .5;
   }
@@ -92,8 +93,9 @@ function initSxHome(page) {
   function howFrame() {
     if (!how) return;
     if (linear) { hCards.forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) hwDraw(i); }); return; }
-    const r = how.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) { wT = wC = prog(how); return; }
-    wT = prog(how); if (!wRun) { wRun = true; requestAnimationFrame(wTick); }
+    const r = how.getBoundingClientRect(), span = Math.max(1, how.offsetHeight - innerHeight), hp = clamp(-r.top / span, -innerHeight / span, 1);   // negative while the section is still scrolling in
+    if (r.bottom < -200 || r.top > innerHeight + 200) { wT = wC = hp; return; }
+    wT = hp; if (!wRun) { wRun = true; requestAnimationFrame(wTick); }
   }
   let linear = false;
   // ScaleIQ in numbers: one quiet fade when it first appears; the blueprint's 3D drift runs on its own clock while on screen

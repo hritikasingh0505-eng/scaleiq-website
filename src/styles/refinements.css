@@ -44,7 +44,7 @@ nav.solid { background: rgba(255, 255, 255, .72) !important; backdrop-filter: bl
 /* 6. Shorter held (pinned) sections: same story, about 40% less scrolling */
 .sx-hero { height: 190vh; }
 .sx-about { height: 340vh; }
-.sx-how { height: 430vh; }
+.sx-how { height: 390vh; }   /* the headline now arrives while the section scrolls in, so less pinned scroll is needed */
 
 /* 7. Carousel: the track follows the finger, so no CSS transition on it (a spring drives it) */
 .sx-cs-track { transition: none !important; }
