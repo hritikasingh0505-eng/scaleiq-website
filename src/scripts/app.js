@@ -553,47 +553,32 @@ function leadership() {
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
-/* Our Culture card drawings: small isometric "digital engineering" scenes, one per idea, navy lines with gold accents.
-   0 small accountable teams: three workstations wired to one owned task block
-   1 depth over breadth: a probe going down through layered data strata to one gold target
-   2 investing and engineering together: a capital stack and an engineering chip joined by a data bridge */
+/* Our Culture card visuals: small product-style UI scenes (layered panels, like a software site's illustrations),
+   one per idea. Labels describe the idea only; there are no figures or claims in them.
+   0 small accountable teams: a team board with three people, one owned task and its progress
+   1 depth over breadth: one problem taken down through layers to the root cause
+   2 investing and engineering together: a capital panel and an engineering panel joined by one link */
 function cxArt(k) {
-  const C = 0.866, S = 0.5, ox = 140, oy = 150;
-  const P = (x, y, z) => [(ox + (x - y) * C).toFixed(1), (oy + (x + y) * S - z).toFixed(1)];
-  const pt = (x, y, z) => P(x, y, z).join(' ');
-  const poly = (pts, cls) => `<path class="${cls}" d="M${pts.map(p => pt(...p)).join('L')}Z"/>`;
-  const box = (x, y, z, w, d, h, top = 't') => poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top)
-    + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], 'l')
-    + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], 'r');
-  const line = (a, b, cls = 'ln') => `<path class="${cls}" d="M${pt(...a)}L${pt(...b)}"/>`;
-  const dot = (p, r = 3) => { const [x, y] = P(...p); return `<circle class="gd" cx="${x}" cy="${y}" r="${r}"/>`; };
-  let g = '';
+  const av = (t, c = '') => `<i class="cu-av ${c}">${t}</i>`;
+  const chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  let h = '';
   if (k === 0) {
-    g += box(-70, -70, 0, 140, 140, 6);                                   // floor
-    [[-58, -50], [-58, 22], [22, -58]].forEach(([x, y]) => {               // three workstations
-      g += box(x, y, 6, 36, 26, 14);                                       // desk
-      g += box(x + 6, y + 4, 20, 22, 3, 18, 'scr');                        // screen
-    });
-    g += line([-40, -24, 20], [18, 18, 30], 'gl') + line([-40, 48, 20], [18, 18, 30], 'gl') + line([40, -32, 20], [18, 18, 30], 'gl');
-    g += box(6, 6, 6, 24, 24, 24, 'tg');                                   // the task the team owns
-    g += dot([18, 18, 30], 4);
+    h = `<div class="cu-panel cu-main"><div class="cu-bar"><b>Team board</b><span class="cu-pill">On track</span></div>
+        <div class="cu-row cu-own">${av('A', 'g')}<div><b>Field data pipeline</b><small>Owner · one team</small></div></div>
+        <div class="cu-prog"><span style="--w:72%"></span></div>
+        <ul class="cu-list"><li>${chk}Scope agreed with operations</li><li>${chk}Built with the site team</li><li class="o"><i></i>Rolled out to the field</li></ul></div>
+      <div class="cu-panel cu-float cu-f1"><div class="cu-avs">${av('R')}${av('S', 'n')}${av('K', 'g')}</div><small>Small team, one owner</small></div>`;
   } else if (k === 1) {
-    for (let i = 4; i >= 0; i--) g += box(-56, -56, -i * 24, 112, 112, 7, i === 4 ? 'tg' : 't');   // data strata, deepest in gold
-    g += line([0, 0, 70], [0, 0, -89], 'gl');                              // probe line through every layer
-    g += box(-7, -7, 56, 14, 14, 18);                                      // probe head
-    g += dot([0, 0, -89], 5);
+    h = `<div class="cu-depth">${['Symptom', 'Operations data', 'Engineering systems', 'Root cause'].map((t, i) => `<div class="cu-layer${i === 3 ? ' g' : ''}" style="--i:${i}"><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b>${i === 3 ? '<em>Solved</em>' : ''}</div>`).join('')}</div>
+      <div class="cu-probe" aria-hidden="true"><i></i></div>`;
   } else {
-    for (let i = 0; i < 5; i++) {                                          // capital: stacked discs
-      const z = i * 9, [cx, cy] = P(-46, -10, z + 8), [, cb] = P(-46, -10, z);
-      g += `<path class="l" d="M${(+cx - 26)} ${cb}V${cy}A26 13 0 0 0 ${(+cx + 26)} ${cy}V${cb}A26 13 0 0 1 ${(+cx - 26)} ${cb}Z"/><ellipse class="${i === 4 ? 'tg' : 't'}" cx="${cx}" cy="${cy}" rx="26" ry="13"/>`;
-    }
-    g += box(18, -18, 0, 50, 50, 12);                                      // engineering: a chip
-    g += box(28, -8, 12, 30, 30, 6, 'tg');
-    for (let i = 0; i < 4; i++) g += line([24 + i * 12, 32, 2], [24 + i * 12, 42, 2]) + line([68, -12 + i * 12, 2], [78, -12 + i * 12, 2]);
-    g += line([-30, -4, 52], [43, 7, 18], 'gl');                           // the bridge between them
-    g += dot([-30, -4, 52]) + dot([43, 7, 18]);
+    h = `<div class="cu-panel cu-cap"><div class="cu-bar"><b>Capital</b><span class="cu-dot"></span></div>
+        <svg class="cu-chart" viewBox="0 0 120 50" aria-hidden="true"><path class="a" d="M0 44C20 40 30 36 46 30S78 14 120 6V50H0Z"/><path class="ln" d="M0 44C20 40 30 36 46 30S78 14 120 6"/></svg><small>Long-term backing</small></div>
+      <div class="cu-link" aria-hidden="true"><i></i></div>
+      <div class="cu-panel cu-eng"><div class="cu-bar"><b>Engineering</b><span class="cu-dot g"></span></div>
+        <div class="cu-code"><i style="--w:70%"></i><i class="g" style="--w:46%"></i><i style="--w:84%"></i><i style="--w:58%"></i></div><small>Systems energy runs on</small></div>`;
   }
-  return `<svg class="cx-art cx-iso" viewBox="40 40 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
+  return `<div class="cx-art cu cu-${k}" aria-hidden="true">${h}</div>`;
 }
 function culture() {
   // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
@@ -788,8 +773,6 @@ function initPg() {
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
   // Our Culture: draw each card's line art when it scrolls into view
-  // fit each culture drawing to its own outline, with a little breathing room, so nothing is cut off
-  $$('svg.cx-iso').forEach(v => { try { const b = v.getBBox(), m = 10; v.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); } catch (e) {} });
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
