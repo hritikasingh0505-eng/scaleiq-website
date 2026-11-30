@@ -1605,3 +1605,9 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 .cx-state-ph{margin:0;border-radius:6px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .cx-state-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 @media (max-width:820px){.cx-state{grid-template-columns:1fr}.cx-state-ph{max-width:280px}}
+/* Portfolio pages: no white panel behind the first block (it was there to overlap the old 3D band, which is gone) */
+[data-grp=portfolio] #view section.phero+section>.wrap{background:none!important;box-shadow:none!important;border-radius:0!important}
+/* Our Culture: space between the "Life at ScaleIQ" heading and the moving photos */
+#view .cx-life{margin-top:clamp(28px,3vw,44px)}
+/* Resources: Case Studies and Blogs headers the same height, so the tabs sit in the same place on both */
+#view .rx-head .rx-lead{min-height:3.2em;min-height:2lh}
