@@ -1275,6 +1275,5 @@ window.SXCS = {
   S.cards.forEach(function (c) { var p = local.indexOf(c.slug) > -1 ? 'img/cases/' + c.slug + '.jpg' : u + c.slug + '.png'; c.img = p; if (S.detail[c.slug]) S.detail[c.slug].heroImage = p; });
 })(window.SXCS);
 
-/* Blog pictures: one drawn technical illustration per article, each showing that article's argument
-   (navy, white and gold, so the seven read as one set). Files: img/blog/<slug>.svg */
-(function (S) { S.blogs.forEach(function (b) { b.img = 'img/blog/' + b.slug + '.svg'; }); })(window.SXCS);
+/* Blog pictures: the pictures used on scaleiqglobal.ogesone.com/resources/blogs, matched by title and kept in the project. Files: img/blog/<slug>.jpg */
+(function (S) { S.blogs.forEach(function (b) { b.img = 'img/blog/' + b.slug + '.jpg'; }); })(window.SXCS);

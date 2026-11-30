@@ -466,7 +466,7 @@ function blog(slug) {
   if (!b) return notFound();
   const id = s => 's-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   let h = phero({ crumb: [['Home', '/'], ['Resources'], ['Blogs', '/resources/blogs'], [b.cat]], tag: b.cat, title: [b.title], leads: [b.sub], compact: true, cls: 'blog-hero',
-    viz: `<div class="blog-viz"><img src="img/blog/${E(b.slug)}.svg" alt="" decoding="async"></div>` });
+    viz: `<div class="blog-viz"><img src="img/blog/${E(b.slug)}.jpg" alt="" decoding="async"></div>` });
   h = h.replace('</div><div class="ph-viz', `<div class="byline rv"><b>${E(b.author)}</b><span>·</span><span>${E(b.date)}</span><span>·</span><span>${E(b.mins)}</span></div></div><div class="ph-viz`);
   h += sec(`<div class="wrap article"><aside class="toc"><h5>IN THIS BLOG</h5>${b.toc.map(t => `<a href="#" data-to="${id(t)}">${E(t)}</a>`).join('')}</aside><div class="prose">${b.sections.map(s => `<h2 id="${id(s.h)}" class="rv">${E(s.h)}</h2>${s.p.map(p => `<p class="rv">${E(p)}</p>`).join('')}`).join('')}</div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact">Talk to us ${A}</a><a class="btn btn-line" href="#/services">See our services</a></div></div></div>`);
