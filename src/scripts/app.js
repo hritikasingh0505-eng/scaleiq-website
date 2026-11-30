@@ -489,7 +489,7 @@ function notFound() {
 const PG = () => window.SXPG;
 const pgImgFall = "this.onerror=null;this.src='img/hero-plant.jpg'";
 const pgCase = slug => { const S = window.SXCS || { cards: [], base: '' }, c = S.cards.find(x => x.slug === slug), m = PG().cases[slug]; if (!c || !m) return '';
-  const src = /^https?:/.test(c.img) ? c.img : S.base + c.img;
+  const src = /^(https?:|img\/)/.test(c.img) ? c.img : S.base + c.img;
   return `<a class="pg-case rv" href="#/resources/case-studies/${slug}"><div class="pg-case-img"><img src="${E(src)}" alt="" loading="lazy" decoding="async" onerror="${pgImgFall}"></div><div class="pg-case-body"><span class="pg-k">${E(m[0])}</span><h3>${E(c.title)}</h3><p>${E(m[1])}</p><span class="pg-more">Read full case study ${A}</span></div></a>`; };
 const pgCases = (h, slugs) => sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${h}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all 17 case studies ${A}</a></div><div class="pg-cases">${slugs.map(pgCase).join('')}</div></div>`, { cls: 'pg-cases-sec' });
 const pgChecks = arr => `<ul class="checks">${arr.map(x => `<li>${E(x)}</li>`).join('')}</ul>`;
@@ -597,7 +597,7 @@ function indexPage(kind) {
   else h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, SCH ? SCH.serviceSet() : wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
   if (isServe) {
     const w = P.serve_why;
-    h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
+    h += sec(`<div class="wrap split ws-why"><div><h2 class="rv">${E(w.h)}</h2>${typeof SXSCH !== 'undefined' ? SXSCH.why() : ''}</div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
     h += pgQuote(w.quote[0], w.quote[1]);
     h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {

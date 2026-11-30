@@ -1270,7 +1270,9 @@ window.SXCS = {
 /* Case-study pictures: the images used on scaleiqglobal.ogesone.com/resources/case-studies (same picture on the card and the detail page). */
 (function (S) {
   var u = 'https://scaleiqglobal.ogesone.com/images/casestudies/';
-  S.cards.forEach(function (c) { c.img = u + c.slug + '.png'; if (S.detail[c.slug]) S.detail[c.slug].heroImage = u + c.slug + '.png'; });
+  // the same pictures, kept in the project for the case studies shown on Whom We Serve (they load even without the internet)
+  var local = ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization'];
+  S.cards.forEach(function (c) { var p = local.indexOf(c.slug) > -1 ? 'img/cases/' + c.slug + '.jpg' : u + c.slug + '.png'; c.img = p; if (S.detail[c.slug]) S.detail[c.slug].heroImage = p; });
 })(window.SXCS);
 
 /* Blog pictures: one drawn technical illustration per article, each showing that article's argument

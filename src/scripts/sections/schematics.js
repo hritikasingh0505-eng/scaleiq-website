@@ -121,6 +121,73 @@ const SXSCH = (() => {
   const service = i => { T = 0; return wrap('0 0 640 400', SVC[i](), SVC_LABEL[i], 'sch-panel sch-svc'); };
   const serviceSet = () => `<div class="sch-set">${SVC.map((_, i) => `<div class="sch-slot"${i ? ' hidden' : ''}>${service(i)}</div>`).join('')}</div>`;
 
+  /* ---------- Whom We Serve, "Why teams choose": a refinery in isometric line work, linked to the systems that run it ---------- */
+  function why() {
+    T = 0;
+    const S = 3.3, OX = 250, OY = 262, c30 = .866;
+    const P = (x, y, z = 0) => [OX + (x - y) * c30 * S, OY + (x + y) * .5 * S - z * S];
+    const pt = p => `${n(p[0])} ${n(p[1])}`;
+    const poly = ps => 'M' + ps.map(pt).join('L') + 'Z';
+    const line = (...ps) => 'M' + ps.map(pt).join('L');
+    const RX = 1.2247 * S, RY = .7071 * S;   // a ground-plane circle seen in isometric view
+    const faces = [];   // filled surfaces (also reused for the moving highlight)
+    const face = (d, cls) => { faces.push(d); return Fi(d, cls); };
+    // isometric box: x0..x1, y0..y1, z0..z1 — the two front faces and the top
+    const box = (x0, x1, y0, y1, z0, z1) => {
+      const top = poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)]);
+      const fx = poly([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)]);
+      const fy = poly([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]);
+      return face(fx, 'sh') + face(fy, 'mid') + face(top, 'lt') + D(top) + D(line(P(x1, y0, z1), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1))) + D(line(P(x1, y1, z0), P(x1, y1, z1)));
+    };
+    // vertical cylinder at (x,y), radius r, from z0 to z1, with platform rings
+    const cyl = (x, y, r, z0, z1, rings = []) => {
+      const b = P(x, y, z0), t = P(x, y, z1), rx = r * RX, ry = r * RY;
+      const body = `M${n(b[0] - rx)} ${n(t[1])}V${n(b[1])}A${n(rx)} ${n(ry)} 0 0 0 ${n(b[0] + rx)} ${n(b[1])}V${n(t[1])}A${n(rx)} ${n(ry)} 0 0 1 ${n(b[0] - rx)} ${n(t[1])}Z`;
+      const top = `M${n(t[0] - rx)} ${n(t[1])}a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0`;
+      let o = face(body, 'mid') + face(top, 'lt') + D(`M${n(b[0] - rx)} ${n(t[1])}V${n(b[1])}A${n(rx)} ${n(ry)} 0 0 0 ${n(b[0] + rx)} ${n(b[1])}V${n(t[1])}`) + D(top);
+      rings.forEach(z => { const q = P(x, y, z); o += D(`M${n(q[0] - rx * 1.25)} ${n(q[1])}A${n(rx * 1.25)} ${n(ry * 1.25)} 0 0 0 ${n(q[0] + rx * 1.25)} ${n(q[1])}`, { sw: 1.2 }); });
+      return o;
+    };
+    let b = '';
+    // site plate and survey grid
+    b += face(poly([P(-14, -12), P(96, -12), P(96, 56), P(-14, 56)]), 'gr') + D(poly([P(-14, -12), P(96, -12), P(96, 56), P(-14, 56)]), { sw: 1 });
+    for (let x = 0; x <= 90; x += 15) b += `<path class="gl" d="${line(P(x, -12), P(x, 56))}"/>`;
+    for (let y = 0; y <= 50; y += 14) b += `<path class="gl" d="${line(P(-14, y), P(96, y))}"/>`;
+    // back row: distillation columns and flare
+    b += cyl(4, 2, 4.2, 0, 50, [14, 28, 40]) + cyl(16, -2, 3.2, 0, 38, [12, 26]) + cyl(-6, 18, .9, 0, 62);
+    // process unit with a smaller unit on top
+    b += box(26, 48, 0, 16, 0, 13) + box(32, 42, 4, 12, 13, 20);
+    // pipe rack along the site, with supports
+    const rack = [[10, 27], [74, 27]];
+    for (let x = 12; x <= 72; x += 12) b += D(line(P(x, 25, 0), P(x, 25, 9), P(x, 29, 9), P(x, 29, 0)), { sw: 1.2 });
+    b += D(line(P(12, 25, 9), P(72, 25, 9)), { sw: .9 }) + D(line(P(12, 29, 9), P(72, 29, 9)), { sw: .9 });
+    const pipeA = line(P(8, 26, 8), P(76, 26, 8)), pipeB = line(P(8, 28, 6), P(76, 28, 6));
+    b += D(pipeA, { sw: 2.4 }) + D(pipeB, { sw: 2.4 });
+    // storage tanks
+    b += cyl(66, 44, 8, 0, 11) + cyl(86, 40, 7, 0, 10);
+    // pipes from the columns and the unit into the rack, and from the rack to the tanks
+    const feeds = [line(P(4, 2, 18), P(4, 26, 18), P(4, 26, 8), P(8, 26, 8)), line(P(37, 16, 6), P(37, 28, 6)), line(P(66, 28, 6), P(66, 36, 6), P(66, 36, 4)), line(P(76, 26, 8), P(86, 26, 8), P(86, 33, 8))];
+    feeds.forEach(d => { b += D(d, { sw: 1.8 }); });
+    // sensors on the equipment (small gold squares) and the operations layer they report to
+    const sens = [P(4, 2, 50), P(16, -2, 38), P(37, 8, 20), P(66, 44, 11), P(86, 40, 10)];
+    sens.forEach(q => { b += Fi(`M${n(q[0] - 3)} ${n(q[1] - 3)}h6v6h-6z`, 'gold'); });
+    const L0 = [P(58, -40, 70), P(104, -40, 70), P(104, 4, 70), P(58, 4, 70)];
+    b += face(poly(L0), 'pn') + D(poly(L0), { g: 1, sw: 1.4 });
+    const nodes = [P(66, -32, 70), P(80, -32, 70), P(94, -30, 70), P(70, -14, 70), P(86, -10, 70), P(98, -6, 70)];
+    b += D(line(nodes[0], nodes[1], nodes[2]) + line(nodes[3], nodes[4], nodes[5]) + line(nodes[0], nodes[3]) + line(nodes[1], nodes[4]) + line(nodes[2], nodes[5]), { g: 1, sw: 1 });
+    nodes.forEach(q => { b += Fi(`M${n(q[0] - 2.6)} ${n(q[1] - 1.5)}l2.6 -1.5 2.6 1.5 -2.6 1.5z`, 'gold'); });
+    // gold links from each sensor up to the operations layer
+    const ups = [[0, 0], [1, 1], [2, 4], [3, 5], [4, 5]].map(([s, k]) => { const a = sens[s], z = nodes[k]; return `M${pt(a)}C${n(a[0])} ${n(a[1] - 40)} ${n(z[0])} ${n(z[1] + 50)} ${pt(z)}`; });
+    b += ups.map((d, i) => D(d, { g: 1, sw: 1.1, t: 1.25 + i * .08 })).join('');
+    // moving light along the pipe rack and the links; a slow highlight across the steelwork
+    b += Pu(pipeA, 2.2, 6) + Pu(line(P(76, 28, 6), P(8, 28, 6)), 5.2, 6) + ups.map((d, i) => Pu(d, 3 + i * 1.1, 4.4)).join('');
+    const uid = 'wsh' + Math.random().toString(36).slice(2, 7);
+    const sheen = `<defs><linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="220"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-700 0;-700 0;700 0" keyTimes="0;.45;1" dur="9s" repeatCount="indefinite"/></linearGradient></defs>`;
+    b += `<g class="sheen" style="fill:url(#${uid})">${faces.map(d => `<path d="${d}"/>`).join('')}</g>`;
+    return `<div class="sch sch-light sch-why" data-sch data-replay data-tilt data-fit><svg viewBox="0 0 640 470" role="img" aria-label="Isometric line drawing of a refinery: distillation columns, a process unit, a pipe rack and storage tanks, with sensors on the equipment linked by gold lines to the operations systems above" focusable="false">${sheen}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg></div>`;
+  }
+
   /* ---------- behaviour ---------- */
   let io = null;
   function mount(root) {
@@ -130,12 +197,27 @@ const SXSCH = (() => {
     io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
       e.target.classList.toggle('run', e.isIntersecting);
       if (e.isIntersecting) e.target.classList.add('on');
+      else if ('replay' in e.target.dataset && e.boundingClientRect.top > innerHeight) e.target.classList.remove('on');   // draws again when it comes back into view from below
     }), { threshold: .15 }) : null;
+    tilt(els.filter(el => 'tilt' in el.dataset));
+    // fit drawings marked data-fit to their own content, so no empty margin is left around them
+    els.filter(el => 'fit' in el.dataset).forEach(el => { const sv = el.querySelector('svg'), g = sv && sv.querySelector('g[fill]'); if (!g) return; try { const bb = g.getBBox(), pd = 8; if (bb.width) sv.setAttribute('viewBox', `${n(bb.x - pd)} ${n(bb.y - pd)} ${n(bb.width + pd * 2)} ${n(bb.height + pd * 2)}`); } catch (e) {} });
     els.forEach(el => io ? io.observe(el) : el.classList.add('on', 'run'));
+  }
+  // drawings that settle into place as their section scrolls into view (progress 0 → 1 written to --p)
+  let tiltOff = null;
+  function tilt(els) {
+    if (tiltOff) tiltOff();
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(el => el.style.setProperty('--p', 1)); return; }
+    let raf = 0;
+    const upd = () => { raf = 0; els.forEach(el => { if (!el.isConnected) return; const r = el.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .75))); el.style.setProperty('--p', p.toFixed(3)); }); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); upd();
+    tiltOff = () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); };
   }
   // show one drawing of a set (Our Services tabs): the new one draws itself in again
   function show(set, i) {
     [...set.children].forEach((s, j) => { s.hidden = j !== i; const sc = s.firstElementChild; if (j === i && sc) { sc.classList.remove('on'); void sc.getBoundingClientRect(); sc.classList.add('on', 'run'); } });
   }
-  return { resources, serve, services, service, serviceSet, mount, show };
+  return { resources, serve, services, why, service, serviceSet, mount, show };
 })();
