@@ -1813,3 +1813,21 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
   url("../img/digital-plant.jpg") right 35%/cover no-repeat;
   background-size:auto,auto,48px 48px,48px 48px,cover}
 @media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-bg::before{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.88) 70%,#fff),url("../img/digital-plant.jpg") 70% 50%/cover no-repeat}}
+/* Our Services header: our own isometric "energy technology stack" illustration (field assets, systems, applications + AI) */
+[data-grp=work] #view section.phero.wr-hero-bg::before{background:
+  linear-gradient(90deg,#fff 0%,#fff 40%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 72%),
+  linear-gradient(rgba(201,162,74,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.08) 1px,transparent 1px),
+  url("../img/services-stack.svg") right max(0px,calc((100vw - 1440px)/2 + 40px)) center/auto 112% no-repeat;
+  background-size:auto,48px 48px,48px 48px,auto 112%}
+@media (max-width:1100px){[data-grp=work] #view section.phero.wr-hero-bg::before{background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,.75) 60%,rgba(255,255,255,.35)),url("../img/services-stack.svg") right -80px center/auto 100% no-repeat}}
+@media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-bg::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.86) 70%,#fff),url("../img/services-stack.svg") 50% 40%/auto 90% no-repeat}}
+/* Our Services header: text left; our own stack illustration on the right, sitting on a faint blueprint grid (no frame) */
+[data-grp=work] #view section.phero.wr-hero-svc::before{content:none}
+.wr-svc-art{position:relative;margin:-30px 0}
+.wr-svc-art::before{content:"";position:absolute;inset:6% 0 6% 8%;border-radius:24px;
+  background-image:linear-gradient(rgba(201,162,74,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.16) 1px,transparent 1px);background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.wr-svc-art img{position:relative;display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+@media (max-width:900px){.wr-svc-art{margin:0;max-width:440px}}
+[data-grp=work] #view .phero.wr-hero-svc .ph-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+.wr-svc-art img{max-height:600px}
