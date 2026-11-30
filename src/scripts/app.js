@@ -533,12 +533,17 @@ const pgIni = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
 const pgPhoto = n => PG().leadership.photos[n];
 const pgFace = n => `<span class="pg-face" title="${E(n)}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(n))}</i></span>`;
 function leadership() {
-  const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders;
-  const ph = (n, cls) => `<div class="${cls}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="${E(n)}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i aria-hidden="true">${E(pgIni(n))}</i></div>`;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Leadership']], tag: 'People & Culture', title: [L.h], leads: [L.p],
-    viz: typeof SXSCH !== 'undefined' ? SXSCH.career() : '' });
-  h += sec(`<div class="wrap"><article class="ld-founder rv">${ph(f[0], 'ld-ph')}<div><span class="pg-k">${E(f[1])}</span><h2>${E(f[0])}</h2></div></article>
-    <div class="ld-grid">${rest.map(p => `<article class="ld-card rv">${ph(p[0], 'ld-ph')}<h3>${E(p[0])}</h3><span class="pg-k">${E(p[1])}</span></article>`).join('')}</div></div>`);
+  // Layout follows scaleiqglobal.com/about/leadership: centred title, a wide founder card, then four portrait cards.
+  // Portraits are greyscale until hovered; on hover the photo colours in, and a LinkedIn button with an arrow slides up.
+  const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders, LI = L.linkedin || {};
+  const IN = '<svg class="lx-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>';
+  const UR = '<svg class="lx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+  const li = (n, cls) => LI[n] ? `<a class="${cls}" href="${E(LI[n])}" target="_blank" rel="noopener noreferrer" aria-label="${E(n)} on LinkedIn (opens in a new tab)">${IN}<span>LinkedIn Profile</span>${UR}</a>` : '';
+  const ph = n => `<div class="lx-ph">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="${E(n)}" loading="lazy" onerror="this.remove()">` : ''}<i aria-hidden="true">${E(pgIni(n))}</i><span class="lx-shade" aria-hidden="true"></span>`;
+  let h = sec(`<div class="wrap lx-head">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<h1 class="rv">The Leadership</h1><p class="lead rv">${E(l.intro)}</p></div>`, { cls: 'lx-head-sec' });
+  h += sec(`<div class="wrap"><article class="lx-founder rv">${ph(f[0])}</div>
+      <div class="lx-fbody"><span class="lx-pill">${E(f[1])}</span><h2>${E(f[0])}</h2><span class="lx-rule" aria-hidden="true"></span>${li(f[0], 'lx-btn lx-btn-dark')}</div></article>
+    <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><h3>${E(p[0])}</h3><span class="lx-rule" aria-hidden="true"></span><p class="lx-role">${E(p[1])}</p></article>`).join('')}</div></div>`, { cls: 'lx-sec' });
   h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
@@ -682,7 +687,7 @@ function addTraces(view, grp) {
     + '<path class="d g" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:.1s;--dur:1.1s"/><path class="d" pathLength="1" d="M66 2V14M104 2V14" style="--d:.7s;--dur:.5s"/>'
     + '<path class="fi gold" d="M2 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:.1s"/><path class="fi gold" d="M166 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:1s"/>'
     + '<path class="pu" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:1.6s;--u:3.6s"/></g></svg></span>';
-  [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
+  [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.lx-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
     let host = h.previousElementSibling && h.previousElementSibling.classList.contains('eyebrow') ? h.previousElementSibling : h;
     if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split,.wr-head2,.vs-split')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
     host.insertAdjacentHTML('beforebegin', tr); });
