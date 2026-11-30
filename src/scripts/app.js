@@ -559,7 +559,7 @@ function cxArt(k) {
   if (k === 0) { for (let i = 0; i <= 24; i++) P.push(`<path d="M${30 + i * 9.2} 250L140 30"/>`); }
   else if (k === 1) { for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 40, r2 = 86 + (i % 3) * 12; P.push(`<path d="M${(140 + Math.cos(a) * r1).toFixed(1)} ${(140 + Math.sin(a) * r1).toFixed(1)}L${(140 + Math.cos(a) * r2).toFixed(1)} ${(140 + Math.sin(a) * r2).toFixed(1)}"/>`); } }
   else { for (let i = 0; i < 18; i++) P.push(`<path d="M30 140a110 40 0 1 0 220 0a110 40 0 1 0 -220 0" transform="rotate(${i * 10} 140 140)"/>`); }
-  return `<svg class="cx-art" viewBox="0 0 280 280" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g>${P.map((p, i) => p.replace('<path ', `<path style="--k:${i}" `)).join('')}</g></svg>`;
+  return `<svg class="cx-art" viewBox="27 27 226 226" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g>${P.map((p, i) => p.replace('<path ', `<path style="--k:${i}" `)).join('')}</g></svg>`;
 }
 function culture() {
   // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,

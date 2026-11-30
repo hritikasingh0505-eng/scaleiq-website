@@ -1635,3 +1635,6 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Culture card drawings: kept inside the frame, in the upper part of the card, clear of the number and title */
 #view .cx-art{inset:auto;left:8%;right:8%;top:5%;width:84%;height:58%}
 .cx-pic::after{height:38%}
+/* Culture card drawings: as large as the card allows, still clear of the number and title */
+#view .cx-art{left:6%;right:6%;width:88%;top:5%;height:64%}
+.cx-pic::after{height:32%}
