@@ -1553,3 +1553,10 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 }
 /* small labels on dark sections were grey on navy; make them gold so they read */
 #view section.dark .eyebrow{color:#D8B25A!important}
+/* gold words in headings stay upright */
+#view h1 .gold-t,#view h2 .gold-t,#view h3 .gold-t,#view blockquote .gold-t{font-style:normal}
+/* Culture statement: aligned to the same left edge as the rest of the page, not centred */
+.cx-state{text-align:left;max-width:none}
+#view .cx-state .eyebrow{justify-content:flex-start}
+#view .cx-state blockquote{margin:26px 0 0;max-width:30ch;text-align:left}
+#view .cx-state .trace{margin-left:0!important;margin-right:0!important}

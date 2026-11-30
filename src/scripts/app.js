@@ -502,6 +502,10 @@ const pgFlow = (steps, cls = '') => `<ol class="pg-flow ${cls} rv" style="--n:${
 const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><blockquote>${E(q)}</blockquote><figcaption>${E(by)}</figcaption></figure></div>`, { cls: 'dark', scene: 'none' });
 
 /* About — one page: purpose, model, what we do, how we grow, leadership, founder's note */
+/* colour chosen words gold inside headings (h1-h3) of a page's HTML; only plain-text headings are touched */
+const goldWords = (html, words, tags = 'h[123]') => html.replace(new RegExp('<(' + tags + ')([^>]*)>([^<]*)</\\1>', 'g'), (m, t, a, txt) => {
+  let out = txt; words.forEach(w => { out = out.replace(new RegExp('(^|[^\\w-])(' + w.replace(/[-]/g, '\\-') + ')(?=[^\\w-]|$)', 'gi'), '$1<em class="gold-t">$2</em>'); });
+  return `<${t}${a}>${out}</${t}>`; });
 function overview() {
   // Layout follows valsoftcorp.com/about-us: split hero, purpose panel (navy card + photo), split heading + wide feature,
   // a dark section whose left column stays put while numbered cards stack over each other on scroll, link cards, closing band.
@@ -526,6 +530,7 @@ function overview() {
       <a class="vs-link rv" href="#/about/founders-note"><img src="img/rajeev.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="vs-link-t"><span class="eyebrow">Founder's Note</span><b>Why ScaleIQ, and why now</b></span></a>
     </div></div>`, { id: 'ab-leaders', cls: 'vs-sec' });
   h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(g.talk_h)}</h2><p class="lead rv">${E(g.talk_p)}</p><a class="btn btn-gold rv" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
+  h = goldWords(h, ['ScaleIQ', 'buy-and-build', 'exit']);
   return { title: 'About | ScaleIQ', html: h };
 }
 
@@ -569,6 +574,7 @@ function culture() {
   h += sec(`<div class="wrap"><div class="cx-life-head"><h2 class="rv">${E(c.life_h)}</h2></div></div>
     <div class="cx-life" aria-label="${E(c.life_h)}"><div class="cx-life-track">${cards}<div class="cx-life-dup" aria-hidden="true">${cards}</div></div></div>`, { cls: 'cx-life-sec' });
   h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(j.h)}</h2><p class="lead rv">${E(j.p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
+  h = goldWords(h, ['small teams', 'ScaleIQ'], 'h[123]|blockquote');
   return { title: 'Our Culture | ScaleIQ', html: h };
 }
 function join() {
