@@ -1611,3 +1611,9 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 #view .cx-life{margin-top:clamp(28px,3vw,44px)}
 /* Resources: Case Studies and Blogs headers the same height, so the tabs sit in the same place on both */
 #view .rx-head .rx-lead{min-height:3.2em;min-height:2lh}
+/* Right edges: text and the tags under it share one column width, so both end on the same line */
+#view .wr-body{max-width:860px}
+#view .wr-body p{max-width:none}
+#view .wr-tags{max-width:100%}
+/* Blogs list: the excerpt runs to the same right edge as the title and meta line */
+#view .rx-bcopy .rx-ex{max-width:none}
