@@ -578,15 +578,23 @@ function impact() {
 }
 
 /* Our Work — Whom We Serve / Our Services */
+/* Whom We Serve: industries as pill tabs across the top; below, one panel per industry — photograph left, heading, description and points right */
+const WS_IMG = { 'oil-gas': ['oil-gas', '50% 55%', 'Offshore oil platform with a supply vessel at sunset'], gccs: ['gccs', '50% 40%', 'A team of engineers and leaders at sunset beside offshore wind turbines'],
+  energy: ['energy', '50% 45%', 'Wind turbines, battery storage and a solar farm'], renewables: ['renewables', '50% 40%', 'Field engineer with a laptop beside solar panels, wind turbines and transmission towers'],
+  'energy-isvs': ['energy-isvs', '45% 30%', 'Engineer using a software dashboard on a tablet at an offshore platform'], 'oil-service': ['oil-service', '50% 25%', 'Processing plant with columns, a storage sphere and pipelines'] };
+const wsTabs = items => `<h2 class="sx-vh">Industries we serve</h2><div class="ws" data-tabs>
+  <div class="ws-tabs" role="tablist" aria-label="Industries">${items.map((x, i) => `<button type="button" role="tab" id="ws-t${i}" aria-controls="ws-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(x.t)}</button>`).join('')}</div>
+  <div class="ws-panels">${items.map((x, i) => { const m = WS_IMG[x.k] || ['oil-gas', '50% 50%', '']; return `<div class="ws-panel" role="tabpanel" id="ws-p${i}" aria-labelledby="ws-t${i}" tabindex="0"${i ? ' hidden' : ''}>
+    <div class="ws-img"><img src="img/serve/${m[0]}.jpg" alt="${E(m[2])}" style="object-position:${m[1]}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></div>
+    <div class="ws-copy"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p><ul class="ws-list">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul><a class="ws-more" href="#/serve/${x.k}">See ${E(x.t)} in detail ${A}</a></div></div>`; }).join('')}</div></div>`;
 function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
   let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: SCH ? (isServe ? SCH.serve() : SCH.services()) : '' });
-  // beside the tabs: Whom We Serve turns the industry globe to the chosen industry; Our Services draws a diagram of each service
-  const tabViz = isServe ? `<div class="pg-gviz"><canvas class="pg-globe" role="img" aria-label="3D model of ${E(items[0].t)} infrastructure on a globe"></canvas>${SCH ? `<div class="pg-gfall">${SCH.serve()}</div>` : ''}</div>`
-    : (SCH ? SCH.serviceSet() : wireBox(items[0].model, 'big'));
-  h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, tabViz)}</div>`, { cls: 'eng-sec' });
+  if (isServe) h += sec(`<div class="wrap">${wsTabs(items)}</div>`, { cls: 'eng-sec ws-sec' });
+  // Our Services: a diagram of each service beside the vertical tabs
+  else h += sec(`<div class="wrap">${pgVTabs(kind, items, x => `<div class="pg-ppanel"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>${pgChecks(x.c.b)}<a class="btn btn-line" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div>`, SCH ? SCH.serviceSet() : wireBox(items[0].model, 'big'))}</div>`, { cls: 'eng-sec' });
   if (isServe) {
     const w = P.serve_why;
     h += sec(`<div class="wrap split"><div><h2 class="rv">${E(w.h)}</h2></div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
