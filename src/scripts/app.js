@@ -543,7 +543,7 @@ function leadership() {
   let h = sec(`<div class="wrap lx-head">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<h1 class="rv">The Leadership</h1><p class="lead rv">${E(l.intro)}</p></div>`, { cls: 'lx-head-sec' });
   h += sec(`<div class="wrap"><article class="lx-founder rv">${ph(f[0])}</div>
       <div class="lx-fbody"><span class="lx-pill">${E(f[1])}</span><h2>${E(f[0])}</h2><span class="lx-rule" aria-hidden="true"></span>${li(f[0], 'lx-btn lx-btn-dark')}</div></article>
-    <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><h3>${E(p[0])}</h3><span class="lx-rule" aria-hidden="true"></span><p class="lx-role">${E(p[1])}</p></article>`).join('')}</div></div>`, { cls: 'lx-sec' });
+    <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><div class="lx-cap"><h3>${E(p[0])}</h3><p class="lx-role">${E(p[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'lx-sec lx-dark' });
   h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership')}<div class="pg-three">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
