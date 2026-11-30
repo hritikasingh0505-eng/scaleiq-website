@@ -1293,3 +1293,9 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 /* Our Companies heading: the gold words continue on the same line instead of always starting a new one */
 #view .phero.stack-head h1 .ln{display:inline}
 #view .phero.stack-head h1 .ln+.ln::before{content:" "}
+/* Impact & Growth: same as Our Companies — heading on top, its text below, full width */
+#view .stack-head-row .sec-head{grid-template-columns:1fr;gap:18px;align-items:start}
+#view .stack-head-row .sec-head .lead,#view .stack-head-row .sec-head>div:last-child{max-width:none!important}
+#view .stack-head-row .sec-head>div:last-child .lead{max-width:none!important}
+#view .stack-head-row .sec-head h2{max-width:28ch!important}
+#view:has(.stack-head-row) .phero.stack-head h1{max-width:none;text-wrap:balance}
