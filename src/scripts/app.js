@@ -599,6 +599,7 @@ const WR_ICON = {
   'energy-isvs': 'M6 10h36v24H6zM16 42h16M24 34v8M15 19l-4 4 4 4M33 19l4 4-4 4M27 17l-6 12', 'oil-service': 'M8 40l14-14M22 26l4-4a7 7 0 0 0 9-9l-5 5-4-1-1-4 5-5a7 7 0 0 0-9 9l-4 4M8 40l2 2',
   'application-development-management': 'M6 8h36v28H6zM6 15h36M12 22h12M12 28h8M30 22h6v8h-6zM18 42h12', 'ai-enablement': 'M10 14a3 3 0 1 0 0 .1M10 34a3 3 0 1 0 0 .1M24 24a3 3 0 1 0 0 .1M38 14a3 3 0 1 0 0 .1M38 34a3 3 0 1 0 0 .1M13 15l8 7M13 33l8-7M27 22l8-7M27 26l8 7',
   'staff-augmentation': 'M16 16a5 5 0 1 0 0 .1M32 16a5 5 0 1 0 0 .1M6 40c0-8 4-12 10-12s10 4 10 12M24 40c1-7 4-12 8-12 6 0 10 4 10 12', 'product-eng': 'M24 6l16 9v18l-16 9-16-9V15zM24 24l16-9M24 24v18M24 24L8 15',
+  'why-know': 'M8 10h13a3 3 0 0 1 3 3v29a3 3 0 0 0-3-3H8zM40 10H27a3 3 0 0 0-3 3v29a3 3 0 0 1 3-3h13zM12 18h7M12 24h7M29 18h7M29 24h7', 'why-std': 'M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11zM17 24l5 5 9-10',
   'professional-services': 'M18 6v10M30 6v10M14 16h20v8a10 10 0 0 1-20 0zM24 34v8', 'technical-consulting': 'M6 38h36M10 38V28M18 38V22M26 38V16M34 38V10M10 28l8-6 8-6 8-6'
 };
 const wrIcon = k => `<svg class="wr-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${WR_ICON[k] || 'M8 8h32v32H8z'}"/></svg>`;
@@ -617,7 +618,12 @@ function indexPage(kind) {
   h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${isServe ? 'Industries we serve' : 'Services we offer'}</h2></div>${wrRows(kind, items, isServe ? 'Industry' : 'Service')}</div>`, { cls: 'wr-sec' });
   if (isServe) {
     const w = P.serve_why;
-    h += sec(`<div class="wrap split ws-why"><div><h2 class="rv">${E(w.h)}</h2>${typeof SXSCH !== 'undefined' ? SXSCH.why() : ''}</div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
+    // partnerships "wider ecosystem" format: heading left, intro right, then ruled rows (icon · label · text · tag)
+    const WHY = [['why-know', 'Industry knowledge', 'Upstream, midstream and downstream'], ['why-std', 'The same standard as our own companies', 'No B-team']];
+    h += sec(`<div class="wrap"><div class="wr-head wr-head2"><h2 class="rv">${E(w.h)}</h2><p class="lead rv">${E(w.close)}</p></div>
+      <div class="wr-rows">${w.p.map((x, i) => `<article class="wr-row rv">
+        <div class="wr-logo">${wrIcon(WHY[i] ? WHY[i][0] : '')}</div>
+        <div class="wr-body"><span class="wr-k">${E(WHY[i] ? WHY[i][1] : '')}</span><p>${E(x)}</p>${WHY[i] ? `<ul class="wr-tags"><li>${E(WHY[i][2])}</li></ul>` : ''}</div></article>`).join('')}</div></div>`, { cls: 'wr-sec wr-why' });
     h += pgQuote(w.quote[0], w.quote[1]);
     h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
@@ -670,7 +676,7 @@ function addTraces(view, grp) {
     + '<path class="pu" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:1.6s;--u:3.6s"/></g></svg></span>';
   [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
     let host = h.previousElementSibling && h.previousElementSibling.classList.contains('eyebrow') ? h.previousElementSibling : h;
-    if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
+    if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split,.wr-head2')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
     host.insertAdjacentHTML('beforebegin', tr); });
 }
 /* Whom We Serve hero: the energy-site animation (engines/webgl-scenes.js createEcosystem), a continuous loop that runs only while on screen */
