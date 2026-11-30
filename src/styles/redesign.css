@@ -1478,3 +1478,5 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 @media (prefers-reduced-motion:reduce){.lx-ph img,.lx-btn,.lx-ar,.lx-shade{transition:none}.lx-founder:hover .lx-ph img,.lx-card:hover .lx-ph img{transform:none}}
 .lx-role{font-size:.72rem}
 #view .lx-card .lx-role{font-size:.74rem!important;line-height:1.6!important;letter-spacing:.14em!important;color:#7C8796!important}
+/* Leadership portraits stay in colour (no greyscale); hover keeps the slight zoom */
+#view .lx-ph img{filter:none!important}

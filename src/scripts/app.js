@@ -534,7 +534,7 @@ const pgPhoto = n => PG().leadership.photos[n];
 const pgFace = n => `<span class="pg-face" title="${E(n)}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(n))}</i></span>`;
 function leadership() {
   // Layout follows scaleiqglobal.com/about/leadership: centred title, a wide founder card, then four portrait cards.
-  // Portraits are greyscale until hovered; on hover the photo colours in, and a LinkedIn button with an arrow slides up.
+  // Portraits are in colour; on hover the photo zooms slightly and a LinkedIn button with an arrow slides up.
   const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders, LI = L.linkedin || {};
   const IN = '<svg class="lx-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>';
   const UR = '<svg class="lx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
