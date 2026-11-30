@@ -547,13 +547,28 @@ function leadership() {
   h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership')}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'lx-approach' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
+/* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
+function cxArt(k) {
+  const L = [];
+  if (k === 0) { for (let i = 0; i <= 24; i++) { const x = 20 + i * 10; L.push(`M${x} 260L140 40`, `M${x} 260L140 300`); } }
+  else if (k === 1) { for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 46, r2 = 96 + (i % 3) * 12; L.push(`M${(140 + Math.cos(a) * r1).toFixed(1)} ${(160 + Math.sin(a) * r1).toFixed(1)}L${(140 + Math.cos(a) * r2).toFixed(1)} ${(160 + Math.sin(a) * r2).toFixed(1)}`); } }
+  else { for (let i = 0; i < 26; i++) { const t = i / 26 * Math.PI; L.push(`M${(140 + Math.cos(t) * 100).toFixed(1)} ${(160 + Math.sin(t) * 26).toFixed(1)}A${(60 + i * 1.5).toFixed(1)} ${(100 - i * 2).toFixed(1)} ${(i * 7).toFixed(0)} 1 1 ${(140 - Math.cos(t) * 100).toFixed(1)} ${(160 - Math.sin(t) * 26).toFixed(1)}`); } }
+  return `<svg class="cx-art" viewBox="0 0 280 320" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g>${L.map((d, i) => `<path d="${d}" style="--k:${i}"/>`).join('')}</g></svg>`;
+}
 function culture() {
-  const c = C.culture;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Our Culture']], tag: 'People & Culture', title: [c.h], leads: c.p, viz: scene3d('digital', '3D animation of an engineering floor: rows of desks with screens and a video wall, linked by gold data lines to a server hall and the field operations it supports', 'team') });
-  h += sec(`<div class="wrap"><div class="pg-band rv"><img src="img/culture-photo.jpg" alt="A ScaleIQ team in a working session" loading="lazy"></div></div>`, { cls: 'pg-tight' });
-  h += sec(`<div class="wrap"><h2 class="sx-vh">How we work</h2><div class="big-list">${c.items.map(i => `<div class="rv"><b>${E(i.n)}</b><h3>${E(i.t)}</h3><p>${E(i.d)}</p></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap" style="margin-bottom:40px"><span class="eyebrow rv">${E(c.life_h)}</span></div><div class="life rv"><div class="life-t">${[...c.life, ...c.life, ...c.life, ...c.life].map(x => `<span>${E(x)}</span>`).join('')}</div></div>`);
-  h += quote(c.quote, c.by, true);
+  // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
+  // a large statement band, then "Life at ScaleIQ" as a slowly moving row of photos (photos from the ScaleIQ culture page).
+  const c = C.culture, j = C.join;
+  const LIFE = ['life-1', 'life-2', 'life-3', 'life-4', 'life-5', 'life-6'];
+  const cards = c.life.map((t, i) => `<figure class="cx-life-item"><img src="img/life/${LIFE[i % LIFE.length]}.jpg" alt="" loading="lazy" width="788" height="570"><figcaption>${E(t)}</figcaption></figure>`).join('');
+  let h = sec(`<div class="wrap"><div class="vs-hero cx-hero">${crumb([['Home', '/'], ['People & Culture'], ['Our Culture']])}<span class="eyebrow rv">Our Culture</span>
+    <div class="vs-split"><h1 class="rv">${E(c.h)}</h1><div>${c.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div></div></div>`, { cls: 'vs-hero-sec cx-hero-sec' });
+  h += sec(`<div class="wrap"><h2 class="sx-vh">How we work</h2><div class="cx-steps">${c.items.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
+      <div class="cx-pic">${cxArt(i)}<span class="cx-n">${E(x.n)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { cls: 'cx-steps-sec' });
+  h += sec(`<div class="wrap cx-state"><span class="eyebrow rv">${E(c.by)}</span><blockquote class="rv">${E(c.quote)}</blockquote></div>`, { cls: 'dark cx-state-sec', scene: 'none' });
+  h += sec(`<div class="wrap"><div class="cx-life-head"><h2 class="rv">${E(c.life_h)}</h2></div></div>
+    <div class="cx-life" aria-label="${E(c.life_h)}"><div class="cx-life-track">${cards}<div class="cx-life-dup" aria-hidden="true">${cards}</div></div></div>`, { cls: 'cx-life-sec' });
+  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(j.h)}</h2><p class="lead rv">${E(j.p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
   return { title: 'Our Culture | ScaleIQ', html: h };
 }
 function join() {
@@ -687,7 +702,7 @@ function addTraces(view, grp) {
     + '<path class="d g" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:.1s;--dur:1.1s"/><path class="d" pathLength="1" d="M66 2V14M104 2V14" style="--d:.7s;--dur:.5s"/>'
     + '<path class="fi gold" d="M2 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:.1s"/><path class="fi gold" d="M166 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" style="--d:1s"/>'
     + '<path class="pu" pathLength="1" d="M2 8H58L66 2H104L112 8H166" style="--d:1.6s;--u:3.6s"/></g></svg></span>';
-  [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.lx-founder,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
+  [...view.querySelectorAll('section:not(.phero):not(.rethink) h2')].forEach(h => { if (h.closest('.ws-copy,.pg-ppanel,.ld-founder,.lx-founder,.cx-pic,.cx-state,.oc-oges,.pg-quote,.letter') || h.classList.contains('sx-vh')) return;
     let host = h.previousElementSibling && h.previousElementSibling.classList.contains('eyebrow') ? h.previousElementSibling : h;
     if (host.parentElement && host.parentElement.matches('.oc-head,.sec-head,.split,.wr-head2,.vs-split')) host = host.parentElement;   // keep grid layouts intact: the line goes above the whole heading row
     host.insertAdjacentHTML('beforebegin', tr); });
@@ -729,6 +744,8 @@ function initPg() {
   });
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
+  // Our Culture: draw each card's line art when it scrolls into view
+  { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
   const sub = $('.pg-subnav'); if (sub) $$('.pg-subnav button').forEach(b => { const s = document.getElementById(b.dataset.to); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => { if (st.isActive) $$('.pg-subnav button').forEach(o => o.classList.toggle('on', o === b)); } }); });
