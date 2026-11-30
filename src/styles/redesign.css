@@ -1134,3 +1134,21 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
 .sch-career{aspect-ratio:600/560;display:flex;align-items:center}
 .sch-career .gl{stroke:rgba(163,180,200,.14);stroke-width:1}
 .sch-career .d.g{stroke-width:2.2}
+
+/* labelled line panels (Our Companies, Impact & Growth) */
+.sch-label{aspect-ratio:600/540;display:flex;align-items:center}
+.sch .tx{fill:#C9D3DF;font-family:'Inter',system-ui,sans-serif;font-weight:500;letter-spacing:0;opacity:0;stroke:none}
+.sch .tx.b{fill:#FFFFFF;font-weight:600}
+.sch .tx.g{fill:#D8B25A}
+.sch.on .tx{animation:schFill .6s ease-out var(--d,0s) forwards}
+.sch .chip{fill:rgba(255,255,255,.04);stroke:rgba(163,180,200,.55);stroke-width:1.2;opacity:0}
+.sch .chip.g{fill:rgba(216,178,90,.1);stroke:#D8B25A}
+.sch .chip.dim{stroke-dasharray:4 4}
+.sch.on .chip{animation:schFill .6s ease-out var(--d,0s) forwards}
+.sch .sdash{stroke:rgba(163,180,200,.45);stroke-width:1.2;stroke-dasharray:5 6;fill:none;opacity:0}
+.sch.on .sdash{animation:schFill .8s ease-out var(--d,0s) forwards}
+.sch .fi.core{fill:rgba(216,178,90,.14)}
+.sch .grow{fill:none;stroke:#D8B25A;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.sch.on.run .grow{animation:schGrow 4.8s ease-out 3s infinite}
+@keyframes schGrow{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){.sch .tx,.sch .chip,.sch .sdash{opacity:1;animation:none!important}.sch .grow{display:none}}

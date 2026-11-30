@@ -247,6 +247,55 @@ const SXSCH = (() => {
     return wrap('0 0 600 560', b, 'Animation: a single gold path winds through drilling, refining, pipelines, power, renewables and digital technology, the parts of the energy industry the ScaleIQ leadership team has worked in', 'sch-panel sch-career').replace('data-sch>', 'data-sch data-fit data-replay>');
   }
 
+  // text helpers for the labelled panels (fade in at a set time)
+  const Tx = (x, y, t, o = {}) => `<text class="tx${o.g ? ' g' : ''}${o.b ? ' b' : ''}" x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" style="--d:${(o.t == null ? T : o.t).toFixed(2)}s${o.s ? `;font-size:${o.s}px` : ''}">${t}</text>`;
+  const chip = (cx, cy, label, o = {}) => { const w = Math.round(label.length * 7.2 + 26), h = 32;
+    return `<path class="chip${o.g ? ' g' : ''}${o.dim ? ' dim' : ''}" d="${rr(cx - w / 2, cy - h / 2, w, h, 14)}" style="--d:${(o.t || 0).toFixed(2)}s"/>` + Tx(cx, cy + 4.5, label, { t: o.t, g: o.g && !o.dim, s: 12.5 }); };
+
+  /* ---------- Our Companies hero: one shared foundation, companies that keep their own identity on top of it —
+     Oges first (with its products), room for the companies that come next ---------- */
+  function portfolio(found, products) {
+    T = 0; CAP = 5;
+    let b = '';
+    // the shared foundation, built first
+    b += D(rr(50, 420, 500, 82, 12), { g: 1, sw: 1.6, t: .2, dur: 1.4 });
+    found.slice(0, 4).forEach((t, i) => { b += Tx(i % 2 ? 420 : 180, i < 2 ? 452 : 480, t, { t: 1.2 + i * .1, s: 11.5 }); });
+    // Oges: its own building, its own name, its own products
+    b += D(rr(60, 120, 250, 270, 14), { g: 1, sw: 1.8, t: 1.3, dur: 1.2 });
+    b += Tx(80, 156, 'Oges', { a: 'start', b: 1, s: 20, t: 2 }) + Tx(80, 176, 'First portfolio company', { a: 'start', s: 11, t: 2.1 });
+    products.slice(0, 4).forEach((p, i) => { const x = 78 + (i % 2) * 112, y = 200 + Math.floor(i / 2) * 88;
+      b += D(rr(x, y, 102, 74, 10), { sw: 1.2, t: 2.2 + i * .15 }) + D(`M${x + 14} ${y + 52}l14 -12 12 8 16 -18 14 6`, { g: 1, sw: 1.2, t: 2.4 + i * .15 }) + Tx(x + 14, y + 26, p, { a: 'start', s: 12, b: 1, t: 2.4 + i * .15 }); });
+    // the companies that come next: same foundation, their own shape, not yet drawn in
+    [[338, 226, 92, 164], [452, 196, 92, 194]].forEach(([x, y, w, h], i) => { b += `<path class="sdash" d="${rr(x, y, w, h, 12)}" style="--d:${(2.6 + i * .2).toFixed(2)}s"/>` + D(`M${x + w / 2 - 8} ${y + h / 2}h16M${x + w / 2} ${y + h / 2 - 8}v16`, { sw: 1.2, t: 2.8 + i * .2 }); });
+    // what the foundation gives every company, rising into each one
+    const ups = ['M120 420V390', 'M185 420V390', 'M250 420V390', 'M384 420V390', 'M498 420V390'];
+    b += ups.map((d, i) => D(d, { g: 1, sw: 1.4, t: 1.6 + i * .08 })).join('') + ups.map((d, i) => Pu(`M${d.slice(1).split('V')[0]}V350`.replace(/^/, ''), 3.4 + i * .6, 2.6)).join('');
+    CAP = 1.1;
+    return wrap('0 0 600 540', b, 'Animation: a shared ScaleIQ foundation, with shared infrastructure, a peer network, business development and engineering standards, supports Oges, the first portfolio company, with its products OgesOne, WIPA, HVMS and Udbhav, and has room for the companies that join next', 'sch-panel sch-label').replace('data-sch>', 'data-sch data-fit data-replay>');
+  }
+
+  /* ---------- Impact & Growth hero: the same company alone, and with ScaleIQ behind it ---------- */
+  function growth(before, after) {
+    T = 0; CAP = 5;   // left: x 0–300, right: x 300–600
+    let b = '';
+    b += Tx(150, 120, 'On its own', { s: 15, b: 1, t: .2 }) + Tx(460, 120, 'With ScaleIQ', { s: 15, b: 1, g: 1, t: 1.4 });
+    b += `<path class="sdash" d="M300 100V470" style="--d:.3s"/>`;
+    // alone: four things the company has to do by itself, none of them reaching it
+    const L = [236, 290], R = [548, 290], ys = [180, 252, 324, 396], CW2 = l => (l.length * 7.2 + 26) / 2;
+    ys.forEach((y, i) => { b += chip(100, y, before[i], { dim: 1, t: .6 + i * .1 }); const x0 = 100 + CW2(before[i]);
+      b += `<path class="sdash" d="M${n(x0 + 6)} ${y}L${n(L[0] - 44)} ${n(y + (L[1] - y) * .5)}" style="--d:${(.8 + i * .1).toFixed(2)}s"/>`; });
+    b += D(ci(L[0], L[1], 30), { sw: 1.6, t: .3 }) + Tx(L[0], L[1] + 4, 'Company', { s: 12, t: .5 });
+    // with ScaleIQ: the same four, each one now flowing into the company
+    const links = ys.map((y, i) => { const x0 = 396 + CW2(after[i]); return `M${n(x0 + 4)} ${y}C${n(x0 + 40)} ${y} ${n(R[0] - 60)} ${R[1]} ${R[0] - 30} ${R[1]}`; });
+    ys.forEach((y, i) => { b += chip(396, y, after[i], { g: 1, t: 1.6 + i * .12 }); });
+    b += links.map((d, i) => D(d, { g: 1, sw: 1.4, t: 1.8 + i * .12 })).join('');
+    b += Fi(ci(R[0], R[1], 30), 'core', 2.2) + D(ci(R[0], R[1], 30), { g: 1, sw: 2, t: 1.9 }) + Tx(R[0], R[1] + 4, 'Company', { s: 12, b: 1, t: 2.3 });
+    b += links.map((d, i) => Pu(d, 3 + i * .5, 2.4)).join('');
+    b += `<circle class="grow" cx="${R[0]}" cy="${R[1]}" r="30"/>`;
+    CAP = 1.1;
+    return wrap('0 0 600 540', b, 'Animation: on its own, a company has its own cash, builds alone, relies on its own team and has no peers to learn from; with ScaleIQ the same company gets permanent capital, shared infrastructure, group business development and peer companies', 'sch-panel sch-label').replace('data-sch>', 'data-sch data-fit data-replay>');
+  }
+
   /* ---------- behaviour ---------- */
   let io = null;
   function mount(root) {
@@ -278,5 +327,5 @@ const SXSCH = (() => {
   function show(set, i) {
     [...set.children].forEach((s, j) => { s.hidden = j !== i; const sc = s.firstElementChild; if (j === i && sc) { sc.classList.remove('on'); void sc.getBoundingClientRect(); sc.classList.add('on', 'run'); } });
   }
-  return { resources, serve, services, why, leaders, career, service, serviceSet, mount, show };
+  return { resources, serve, services, why, leaders, career, portfolio, growth, service, serviceSet, mount, show };
 })();
