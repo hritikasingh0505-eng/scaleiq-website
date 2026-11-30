@@ -1844,3 +1844,6 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Our Services header: even navy shade over the whole picture */
 [data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.78),rgba(10,23,38,.78)),url("../img/services-hero-bg.jpg") center 60%/cover no-repeat !important}
 @media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.84),rgba(10,23,38,.84)),url("../img/services-hero-bg.jpg") 60% 50%/cover no-repeat !important}}
+/* Our Services header: picture fainter so the text reads more clearly */
+[data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.87),rgba(10,23,38,.87)),url("../img/services-hero-bg.jpg") center 60%/cover no-repeat !important}
+@media (max-width:820px){[data-grp=work] #view section.phero.wr-hero-dark{background:linear-gradient(rgba(10,23,38,.9),rgba(10,23,38,.9)),url("../img/services-hero-bg.jpg") 60% 50%/cover no-repeat !important}}
