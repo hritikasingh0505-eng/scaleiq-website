@@ -1632,3 +1632,6 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 .cx-art path:nth-child(odd){stroke:#C9A24A}
 .cx-art path:nth-child(odd){stroke:rgba(10,23,38,.55)}
 .cx-art path:nth-child(4n+1),.cx-art path:nth-child(4n+2){stroke:#C9A24A}
+/* Culture card drawings: kept inside the frame, in the upper part of the card, clear of the number and title */
+#view .cx-art{inset:auto;left:8%;right:8%;top:5%;width:84%;height:58%}
+.cx-pic::after{height:38%}

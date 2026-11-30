@@ -554,11 +554,12 @@ function leadership() {
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
 function cxArt(k) {
-  const L = [];
-  if (k === 0) { for (let i = 0; i <= 24; i++) { const x = 20 + i * 10; L.push(`M${x} 260L140 40`, `M${x} 260L140 300`); } }
-  else if (k === 1) { for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 46, r2 = 96 + (i % 3) * 12; L.push(`M${(140 + Math.cos(a) * r1).toFixed(1)} ${(160 + Math.sin(a) * r1).toFixed(1)}L${(140 + Math.cos(a) * r2).toFixed(1)} ${(160 + Math.sin(a) * r2).toFixed(1)}`); } }
-  else { for (let i = 0; i < 26; i++) { const t = i / 26 * Math.PI; L.push(`M${(140 + Math.cos(t) * 100).toFixed(1)} ${(160 + Math.sin(t) * 26).toFixed(1)}A${(60 + i * 1.5).toFixed(1)} ${(100 - i * 2).toFixed(1)} ${(i * 7).toFixed(0)} 1 1 ${(140 - Math.cos(t) * 100).toFixed(1)} ${(160 - Math.sin(t) * 26).toFixed(1)}`); } }
-  return `<svg class="cx-art" viewBox="0 0 280 320" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g>${L.map((d, i) => `<path d="${d}" style="--k:${i}"/>`).join('')}</g></svg>`;
+  // every drawing stays inside a 240 x 240 square centred in the card's upper area (viewBox 280 x 280)
+  let P = [];
+  if (k === 0) { for (let i = 0; i <= 24; i++) P.push(`<path d="M${30 + i * 9.2} 250L140 30"/>`); }
+  else if (k === 1) { for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 40, r2 = 86 + (i % 3) * 12; P.push(`<path d="M${(140 + Math.cos(a) * r1).toFixed(1)} ${(140 + Math.sin(a) * r1).toFixed(1)}L${(140 + Math.cos(a) * r2).toFixed(1)} ${(140 + Math.sin(a) * r2).toFixed(1)}"/>`); } }
+  else { for (let i = 0; i < 18; i++) P.push(`<path d="M30 140a110 40 0 1 0 220 0a110 40 0 1 0 -220 0" transform="rotate(${i * 10} 140 140)"/>`); }
+  return `<svg class="cx-art" viewBox="0 0 280 280" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g>${P.map((p, i) => p.replace('<path ', `<path style="--k:${i}" `)).join('')}</g></svg>`;
 }
 function culture() {
   // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
