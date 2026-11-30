@@ -591,14 +591,30 @@ const wsTabs = (items, kind = 'serve', visual = null) => `<h2 class="sx-vh">${ki
   <div class="ws-panels">${items.map((x, i) => { const m = WS_IMG[x.k] || ['oil-gas', '50% 50%', '']; return `<div class="ws-panel" role="tabpanel" id="ws-p${i}" aria-labelledby="ws-t${i}" tabindex="0"${i ? ' hidden' : ''}>
     ${visual ? `<div class="ws-viz">${visual(i)}</div>` : `<div class="ws-img"><img src="img/serve/${m[0]}.jpg" alt="${E(m[2])}" style="object-position:${m[1]}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></div>`}
     <div class="ws-copy"><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p><ul class="ws-list">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul><a class="ws-more" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div></div>`; }).join('')}</div></div>`;
+/* Whom We Serve / Our Services, laid out like a partnerships page: a strip of the six items, then one row per item
+   (icon · small label · title · description · tags · link). Icons are simple line pictograms (48 × 48). */
+const WR_ICON = {
+  'oil-gas': 'M14 42L21 8h6l7 34M17 30h14M19 20h10M15 42h18M24 8V4', gccs: 'M8 42V14h18v28M26 42V22h14v20M12 20h4M18 20h4M12 27h4M18 27h4M12 34h4M18 34h4M30 28h6M30 34h6M4 42h40',
+  energy: 'M10 42V12h5v30M20 42c2-10 2-18-1-24h14c-3 6-3 14-1 24M6 42h36M22 10c2-3 6-3 8 0', renewables: 'M24 42V20M24 20l-2-14M24 20l13 5M24 20l-11 8M18 42h12M24 20a2 2 0 1 0 0 .1',
+  'energy-isvs': 'M6 10h36v24H6zM16 42h16M24 34v8M15 19l-4 4 4 4M33 19l4 4-4 4M27 17l-6 12', 'oil-service': 'M8 40l14-14M22 26l4-4a7 7 0 0 0 9-9l-5 5-4-1-1-4 5-5a7 7 0 0 0-9 9l-4 4M8 40l2 2',
+  'application-development-management': 'M6 8h36v28H6zM6 15h36M12 22h12M12 28h8M30 22h6v8h-6zM18 42h12', 'ai-enablement': 'M10 14a3 3 0 1 0 0 .1M10 34a3 3 0 1 0 0 .1M24 24a3 3 0 1 0 0 .1M38 14a3 3 0 1 0 0 .1M38 34a3 3 0 1 0 0 .1M13 15l8 7M13 33l8-7M27 22l8-7M27 26l8 7',
+  'staff-augmentation': 'M16 16a5 5 0 1 0 0 .1M32 16a5 5 0 1 0 0 .1M6 40c0-8 4-12 10-12s10 4 10 12M24 40c1-7 4-12 8-12 6 0 10 4 10 12', 'product-eng': 'M24 6l16 9v18l-16 9-16-9V15zM24 24l16-9M24 24v18M24 24L8 15',
+  'professional-services': 'M18 6v10M30 6v10M14 16h20v8a10 10 0 0 1-20 0zM24 34v8', 'technical-consulting': 'M6 38h36M10 38V28M18 38V22M26 38V16M34 38V10M10 28l8-6 8-6 8-6'
+};
+const wrIcon = k => `<svg class="wr-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${WR_ICON[k] || 'M8 8h32v32H8z'}"/></svg>`;
+const wrStrip = (kind, items) => `<div class="wr-strip" role="list">${items.map((x, i) => `<button type="button" role="listitem" class="wr-cell rv" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button>`).join('')}</div>`;
+const wrRows = (kind, items, label) => `<div class="wr-rows">${items.map((x, i) => `<article class="wr-row rv" id="wr-${x.k}">
+    <div class="wr-logo">${wrIcon(x.k)}</div>
+    <div class="wr-body"><span class="wr-k">${pad(i + 1)} · ${E(label)}</span><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>
+      <ul class="wr-tags">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul>
+      <a class="wr-more" href="#/${kind}/${x.k}">See ${E(x.t)} in detail ${A}</a></div></article>`).join('')}</div>`;
 function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: false, cls: 'stack-head' });
-  if (isServe) h += sec(`<div class="wrap">${wsTabs(items)}</div>`, { cls: 'eng-sec ws-sec' });
-  // Our Services: the same tabs-and-panel layout, with each service's own diagram in place of a photograph
-  else h += sec(`<div class="wrap">${wsTabs(items, 'services', SCH ? i => SCH.service(i) : null)}</div>`, { cls: 'eng-sec ws-sec' });
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: false, cls: 'stack-head wr-hero', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
+  h += sec(`<div>${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
+  h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${isServe ? 'Industries we serve' : 'Services we offer'}</h2></div>${wrRows(kind, items, isServe ? 'Industry' : 'Service')}</div>`, { cls: 'wr-sec' });
   if (isServe) {
     const w = P.serve_why;
     h += sec(`<div class="wrap split ws-why"><div><h2 class="rv">${E(w.h)}</h2>${typeof SXSCH !== 'undefined' ? SXSCH.why() : ''}</div><div>${w.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}<p class="lead rv pg-pull">${E(w.close)}</p></div></div>`);
