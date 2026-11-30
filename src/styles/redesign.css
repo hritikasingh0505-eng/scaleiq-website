@@ -1638,3 +1638,16 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Culture card drawings: as large as the card allows, still clear of the number and title */
 #view .cx-art{left:6%;right:6%;width:88%;top:5%;height:64%}
 .cx-pic::after{height:32%}
+/* Our Culture card drawings: isometric engineering scenes (replace the line art) */
+.cx-iso path,.cx-iso ellipse,.cx-iso circle{stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none}
+.cx-iso{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.cx-step.on .cx-iso{opacity:1;transform:none}
+.cx-iso .t{fill:#F7F5F1;stroke:#0A1726;stroke-width:.8}
+.cx-iso .l{fill:#E8EDF3;stroke:#0A1726;stroke-width:.8}
+.cx-iso .r{fill:#D5DDE7;stroke:#0A1726;stroke-width:.8}
+.cx-iso .tg{fill:#E9D39A;stroke:#9A7520;stroke-width:.8}
+.cx-iso .scr{fill:#13263D;stroke:#0A1726;stroke-width:.8}
+.cx-iso .ln{fill:none;stroke:#0A1726;stroke-width:1}
+.cx-iso .gl{fill:none;stroke:#C9A24A;stroke-width:1.4;stroke-dasharray:4 4!important}
+.cx-iso .gd{fill:#D8B25A;stroke:#fff;stroke-width:1.2}
+@media (prefers-reduced-motion:reduce){.cx-iso{opacity:1;transform:none;transition:none}}

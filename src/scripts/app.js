@@ -553,13 +553,47 @@ function leadership() {
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
+/* Our Culture card drawings: small isometric "digital engineering" scenes, one per idea, navy lines with gold accents.
+   0 small accountable teams: three workstations wired to one owned task block
+   1 depth over breadth: a probe going down through layered data strata to one gold target
+   2 investing and engineering together: a capital stack and an engineering chip joined by a data bridge */
 function cxArt(k) {
-  // every drawing stays inside a 240 x 240 square centred in the card's upper area (viewBox 280 x 280)
-  let P = [];
-  if (k === 0) { for (let i = 0; i <= 24; i++) P.push(`<path d="M${30 + i * 9.2} 250L140 30"/>`); }
-  else if (k === 1) { for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 40, r2 = 86 + (i % 3) * 12; P.push(`<path d="M${(140 + Math.cos(a) * r1).toFixed(1)} ${(140 + Math.sin(a) * r1).toFixed(1)}L${(140 + Math.cos(a) * r2).toFixed(1)} ${(140 + Math.sin(a) * r2).toFixed(1)}"/>`); } }
-  else { for (let i = 0; i < 18; i++) P.push(`<path d="M30 140a110 40 0 1 0 220 0a110 40 0 1 0 -220 0" transform="rotate(${i * 10} 140 140)"/>`); }
-  return `<svg class="cx-art" viewBox="27 27 226 226" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g>${P.map((p, i) => p.replace('<path ', `<path style="--k:${i}" `)).join('')}</g></svg>`;
+  const C = 0.866, S = 0.5, ox = 140, oy = 150;
+  const P = (x, y, z) => [(ox + (x - y) * C).toFixed(1), (oy + (x + y) * S - z).toFixed(1)];
+  const pt = (x, y, z) => P(x, y, z).join(' ');
+  const poly = (pts, cls) => `<path class="${cls}" d="M${pts.map(p => pt(...p)).join('L')}Z"/>`;
+  const box = (x, y, z, w, d, h, top = 't') => poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top)
+    + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], 'l')
+    + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], 'r');
+  const line = (a, b, cls = 'ln') => `<path class="${cls}" d="M${pt(...a)}L${pt(...b)}"/>`;
+  const dot = (p, r = 3) => { const [x, y] = P(...p); return `<circle class="gd" cx="${x}" cy="${y}" r="${r}"/>`; };
+  let g = '';
+  if (k === 0) {
+    g += box(-70, -70, 0, 140, 140, 6);                                   // floor
+    [[-58, -50], [-58, 22], [22, -58]].forEach(([x, y]) => {               // three workstations
+      g += box(x, y, 6, 36, 26, 14);                                       // desk
+      g += box(x + 6, y + 4, 20, 22, 3, 18, 'scr');                        // screen
+    });
+    g += line([-40, -24, 20], [18, 18, 30], 'gl') + line([-40, 48, 20], [18, 18, 30], 'gl') + line([40, -32, 20], [18, 18, 30], 'gl');
+    g += box(6, 6, 6, 24, 24, 24, 'tg');                                   // the task the team owns
+    g += dot([18, 18, 30], 4);
+  } else if (k === 1) {
+    for (let i = 4; i >= 0; i--) g += box(-56, -56, -i * 24, 112, 112, 7, i === 4 ? 'tg' : 't');   // data strata, deepest in gold
+    g += line([0, 0, 70], [0, 0, -89], 'gl');                              // probe line through every layer
+    g += box(-7, -7, 56, 14, 14, 18);                                      // probe head
+    g += dot([0, 0, -89], 5);
+  } else {
+    for (let i = 0; i < 5; i++) {                                          // capital: stacked discs
+      const z = i * 9, [cx, cy] = P(-46, -10, z + 8), [, cb] = P(-46, -10, z);
+      g += `<path class="l" d="M${(+cx - 26)} ${cb}V${cy}A26 13 0 0 0 ${(+cx + 26)} ${cy}V${cb}A26 13 0 0 1 ${(+cx - 26)} ${cb}Z"/><ellipse class="${i === 4 ? 'tg' : 't'}" cx="${cx}" cy="${cy}" rx="26" ry="13"/>`;
+    }
+    g += box(18, -18, 0, 50, 50, 12);                                      // engineering: a chip
+    g += box(28, -8, 12, 30, 30, 6, 'tg');
+    for (let i = 0; i < 4; i++) g += line([24 + i * 12, 32, 2], [24 + i * 12, 42, 2]) + line([68, -12 + i * 12, 2], [78, -12 + i * 12, 2]);
+    g += line([-30, -4, 52], [43, 7, 18], 'gl');                           // the bridge between them
+    g += dot([-30, -4, 52]) + dot([43, 7, 18]);
+  }
+  return `<svg class="cx-art cx-iso" viewBox="40 40 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
 }
 function culture() {
   // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
@@ -754,6 +788,8 @@ function initPg() {
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
   // Our Culture: draw each card's line art when it scrolls into view
+  // fit each culture drawing to its own outline, with a little breathing room, so nothing is cut off
+  $$('svg.cx-iso').forEach(v => { try { const b = v.getBBox(), m = 10; v.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); } catch (e) {} });
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
