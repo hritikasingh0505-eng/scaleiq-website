@@ -2381,3 +2381,7 @@ html body:not([data-route="/"]) #view#view#view#view#view :is(.ib-core span,.sx-
 @media(prefers-reduced-motion:reduce){#view .dz .dz-i,#view .dz .dz-base{animation:none}}
 @media(max-width:760px){html body #view#view#view section.phero{padding-top:112px!important}}
 html body:not([data-route="/"]) #view#view#view#view#view blockquote :where(*:not(svg):not(svg *)){font-size:inherit!important}
+/* Leadership team cards: shorter (square portrait, tighter caption) */
+#view .lx-dark .lx-card .lx-ph{aspect-ratio:1/1}
+#view .lx-dark .lx-card .lx-ph img{object-position:50% 18%}
+#view .lx-dark .lx-card .lx-cap{padding:14px 14px 16px}
