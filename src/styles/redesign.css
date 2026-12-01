@@ -2145,3 +2145,10 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 .sv-pulse{display:none}
 .sv-holo{margin:-60px -60px 0 -10px}
 .sv-holo img{-webkit-mask-image:none;mask-image:none}
+/* Whom We Serve: navy icon tiles (strip and list), same as Our Services */
+[data-route="/serve"] .wr-tile{background:linear-gradient(150deg,#1B3556 0%,#0A1726 100%);border-color:rgba(216,178,90,.45);box-shadow:0 10px 22px -12px rgba(10,23,38,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-route="/serve"] .wr-tile::before{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+[data-route="/serve"] .wr-tile::after{border-color:rgba(216,178,90,.7)}
+[data-route="/serve"] .wr-ic2 .b{stroke:#fff}
+[data-route="/serve"] .wr-ic2 .a{stroke:#D8B25A}
+[data-route="/serve"] .wr-cell:hover .wr-tile,[data-route="/serve"] .wr-row:hover .wr-tile{border-color:#D8B25A}
