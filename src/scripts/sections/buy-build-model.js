@@ -130,8 +130,13 @@ const SXBB = (() => {
       if (!drag) { if (Math.abs(vel) > .002) { yaw += vel * dt; vel *= Math.pow(.06, dt); } else if (idle && !reduce.matches) yaw += .05 * dt; }
       draw(now); raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
-    const setStep = (i, user) => { if (user && auto) { clearTimeout(auto); auto = null; } mFrom = mNow.slice(); step = i; stepT = performance.now(); if (onStep) onStep(i); if (reduce.matches) { stepT -= 9e3; draw(performance.now()); } kick(); };
-    const play = () => { if (reduce.matches) { setStep(2); return; } let k = 0; const next = () => { if (k > 2) { auto = null; return; } setStep(k++); auto = setTimeout(next, 3400); }; next(); };
+    const setStep = i => { mFrom = mNow.slice(); step = i; stepT = performance.now(); if (onStep) onStep(i); if (reduce.matches) { stepT -= 9e3; draw(performance.now()); } kick(); };
+    // plays like a video: Acquire -> Build -> Stay independent -> Acquire ... on its own, one step every STEP_MS.
+    // It waits while the section is off screen, and starts again from the card a visitor picks.
+    const STEP_MS = 4200; let cur = -1;
+    const next = () => { if (!visible) { auto = setTimeout(next, 400); return; } cur = (cur + 1) % 3; setStep(cur); auto = setTimeout(next, STEP_MS); };
+    const play = () => { if (auto) return; if (reduce.matches) { setStep(2); return; } next(); };
+    const jump = i => { if (auto) clearTimeout(auto); auto = null; cur = i - 1; if (reduce.matches) { setStep(i); return; } next(); };
     // direct manipulation: horizontal drag turns the platform 1:1, release keeps its momentum
     canvas.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, h: [[performance.now(), e.clientX]], on: false }; vel = 0; });
     canvas.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -143,7 +148,7 @@ const SXBB = (() => {
     canvas.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); idle = false; vel = (e.key === 'ArrowLeft' ? 1 : -1) * 1.4; kick(); } });
     function resize() { const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(W < 700 ? 1.5 : 2, devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); draw(performance.now()); }
     resize();
-    return { resize, setStep: i => setStep(i, true), play, show(v) { visible = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, dispose() { visible = false; if (raf) cancelAnimationFrame(raf); if (auto) clearTimeout(auto); } };
+    return { resize, setStep: jump, play, STEP_MS, show(v) { visible = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, dispose() { visible = false; if (raf) cancelAnimationFrame(raf); if (auto) clearTimeout(auto); } };
   }
   return { create, LAYERS };
 })();

@@ -1949,3 +1949,7 @@ body[data-route^="/resources/"] #view#view .rx-art h2,body[data-route^="/resourc
 #view #rethink h2{font-size:clamp(2.2rem,3.6vw,3.25rem)!important}
 html body:not([data-route="/"]) #view#view#view h3{font-size:clamp(1.15rem,1.5vw,1.375rem)!important;font-weight:600!important;line-height:1.25!important}
 html body[data-route^="/resources/case-studies/"] #view#view#view h2,html body[data-route^="/resources/blogs/"] #view#view#view h2{font-size:clamp(1.5rem,2.2vw,2rem)!important}
+/* Home, buy-and-build model: the gold bar on the active card fills over the step's time, like a video timeline */
+@keyframes sxmFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sxm-step.on::before{transition:none;animation:sxmFill 4.2s linear both}
+@media (prefers-reduced-motion:reduce){.sxm-step.on::before{animation:none;transform:none}}
