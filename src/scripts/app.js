@@ -751,12 +751,43 @@ function jrInit() {
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   window.__jrOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
 }
+
+/* Impact & Growth, "For the Portfolio": the support system drawn as a live network — six supports wired to "Your company", lit in turn by scroll and kept lit */
+const pnStage = m => { const n = m.enablers.length, cx = 260, cy = 260, R = 188;
+  const pts = m.enablers.map((_, i) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  const edge = ([x, y]) => { const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy), u = [dx / L, dy / L]; return [x + u[0] * 36, y + u[1] * 36, cx - u[0] * 78, cy - u[1] * 78]; };
+  const svg = `<svg class="pn-net" viewBox="0 0 520 520" role="img" aria-label="Six supports connected to your company: ${m.enablers.map(e => E(e.t)).join(', ')}">
+    <circle class="pn-orbit" cx="${cx}" cy="${cy}" r="${R}"/>
+    ${pts.map((p, i) => { const [a, b, c, d] = edge(p).map(v => v.toFixed(1)); return `<g class="pn-link" data-i="${i}"><line class="pn-base" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><line class="pn-lit" x1="${a}" y1="${b}" x2="${c}" y2="${d}" pathLength="1"/><circle class="pn-pkt" r="3.5" style="offset-path:path('M${a} ${b}L${c} ${d}')"/></g>`; }).join('')}
+    <circle class="pn-halo" cx="${cx}" cy="${cy}" r="96"/><circle class="pn-hub" cx="${cx}" cy="${cy}" r="76"/>
+    <text class="pn-hub-t" x="${cx}" y="${cy - 4}" text-anchor="middle">Your</text><text class="pn-hub-t" x="${cx}" y="${cy + 18}" text-anchor="middle">company</text>
+    ${pts.map(([x, y], i) => `<g class="pn-node" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="32"/><text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text></g>`).join('')}
+  </svg>`;
+  return `<div class="pn" style="--n:${n}"><div class="pn-pin"><div class="wrap">
+    <div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div>
+    <div class="pn-grid"><div class="pn-fig">${svg}</div>
+      <ol class="pn-list">${m.enablers.map((a, i) => `<li data-i="${i}"><span class="pn-num">${String(i + 1).padStart(2, '0')}</span><div><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div></li>`).join('')}</ol></div>
+  </div></div></div>`; };
+function pnInit() {
+  if (window.__pnOff) { window.__pnOff(); window.__pnOff = null; }
+  const root = $('.pn'); if (!root) return;
+  const lis = $$('.pn-list li', root), links = $$('.pn-link', root), nodes = $$('.pn-node', root), N = lis.length;
+  const wide = () => matchMedia('(min-width: 1001px)').matches; let cur = -2;
+  const apply = act => { if (act === cur) return; cur = act;
+    [lis, links, nodes].forEach(L => L.forEach((el, i) => { el.classList.toggle('on', i <= act); el.classList.toggle('cur', i === act); }));
+    root.classList.toggle('pn-done', act >= N - 1); };
+  const onScroll = () => { if (wide()) { const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len)));
+      apply(r.top > innerHeight * .4 ? -1 : Math.min(N - 1, Math.floor(p * N))); }
+    else { let a = -1; const line = innerHeight * .62; lis.forEach((li, i) => { if (li.getBoundingClientRect().top < line) a = i; }); apply(a); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  window.__pnOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+}
 function impact() {
   const m = C.impact, P = PG(), mx = 5;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div>${baCompare(m)}</div>`);
   h += sec(jrStage(m.cats, jrHead(m)), { cls: 'jr-sec' });
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div><div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(pnStage(m), { cls: 'dark pn-sec', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
   return { title: 'Impact & Growth | ScaleIQ', html: h };
@@ -936,6 +967,7 @@ function initPg() {
   baInit();
   ixInit();
   jrInit();
+  pnInit();
   // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
   $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; inn.style.setProperty('--rx', cy.toFixed(3) + 'deg'); inn.style.setProperty('--ry', cx.toFixed(3) + 'deg'); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };

@@ -2711,3 +2711,48 @@ html body:not([data-route="/"]) #view#view#view#view#view .jr-stats b{color:#C79
 #view .ba3-hub b::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:#D8B25A}
 #view .ba3:not(.dz3-on) .ba3-hub{display:none}
 @media(max-width:760px){#view .ba3{aspect-ratio:16/10.5}#view .ba3-full{display:none}}
+
+/* ===== Impact & Growth — For the Portfolio: live support network ===== */
+#view section.pn-sec{padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
+#view .pn{position:relative;height:calc(100vh + (var(--n) - 1) * 45vh)}
+#view .pn-pin{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:96px 0 40px;box-sizing:border-box}
+#view .pn-pin>.wrap{width:100%}
+#view .pn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:36px}
+#view .pn-net{display:block;width:100%;max-width:470px;margin:0 auto;overflow:visible}
+#view .pn-orbit{fill:none;stroke:rgba(216,178,90,.16);stroke-width:1;stroke-dasharray:2 6}
+#view .pn-base{stroke:rgba(154,166,181,.22);stroke-width:1.5}
+#view .pn-lit{stroke:#D8B25A;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.23,1,.32,1)}
+#view .pn-link.on .pn-lit{stroke-dashoffset:0}
+#view .pn-pkt{fill:#F2D58C;opacity:0;offset-distance:0%}
+#view .pn-link.on .pn-pkt{opacity:1;animation:pnPkt 2.4s linear infinite}
+#view .pn-link:nth-of-type(2n) .pn-pkt{animation-delay:-1.2s}
+@keyframes pnPkt{from{offset-distance:0%}to{offset-distance:100%}}
+#view .pn-node circle{fill:#13233A;stroke:rgba(154,166,181,.45);stroke-width:1.5;transition:fill .4s ease,stroke .4s ease}
+#view .pn-node text{fill:#9AA6B5;font:700 16px/1 Inter,sans-serif;transition:fill .4s ease}
+#view .pn-node.on circle{fill:#1C3350;stroke:#D8B25A}
+#view .pn-node.on text{fill:#D8B25A}
+#view .pn-node.cur circle{fill:#D8B25A;stroke:#D8B25A}
+#view .pn-node.cur text{fill:#0A1726}
+#view .pn-hub{fill:#0A1726;stroke:#D8B25A;stroke-width:2}
+#view .pn-halo{fill:rgba(216,178,90,.08);stroke:none;transform-origin:260px 260px;opacity:.6}
+#view .pn-hub-t{fill:#fff;font:600 16px/1 Inter,sans-serif}
+#view .pn.pn-done .pn-halo{animation:pnGlow .9s cubic-bezier(.23,1,.32,1) 1;opacity:1;fill:rgba(216,178,90,.16)}
+@keyframes pnGlow{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+#view .pn-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#view .pn-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid transparent;opacity:.45;transition:opacity .4s ease,background-color .4s ease,border-color .4s ease}
+#view .pn-list li.on{opacity:1}
+#view .pn-list li.cur{background:rgba(216,178,90,.07);border-color:rgba(216,178,90,.45)}
+#view .pn-num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(154,166,181,.5);color:#9AA6B5;font-weight:700;font-variant-numeric:tabular-nums;transition:all .4s ease}
+#view .pn-list li.on .pn-num{border-color:#D8B25A;color:#D8B25A}
+#view .pn-list li.cur .pn-num{background:#D8B25A;color:#0A1726}
+#view .pn-list h3{margin:6px 0 4px;color:#fff}
+#view .pn-list p{margin:0;color:rgba(232,237,243,.72);line-height:1.5}
+@media(prefers-reduced-motion:reduce){#view .pn-lit,#view .pn-list li,#view .pn-num,#view .pn-node circle,#view .pn-node text{transition:none}#view .pn-link.on .pn-pkt{animation:none;opacity:0}#view .pn.pn-done .pn-halo{animation:none}}
+@media(max-width:1000px){
+  #view .pn{height:auto}#view .pn-pin{position:static;min-height:0;display:block;padding:72px 0 64px}
+  #view .pn-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  #view .pn-fig{position:sticky;top:64px;z-index:2;background:linear-gradient(#0A1726 88%,rgba(10,23,38,0));padding:8px 0 16px}
+  #view .pn-net{max-width:300px}
+  #view .pn-list li{margin-bottom:18vh}#view .pn-list li:last-child{margin-bottom:0}
+}
+@media(min-width:1001px){#view .pn-net{max-width:540px}#view .pn-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
