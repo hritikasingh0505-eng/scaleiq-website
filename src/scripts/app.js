@@ -699,12 +699,11 @@ function indexPage(kind) {
   }
   if (isServe) {
     const w = P.serve_why;
-    // partnerships "wider ecosystem" format: heading left, intro right, then ruled rows (icon · label · text · tag)
-    const WHY = [['why-know', 'Industry knowledge', 'Upstream, midstream and downstream'], ['why-std', 'The same standard as our own companies', 'No B-team']];
-    h += sec(`<div class="wrap"><div class="wr-head wr-head2"><h2 class="rv">${E(w.h)}</h2><p class="lead rv">${E(w.close)}</p></div>
-      <div class="wr-rows">${w.p.map((x, i) => `<article class="wr-row rv">
-        <div class="wr-logo">${wrIcon(WHY[i] ? WHY[i][0] : '')}</div>
-        <div class="wr-body"><span class="wr-k">${E(WHY[i] ? WHY[i][1] : '')}</span><p>${E(x)}</p>${WHY[i] ? `<ul class="wr-tags"><li>${E(WHY[i][2])}</li></ul>` : ''}</div></article>`).join('')}</div></div>`, { cls: 'wr-sec wr-why' });
+    // problem-card format (ref: databahn "Your SIEM bill…"): centred heading + intro, then 3 cards whose title sits in a raised tab over the card's top edge
+    const p0 = w.p[0], cut = p0.indexOf('safety.') + 7;
+    const CARDS = [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
+    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${E(w.h)}</h2><p class="lead rv">${E(p0.slice(0, cut))}</p></div>
+      <div class="wy-grid">${CARDS.map((c, i) => `<article class="wy-card rv" style="--i:${i}"><h3 class="wy-tab">${E(c[0])}</h3><p>${E(c[1])}</p></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
     h += pgQuote(w.quote[0], w.quote[1]);
     h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
@@ -804,6 +803,7 @@ function initPg() {
   // Our Culture: draw each card's line art when it scrolls into view
   // Our Services: highlight the service in the left list whose card is in view
   { const rb = $$('.sv-rail button'); if (rb.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rb.forEach(b => b.classList.toggle('on', b.dataset.to === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); $$('.sv-card').forEach(c => io.observe(c)); } }
+  { const wc = $$('.wy-card'); if (wc.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .2 }); wc.forEach(x => io.observe(x)); } else wc.forEach(x => x.classList.add('on')); } }
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
