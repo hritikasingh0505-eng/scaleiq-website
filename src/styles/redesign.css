@@ -1912,3 +1912,24 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 @media (max-width:760px){.pr-card{grid-template-columns:1fr;top:calc(84px + var(--i) * 10px)}.pr-img{aspect-ratio:16/10;height:auto}.pr-img img{object-position:50% 30%}}
 /* Oges card on Our Companies: white box */
 #view .oc-oges{background:#fff!important}
+
+/* ===== Use the right side: heading on the left, its text on the right, both edges on the page lines ===== */
+/* Impact & Growth: For the Company / Industry / Portfolio */
+#view .stack-head-row .sec-head{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:end;text-align:left}
+#view .stack-head-row .sec-head>.lead,#view .stack-head-row .sec-head>div:last-child:not(:first-child) .lead{margin:0;max-width:none}
+#view .stack-head-row .sec-head>div:last-child:not(:first-child) .lead+.lead{margin-top:14px}
+/* Our Services: closing paragraph runs to the same right edge as the figures above */
+#view .svc-close{margin-top:48px;max-width:none!important}
+/* Leadership: the two buttons sit on the right of "Our Approach to Leadership" */
+#view .lx-approach .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:32px}
+#view .lx-ap-btns{margin:0;justify-content:flex-end}
+@media (max-width:900px){
+  #view .stack-head-row .sec-head{grid-template-columns:1fr;row-gap:16px}
+  #view .lx-approach .sec-head{grid-template-columns:1fr;row-gap:20px}#view .lx-ap-btns{justify-content:flex-start}
+}
+/* People & Culture pages: headings start on the same left line as the content below (no indented gold bar) */
+[data-grp=people] #view section:not(.phero) .sec-head h2,[data-grp=people] #view section:not(.phero) .split>div>h2{padding-left:0;border-left:0}
+/* Rethink section: the text on the right runs to the page's right edge */
+#view #rethink .lead{max-width:none!important}
+/* Our Services / Whom We Serve: one spacing step between the icon strip and the list below it */
+body:not([data-route="/"]) #view#view>section.wr-strip-sec{padding-bottom:var(--sp)!important}

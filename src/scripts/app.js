@@ -549,7 +549,7 @@ function leadership() {
   h += sec(`<div class="wrap"><article class="lx-founder rv">${ph(f[0])}</div>
       <div class="lx-fbody"><span class="lx-pill">${E(f[1])}</span><h2>${E(f[0])}</h2><span class="lx-rule" aria-hidden="true"></span>${li(f[0], 'lx-btn lx-btn-dark')}</div></article>
     <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><div class="lx-cap"><h3>${E(p[0])}</h3><p class="lx-role">${E(p[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'lx-sec lx-dark' });
-  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership')}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div><div class="hero-ctas rv" style="margin-top:50px"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div></div>`, { cls: 'lx-approach' });
+  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership', `<div class="hero-ctas rv lx-ap-btns"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div>`)}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
@@ -698,7 +698,7 @@ function indexPage(kind) {
     h += pgQuote(w.quote[0], w.quote[1]);
     h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
-    h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv" style="margin-top:48px;max-width:70ch">${E(P.services_close)}</p></div>`, { cls: 'dark', scene: 'none' });
+    h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv svc-close">${E(P.services_close)}</p></div>`, { cls: 'dark', scene: 'none' });
     h += pgCases(E(ix.closing || 'What this looks like in practice'), ['ai-reservoir-modelling', 'upstream-command-control-center', 'hvms-heavy-vehicle-management']);
   }
   return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' | ScaleIQ', html: h };
