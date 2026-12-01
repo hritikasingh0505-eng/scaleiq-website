@@ -2133,3 +2133,10 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 @keyframes svPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.6)}}
 @media (max-width:900px){.sv-holo{margin:0 -10px}}
 @media (prefers-reduced-motion:reduce){.sv-holo-in{animation:none;transition:none}.sv-pulse{animation:none;opacity:.6}}
+/* Services hero: larger illustration, like the reference (text ~45%, illustration ~55%) */
+[data-grp=work] #view .phero.wr-hero-svc2 .ph-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:clamp(16px,2vw,32px)}
+.sv-holo{margin:-70px -60px -60px -10px}
+.sv-holo img{-webkit-mask-image:radial-gradient(66% 64% at 54% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(66% 64% at 54% 52%,#000 66%,transparent 100%)}
+@media (max-width:900px){[data-grp=work] #view .phero.wr-hero-svc2 .ph-grid{grid-template-columns:1fr!important}.sv-holo{margin:0 -20px}}
+/* Services we offer: space between the heading and the list/cards */
+#view .sv-sec .wr-head{margin-bottom:clamp(28px,3vw,44px)}
