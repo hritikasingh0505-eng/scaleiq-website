@@ -792,6 +792,8 @@ function initPg() {
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
   // Our Culture: draw each card's line art when it scrolls into view
+  // Our Services rows: each row comes in from the side its icon sits on, and the gold line above it draws from that side
+  { const rows = $$('[data-route="/services"] .wr-sec .wr-row'); if (rows.length) { if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('zz-on'); io.unobserve(e.target); } }), { threshold: .25, rootMargin: '0px 0px -8% 0px' }); rows.forEach(r => { r.classList.add('zz-wait'); io.observe(r); }); } } }
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
