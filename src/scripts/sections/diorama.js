@@ -530,6 +530,17 @@
   const cabin = (S, x, y, w, d, h, col = K.white) => { box3(S, x, y, 0, w, d, .08, K.slate); box3(S, x + .04, y + .04, .08, w - .08, d - .08, h, col, { win: { rows: 1, col: K.glass }, noRoof: 1 }); box3(S, x, y, .08 + h, w, d, .07, sh(col, .85)); box3(S, x + w * .55, y + d * .2, .15 + h, .28, .24, .14, K.steel); };
   const beacon = (S, x, y, z, i) => mv(S, T => prism3(T, 0, 0, 0, .07, .1, '#E8563F', { n: 8, e: 1 }), t => { const k = .7 + .5 * Math.max(0, Math.sin(t * 5 + i)); return mmul(at3(x, y, z), SCL(k, k, k)); });
 
+
+  // site dressing shared by the journey platforms: planted bed, perimeter handrail, lamp posts and crew — placed per scene in free ground
+  const BEDS = [[.2, 4.7, 1.6, 1.1], [4.4, 4.2, 1.4, 1.5], [4.1, 1.3, .75, 1.9], [5.15, 2.2, .7, 1.5], [.3, 4.75, 2, 1], [3.7, 4.9, .75, .9]];
+  const CREW = [[2.3, 2.9], [3.3, 4.6], [4.5, 4.5], [2.6, 4.2], [2.8, 2.7], [3.9, 3.3]];
+  function dress(S, i) { const [x, y, w, d] = BEDS[i];
+    box3(S, x, y, 0, w, d, .05, K.conc); box3(S, x + .05, y + .05, .05, w - .1, d - .1, .04, '#7E9C69');
+    const n = Math.max(2, Math.round(w * d * 1.6)); for (let k = 0; k < n; k++) { const tx = x + .25 + rnd() * (w - .5), ty = y + .25 + rnd() * (d - .5); tree3(S, tx, ty, .55 + rnd() * .45); }
+    box3(S, x + .08, y + d - .22, .09, w - .16, .14, .16, '#4E7347');
+    if (i) { rail3(S, [.15, JW - .06, 0], [JW - .15, JW - .06, 0], .3, K.gold); tube3(S, [.15, JW - .06, .3], [JW - .15, JW - .06, .3], .02, K.gold, 4); rail3(S, [JW - .06, .15, 0], [JW - .06, JW - .15, 0], .3, K.gold); tube3(S, [JW - .06, .15, .3], [JW - .06, JW - .15, .3], .02, K.gold, 4); }
+    [[JW - .25, .25], [.25, JW - .25]].forEach(([a, b]) => { tube3(S, [a, b, 0], [a, b, 1.1], .025, K.navy2, 5); box3(S, a - .09, b - .05, 1.06, .18, .1, .05, '#FFF1C9', { e: 1 }); });
+    const [px, py] = CREW[i]; person3(S, px, py, '#E8A33A', 1); person3(S, px + .35, py + .15, '#F2F4F7', 1); }
   const AREAS3 = [
     // 01 Reservoir & Subsurface — a cut-away block: strata, a gold reservoir layer and a wellbore with a lateral
     S => { const L = [[0, -.32, '#C9B694'], [-.32, -.7, '#8C97A6'], [-.7, -.98, '#BAC1CA'], [-.98, -1.42, '#C9A24E'], [-1.42, -1.72, '#6B7787'], [-1.72, -2.3, K.navy]];
@@ -636,7 +647,7 @@
   ];
   function journeyWorld() {
     const S = new Scene3(); seed = 57; const parts = [];
-    AREAS3.forEach((f, i) => { const P = { m: new ISO3D.Mesh(), dyn: [], g3: true }; f(P); parts.push(P); });
+    AREAS3.forEach((f, i) => { const P = { m: new ISO3D.Mesh(), dyn: [], g3: true }; f(P); dress(P, i); parts.push(P); });
     // links between platforms: a low gold-edged cable tray from each corner to the next
     const link3 = new ISO3D.Mesh(), L = { m: link3, g3: true };
     for (let i = 0; i < 5; i++) { const ax = i * JS + JW, ay = -i * JS, bx = (i + 1) * JS, by = -(i + 1) * JS + JW; box3(L, ax, ay - .14, -.2, bx - ax, .28, .08, K.navy2); box3(L, ax, ay - .03, -.12, bx - ax, .06, .02, K.gold, { e: .6 });
@@ -652,7 +663,7 @@
     R.bg = [.97, .975, .98];
     const { parts } = journeyWorld(), dyn = [], state = { rev: [0, 0, 0, 0, 0, 0], goal: [0, 0, 0, 0, 0, 0], act: 0, tl: [0, 0, 0, 0, 0, 0], focus: -1 };
     const base = i => { const r = EASE(state.rev[i]); return mmul(TR(i * JS, (1 - r) * -1.2, -i * JS), SCL(1, Math.max(.002, r), 1)); };
-    const dimOf = i => state.rev[i] < .02 ? 1 : (i === state.act ? 0 : .5);
+    const dimOf = i => state.rev[i] < .02 ? 1 : (i <= state.act ? 0 : .55);
     parts.forEach((P, i) => { dyn.push({ mesh: P.m, at: () => ({ m: base(i), dim: dimOf(i) }) }); P.dyn.forEach(d => dyn.push({ mesh: d.mesh, at: () => ({ m: mmul(base(i), d.at(state.tl[i])), dim: dimOf(i) }) })); });
     const bb = [-1, -2.4, -5 * JS - 1, 5 * JS + JW + 1, 5.6, JW + 1];
     const lm = new ISO3D.Mesh(), LS = { m: lm, g3: true };   // the journey line: a gold-capped tray from each platform's corner to the next
@@ -664,7 +675,7 @@
       const W = sp * 6, H = W * h / w; return [cx(0) - sp / 2, 95 - H * .54, W, H]; };
     let raf = 0, last = performance.now(), seen = true, vb = null;
     const frame = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; let moving = false;
-      for (let i = 0; i < 6; i++) { const d = state.goal[i] - state.rev[i]; if (Math.abs(d) > .002) { state.rev[i] += d * Math.min(1, dt * 5); moving = true; } else state.rev[i] = state.goal[i]; if (i === state.act && !reduceM) { state.tl[i] += dt; moving = true; } }
+      for (let i = 0; i < 6; i++) { const d = state.goal[i] - state.rev[i]; if (Math.abs(d) > .002) { state.rev[i] += d * Math.min(1, dt * 5); moving = true; } else state.rev[i] = state.goal[i]; if (i <= state.act && !reduceM) { state.tl[i] += dt; moving = true; } }
       const r = cv.getBoundingClientRect(); const goalVB = viewFor(r.width, r.height); vb = vb ? vb.map((v, k) => v + (goalVB[k] - v) * Math.min(1, dt * 6)) : goalVB; if (vb.some((v, k) => Math.abs(v - goalVB[k]) > .5)) moving = true;
       R.setView(vb); R.draw(0); if (moving && seen) raf = requestAnimationFrame(frame); };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };

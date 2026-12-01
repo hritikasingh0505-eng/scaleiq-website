@@ -2676,3 +2676,12 @@ html body:not([data-route="/"]) #view#view#view#view#view .jr-stats b{color:#C79
 #view .jr-line li{padding:0 12px 14px}
 #view .jr-n{white-space:normal;max-width:100%;border-radius:12px;padding:5px 10px}
 @media(max-width:1000px){#view .jr-line li{padding:16px}}
+/* cumulative highlight: every area reached stays lit; the current one carries the ring */
+#view .jr-line li.on .jr-dot{box-shadow:none}
+#view .jr-line li.cur .jr-dot{box-shadow:0 0 0 6px rgba(216,178,90,.22)}
+#view .jr-line li.cur{border-color:#D8B25A}
+#view .jr-n,#view .jr-line li.on .jr-n{display:block;background:none;border-radius:0;padding:10px 0 0;margin-top:12px;border-top:1px solid #DCE2EA;white-space:nowrap}
+#view .jr-line li.on .jr-n{border-color:#E6CB8A}
+#view .jr-line li.cur .jr-n{color:#9A7424}
+#view .jr-stage{height:clamp(200px,min(19vw,27vh),250px)}
+@media(min-width:1001px) and (max-height:820px){#view .jr-side .lead{display:none}#view .jr-pin{padding-top:70px}#view .jr-line p{line-height:1.42}}

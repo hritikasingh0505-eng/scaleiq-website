@@ -728,7 +728,7 @@ function jrInit() {
   const apply = (pos, act) => { const rev = Array.from({ length: N }, (_, i) => Math.min(1, Math.max(0, (pos - i) * 1.4 + 1)));
     const k = rev.map(v => v.toFixed(2)).join() + act; if (k === key) return; key = k;
     if (J) J.set(rev, act, wide() ? -1 : act);
-    if (act !== cur) { cur = act; lis.forEach((li, i) => { li.classList.toggle('on', i === act); li.classList.toggle('done', i < act); li.classList.toggle('seen', rev[i] > .5); }); bar.style.transform = `${wide() ? 'scaleX' : 'scaleY'}(${N > 1 ? act / (N - 1) : 1})`; } };
+    if (act !== cur) { cur = act; lis.forEach((li, i) => { li.classList.toggle('on', i <= act); li.classList.toggle('cur', i === act); li.classList.toggle('done', i < act); li.classList.toggle('seen', rev[i] > .5); }); bar.style.transform = `${wide() ? 'scaleX' : 'scaleY'}(${N > 1 ? act / (N - 1) : 1})`; } };
   const onScroll = () => {
     if (wide()) { const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len))), pos = p * (N - .001); apply(pos, Math.min(N - 1, Math.floor(pos))); }
     else { let a = 0; const line = innerHeight * .62; lis.forEach((li, i) => { if (li.getBoundingClientRect().top < line) a = i; }); apply(a + .99, a); } };

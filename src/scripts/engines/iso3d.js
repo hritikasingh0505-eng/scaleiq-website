@@ -77,7 +77,7 @@ const ISO3D = (() => {
     gl.bindVertexArray(null); return { vao, n: m.p.length / 3 }; };
   // world = { mesh: Mesh, dyn: [{ mesh, at(t) → Float32Array model }], bb: [minX, minY, minZ, maxX, maxY, maxZ] }
   Renderer.prototype.add = function (w) { const W = { st: this.upload(w.mesh), dyn: w.dyn.map(d => ({ g: this.upload(d.mesh), at: d.at })), bb: w.bb }; W.LVP = lightVP(this.L, w.bb); this.worlds.push(W); return W; };
-  Renderer.prototype.size = function () { const r = this.cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } };
+  Renderer.prototype.size = function () { const r = this.cv.getBoundingClientRect(), k = Math.min(2, Math.max(1.5, devicePixelRatio || 1)), w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } };
   Renderer.prototype.setView = function (vb) { this.vb = vb.slice(); };
   Renderer.prototype.drawWorld = function (W, t, scissor) { const gl = this.gl;
     const items = [[W.st, ident(), 0]].concat(W.dyn.map(d => { const r = d.at(t); return r && r.m ? [d.g, r.m, r.dim || 0] : [d.g, r, 0]; }));
