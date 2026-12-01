@@ -489,17 +489,19 @@
   const fitVB = (vb, w, h) => { let [x, y, W, H] = vb; const ar = w / Math.max(1, h); if (W / H > ar) { const nh = W / ar; y -= (nh - H) / 2; H = nh; } else { const nw = H * ar; x -= (nw - W) / 2; W = nw; } return [x, y, W, H]; };
 
   /* Before/After as a horizontal band: turn the 24 × 12 plant 45° about its centre so its long side runs straight across the screen */
-  const RA = Math.SQRT1_2, RM = new Float32Array([RA, 0, -RA, 0, 0, 1, 0, 0, RA, 0, RA, 0, -18 * RA, 0, 6 * RA, 1]);
-  const rotP = (x, y, z) => { const X = x - 12, Z = z - 6; return [(X + Z) * RA, y, (-X + Z) * RA]; };
+  // BK stretches the ground's depth before the turn: the same as raising the camera, so the yard reads from above, square and clear
+  const RA = Math.SQRT1_2, BK = 1.7, RM = new Float32Array([RA, 0, -RA, 0, 0, 1, 0, 0, BK * RA, 0, BK * RA, 0, RA * (-12 - 6 * BK), 0, RA * (12 - 6 * BK), 1]);
+  const rotP = (x, y, z) => { const X = x - 12, Z = (z - 6) * BK; return [(X + Z) * RA, y, (-X + Z) * RA]; };
   function turnWorld(w) { const m = w.mesh, P = m.p, N = m.n;
     for (let i = 0; i < P.length; i += 3) { const r = rotP(P[i], P[i + 1], P[i + 2]); P[i] = r[0]; P[i + 2] = r[2]; }
-    if (N) for (let i = 0; i < N.length; i += 3) { const x = N[i], z = N[i + 2]; N[i] = (x + z) * RA; N[i + 2] = (-x + z) * RA; }
+    if (N) for (let i = 0; i < N.length; i += 3) { let x = N[i], y = N[i + 1], z = N[i + 2] / BK; const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; N[i] = (x + z) * RA; N[i + 1] = y; N[i + 2] = (-x + z) * RA; }
     const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let v = 0; for (let k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; };
     (w.dyn || []).forEach(d => { const f = d.at; d.at = t => { const r = f(t); return r && r.m ? { m: mul(RM, r.m), dim: r.dim } : r ? mul(RM, r) : r; }; });
-    w.bb = [-19, -1, -13, 19, 6, 13]; return w; }
-  // screen position (iso view units) of a plant grid point, after the turn
+    w.bb = [-24, -1, -24, 24, 6, 24]; return w; }
   const baScreen = (gx, gy, h) => { const r = rotP(gx, h, gy); return [(r[0] - r[2]) * C30 * U, ((r[0] + r[2]) * .5 - h) * U]; };
-  const BA_VB = [-480, -275, 960, 450];
+  // frame: inside the yard's side fences, from just behind the back fence to just in front of the front edge — the site fills the box
+  const BA_VB = [-438, -258, 876, 470];
+  const coverVB = (vb, w, h) => { let [x, y, W, H] = vb; const ar = w / Math.max(1, h); if (W / H > ar) { const nw = H * ar; x += (W - nw) / 2; W = nw; } else { const nh = W / ar; y += (H - nh) * .7; H = nh; } return [x, y, W, H]; };
   function build3(key) { const S = new Scene3(); RID = 0; KEY = key.replace(/[^a-z]/g, '');
     if (key === 'site') { seed = 99; drawSite(S); } else if (key === 'ba-before' || key === 'ba-after') { seed = 31; plant(S, key === 'ba-after'); } else { seed = 7 + key.length * 131; SC[key](S); }
     return S.world(); }
@@ -514,7 +516,7 @@
       const vbOf = () => key === 'ba' ? BA_VB.slice() : svgEl.getAttribute('viewBox').split(/[\s,]+/).map(Number);
       const hub = key === 'ba' ? el.querySelector('.ba3-hub') : null, hubP = baScreen(14.9, 9.8, 1.9);
       let raf = 0, t0 = performance.now(), seen = true;
-      const frame = now => { raf = 0; const b = place(); const v = fitVB(vbOf(), b.width, b.height); R.setView(v);
+      const frame = now => { raf = 0; const b = place(); const v = key === 'ba' ? coverVB(vbOf(), b.width, b.height) : fitVB(vbOf(), b.width, b.height); R.setView(v);
         if (hub) { const x = (hubP[0] - v[0]) / v[2] * b.width, y = (hubP[1] - v[1]) / v[3] * b.height; hub.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; hub.style.opacity = x - (R.split || 0) * b.width > (hub.firstChild.offsetWidth / 2 + 34) ? 1 : 0; } R.draw(reduceM ? 0 : (now - t0) / 1000); if (!reduceM && seen && cv.isConnected) raf = requestAnimationFrame(frame); };
       const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
       if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick(); }).observe(el);
