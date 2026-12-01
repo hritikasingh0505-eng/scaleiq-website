@@ -2398,3 +2398,22 @@ html body:not([data-route="/"]) #view#view#view#view#view blockquote :where(*:no
 #view .hd-sign.dk{color:#0A1726;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 @keyframes hdGlow{from{filter:drop-shadow(0 0 0 rgba(216,178,90,0))}to{filter:drop-shadow(0 0 6px rgba(216,178,90,.65))}}
 @media(prefers-reduced-motion:reduce){#view .hd-in,#view .hd-sign{animation:none}}
+
+/* Contact workflow dioramas: routes draw in, packets travel them, the ScaleIQ hub pulses */
+#view .dz .dz-line{stroke-dasharray:1;stroke-dashoffset:1;animation:dzDraw 1.1s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(.5s + var(--rd))}
+#view .dz .dz-line.dz-back{stroke-dasharray:.012 .012;stroke-dashoffset:0;opacity:0;animation:dzFade .6s ease forwards,dzFlow 1.6s linear infinite;animation-delay:calc(.5s + var(--rd)),0s}
+@keyframes dzDraw{to{stroke-dashoffset:0}}
+@keyframes dzFade{to{opacity:1}}
+@keyframes dzFlow{to{stroke-dashoffset:-.024}}
+#view .dz .dz-lab{opacity:0;animation:dzLab .5s ease forwards;animation-delay:calc(.9s + var(--i) * .18s)}
+@keyframes dzLab{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#view .dz .dz-pulse{transform-box:fill-box;transform-origin:center;animation:dzPulse 2.4s ease-out infinite}
+@keyframes dzPulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+#view .dz .dz-scan{animation:dzScan 1.8s ease-in-out infinite}
+@keyframes dzScan{0%,100%{opacity:.25}50%{opacity:1}}
+#view .dz .dz-blink{animation:dzScan 2.6s ease-in-out infinite}
+#view .dz .dz-grow{transform-box:fill-box;transform-origin:50% 100%;animation:dzGrow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1.4s + var(--g) * .22s)}
+@keyframes dzGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#view .dz .dz-wave{transform-box:fill-box;transform-origin:center;animation:dzPulse 2.2s ease-out infinite;animation-delay:calc(var(--w) * .5s)}
+@media(prefers-reduced-motion:reduce){#view .dz .dz-line{stroke-dashoffset:0;animation:none}#view .dz .dz-line.dz-back{opacity:1}#view .dz .dz-lab{opacity:1;animation:none}
+  #view .dz .dz-pk{display:none}#view .dz :is(.dz-pulse,.dz-scan,.dz-blink,.dz-grow,.dz-wave){animation:none}}

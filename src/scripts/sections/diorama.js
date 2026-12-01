@@ -51,7 +51,7 @@
     g += S.poly([[0, d, -t], [w, d, -t], [w, d, z], [0, d, z]], sh(o.side || K.soil, 1));
     g += S.poly([[w, 0, -t], [w, d, -t], [w, d, z], [w, 0, z]], sh(o.side || K.soil, .78));
     const zone = o.zone || (() => top);
-    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const c = zone(i + .5, j + .5), k1 = .94 + rnd() * .1, k2 = .94 + rnd() * .1;
+    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const c = zone(i + .5, j + .5), J = o.jit != null ? o.jit : .1, k1 = 1 - J * .6 + rnd() * J, k2 = 1 - J * .6 + rnd() * J;
       g += S.poly([[i, j, z], [i + 1, j, z], [i + 1, j + 1, z]], sh(c, k1)) + S.poly([[i, j, z], [i + 1, j + 1, z], [i, j + 1, z]], sh(c, k2)); }
     S.put(-1e6, g, true);
   }
@@ -92,6 +92,50 @@
   const crane = (S, x, y, h = 3) => { box(S, x, y, 0, .3, .3, h, K.gold); box(S, x - 1.8, y + .07, h, 2.6, .16, .16, K.gold, { depth: x + y + .5 }); link(S, [x - 1.6, y + .15, h], [x - 1.6, y + .15, h - 1.2], K.navy, { w: 1 }); };
   const pipes = (S, x, y, n = 4) => { for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) box(S, x + i * .24, y, .05 + r * .2, .2, 1.6, .18, r ? sh(K.steel, 1.1) : K.steel, { depth: x + y + i * .01 + r * .1 }); };
   const laptop = (S, x, y, z = 0) => { box(S, x, y, z, 1.6, 1.1, .08, K.pale); screen(S, x, y - .02, z + .08, 1.6, 1.05, { bars: [.4, .6, .5, .8] }); };
+
+  /* ---- workflow language (Contact pages): stations on discs, gold routes on the ground, packets moving along them ---- */
+  let RID = 0, KEY = '';
+  // a station platform: low-poly disc, white top, navy rim; hub = navy with a gold ring
+  const disc = (S, x, y, r = 1.2, hub) => { prism(S, x, y, 0, r, .22, hub ? K.navy : K.pale, { n: 12, cap: hub ? K.navy2 : K.white, depth: x + y - 2 });
+    if (hub) prism(S, x, y, .22, r * .82, .05, K.gold, { n: 12, r2: r * .78, cap: K.navy2, depth: x + y - 1.9 }); };
+  // a route on the ground between stations (axis-aligned points), plus the screen path used for motion
+  function route(S, pts, o = {}) { const z = .23, wd = .16; let g = '';
+    for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], x0 = Math.min(a[0], b[0]) - wd, x1 = Math.max(a[0], b[0]) + wd, y0 = Math.min(a[1], b[1]) - wd, y1 = Math.max(a[1], b[1]) + wd;
+      g += S.poly([[x0, y0, .02], [x1, y0, .02], [x1, y1, .02], [x0, y1, .02]], o.back ? sh(K.pale, .9) : '#E9DDBE'); }
+    const d = pts.map((p, i) => { const [a, b] = P(p[0], p[1], z); return (i ? 'L' : 'M') + a.toFixed(1) + ',' + b.toFixed(1); }).join(' ');
+    const id = 'dzr-' + KEY + '-' + (++RID);
+    g += `<path id="${id}" class="dz-line${o.back ? ' dz-back' : ''}" d="${d}" pathLength="1" fill="none" stroke="${o.back ? K.slate : K.gold}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--rd:${o.at || 0}s"/>`;
+    S.put(-1e5 + (o.order || 0), g);
+    // packets travelling the route
+    const n = o.packets == null ? 2 : o.packets, dur = o.dur || 3.2;
+    let pk = ''; for (let k = 0; k < n; k++) pk += `<g class="dz-pk" visibility="hidden"><set attributeName="visibility" to="visible" begin="${((o.at || 0) + 1.2 + k * dur / n).toFixed(2)}s"/><rect x="-4" y="-4" width="8" height="8" rx="1.5" transform="rotate(45)" fill="${o.back ? K.slate : K.gold}" stroke="#fff" stroke-width="1.2"/><animateMotion dur="${dur}s" begin="${((o.at || 0) + 1.2 + k * dur / n).toFixed(2)}s" repeatCount="indefinite" rotate="0"><mpath href="#${id}"/></animateMotion></g>`;
+    S.put(1e5, pk); }
+  // label pill above a 3D point
+  function label(S, x, y, z, txt, num, o = {}) { const [a, b] = P(x, y, z); const w = txt.length * 7.9 + (num ? 36 : 20), h = 26, bx = a - w / 2 + (o.dx || 0), by = o.below ? b + 8 : b - h - 8;
+    S.put(2e5 + b, `<g class="dz-lab" style="--i:${o.i || 0}"><line x1="${a}" y1="${b}" x2="${a + (o.dx || 0)}" y2="${o.below ? by : by + h}" stroke="${K.steel}" stroke-width="1"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="13" fill="${o.hub ? K.navy : '#fff'}" stroke="${o.hub ? K.gold : 'rgba(10,23,38,.14)'}"/>`
+      + (num ? `<text x="${(bx + 12).toFixed(1)}" y="${(by + 17.5).toFixed(1)}" fill="${K.gold2}" font-size="13" font-weight="700" font-family="Inter,sans-serif">${num}</text>` : '')
+      + `<text x="${(bx + (num ? 33 : 10)).toFixed(1)}" y="${(by + 17.5).toFixed(1)}" fill="${o.hub ? K.gold : K.navy}" font-size="${o.hub ? 14 : 13.5}" font-weight="${o.hub ? 700 : 600}" font-family="${o.hub ? "'Orbitron',Inter,sans-serif" : 'Inter,sans-serif'}">${txt}</text></g>`); }
+  // structural frame: four columns and a top ring of beams (an engineering skid / truss)
+  const frame = (S, x, y, w, d, h, col = K.navy2) => { const t = .09;
+    [[0, 0], [w, 0], [0, d], [w, d]].forEach(([dx, dy]) => box(S, x + dx - t / 2, y + dy - t / 2, .22, t, t, h, col, { depth: x + dx + y + dy }));
+    box(S, x, y - t / 2, .22 + h, w, t, t, col, { depth: x + y + w / 2 - .2 }); box(S, x - t / 2, y, .22 + h, t, d, t, col, { depth: x + y + d / 2 - .2 });
+    box(S, x, y + d - t / 2, .22 + h, w, t, t, col, { depth: x + w / 2 + y + d + .05 }); box(S, x + w - t / 2, y, .22 + h, t, d, t, col, { depth: x + w + y + d / 2 + .05 });
+    link(S, [x, y + d, .22], [x + w, y + d, .22 + h], col, { w: 1, depth: x + w / 2 + y + d + .06 }); link(S, [x + w, y, .22], [x + w, y + d, .22 + h], col, { w: 1, depth: x + w + y + d / 2 + .06 }); };
+  // the ScaleIQ hub: navy core with a gold ring that pulses
+  const core = (S, x, y, h = 1.4) => { prism(S, x, y, .27, .62, h, K.navy2, { n: 10, r2: .55, cap: K.navy }); prism(S, x, y, .27 + h, .58, .12, K.gold, { n: 10, r2: .5, depth: x + y + .1 });
+    const [a, b] = P(x, y, .27 + h + .12); S.put(x + y + .2, `<ellipse class="dz-pulse" cx="${a}" cy="${b}" rx="${(.9 * U).toFixed(1)}" ry="${(.45 * U).toFixed(1)}" fill="none" stroke="${K.gold}" stroke-width="1.5"/>`); };
+  const console1 = (S, x, y) => { box(S, x - .45, y - .3, .22, .9, .6, .5, K.white); box(S, x - .4, y - .25, .72, .8, .08, .55, K.navy, { depth: x + y }); const [a, b] = P(x, y - .16, 1.0);
+    S.put(x + y + .1, `<g class="dz-blink"><rect x="${(a - 9).toFixed(1)}" y="${(b - 6).toFixed(1)}" width="18" height="12" rx="1.5" fill="${K.gold}"/><path d="M${(a - 9).toFixed(1)},${(b - 6).toFixed(1)} l9,7 l9,-7" fill="none" stroke="${K.navy}" stroke-width="1.4"/></g>`); };
+  const gate = (S, x, y, h = 1.5) => { box(S, x - .1, y - .75, .22, .2, .2, h, K.navy2); box(S, x - .1, y + .55, .22, .2, .2, h, K.navy2, { depth: x + y + .7 }); box(S, x - .12, y - .75, .22 + h, .24, 1.5, .16, K.navy2, { depth: x + y + .3 });
+    const [a1, b1] = P(x, y - .6, .22 + h - .05), [a2, b2] = P(x, y + .6, .22 + h - .05); S.put(x + y + .35, `<line class="dz-scan" x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/>`); };
+  const person2 = (S, x, y, col = K.navy2) => person(S, x, y, col);
+  const blocks = (S, x, y, n = 3) => { for (let i = 0; i < n; i++) box(S, x - .35 + (i % 2) * .4, y - .3 + Math.floor(i / 2) * .4, .22 + Math.floor(i / 2) * 0, .34, .34, .3 + i * .12, K.gold, { top: 1.12 }); };
+  const company = (S, x, y, h, col = K.white, roof = K.navy2) => { box(S, x - .4, y - .4, .22, .8, .8, h, col, { win: { rows: Math.max(1, Math.round(h / .6)), col: K.glass, gap: .14 } }); box(S, x - .4, y - .4, .22 + h, .8, .8, .08, roof, { depth: x + y + .05 }); };
+  const bar = (S, x, y, h, i) => { S.put(x + y, `<g class="dz-grow" style="--g:${i}">` + (() => { const T = new Scene(); box(T, x - .22, y - .22, .27, .44, .44, h, i === 3 ? K.gold : K.navy2, { top: 1.1 }); return T.items.map(t => t.s).join(''); })() + '</g>'); };
+  const antenna = (S, x, y) => { prism(S, x, y, .22, .3, 1.8, K.steel, { n: 4, r2: .05, rot: Math.PI / 4 }); [1, 1.4, 1.8].forEach((z, i) => { const [a, b] = P(x, y, .22 + z); S.put(x + y + .1 + i * .01, `<circle class="dz-wave" style="--w:${i}" cx="${a}" cy="${b}" r="6" fill="none" stroke="${K.gold}" stroke-width="1.2"/>`); }); };
+  const gear = (S, x, y, z) => { prism(S, x, y, z, .45, .14, K.gold, { n: 12 }); prism(S, x, y, z + .14, .2, .06, K.navy2, { n: 8, depth: x + y + .02 }); };
+  const docs = (S, x, y) => { for (let i = 0; i < 3; i++) box(S, x - .35, y - .45, .22 + i * .06, .7, .9, .05, i === 2 ? K.gold : K.white, { top: 1.02 }); box(S, x + .5, y - .2, .22, .5, .4, .35, K.navy2); };
+  const base12 = S => slab(S, 12, 12, '#EEF1F5', { side: K.navy, t: .55, jit: .025, zone: () => '#EEF1F5' });
 
   /* ---- scenes: one per page, built from the props above ---- */
   const water = (i, j, lim) => (i + j < lim ? K.sea : null);
@@ -148,18 +192,38 @@
     udbhav: S => { slab(S, 10, 10, K.grass, { zone: (i, j) => i > 3 && i < 7 && j > 3 && j < 7 ? K.conc : K.grass });
       box(S, 3.4, 3.4, 0, 3.2, 3.2, 1, K.white, { win: { rows: 1 } }); gem(S, 5, 5, 2.4, 1.2); [[3, 8], [4, 8.3], [5, 8], [6, 8.3]].forEach(([x, y], i) => person(S, x, y, i % 2 ? K.slate : K.navy2));
       [[1.2, 1.4], [8.6, 1.6], [1.4, 8.8], [8.8, 8.6], [8.4, 5]].forEach(([x, y]) => tree(S, x, y)); laptop(S, 1, 4.6); },
-    contact: S => { slab(S, 10, 10, K.grass, { zone: (i, j) => (i > 4.5 && i < 5.6) || (j > 6 && j < 7) ? K.conc : K.grass });
-      tower(S, 1.4, 1.4, 2.4, 2.4, 4.4); office(S, 6.4, 1.6, 2.2, 1.8, 1.8, K.pale); ttower(S, 7.6, 8.4, 3); ttower(S, 2.6, 8.6, 3); link(S, [2, 8.6, 2.2], [7, 8.4, 2.2], K.navy, { w: 1, sag: .4 });
-      [[4, 4.4], [8.8, 5], [6.8, 4.6], [1.4, 5.2]].forEach(([x, y]) => tree(S, x, y)); person(S, 5, 4, K.navy2); person(S, 5.2, 4.5, K.slate); },
-    investors: S => { slab(S, 10, 10, K.conc, { zone: (i, j) => j > 7 ? K.grass : K.conc });
-      tower(S, 1, 1, 1.8, 1.8, 3.4); tower(S, 3.2, 1, 1.6, 1.6, 4.6); tower(S, 1, 3.4, 1.6, 1.6, 2.4);
-      [1, 1.7, 2.5, 3.4, 4.4].forEach((h, i) => box(S, 5.6 + i * .8, 5.2 - i * .3, 0, .6, .6, h, i === 4 ? K.gold : K.navy2, { top: 1.1 })); tree(S, 2, 8.6); tree(S, 3.4, 9); tree(S, 8.8, 8.8); },
-    partners: S => { slab(S, 10, 10, K.grass, { zone: (i, j) => i > 4.2 && i < 5.8 ? K.sea : K.grass });
-      office(S, 1, 2, 2.4, 2.4, 2.2); office(S, 6.6, 5.6, 2.4, 2.4, 1.6, K.pale); box(S, 3.4, 3.8, 1.2, 3.4, .5, .18, K.gold, { depth: 9.5 }); prism(S, 4.4, 4, 0, .12, 1.2, K.slate, { n: 6 }); prism(S, 5.6, 4, 0, .12, 1.2, K.slate, { n: 6 });
-      person(S, 5, 4.05, K.navy2); [[1.4, 7.6], [2.6, 8.6], [8, 1.8], [9, 2.8]].forEach(([x, y]) => tree(S, x, y)); },
-    'portfolio-companies': S => { slab(S, 10, 10, K.grass, { zone: (i, j) => Math.hypot(i - 5, j - 5) < 2.4 ? K.conc : K.grass });
-      box(S, 3.4, 3.4, 0, 3.2, 3.2, .3, K.gold); office(S, 4, 4, 2, 2, 2.6);
-      [[1.4, 1.4, 1], [7.8, 1.4, 1.4], [1.4, 7.8, 1.2], [7.8, 7.8, .9]].forEach(([x, y, h]) => { box(S, x - .6, y - .6, 0, 1.2, 1.2, h, K.white, { win: { rows: 1 } }); link(S, [x, y, .05], [5, 5, .05], K.gold, { w: 2.4, depth: (x + y) / 2 + 2 }); }); },
+    // Contact: enquiry → reviewed → routed to the right conversation → ScaleIQ team → reply
+    contact: S => { base12(S);
+      disc(S, 2, 9.6, 1.15); console1(S, 2, 9.6); disc(S, 5.6, 9.6, 1); gate(S, 5.6, 9.6); disc(S, 9.4, 9.6, 1); frame(S, 8.95, 9.15, .9, .9, 1); gear(S, 9.4, 9.6, 1.25);
+      disc(S, 9.4, 3.6, 1.4, 1); core(S, 9.4, 3.6, 1.1); person2(S, 8.3, 4.6); person2(S, 8.7, 5, K.slate); person2(S, 10.4, 4.4, K.slate);
+      route(S, [[2, 9.6], [9.4, 9.6]], { at: .6, dur: 3 }); route(S, [[9.4, 9.6], [9.4, 3.6]], { at: 1, dur: 2.6 }); route(S, [[9.4, 3.6], [2, 3.6], [2, 9.6]], { at: 1.4, back: 1, packets: 1, dur: 4.4 });
+      label(S, 2, 9.6, 1.4, 'Your enquiry', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Reviewed', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Right team', '03', { i: 2 }); label(S, 9.4, 3.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 2, 3.6, .4, 'Reply in 1–2 business days', '04', { i: 4 }); },
+    // Investors: permanent capital → evaluate → acquire → companies grow together around the group
+    investors: S => { base12(S);
+      disc(S, 2, 9.6, 1.15); blocks(S, 2, 9.6, 5); disc(S, 5.6, 9.6, 1); gate(S, 5.6, 9.6); prism(S, 6.3, 10.3, .22, .12, .7, K.steel, { n: 6 });
+      disc(S, 9.4, 9.6, 1); frame(S, 8.9, 9.1, 1, 1, .9); company(S, 9.4, 9.6, .6);
+      disc(S, 7.6, 3.6, 1.2, 1); core(S, 7.6, 3.6, 1);
+      [[4.9, 3.6, .5, 0], [7.6, 6.3, .9, 1], [10.3, 3.6, 1.3, 2], [7.6, .9, 1.8, 3]].forEach(([x, y, h, i]) => { disc(S, x, y, .7); bar(S, x, y, h, i); route(S, x === 7.6 ? [[7.6, 3.6], [x, y]] : [[7.6, 3.6], [x, y]], { at: 1.2 + i * .15, packets: 1, dur: 2.2 }); });
+      route(S, [[2, 9.6], [9.4, 9.6]], { at: .6, dur: 3 }); route(S, [[9.4, 9.6], [9.4, 7.4], [7.6, 7.4], [7.6, 6.3]], { at: 1, dur: 2.4, packets: 1 });
+      label(S, 2, 9.6, 1.4, 'Permanent capital', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Evaluate', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Acquire', '03', { i: 2 }); label(S, 7.6, 3.6, 2.1, 'Grow as a group', '04', { i: 3, dx: -40 }); },
+    // Founders: your company stays independent and plugs into ScaleIQ's shared engineering, infrastructure and business development
+    'portfolio-companies': S => { base12(S);
+      disc(S, 2.6, 9.2, 1.4); company(S, 2.6, 9.2, 1.4, K.white, K.gold);
+      disc(S, 7.6, 5.6, 1.3, 1); core(S, 7.6, 5.6, 1.1);
+      disc(S, 4.2, 2.2, 1); frame(S, 3.75, 1.75, .9, .9, 1.1); gear(S, 4.2, 2.2, 1.35);
+      disc(S, 10.4, 2.4, 1); for (let i = 0; i < 2; i++) rack(S, 9.85 + i * .62, 2.05);
+      disc(S, 10.4, 9.4, 1); antenna(S, 10.4, 9.4);
+      route(S, [[4.2, 2.2], [4.2, 5.6], [7.6, 5.6]], { at: .8, dur: 3 }); route(S, [[10.4, 2.4], [7.6, 2.4], [7.6, 5.6]], { at: 1, dur: 3 }); route(S, [[10.4, 9.4], [10.4, 5.6], [7.6, 5.6]], { at: 1.2, dur: 3 });
+      route(S, [[7.6, 5.6], [7.6, 9.2], [2.6, 9.2]], { at: 1.6, dur: 3.4, packets: 3 });
+      label(S, 2.6, 9.2, 2, 'Your company, your name', '', { i: 0 }); label(S, 7.6, 5.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 1 }); label(S, 4.2, 2.2, 1.9, 'Engineering', '', { i: 2 }); label(S, 10.4, 2.4, 2.2, 'Shared infrastructure', '', { i: 3 }); label(S, 10.4, 9.4, .3, 'Business development', '', { i: 4, below: 1 }); },
+    // Partners: advisors, technology partners and domain experts feed into ScaleIQ, which delivers to energy companies
+    partners: S => { base12(S);
+      disc(S, 2, 2.4, 1); docs(S, 2, 2.4); disc(S, 2, 6.2, 1); for (let i = 0; i < 2; i++) rack(S, 1.5 + i * .62, 5.9); disc(S, 2, 10, 1); [[1.6, 9.7], [2.1, 10.2], [2.5, 9.7]].forEach(([x, y], i) => prism(S, x, y, .22, .16, .55, i === 1 ? K.gold : K.navy2, { n: 6, r2: .12 }) || prism(S, x, y, .78, .12, .18, '#E2B999', { n: 6, depth: x + y + .01 })); prism(S, 2.4, 9.5, .22, .12, .8, K.steel, { n: 6 });
+      disc(S, 6.6, 6.2, 1.3, 1); core(S, 6.6, 6.2, 1.1);
+      disc(S, 10.6, 6.2, 1.1); derrick(S, 10.6, 6.2, .22, 2.4); tank(S, 11.2, 7, .35, .6);
+      route(S, [[2, 2.4], [4.4, 2.4], [4.4, 6.2], [6.6, 6.2]], { at: .7, dur: 3 }); route(S, [[2, 6.2], [6.6, 6.2]], { at: .9, dur: 2.4 }); route(S, [[2, 10], [4.4, 10], [4.4, 6.2], [6.6, 6.2]], { at: 1.1, dur: 3 });
+      route(S, [[6.6, 6.2], [10.6, 6.2]], { at: 1.6, dur: 2.2, packets: 2 });
+      label(S, 2, 2.4, 1.2, 'M&A advisors', '', { i: 0 }); label(S, 2, 6.2, 2.1, 'Technology partners', '', { i: 1 }); label(S, 2, 10, 1.3, 'Domain experts', '', { i: 2 }); label(S, 6.6, 6.2, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 10.6, 6.2, 3, 'Energy companies', '', { i: 4 }); },
     'join-us': S => { slab(S, 10, 10, K.grass, { zone: (i, j) => j > 4.5 && j < 6 ? K.conc : K.grass });
       office(S, 1, 1, 3.2, 2.4, 2.4); tower(S, 5.4, 1.2, 1.8, 1.8, 3.2); [[2, 5.2], [2.5, 5.5], [3, 5.2], [3.5, 5.5], [4, 5.2], [6.2, 5.4], [6.7, 5.1]].forEach(([x, y], i) => person(S, x, y, [K.navy2, K.slate, K.gold][i % 3]));
       [[1.4, 7.6], [2.8, 8.6], [5, 8], [7.6, 7.6], [8.8, 8.8], [8.6, 4]].forEach(([x, y]) => tree(S, x, y)); laptop(S, 6.2, 7.4); }
@@ -173,7 +237,7 @@
 
   function svg(key, label) {
     const f = SC[key]; if (!f) return '';
-    seed = 7 + key.length * 131; const S = new Scene(); f(S);
+    seed = 7 + key.length * 131; RID = 0; KEY = key.replace(/[^a-z]/g, ''); const S = new Scene(); f(S);
     const items = S.items.sort((a, b) => a.d - b.d); const pad = 14;
     const vb = [S.minX - pad, S.minY - pad - 10, S.maxX - S.minX + pad * 2, S.maxY - S.minY + pad * 2 + 10].map(v => v.toFixed(0)).join(' ');
     let k = 0;
