@@ -2685,3 +2685,13 @@ html body:not([data-route="/"]) #view#view#view#view#view .jr-stats b{color:#C79
 #view .jr-line li.cur .jr-n{color:#9A7424}
 #view .jr-stage{height:clamp(200px,min(19vw,27vh),250px)}
 @media(min-width:1001px) and (max-height:820px){#view .jr-side .lead{display:none}#view .jr-pin{padding-top:70px}#view .jr-line p{line-height:1.42}}
+/* equal columns: titles take two lines, descriptions start on one line, counts sit on one baseline at the bottom */
+@media(min-width:1001px){
+  #view .jr-line{align-items:stretch}
+  #view .jr-line li{display:flex;flex-direction:column;align-items:flex-start}
+  #view .jr-line h3{min-height:2.6em}
+  #view .jr-line .jr-n{margin-top:auto;align-self:stretch}
+  #view .jr-line p{margin-bottom:14px}
+}
+@media(min-width:1001px){#view .jr-line li .jr-n,#view .jr-line li.on .jr-n{margin-top:auto;white-space:normal;align-self:stretch}}
+@media(min-width:1001px){#view .jr-line li .jr-n,#view .jr-line li.on .jr-n{min-height:calc(3.2em + 11px);line-height:1.6;box-sizing:border-box}}
