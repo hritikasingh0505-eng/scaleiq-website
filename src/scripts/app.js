@@ -689,9 +689,11 @@ function indexPage(kind) {
     // bento (ref: databahn "Smart Edge capabilities"): tall · short-over-centre · tall, then a row of three; hover opens the description
     const first = d => { const m = d.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : d; };
     const POS = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const IB_TXT = { renewables: 'Renewable energy operators and utilities manage generation, transmission, distribution and customer operations across interconnected networks.' };
     const bc = (x, i) => `<a class="ib-card ib-${POS[i]} rv" id="wr-${x.k}" href="#/${kind}/${x.k}">
+        <span class="ib-art" aria-hidden="true"><img src="img/serve/ind/${x.k}.jpg" alt="" loading="lazy"></span>
         <span class="ib-ic">${wrIcon(x.k)}</span>
-        <span class="ib-bot"><h3>${E(x.t)}</h3><span class="ib-more"><span class="ib-more-in"><p>${E(first(x.c.d))}</p><span class="ib-go">Explore industry <span aria-hidden="true">→</span></span></span></span></span></a>`;
+        <span class="ib-bot"><h3>${E(x.t)}</h3><span class="ib-more"><span class="ib-more-in"><p>${E(IB_TXT[x.k] || first(x.c.d))}</p><span class="ib-go">Explore industry <span aria-hidden="true">→</span></span></span></span></span></a>`;
     h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">Industries we serve</h2></div>
       <div class="ib-grid">${items.map(bc).join('')}<div class="ib-core rv" aria-hidden="true"><span>ScaleIQ</span></div></div></div>`, { cls: 'wr-sec ib-sec' });
   } else {
