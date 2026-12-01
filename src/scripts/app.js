@@ -449,7 +449,6 @@ function grow() {
   h += sec(`<div class="wrap">${secHead('Our Principles', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,4vw,3.4rem)">${E(g.talk_h)}</blockquote><p class="lead" style="margin:26px auto 34px">${E(g.talk_p)}</p><a class="btn btn-gold" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div></div>`);
   return { title: 'How We Grow | ScaleIQ', html: h };
 }
 function founder() {
@@ -529,7 +528,6 @@ function overview() {
       <a class="vs-link rv" href="#/about/leadership"><img src="img/lead-photo.jpg" alt="" loading="lazy"><span class="vs-link-t"><span class="eyebrow">Leadership</span><b>Meet our leadership</b></span></a>
       <a class="vs-link rv" href="#/about/founders-note"><img src="img/rajeev.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="vs-link-t"><span class="eyebrow">Founder's Note</span><b>Why ScaleIQ, and why now</b></span></a>
     </div></div>`, { id: 'ab-leaders', cls: 'vs-sec' });
-  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(g.talk_h)}</h2><p class="lead rv">${E(g.talk_p)}</p><a class="btn btn-gold rv" href="#/contact/portfolio-companies">${E(g.talk_c)} ${A}</a></div>`, { cls: 'dark vs-dark vs-close-sec', scene: 'none' });
   h = goldWords(h, ['ScaleIQ', 'buy-and-build', 'exit']);
   return { title: 'About | ScaleIQ', html: h };
 }
@@ -620,7 +618,7 @@ function companies() {
   // one card per product slides up and stacks over the one before
   h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><span class="eyebrow rv">Oges products</span><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-gold rv" href="#/products">See all products ${A}</a></div></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
-  h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-gold oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
     <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/portfolio-companies">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };

@@ -2035,3 +2035,5 @@ body[data-route^="/contact"] #view .phero h1 .gold-t{-webkit-text-fill-color:#C9
 #view .form .field input::placeholder,#view .form .field textarea::placeholder{font-size:1rem}
 #view .form .note{font-size:.9rem}
 #view .form-wrap .info .lead,#view .form-wrap>div>.lead{font-size:clamp(1.02rem,1.25vw,1.2rem)}
+/* Our Companies "What changes, and what doesn't": same navy glow as the Founder's Note band on Culture */
+html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50% 0%,#1A3A60 0%,#0A1726 70%)!important}
