@@ -2231,3 +2231,24 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 @media(max-width:900px){#view .ib-card{min-height:280px}#view .ib-art{opacity:.18;top:12px;bottom:auto;height:150px;left:35%}}
 #view .ib-a .ib-art img,#view .ib-c .ib-art img{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-size:100% 100%}
 #view .ib-a .ib-art,#view .ib-c .ib-art{left:6%;right:6%}
+/* Whom We Serve: no icons; tighter, even section rhythm; Industries grid fills one desktop screen */
+#view .ib-card{justify-content:flex-end}
+#view .ib-art{top:20px;left:20%}
+#view .ib-a .ib-art,#view .ib-c .ib-art{top:24px;bottom:80px}
+html body[data-route="/serve"] #view#view#view>section:not(.phero){padding-top:64px!important;padding-bottom:64px!important}
+html body[data-route="/serve"] #view#view#view>section.sp-join{padding-top:0!important}
+@media(min-width:1024px) and (min-height:700px){
+  html body[data-route="/serve"] #view#view#view>section.ib-sec{height:100svh;min-height:720px;max-height:1100px;box-sizing:border-box;padding-top:120px!important;padding-bottom:40px!important;display:flex;flex-direction:column}
+  #view .ib-sec>.wrap{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+  #view .ib-sec .ib-grid{flex:1;min-height:0;margin-top:32px;grid-template-rows:1fr .82fr 1.08fr}
+}
+#view .ib-art{bottom:58px;left:16%}
+#view .ib-art img{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+@media(min-width:1024px) and (min-height:700px){html body[data-route="/serve"] #view#view#view>section.ib-sec{padding-top:96px!important}}
+@media(max-width:900px){
+  #view .ib-grid{grid-template-rows:none!important}
+  #view .ib-card{min-height:0;gap:8px;padding:20px}
+  #view .ib-card .ib-art,#view .ib-a .ib-art,#view .ib-c .ib-art{position:relative;inset:auto;display:block;height:150px;opacity:1;transform:none}
+  #view .ib-card .ib-art img{object-position:center}
+  #view .ib-core{height:96px}
+}
