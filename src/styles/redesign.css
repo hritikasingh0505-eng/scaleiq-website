@@ -2001,3 +2001,25 @@ html:not(.sx-linear) #view .sx-hero:has(.sx-hstage) .sx-hero-grid{grid-template-
 .sx-hind{top:22%;left:12%;width:58%}
 .sx-hbeam{top:40%;height:34%;left:20%;width:46%}
 @media (max-width:640px){.sx-hind{left:7%;width:86%;top:20%}.sx-hbeam{left:15%;width:70%;top:42%}.sx-hand-img{width:160%;right:-22%}}
+/* Hero V3b: the industries are gold line drawings that draw themselves in above the palm (no photographs) */
+.sx-hsvg{position:absolute;left:8%;right:8%;top:16%;width:84%;height:52%;overflow:visible;pointer-events:none}
+.sx-hscene{opacity:0;visibility:hidden;will-change:opacity,transform;--d:0}
+.sx-hscene path,.sx-hscene circle:not(.nd){fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d))}
+.sx-hscene .g{stroke:#D8B25A;stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(216,178,90,.55))}
+.sx-hscene .b{stroke:#6F93BE;stroke-width:1.2;stroke-opacity:.85}
+.sx-hscene .nd{fill:#F1D58E;opacity:var(--d);filter:drop-shadow(0 0 4px rgba(216,178,90,.9))}
+.sx-hstage.still .sx-hscene[data-i="0"]{visibility:visible}
+@media (max-width:640px){.sx-hsvg{left:3%;right:3%;width:94%;top:20%;height:46%}}
+/* hand lower, drawings sit clearly above the palm with a dark halo so they never mix with the hand's circuit lines */
+.sx-hand-img{bottom:-16%}
+.sx-hsvg{top:12%;height:46%}
+.sx-hsvg::before{content:none}
+.sx-hbeam{top:34%;height:30%}
+.sx-hstage::after{content:"";position:absolute;left:10%;right:10%;top:8%;height:52%;pointer-events:none;background:radial-gradient(50% 55% at 50% 55%,rgba(10,23,38,.75),rgba(10,23,38,0) 80%);z-index:0}
+.sx-hsvg,.sx-hui,.sx-hticks{z-index:2}
+.sx-hand-img{z-index:0}
+.sx-hbeam{z-index:1}
+.sx-hand-img{bottom:-10%}
+.sx-hsvg{top:7%;height:44%}
+.sx-hstage::after{top:4%;height:46%;background:radial-gradient(48% 55% at 50% 50%,rgba(10,23,38,.55),rgba(10,23,38,0) 80%)}
+@media (min-width:641px){.sx-hand-img{bottom:-26%;width:112%;right:-4%}.sx-hsvg{top:9%;height:46%}.sx-hbeam{top:40%}}
