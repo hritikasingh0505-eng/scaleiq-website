@@ -2172,3 +2172,49 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 #view .wy-card.rv.in .wy-tab,#view .wy-card.rv.on .wy-tab,#view .wy-card.rv.vis .wy-tab{opacity:1;transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:reduce){#view .wy-card.rv .wy-tab{opacity:1;transform:translate(-50%,-50%);transition:none}}
 @media(max-width:900px){#view .wy-grid{grid-template-columns:1fr;gap:64px;margin-top:64px}}
+
+/* Whom We Serve — "Industries we serve" bento (ref: databahn Smart Edge capabilities) */
+#view .ib-head{text-align:center;max-width:760px;margin:0 auto}
+#view .ib-head h2{margin:0;color:#0A1726}
+#view .ib-grid{display:grid;grid-template-columns:1fr 1.33fr 1fr;grid-template-rows:280px 240px 280px;gap:16px;margin-top:56px;
+  grid-template-areas:"a b c" "a z c" "d e f"}
+#view .ib-a{grid-area:a}#view .ib-b{grid-area:b}#view .ib-c{grid-area:c}#view .ib-d{grid-area:d}#view .ib-e{grid-area:e}#view .ib-f{grid-area:f}
+#view .ib-card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:24px;border-radius:16px;
+  background:#F6F8FB;border:1px solid rgba(10,23,38,.08);color:#0A1726;text-decoration:none;isolation:isolate;
+  transition:border-color .35s ease,box-shadow .35s ease,background-color .35s ease}
+/* faint engineering grid, brighter on hover */
+#view .ib-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;transition:opacity .35s ease;
+  background-image:linear-gradient(rgba(10,23,38,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,23,38,.05) 1px,transparent 1px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 75%)}
+/* gold glow from the top edge, shown on hover */
+#view .ib-card::after{content:"";position:absolute;left:10%;right:10%;top:-1px;height:2px;z-index:1;opacity:0;transition:opacity .35s ease;
+  background:linear-gradient(90deg,transparent,#D8B25A,transparent);box-shadow:0 0 24px 4px rgba(216,178,90,.45)}
+#view .ib-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#fff;border:1px solid rgba(10,23,38,.08)}
+#view .ib-ic svg{width:26px;height:26px}
+#view .ib-bot h3{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#0A1726}
+#view .ib-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+#view .ib-more-in{overflow:hidden;opacity:0;transition:opacity .3s ease}
+#view .ib-more p{margin:12px 0 0;font-size:15px;line-height:1.55;color:#46586E}
+#view .ib-go{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:#0A1726}
+#view .ib-go span{color:#D8B25A}
+#view .ib-card:hover,#view .ib-card:focus-visible{background:#fff;border-color:rgba(216,178,90,.6);box-shadow:0 20px 44px -26px rgba(10,23,38,.35),0 0 0 4px rgba(216,178,90,.08)}
+#view .ib-card:hover::before,#view .ib-card:focus-visible::before{opacity:1}
+#view .ib-card:hover::after,#view .ib-card:focus-visible::after{opacity:1}
+#view .ib-card:hover .ib-more,#view .ib-card:focus-visible .ib-more{grid-template-rows:1fr}
+#view .ib-card:hover .ib-more-in,#view .ib-card:focus-visible .ib-more-in{opacity:1;transition-delay:.1s}
+#view .ib-card:focus-visible{outline:2px solid #D8B25A;outline-offset:3px}
+/* centre highlight card */
+#view .ib-core{grid-area:z;position:relative;display:grid;place-items:center;border-radius:16px;overflow:hidden;
+  background:radial-gradient(70% 90% at 50% 100%,rgba(216,178,90,.28),transparent 70%),#0A1726;border:1px solid rgba(216,178,90,.45);
+  box-shadow:0 0 0 6px rgba(216,178,90,.06),0 24px 50px -28px rgba(10,23,38,.6)}
+#view .ib-core::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(60% 70% at 50% 50%,#000,transparent)}
+#view .ib-core span{position:relative;font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;color:#D8B25A;text-shadow:0 0 28px rgba(216,178,90,.45)}
+@media(hover:none){#view .ib-more{grid-template-rows:1fr}#view .ib-more-in{opacity:1}}
+@media(prefers-reduced-motion:reduce){#view .ib-more,#view .ib-more-in,#view .ib-card{transition:none}}
+@media(max-width:900px){#view .ib-grid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none;gap:12px;margin-top:40px}
+  #view .ib-grid>*{grid-area:auto!important;min-height:0}#view .ib-core{order:-1;height:120px}#view .ib-card{gap:28px}
+  #view .ib-more{grid-template-rows:1fr}#view .ib-more-in{opacity:1}}
+#view .ib-ic{width:auto;height:auto;background:none;border:0;border-radius:0;place-items:start}
+#view .ib-ic svg{width:auto;height:auto}
+#view .ib-grid{grid-template-rows:280px 240px 300px}

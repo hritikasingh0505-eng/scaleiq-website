@@ -686,7 +686,14 @@ function indexPage(kind) {
   let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="sv-holo sv-holo-serve"><div class="sv-holo-in"><img src="img/serve/hero-offshore.jpg" alt="Holographic illustration of an offshore oil platform with a crane, a support vessel, a subsea ROV and pipelines running to a seabed unit, with an AI analytics panel"></div></div>` : `<div class="sv-holo"><div class="sv-holo-in"><img src="img/services-holo.jpg" alt="Holographic 3D illustration: a refinery, wind turbines, solar panels, a pumpjack and a storage tank on a glowing platform, with analytics dashboards and an engineer on a holographic screen"></div></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
   if (isServe) {
     h += sec(`<div class="wrap">${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
-    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Industries we serve</h2></div>${wrRows(kind, items, 'Industry')}</div>`, { cls: 'wr-sec' });
+    // bento (ref: databahn "Smart Edge capabilities"): tall · short-over-centre · tall, then a row of three; hover opens the description
+    const first = d => { const m = d.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : d; };
+    const POS = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const bc = (x, i) => `<a class="ib-card ib-${POS[i]} rv" id="wr-${x.k}" href="#/${kind}/${x.k}">
+        <span class="ib-ic">${wrIcon(x.k)}</span>
+        <span class="ib-bot"><h3>${E(x.t)}</h3><span class="ib-more"><span class="ib-more-in"><p>${E(first(x.c.d))}</p><span class="ib-go">Explore industry <span aria-hidden="true">→</span></span></span></span></span></a>`;
+    h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">Industries we serve</h2></div>
+      <div class="ib-grid">${items.map(bc).join('')}<div class="ib-core rv" aria-hidden="true"><span>ScaleIQ</span></div></div></div>`, { cls: 'wr-sec ib-sec' });
   } else {
     // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
     h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
