@@ -654,36 +654,34 @@ const ixPanel = (cats, i) => { const a = IX_AREAS[i], c = cats[i], list = ((wind
     <div class="ix-tile ix-list"><small>Projects</small>${list.map(x => `<a href="#/resources/case-studies/${E(x.slug)}"><span>${E(x.sub)}</span><em>Delivered</em></a>`).join('')}</div>
     <div class="ix-tile ix-ai"><small>Ask ScaleIQ · example</small><p class="ix-q">${E(a.q)}</p><p class="ix-a">${E(ans)}</p><span class="ix-src">Answers come from ScaleIQ's published case studies.</span></div></div>`; };
 const ixStage = cats => { if (!window.DIORAMA || !DIORAMA.site) return '';
-  const st = DIORAMA.site(); window.__IX = st;
-  return `<div class="ix" style="--n:${cats.length}"><div class="ix-pin"><div class="wrap ix-grid">
-    <div class="ix-scene"><div class="ix-tabs" role="tablist" aria-label="Operational areas">${cats.map((c, i) => `<button type="button" role="tab" data-ix="${i}" aria-selected="false">${E(c.t)}</button>`).join('')}</div>
-      <div class="ix-view">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span><span class="ix-chip"><i></i>Integrated energy site</span><span class="ix-hint" aria-hidden="true">Scroll to move through the site</span></div></div>
-    <div class="ix-side"><div class="ix-cards">${cats.map((c, i) => { const n = parseInt(c.n, 10) || 0; return `<article class="ix-card ix-p" data-i="${i}"><h3>${E(c.t)}</h3><p>${E(c.d)}</p><div class="pg-meter" role="img" aria-label="${E(c.n)}">${Array.from({ length: 5 }, (_, k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</div><span class="pg-k">${E(c.n)}</span></article>`; }).join('')}</div>
-      <div class="ix-dots" aria-hidden="true">${cats.map(() => '<i></i>').join('')}</div></div>
-  </div></div></div>`; };
+  const st = DIORAMA.site(); window.__IX = st; const N = cats.length, pad2 = i => String(i + 1).padStart(2, '0');
+  // same scroll motion as "Our Model" on About: the site stays pinned on the left while one card per area
+  // slides up on the right and stacks over the one before; the site zooms to the area of the top card
+  return `<div class="ix2"><div class="ix2-left"><div class="ix2-stick"><div class="ix-view">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span>
+      <div class="ix2-bar"><span class="ix2-cnt"><b>01</b> / ${String(N).padStart(2, '0')}</span><span class="ix2-name">${E(cats[0].t)}</span><span class="ix2-prog"><i></i></span></div></div></div></div>
+    <div class="ix2-stack">${cats.map((c, i) => { const n = parseInt(c.n, 10) || 0; return `<article class="ix2-card" style="--i:${i}" data-i="${i}">
+      <div class="ix2-top"><span class="ix2-n">${pad2(i)}</span><span class="ix2-k">Operational area</span></div>
+      <h3>${E(c.t)}</h3><p>${E(c.d)}</p>
+      <div class="ix2-foot"><div class="ix2-meter" role="img" aria-label="${E(c.n)}">${Array.from({ length: 5 }, (_, k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</div><span class="ix2-count"><b>${n}</b> ${n === 1 ? 'project' : 'projects'} delivered</span>
+        <a class="ix2-link" href="#/resources/case-studies">Case studies <span aria-hidden="true">→</span></a></div></article>`; }).join('')}</div></div>`; };
 function ixInit() {
   if (window.__ixOff) { window.__ixOff(); window.__ixOff = null; }
-  const root = $('.ix'), st = window.__IX; if (!root || !st) return;
-  const svg = $('.ix-svg', root), view = $('.ix-view', root), pin = $('.ix-pin-l', root), tabs = $$('.ix-tabs [data-ix]', root), panels = $$('.ix-p', root), dots = $$('.ix-dots i', root), halos = $$('.ix-halo', root);
-  const names = tabs.map(t => t.textContent), N = names.length, full = st.vb.slice();
-  let cur = -2, vb = full.slice(), goal = full.slice(), raf = 0;
-  const pinned = () => matchMedia('(min-width: 1001px)').matches;
+  const root = $('.ix2'), st = window.__IX; if (!root || !st) return;
+  const svg = $('.ix-svg', root), view = $('.ix-view', root), pin = $('.ix-pin-l', root), cards = $$('.ix2-card', root), halos = $$('.ix-halo', root);
+  const cnt = $('.ix2-cnt b', root), nm = $('.ix2-name', root), bar = $('.ix2-prog i', root), names = cards.map(c => c.querySelector('h3').textContent), N = cards.length, full = st.vb.slice();
+  let cur = -1, vb = full.slice(), goal = full.slice(), raf = 0;
   const fit = r => { const ar = view.clientWidth / Math.max(1, view.clientHeight); let [x, y, w, h] = r; if (w / h > ar) { const nh = w / ar; y -= (nh - h) / 2; h = nh; } else { const nw = h * ar; x -= (nw - w) / 2; w = nw; } return [x, y, w, h]; };
-  const target = i => { if (i < 0) return fit(full); const z = st.zones[i], m = .55; return fit([z.x - z.w * m / 2, z.y - z.h * m / 2, z.w * (1 + m), z.h * (1 + m)]); };
-  const loop = () => { let d = 0; vb = vb.map((v, k) => { const n = v + (goal[k] - v) * .09; d += Math.abs(goal[k] - n); return n; }); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); raf = d > .5 ? requestAnimationFrame(loop) : 0; };
-  const place = () => { if (cur < 0) { pin.classList.remove('on'); return; } const z = st.zones[cur], r = view.getBoundingClientRect(), sx = r.width / vb[2], sy = r.height / vb[3];
+  const target = i => { const z = st.zones[i], m = .7; return fit([z.x - z.w * m / 2, z.y - z.h * m / 2, z.w * (1 + m), z.h * (1 + m)]); };
+  const apply = () => { svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); const z = st.zones[cur], r = view.getBoundingClientRect(), sx = r.width / vb[2], sy = r.height / vb[3];
     pin.style.transform = `translate(${((z.pin[0] - vb[0]) * sx).toFixed(1)}px,${((z.pin[1] - vb[1]) * sy).toFixed(1)}px)`; };
+  const loop = () => { let d = 0; vb = vb.map((v, k) => { const n = v + (goal[k] - v) * .085; d += Math.abs(goal[k] - n); return n; }); apply(); raf = d > .5 ? requestAnimationFrame(loop) : 0; };
   const set = (i, instant) => { if (i === cur) return; cur = i; goal = target(i);
-    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.classList.toggle('on', k === i); }); halos.forEach((h, k) => h.classList.toggle('on', k === i));
-    panels.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    if (i >= 0) { pin.querySelector('b').textContent = names[i]; pin.classList.add('on'); }
-    if (instant || reduce) { vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); } else if (!raf) raf = requestAnimationFrame(loop); };
-  // scroll: the section is N + 1 screens tall; each screen-length moves to the next area
-  const onScroll = () => { if (!pinned()) return; const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len)));
-    set(Math.min(N - 1, Math.floor(p * N))); };
-  const go = i => { if (pinned()) { const len = root.offsetHeight - innerHeight, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (i + .5) / N * len, behavior: reduce ? 'auto' : 'smooth' }); } else set(i); };
-  $$('[data-ix]', root).forEach(b => b.addEventListener('click', () => go(+b.dataset.ix)));
-  const onResize = () => { goal = target(cur); vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); };
+    halos.forEach((h, k) => h.classList.toggle('on', k === i)); cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.classList.toggle('past', k < i); });
+    cnt.textContent = String(i + 1).padStart(2, '0'); nm.textContent = names[i]; bar.style.width = ((i + 1) / N * 100) + '%'; pin.querySelector('b').textContent = names[i]; pin.classList.add('on');
+    if (instant || reduce) { vb = goal.slice(); apply(); } else if (!raf) raf = requestAnimationFrame(loop); };
+  // the active area is the last card that has reached its resting place in the stack
+  const onScroll = () => { let a = 0; const line = innerHeight * .5; cards.forEach((c, k) => { if (c.getBoundingClientRect().top <= line) a = k; }); set(a); };
+  const onResize = () => { goal = target(cur); vb = goal.slice(); apply(); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
   set(0, true); onScroll();
   window.__ixOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf); };
@@ -692,7 +690,7 @@ function impact() {
   const m = C.impact, P = PG(), mx = 5;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div><div class="ba pg-ba"><div class="b rv"><h4>BEFORE SCALEIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div class="pg-ba-arw rv" aria-hidden="true">${A}</div><div class="a rv"><h4>AFTER SCALEIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div></div>`);
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}</div></div>${ixStage(m.cats)}`, { cls: 'ix-sec' });
+  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}${ixStage(m.cats)}</div>`, { cls: 'ix-sec' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div><div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
