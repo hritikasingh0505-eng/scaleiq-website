@@ -875,7 +875,7 @@ async function navigate(first) {
   view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
   const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp; document.body.dataset.route = path.replace(/\/+$/, '') || '/';
-  addTraces(view, grp);
+  // gold circuit lines above headings removed at the client's request (addTraces kept for reference)
   const meta = (window.SXMETA || {})[path];
   document.title = meta ? meta[0] : page.title;
   const md = document.querySelector('meta[name="description"]'); if (md) { const cs = !meta && /^\/resources\/case-studies\//.test(path) && window.SXCS && SXCS.detail[path.split('/').pop()]; md.setAttribute('content', meta ? meta[1] : cs && cs.description ? String(cs.description).replace(/<[^>]+>/g, '') : (window.SXMETA && SXMETA['/'] ? SXMETA['/'][1] : '')); }

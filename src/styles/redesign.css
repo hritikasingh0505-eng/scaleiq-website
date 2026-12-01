@@ -1933,3 +1933,19 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 #view #rethink .lead{max-width:none!important}
 /* Our Services / Whom We Serve: one spacing step between the icon strip and the list below it */
 body:not([data-route="/"]) #view#view>section.wr-strip-sec{padding-bottom:var(--sp)!important}
+
+/* ===== No circuit lines above headings ===== */
+#view .trace{display:none!important}
+
+/* ===== One type scale for every inner page (home keeps its own) ===== */
+body:not([data-route="/"]) #view#view h1{font-size:clamp(2.4rem,4.2vw,3.75rem)!important;line-height:1.08!important;letter-spacing:-.022em!important}
+body:not([data-route="/"]) #view#view h2:not(.sx-vh){font-size:clamp(1.85rem,3vw,2.75rem)!important;line-height:1.12!important;letter-spacing:-.018em!important}
+body:not([data-route="/"]) #view#view h3{font-size:clamp(1.15rem,1.5vw,1.375rem)!important;line-height:1.25!important;letter-spacing:-.01em!important}
+body:not([data-route="/"]) #view#view p.lead{font-size:clamp(1.02rem,1.25vw,1.2rem)!important;line-height:1.6!important}
+body:not([data-route="/"]) #view#view p:not(.lead){font-size:clamp(.95rem,1.05vw,1.02rem)}
+/* article and case-study pages: section headings one step smaller for reading */
+body[data-route^="/resources/"] #view#view .rx-art h2,body[data-route^="/resources/"] #view#view article h2{font-size:clamp(1.5rem,2.2vw,2rem)!important}
+/* closing band on every page */
+#view #rethink h2{font-size:clamp(2.2rem,3.6vw,3.25rem)!important}
+html body:not([data-route="/"]) #view#view#view h3{font-size:clamp(1.15rem,1.5vw,1.375rem)!important;font-weight:600!important;line-height:1.25!important}
+html body[data-route^="/resources/case-studies/"] #view#view#view h2,html body[data-route^="/resources/blogs/"] #view#view#view h2{font-size:clamp(1.5rem,2.2vw,2rem)!important}
