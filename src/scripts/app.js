@@ -689,17 +689,23 @@ function ixInit() {
 
 /* Impact & Growth, "For the Company": one plant shown before and after joining ScaleIQ, same camera; drag the divider to compare */
 const baCompare = m => { if (!window.DIORAMA || !DIORAMA.compare) return '';
-  const c = DIORAMA.compare(), AR = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg>`;
+  const c = DIORAMA.compare();
+  // frame the plant so the ScaleIQ hub sits clearly on the After side of a centred divider: pull back 5% and move the scene right
+  { const [x, y, w, h] = c.vb.split(/\s+/).map(Number), k = 1.05, W = w * k, H = h * k; c.vb = [x - (W - w) / 2 - W * .075, y - (H - h) / 2, W, H].map(v => v.toFixed(0)).join(' '); }
+  const AR = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg>`;
   return `<div class="ba3" data-dz3="ba" style="--p:50%">
       <svg class="ba3-s ba3-a" viewBox="${c.vb}" role="img" aria-label="Energy company infrastructure before ScaleIQ: isolated server sheds, broken pipe runs, idle trucks, empty tank pads and warning beacons"><g class="dz-flat">${c.before}</g><g class="dz-ov">${c.ovA}</g></svg>
       <svg class="ba3-s ba3-b" viewBox="${c.vb}" role="img" aria-label="The same infrastructure after joining ScaleIQ: connected systems, a shared engineering and data hub, a continuous pipe rack, working fleet and added capacity"><g class="dz-flat">${c.after}</g><g class="dz-ov">${c.ovB}</g></svg>
-      <button type="button" class="ba3-lab ba3-la" data-to="100">Before ScaleIQ</button><button type="button" class="ba3-lab ba3-lb" data-to="0">After ScaleIQ</button>
+      <span class="ba3-hub" aria-hidden="true"><b>ScaleIQ</b></span><button type="button" class="ba3-lab ba3-la" data-to="100">Before<span class="ba3-full"> ScaleIQ</span></button><button type="button" class="ba3-lab ba3-lb" data-to="0">After<span class="ba3-full"> ScaleIQ</span></button>
       <div class="ba3-h" role="slider" tabindex="0" aria-label="Drag to compare before and after ScaleIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><span>${AR}</span></div></div>
     <div class="ba3-lists"><div><h4>Before ScaleIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h4>After ScaleIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`; };
 function baInit() {
   const root = $('.ba3'); if (!root) return;
   const h = $('.ba3-h', root); let p = 50, drag = false;
-  const set = v => { p = Math.max(0, Math.min(100, v)); root.style.setProperty('--p', p + '%'); h.setAttribute('aria-valuenow', Math.round(p)); const cv = $('.dz-cv', root); if (cv && cv.__r) { cv.__r.split = p / 100; cv.__kick && cv.__kick(); } };
+  const set = v => { p = Math.max(0, Math.min(100, v)); root.style.setProperty('--p', p + '%'); h.setAttribute('aria-valuenow', Math.round(p)); const W = root.clientWidth, x = p / 100 * W, la = $('.ba3-la', root), lb = $('.ba3-lb', root);
+    // each label fades out as the divider reaches it, so a side that is fully hidden never shows its label
+    la.style.opacity = Math.max(0, Math.min(1, (x - (la.offsetLeft + la.offsetWidth + 8)) / 48)); lb.style.opacity = Math.max(0, Math.min(1, ((lb.offsetLeft - 8) - x) / 48));
+    la.style.pointerEvents = +la.style.opacity < .2 ? 'none' : ''; lb.style.pointerEvents = +lb.style.opacity < .2 ? 'none' : ''; const cv = $('.dz-cv', root); if (cv && cv.__r) { cv.__r.split = p / 100; cv.__kick && cv.__kick(); } };
   const at = e => { const r = root.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
   h.addEventListener('pointerdown', e => { drag = true; h.setPointerCapture(e.pointerId); at(e); e.preventDefault(); });
   root.addEventListener('pointerdown', e => { if (e.target.closest('.ba3-lab,.ba3-h')) return; drag = true; root.setPointerCapture(e.pointerId); at(e); });
@@ -707,7 +713,7 @@ function baInit() {
   ['pointerup', 'pointercancel'].forEach(n => root.addEventListener(n, () => drag = false));
   h.addEventListener('keydown', e => { const v = { ArrowLeft: p - 5, ArrowRight: p + 5, Home: 0, End: 100 }[e.key]; if (v != null) { e.preventDefault(); set(v); } });
   $$('.ba3-lab', root).forEach(b => b.addEventListener('click', () => set(+b.dataset.to)));
-  set(50);
+  set(50); addEventListener('resize', () => set(p));
 }
 
 /* Impact & Growth, "For the Industry": six areas as one isometric journey (DIORAMA.mountJourney), scroll-driven */

@@ -487,6 +487,19 @@
   /* ---------- mounting: swap each flat drawing for the lit 3D model when WebGL2 is available ---------- */
   const reduceM = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fitVB = (vb, w, h) => { let [x, y, W, H] = vb; const ar = w / Math.max(1, h); if (W / H > ar) { const nh = W / ar; y -= (nh - H) / 2; H = nh; } else { const nw = H * ar; x -= (nw - W) / 2; W = nw; } return [x, y, W, H]; };
+
+  /* Before/After as a horizontal band: turn the 24 × 12 plant 45° about its centre so its long side runs straight across the screen */
+  const RA = Math.SQRT1_2, RM = new Float32Array([RA, 0, -RA, 0, 0, 1, 0, 0, RA, 0, RA, 0, -18 * RA, 0, 6 * RA, 1]);
+  const rotP = (x, y, z) => { const X = x - 12, Z = z - 6; return [(X + Z) * RA, y, (-X + Z) * RA]; };
+  function turnWorld(w) { const m = w.mesh, P = m.p, N = m.n;
+    for (let i = 0; i < P.length; i += 3) { const r = rotP(P[i], P[i + 1], P[i + 2]); P[i] = r[0]; P[i + 2] = r[2]; }
+    if (N) for (let i = 0; i < N.length; i += 3) { const x = N[i], z = N[i + 2]; N[i] = (x + z) * RA; N[i + 2] = (-x + z) * RA; }
+    const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let v = 0; for (let k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; };
+    (w.dyn || []).forEach(d => { const f = d.at; d.at = t => { const r = f(t); return r && r.m ? { m: mul(RM, r.m), dim: r.dim } : r ? mul(RM, r) : r; }; });
+    w.bb = [-19, -1, -13, 19, 6, 13]; return w; }
+  // screen position (iso view units) of a plant grid point, after the turn
+  const baScreen = (gx, gy, h) => { const r = rotP(gx, h, gy); return [(r[0] - r[2]) * C30 * U, ((r[0] + r[2]) * .5 - h) * U]; };
+  const BA_VB = [-480, -275, 960, 450];
   function build3(key) { const S = new Scene3(); RID = 0; KEY = key.replace(/[^a-z]/g, '');
     if (key === 'site') { seed = 99; drawSite(S); } else if (key === 'ba-before' || key === 'ba-after') { seed = 31; plant(S, key === 'ba-after'); } else { seed = 7 + key.length * 131; SC[key](S); }
     return S.world(); }
@@ -495,12 +508,14 @@
     (root || document).querySelectorAll('[data-dz3]:not([data-dz3-on])').forEach(el => {
       const key = el.dataset.dz3, svgEl = el.querySelector('svg'); el.setAttribute('data-dz3-on', '1'); if (!svgEl) return;
       const cv = document.createElement('canvas'); cv.className = 'dz-cv'; cv.setAttribute('aria-hidden', 'true'); el.insertBefore(cv, el.firstChild);
-      let R; try { R = new ISO3D.Renderer(cv); if (key === 'ba') { R.add(build3('ba-before')); R.add(build3('ba-after')); R.split = .5; } else R.add(build3(key)); } catch (e) { console.warn('dz3', key, e && e.message); cv.remove(); return; }
+      let R; try { R = new ISO3D.Renderer(cv); if (key === 'ba') { R.add(turnWorld(build3('ba-before'))); R.add(turnWorld(build3('ba-after'))); R.split = .5; } else R.add(build3(key)); } catch (e) { console.warn('dz3', key, e && e.message); cv.remove(); return; }
       cv.__r = R; el.classList.add('dz3-on');
       const place = () => { const a = el.getBoundingClientRect(), b = svgEl.getBoundingClientRect(); Object.assign(cv.style, { left: (b.left - a.left) + 'px', top: (b.top - a.top) + 'px', width: b.width + 'px', height: b.height + 'px' }); return b; };
-      const vbOf = () => svgEl.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+      const vbOf = () => key === 'ba' ? BA_VB.slice() : svgEl.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+      const hub = key === 'ba' ? el.querySelector('.ba3-hub') : null, hubP = baScreen(14.9, 9.8, 1.9);
       let raf = 0, t0 = performance.now(), seen = true;
-      const frame = now => { raf = 0; const b = place(); R.setView(fitVB(vbOf(), b.width, b.height)); R.draw(reduceM ? 0 : (now - t0) / 1000); if (!reduceM && seen && cv.isConnected) raf = requestAnimationFrame(frame); };
+      const frame = now => { raf = 0; const b = place(); const v = fitVB(vbOf(), b.width, b.height); R.setView(v);
+        if (hub) { const x = (hubP[0] - v[0]) / v[2] * b.width, y = (hubP[1] - v[1]) / v[3] * b.height; hub.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; hub.style.opacity = x - (R.split || 0) * b.width > (hub.firstChild.offsetWidth / 2 + 34) ? 1 : 0; } R.draw(reduceM ? 0 : (now - t0) / 1000); if (!reduceM && seen && cv.isConnected) raf = requestAnimationFrame(frame); };
       const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
       if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick(); }).observe(el);
       if ('ResizeObserver' in window) new ResizeObserver(kick).observe(el);
