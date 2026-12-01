@@ -756,11 +756,11 @@ function jrInit() {
 const pnStage = m => { const n = m.enablers.length, cx = 260, cy = 260, R = 188;
   const pts = m.enablers.map((_, i) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
   const edge = ([x, y]) => { const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy), u = [dx / L, dy / L]; return [x + u[0] * 36, y + u[1] * 36, cx - u[0] * 78, cy - u[1] * 78]; };
-  const svg = `<svg class="pn-net" viewBox="0 0 520 520" role="img" aria-label="Six supports connected to your company: ${m.enablers.map(e => E(e.t)).join(', ')}">
+  const svg = `<svg class="pn-net" viewBox="0 0 520 520" role="img" aria-label="Six supports connected through ScaleIQ: ${m.enablers.map(e => E(e.t)).join(', ')}">
     <circle class="pn-orbit" cx="${cx}" cy="${cy}" r="${R}"/>
     ${pts.map((p, i) => { const [a, b, c, d] = edge(p).map(v => v.toFixed(1)); return `<g class="pn-link" data-i="${i}"><line class="pn-base" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><line class="pn-lit" x1="${a}" y1="${b}" x2="${c}" y2="${d}" pathLength="1"/><circle class="pn-pkt" r="3.5" style="offset-path:path('M${a} ${b}L${c} ${d}')"/></g>`; }).join('')}
     <circle class="pn-halo" cx="${cx}" cy="${cy}" r="96"/><circle class="pn-hub" cx="${cx}" cy="${cy}" r="76"/>
-    <text class="pn-hub-t" x="${cx}" y="${cy - 4}" text-anchor="middle">Your</text><text class="pn-hub-t" x="${cx}" y="${cy + 18}" text-anchor="middle">company</text>
+    <text class="pn-hub-t" x="${cx}" y="${cy + 8}" text-anchor="middle">ScaleIQ</text>
     ${pts.map(([x, y], i) => `<g class="pn-node" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="32"/><text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text></g>`).join('')}
   </svg>`;
   return `<div class="pn" style="--n:${n}"><div class="pn-pin"><div class="wrap">

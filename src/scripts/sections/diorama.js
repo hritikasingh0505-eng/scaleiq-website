@@ -725,7 +725,7 @@
     R.add({ mesh: lm, dyn, bb });
     // view: one column per platform, centres evenly spaced across the canvas
     const cx = i => (i * JS + JW / 2 - (-i * JS + JW / 2)) * C30 * U, sp = cx(1) - cx(0);
-    const viewFor = (w, h) => { if (state.focus >= 0) { const c = cx(state.focus), W = sp * 1.4, H = W * h / w; return [c - W / 2, 85 - H * .5, W, H]; }
+    const viewFor = (w, h) => { if (state.focus >= 0) { const c = cx(state.focus), W = sp * Math.max(1.4, w / 250), H = W * h / w; return [c - W / 2, 85 - H * .5, W, H]; }
       const W = sp * 6, H = W * h / w; return [cx(0) - sp / 2, 95 - H * .54, W, H]; };
     let raf = 0, last = performance.now(), seen = true, vb = null;
     const frame = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; let moving = false;
