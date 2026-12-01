@@ -46,7 +46,17 @@ let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
 const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? `<a href="#${x[1]}">${E(x[0])}</a><i></i>` : `<b>${E(x[0])}</b>`).join('')}</div>`;
 // low-poly isometric diorama for this page (sections/diorama.js); every page except Home
-const dioOr = p => (window.DIORAMA && DIORAMA.forPath(p)) ? DIORAMA.svg(DIORAMA.forPath(p), 'Low-poly isometric diorama illustrating this page') : '';
+// Contact pages use the supplied isometric graphics; the ScaleIQ sign on the building is live text in Orbitron
+// (l/b = sign's left and baseline as % of the picture, w = sign width %, a = slope of the facade in degrees)
+const HDIO = {
+  contact: { ar: 985 / 740, alt: 'Isometric illustration of the ScaleIQ office with energy assets around it', sign: { l: 46.9, b: 40.3, w: 8.9, a: -25, dark: 1 } },
+  investors: { ar: 990 / 730, alt: 'Isometric illustration of the ScaleIQ tower beside energy assets and a rising chart', sign: { l: 68.8, b: 17.8, w: 6.9, a: -18 } },
+  'portfolio-companies': { ar: 1072 / 765, alt: 'Isometric illustration of the ScaleIQ hub connected to four portfolio companies', sign: { l: 46.3, b: 39.4, w: 9.8, a: -24.7, dark: 1 } },
+  partners: { ar: 1015 / 750, alt: 'Isometric illustration of two offices joined by a bridge beside energy assets' } };
+const heroDio = k => { const d = HDIO[k]; if (!d) return '';
+  const g = d.sign ? `<span class="hd-sign${d.sign.dark ? ' dk' : ''}" style="left:${d.sign.l}%;bottom:${100 - d.sign.b}%;--w:${d.sign.w};--a:${d.sign.a}deg" aria-hidden="true">Scale<b>IQ</b></span>` : '';
+  return `<div class="hd" data-hd><div class="hd-in" style="aspect-ratio:${d.ar.toFixed(4)}"><img src="img/contact/${k}.jpg" alt="${E(d.alt)}" loading="eager">${g}</div></div>`; };
+const dioOr = p => { const k = window.DIORAMA && DIORAMA.forPath(p); if (!k) return ''; if (/^\/contact/.test(p) && HDIO[k]) return heroDio(k); return DIORAMA.svg(k, 'Low-poly isometric diorama illustrating this page'); };
 const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || dioOr(VIZ_PATH) || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
 const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div></div>`, { cls: 'band' + (dark ? ' dark' : ''), scene: dark ? 'none' : 'page' });
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
@@ -806,6 +816,11 @@ function ecoInit() {
 }
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
+  // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
+  $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; inn.style.setProperty('--rx', cy.toFixed(3) + 'deg'); inn.style.setProperty('--ry', cx.toFixed(3) + 'deg'); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
+    h.addEventListener('pointermove', e => { const r = h.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 6; ty = -((e.clientY - r.top) / r.height - .5) * 5; if (!raf) raf = requestAnimationFrame(loop); });
+    h.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); }); });
   // equal spacing: a section that sits on the same background as the one before it drops its top padding,
   // so the gap between two sections is always one spacing step (see "Section rhythm" in redesign.css)
   { const bgOf = s => { const c = getComputedStyle(s); return c.backgroundImage !== 'none' ? 'img:' + s.className : (c.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'page' : c.backgroundColor); };
