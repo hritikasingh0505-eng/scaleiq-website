@@ -2086,3 +2086,29 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 .sv-sec .wr-ic2 .a{stroke:#D8B25A}
 .sv-rail ol::before{background:rgba(10,23,38,.18)}
 .sv-rail button:hover .wr-tile,.sv-rail button.on .wr-tile{border-color:#D8B25A}
+
+/* ===== Services we offer: faded 3D illustration on the right of each card, clearer on hover ===== */
+.sv-card{overflow:hidden;isolation:isolate}
+.sv-card>*:not(.sv-art){position:relative;z-index:1}
+.sv-card h3,.sv-card>p,.sv-card .wr-tags,.sv-card .sv-n{max-width:62%}
+.sv-top{max-width:none!important}
+.sv-art{position:absolute;z-index:0;right:0;top:88px;bottom:56px;width:38%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,transparent 0%,#000 12%,#000 85%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,transparent 0%,#000 12%,#000 85%,transparent 100%);mask-composite:intersect}
+.sv-art img{width:100%;height:100%;object-fit:contain;object-position:right center;opacity:.14;transform:scale(1);filter:saturate(.6);mix-blend-mode:multiply;
+  transition:opacity .5s ease-in-out,transform .5s ease-in-out,filter .5s ease-in-out}
+.sv-card,.sv-ar,.sv-card .wr-tile,#view .sv-card h3{transition-duration:.45s;transition-timing-function:ease-in-out}
+.sv-more{transition:color .45s ease-in-out}
+@media (hover:hover){
+  .sv-card:hover .sv-art img{opacity:.48;transform:scale(1.04);filter:saturate(1)}
+  .sv-card:hover .sv-more{color:#B8913F}
+}
+@media (max-width:760px){
+  .sv-card h3,.sv-card>p,.sv-card .wr-tags,.sv-card .sv-n{max-width:none}
+  .sv-art{top:auto;bottom:0;height:46%;width:55%;-webkit-mask-image:linear-gradient(135deg,transparent 35%,#000 80%);mask-image:linear-gradient(135deg,transparent 35%,#000 80%)}
+  .sv-art img{opacity:.1}
+}
+@media (prefers-reduced-motion:reduce){.sv-art img{transition:opacity .2s linear}.sv-card:hover .sv-art img{transform:none}}
+#view .sv-card h3,#view .sv-card>p,#view .sv-card .wr-tags{max-width:62%!important}
+.sv-art{top:84px;bottom:20px;width:38%}
+@media (max-width:760px){#view .sv-card h3,#view .sv-card>p,#view .sv-card .wr-tags{max-width:none!important}}

@@ -673,6 +673,7 @@ const WR_ICON2 = {
 const wrIcon = k => { const d = WR_ICON2[k] || { b: WR_ICON[k] || 'M8 8h32v32H8z', a: '' };
   return `<span class="wr-tile" aria-hidden="true"><svg class="wr-ic2" viewBox="0 0 48 48"><path class="b" d="${d.b}"/><path class="a" d="${d.a}"/></svg></span>`; };
 const wrStrip = (kind, items) => `<div class="wr-strip" role="list">${items.map((x, i) => `<button type="button" role="listitem" class="wr-cell rv" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button>`).join('')}</div>`;
+const SV_ART = { 'application-development-management': 'svc-app.svg', 'ai-enablement': 'svc-ai.jpg', 'staff-augmentation': 'svc-staff.jpg', 'product-eng': 'svc-product.svg', 'professional-services': 'svc-pro.svg', 'technical-consulting': 'svc-tech.svg' };
 const wrRows = (kind, items, label) => `<div class="wr-rows">${items.map((x, i) => `<article class="wr-row rv" id="wr-${x.k}">
     <div class="wr-logo">${wrIcon(x.k)}</div>
     <div class="wr-body"><span class="wr-k">${pad(i + 1)} · ${E(label)}</span><h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>
@@ -690,7 +691,7 @@ function indexPage(kind) {
     // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
     h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
       <nav class="sv-rail" aria-label="Services"><ol>${items.map((x, i) => `<li><button type="button" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button></li>`).join('')}</ol></nav>
-      <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}">
+      <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}"><div class="sv-art" aria-hidden="true"><img src="img/${SV_ART[x.k] || 'svc-app.svg'}" alt="" loading="lazy" decoding="async"></div>
         <div class="sv-top"><span class="sv-n">${pad(i + 1)}</span>${wrIcon(x.k)}</div>
         <h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>
         <ul class="wr-tags">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul>
