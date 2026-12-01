@@ -2027,3 +2027,11 @@ html:not(.sx-linear) #view .sx-hero:has(.sx-hstage) .sx-hero-grid{grid-template-
 #view .rx-head .rx-tabs{margin-top:36px!important}
 html body:not([data-route="/"]) #view#view#view>section.rx-body{padding-top:40px!important}
 #view .rx-head .rx-tabs{margin-top:clamp(48px,6.4vw,92px)!important}
+/* Contact pages: heading navy with the lead-in in gold; form text on the site scale */
+body[data-route^="/contact"] #view .phero h1,body[data-route^="/contact"] #view .phero h1 *{background:none!important;-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
+body[data-route^="/contact"] #view .phero h1 .gold-t{-webkit-text-fill-color:#C9A24A!important;color:#C9A24A!important;font-style:normal}
+#view .form .field label{font-size:.95rem;font-weight:600;color:#0A1726;letter-spacing:0;text-transform:none;margin-bottom:8px}
+#view .form .field input,#view .form .field select,#view .form .field textarea{font-size:1rem;line-height:1.4}
+#view .form .field input::placeholder,#view .form .field textarea::placeholder{font-size:1rem}
+#view .form .note{font-size:.9rem}
+#view .form-wrap .info .lead,#view .form-wrap>div>.lead{font-size:clamp(1.02rem,1.25vw,1.2rem)}

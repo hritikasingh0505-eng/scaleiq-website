@@ -477,9 +477,9 @@ function blog(slug) {
 /* ---------- Contact ---------- */
 function portco() {
   const v = C.portco;
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Portfolio Companies']], tag: 'For Portfolio Companies', title: [v.h], leads: [v.p], compact: true });
+  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Portfolio Companies']], tag: 'For Portfolio Companies', titleHtml: goldPre(v.h, 'For founders:'), leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><span class="eyebrow rv" style="margin-bottom:30px">${E(v.k)}</span><div style="border-top:1px solid var(--line)">${v.faq.map((f, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(f.t)}</span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(f.d)}</p></div></div></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company Name', 'company'), fld('Your Role / Title', 'role'), fld('Company Website or LinkedIn (optional)', 'site', { full: 1 }), fld('What does your company do? (optional)', 'does', { full: 1, area: 1 }), fld("What's prompting this conversation? (optional)", 'why', { full: 1, area: 1 }), fld('Phone (optional)', 'phone', { full: 1 })], 'Start the Conversation', 'Portfolio company conversation', v.note)}</div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company Name', 'company'), fld('Your Role / Title', 'role'), fld('Company Website or LinkedIn (optional)', 'site', { full: 1 }), fld('What does your company do? (optional)', 'does', { full: 1, area: 1 }), fld("What's prompting this conversation? (optional)", 'why', { full: 1, area: 1 }), fld('Phone (optional)', 'phone', { full: 1 })], 'Start the Conversation', 'Portfolio company conversation', v.note)}</div>`, { cls: 'dark', scene: 'none' });
   return { title: 'For Portfolio Companies | ScaleIQ', html: h };
 }
 function notFound() {
@@ -707,13 +707,14 @@ function indexPage(kind) {
 /* Contact */
 const fld = (label, name, o = {}) => `<div class="field${o.full ? ' full' : ''}"><label for="f-${name}">${E(label)}</label>${o.select ? `<select id="f-${name}" name="${name}"><option value="">Select one</option>${o.select.map(x => `<option>${E(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="f-${name}" name="${name}"></textarea>` : `<input id="f-${name}" name="${name}" type="${o.type || 'text'}"${o.req ? ' required' : ''}>`}</div>`;
 const form = (fields, btn, subject, note) => `<form class="form rv" data-subject="${E(subject)}" novalidate>${fields.join('')}${note ? `<p class="note">${E(note)}</p>` : ''}<div class="full"><button class="btn btn-gold" type="submit">${E(btn)} ${A}</button></div><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your email app is opening with your message ready to send to contact@scaleiqglobal.com.</span></div></form>`;
+const goldPre = (t, pre) => t.startsWith(pre) ? `<span class="gold-t">${E(pre)}</span>${E(t.slice(pre.length))}` : E(t);
 function contact() {
   const c = C.contact;
   const types = ['Digital Engineering', 'GCC Setup', 'Products', 'Consulting', 'Other'];
-  let h = phero({ crumb: [['Home', '/'], ['Contact Us']], tag: 'Contact Us', title: [c.h], leads: [c.p], compact: true });
+  let h = phero({ crumb: [['Home', '/'], ['Contact Us']], tag: 'Contact Us', titleHtml: E(c.h).replace('ScaleIQ', '<span class="gold-t">ScaleIQ</span>'), leads: [c.p], compact: true });
   h += sec(`<div class="wrap">${secHead('', E(c.sp_h), `<p class="lead rv">${E(c.sp_p)}</p>`)}<div class="three-links">${[['Considering ScaleIQ as a backer for your company', 'For Portfolio Companies', '/contact/portfolio-companies'], ['Interested in ScaleIQ Capital as an investor', 'For Investors', '/contact/investors'], ['An M&A advisor, technology partner, or referral source', 'For Partners', '/contact/partners']].map(x => `<a class="rv" href="#${x[2]}"><span>${E(x[0])}</span><b>${E(x[1])} ${A}</b></a>`).join('')}</div></div>`);
   h += sec(`<div class="wrap form-wrap"><div class="info">
-    <div class="rv"><h2 style="font-size:clamp(2rem,3.4vw,3rem)">${E(c.form_h)}</h2><p class="lead" style="margin-top:16px">${E(c.form_p)}</p></div>
+    <div class="rv"><h2>${E(c.form_h)}</h2><p class="lead" style="margin-top:16px">${E(c.form_p)}</p></div>
     <div class="rv"><h5>Email Us</h5><a href="mailto:${E(c.email)}">${E(c.email)}</a></div>
     <div class="rv"><h5>Call Us</h5><a href="tel:+919821106466">${E(c.phone)}</a></div>
     <div class="rv"><h5>Global Headquarters</h5><p style="font-size:1.2rem">${c.hq.map(E).join('<br>')}</p></div></div>
@@ -722,18 +723,18 @@ function contact() {
 }
 function investors() {
   const v = C.investors;
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', title: [v.h], leads: [v.p], compact: true });
+  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', titleHtml: goldPre(v.h, 'For investors:'), leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><div class="stats4">${[['378', '+', 'Projects delivered by Oges'], ['17', '', 'Public case studies with measured outcomes'], ['715', '+', 'Energy-technology specialists in the group'], ['171', '+', 'Customers in the group']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>${s[1]}</strong><span>${E(s[2])}</span></div>`).join('')}</div></div>`, { cls: 'pg-tight' });
   h += sec(`<div class="wrap"><h2 class="sx-vh">Why investors back ScaleIQ</h2><div class="longs">${v.blocks.map((b, i) => `<article class="rv"><div><span class="n">${pad(i + 1)}</span><h3>${E(b.t)}</h3></div><p>${E(b.d)}</p></article>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
   return { title: 'For Investors | ScaleIQ', html: h };
 }
 function partners() {
   const v = C.partners;
   const ic = ['<path d="M4 12h6l2-3 2 6 2-3h4"/>', '<path d="M8 8h8v8H8zM4 12h4M16 12h4M12 4v4M12 16v4"/>', '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2"/>'];
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Partners']], tag: 'For Partners', title: [v.h], leads: [v.p], compact: true });
+  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Partners']], tag: 'For Partners', titleHtml: goldPre(v.h, 'For partners:'), leads: [v.p], compact: true });
   h += sec(`<div class="wrap"><h2 class="sx-vh">Who we partner with</h2><div class="pg-three light">${v.blocks.map((b, i) => `<div class="rv"><svg class="pg-ic" viewBox="0 0 24 24" aria-hidden="true">${ic[i % 3]}</svg><h3>${E(b.t)}</h3><p>${E(b.d)}</p></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.2rem)">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Name', 'name', { req: 1 }), fld('Organization', 'org'), fld('Email', 'email', { type: 'email', req: 1, full: 1 }), fld('Tell us about the opportunity (optional)', 'msg', { full: 1, area: 1 })], 'Send partnership enquiry', 'Partnership enquiry')}</div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Name', 'name', { req: 1 }), fld('Organization', 'org'), fld('Email', 'email', { type: 'email', req: 1, full: 1 }), fld('Tell us about the opportunity (optional)', 'msg', { full: 1, area: 1 })], 'Send partnership enquiry', 'Partnership enquiry')}</div>`, { cls: 'dark', scene: 'none' });
   return { title: 'For Partners | ScaleIQ', html: h };
 }
 
