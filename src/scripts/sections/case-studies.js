@@ -35,70 +35,66 @@ function sxCasesInit() {
   root.querySelectorAll('[data-sx-case]').forEach(b => { const cs = cards.find(x => x.title.startsWith(b.dataset.sxCase));
     b.addEventListener('click', () => { location.hash = cs ? '#/resources/case-studies/' + cs.slug : '#/resources/case-studies'; }); });
 
-  /* Fluid carousel (Apple "Designing Fluid Interfaces"):
-     - the track follows the pointer 1:1 from where it was grabbed, with rubber-band resistance past the ends;
-     - on release, the pointer's velocity projects where the throw would land; the card nearest that point is chosen;
-     - a spring carries the release velocity into the settle, starting from the live position, so any motion can be
-       grabbed again mid-flight. Arrows, dots, keyboard and clicks use the same spring (critically damped). */
-  let cur = 0, x = 0, v = 0, target = 0, raf = 0, last = 0, zeta = 1, resp = .42;
-  const targetFor = i => view.clientWidth / 2 - (sl[i].offsetLeft + sl[i].offsetWidth / 2);   // centre card i on the viewport
-  const apply = () => { tr.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
+  /* Endless (round) carousel. Every card is placed by its distance from the current position on a ring of n cards,
+     so the card before the first one is the last one and the card after the last one is the first one, for any n.
+     p = position in cards (unbounded float); card k sits at wrap(k - p) card-widths from the centre.
+     A spring carries p to the target (critically damped; the release velocity of a drag is handed over). */
+  const n = sl.length, md = (a, m) => ((a % m) + m) % m;
+  const wrap = d => { if (n < 3) return d; return md(d + n / 2, n) - n / 2; };                      // nearest way round the ring
+  let cur = 0, p = 0, v = 0, target = 0, raf = 0, last = 0, zeta = 1, resp = .7;
+  const pitch = () => sl[0].offsetWidth + (parseFloat(getComputedStyle(tr).columnGap) || 24);
+  const size = () => { tr.style.height = Math.max(...sl.map(s => s.offsetHeight)) + 'px'; };
+  const apply = () => { const P = pitch();
+    sl.forEach((s, k) => { const o = wrap(k - p), a = Math.abs(o);
+      s.style.translate = `${(o * P).toFixed(2)}px 0`;
+      s.style.visibility = a > n / 2 - .02 && n > 2 ? 'hidden' : '';                                  // the seam on the far side is never seen
+      s.style.zIndex = String(100 - Math.round(a * 10)); }); };
   const step = now => {
     const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
-    const k = Math.pow(2 * Math.PI / resp, 2), c = 4 * Math.PI * zeta / resp;              // Apple response/damping → stiffness/damping
-    v += (-k * (x - target) - c * v) * dt; x += v * dt; apply();
-    if (Math.abs(x - target) < .3 && Math.abs(v) < 4) { x = target; v = 0; apply(); raf = 0; return; }
+    const k = Math.pow(2 * Math.PI / resp, 2), c = 4 * Math.PI * zeta / resp;
+    v += (-k * (p - target) - c * v) * dt; p += v * dt; apply();
+    if (Math.abs(p - target) < .0008 && Math.abs(v) < .01) { p = target; v = 0; apply(); raf = 0; return; }
     raf = requestAnimationFrame(step);
   };
-  const run = () => { if (reduce.matches) { x = target; v = 0; apply(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
-  const mark = () => { sl.forEach((s, k) => { s.classList.toggle('act', k === cur); s.classList.toggle('prev', k < cur); s.classList.toggle('next', k > cur); s.setAttribute('aria-hidden', k !== cur); s.querySelectorAll('a,button').forEach(b => b.tabIndex = k === cur ? 0 : -1); if (k === cur) s.classList.add('seen'); });
-    dots.forEach((d, k) => d.classList.toggle('on', k === cur)); cnt.textContent = pad2(cur + 1) + ' / ' + pad2(sl.length); pv.disabled = cur === 0; nx.disabled = cur === sl.length - 1; };
-  // autoplay: the next card every 3 s (desktop) / 5 s (≤767px); paused while the pointer is over the carousel, while it is dragged or
-  // keyboard-focused, while it is off screen or the tab is hidden; any manual move restarts the full interval.
-  const mMobile = matchMedia('(max-width: 767px)'), AUTO_D = 3000, AUTO_M = 5000, TOUCH_REST = 6000;
+  const run = () => { if (reduce.matches) { p = target; v = 0; apply(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const mark = () => { sl.forEach((s, k) => { const o = n > 2 ? wrap(k - target) : k - cur; s.classList.toggle('act', k === cur); s.classList.toggle('prev', o < 0); s.classList.toggle('next', o > 0); s.setAttribute('aria-hidden', k !== cur); s.querySelectorAll('a,button').forEach(b => b.tabIndex = k === cur ? 0 : -1); if (k === cur) s.classList.add('seen'); });
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur)); cnt.textContent = pad2(cur + 1) + ' / ' + pad2(n); pv.disabled = n < 2; nx.disabled = n < 2; };
+  const mMobile = matchMedia('(max-width: 767px)'), AUTO_D = 4500, AUTO_M = 6000, TOUCH_REST = 7000;
   const interval = () => mMobile.matches ? AUTO_M : AUTO_D; let auto = 0, onScreen = false, hoverCard = null, usingKeys = false;
-  // pause only while a mouse pointer is really over a card (checked live with :hover, so a stale state can't hold it)
   const overCard = () => !!(hoverCard && hoverCard.matches(':hover'));
-  // keyboard focus pauses only when the keyboard is in use (a mouse click on an arrow never pauses it)
   const kbFocus = () => { const a = document.activeElement; return usingKeys && !!(a && root.contains(a) && a !== document.body); };
-  const canAuto = () => !reduce.matches && onScreen && !overCard() && !drag && !document.hidden && !kbFocus() && sl.length > 1;
-  // one timer at a time; if it fires during a pause it checks again shortly instead of stopping for good
-  const schedule = (delay = interval()) => { clearTimeout(auto); auto = 0; if (reduce.matches || sl.length < 2) return;
-    auto = setTimeout(() => { auto = 0; if (canAuto()) set(cur >= sl.length - 1 ? 0 : cur + 1, { resp: cur >= sl.length - 1 ? .75 : .55 }); else if (onScreen) schedule(700); }, delay); };
-  const set = (i, opts = {}) => { cur = Math.max(0, Math.min(sl.length - 1, i)); mark(); target = targetFor(cur);
-    if (!opts.jump) { zeta = opts.zeta || 1; resp = opts.resp || .42; if (opts.v != null) v = opts.v; run(); } else { x = target; v = 0; apply(); }
+  const canAuto = () => !reduce.matches && onScreen && !overCard() && !drag && !document.hidden && !kbFocus() && n > 1;
+  const schedule = (delay = interval()) => { clearTimeout(auto); auto = 0; if (reduce.matches || n < 2) return;
+    auto = setTimeout(() => { auto = 0; if (canAuto()) go(target + 1); else if (onScreen) schedule(700); }, delay); };
+  // go to position t (unbounded): moving past the last card simply continues to the first, no rewind
+  const go = (t, opts = {}) => { target = n > 2 ? t : Math.max(0, Math.min(n - 1, t)); cur = md(target, n); mark();
+    if (!opts.jump) { zeta = opts.zeta || 1; resp = opts.resp || .7; if (opts.v != null) v = opts.v; run(); } else { p = target; v = 0; apply(); }
     schedule(opts.rest || interval()); };
-  pv.addEventListener('click', () => set(cur - 1)); nx.addEventListener('click', () => set(cur + 1));
-  view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); set(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 1); } });
+  const toCard = k => go(target + (n > 2 ? wrap(k - target) : k - cur));                               // shortest way to card k
+  pv.addEventListener('click', () => go(target - 1)); nx.addEventListener('click', () => go(target + 1));
+  view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(target + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(target - 1); } });
 
-  // direct manipulation
-  const rubber = (over, dim, c = .55) => (over * dim * c) / (dim + c * Math.abs(over));
-  const lo = () => targetFor(sl.length - 1), hi = () => targetFor(0);
-  const onDown = e => { if (e.button > 0) return; clearTimeout(auto); auto = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; }   // grab mid-flight from the live position
-    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, hist: [[performance.now(), e.clientX]], axis: null }; moved = false; };
+  // direct manipulation: the ring follows the pointer 1:1; release velocity picks the next card and feeds the spring
+  const onDown = e => { if (e.button > 0) return; clearTimeout(auto); auto = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, p0: p, hist: [[performance.now(), e.clientX]], axis: null }; moved = false; };
   const onMove = e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
     if (!drag.axis) { if (Math.hypot(dx, dy) < 8) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; if (drag.axis === 'y') { drag = null; run(); schedule(); return; } view.setPointerCapture(e.pointerId); view.classList.add('dragging'); }
-    moved = true; let nxp = drag.x0 + dx; const L = lo(), H = hi(), W = view.clientWidth;
-    if (nxp > H) nxp = H + rubber(nxp - H, W); else if (nxp < L) nxp = L - rubber(L - nxp, W);
-    x = nxp; apply(); drag.hist.push([performance.now(), e.clientX]); if (drag.hist.length > 6) drag.hist.shift(); };
+    moved = true; p = drag.p0 - dx / pitch(); apply(); drag.hist.push([performance.now(), e.clientX]); if (drag.hist.length > 6) drag.hist.shift(); };
   const onUp = e => { if (!drag || e.pointerId !== drag.id) return; const h = drag.hist, axis = drag.axis, touch = e.pointerType !== 'mouse'; drag = null; view.classList.remove('dragging');
     if (!axis) { run(); schedule(touch ? TOUCH_REST : interval()); return; }
     const a = h[0], b = h[h.length - 1], vel = (b[0] - a[0]) > 0 ? (b[1] - a[1]) / ((b[0] - a[0]) / 1000) : 0;   // px/s
-    const proj = x + (vel / 1000) * .998 / (1 - .998);                                                         // momentum projection
-    let best = cur, bd = Infinity; sl.forEach((s, k) => { const d = Math.abs(targetFor(k) - proj); if (d < bd) { bd = d; best = k; } });
-    if (best === cur && Math.abs(vel) > 350) best = cur + (vel < 0 ? 1 : -1);                                // a clear flick always advances
-    best = Math.max(cur - 1, Math.min(cur + 1, best));                                                        // one card per throw: calm reading pace
-    set(best, { v: vel, zeta: Math.abs(vel) > 350 ? .86 : 1, resp: .45, rest: touch ? TOUCH_REST : interval() }); };
+    let best = Math.round(p); if (best === target && Math.abs(vel) > 350) best = target + (vel < 0 ? 1 : -1);
+    best = Math.max(target - 1, Math.min(target + 1, best));
+    go(best, { v: -vel / pitch(), zeta: 1, resp: .6, rest: touch ? TOUCH_REST : interval() }); };
   view.addEventListener('pointerdown', onDown); view.addEventListener('pointermove', onMove);
   view.addEventListener('pointerup', onUp); view.addEventListener('pointercancel', onUp);
-  // a drag is not a click; a click on a side card brings it to the centre
   view.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
-    const card = e.target.closest('.cslide'); const k = sl.indexOf(card); if (k > -1 && k !== cur) { e.preventDefault(); e.stopPropagation(); set(k); } }, true);
+    const card = e.target.closest('.cslide'); const k = sl.indexOf(card); if (k > -1 && k !== cur) { e.preventDefault(); e.stopPropagation(); toCard(k); } }, true);
 
-  const onR = () => { target = targetFor(cur); if (!raf) { x = target; apply(); } }; addEventListener('resize', onR);
+  const onR = () => { size(); apply(); }; addEventListener('resize', onR);
   const ro = 'ResizeObserver' in window ? new ResizeObserver(onR) : null; if (ro) ro.observe(view);
   let drag = null, moved = false;
-  set(0, { jump: true }); sl[0].classList.remove('seen');
+  size(); go(0, { jump: true }); sl[0].classList.remove('seen');
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; if (e.isIntersecting) sl[cur].classList.add('seen'); schedule(); }), { threshold: .3 }) : null;
   if (io) io.observe(view); else { sl[cur].classList.add('seen'); onScreen = true; schedule(); }
   // pause while a mouse is over the carousel (cards, arrows, dots); resume when it leaves

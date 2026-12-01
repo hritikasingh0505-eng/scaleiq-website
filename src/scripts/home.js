@@ -70,7 +70,7 @@ function initSxHome(page) {
     // featured card slides in (01 L, 02 R, 03 L, 04 R) to one position; the card it replaces scales down and tucks in
     // ABOVE it, behind, leaving its numbered tab visible. Older cards sit higher and slightly smaller.
     const H = innerHeight, X = innerWidth * .78, { TAB, Tf, hc } = HL, cyF = Tf + hc / 2;
-    const st = hCards.map((c, i) => { const u = (P - (.2 + i * .16)) / .12; return { u, enter: ease(clamp((u + 1) / .7)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
+    const st = hCards.map((c, i) => { const u = (P - (.2 + i * .16)) / .15; return { u, enter: ease(clamp((u + 1) / .7)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
     const out = 0;
     hCards.forEach((c, i) => {
       const s = i % 2 ? 1 : -1, e = st[i].enter, k = st[i].stack;
@@ -89,7 +89,7 @@ function initSxHome(page) {
     cta.style.top = (Tf + hc + 24).toFixed(0) + 'px';
     cta.style.opacity = ct.toFixed(3); cta.style.transform = `translate(-50%, ${(14 * (1 - ct) - out * H * .6).toFixed(1)}px)`; cta.style.visibility = ct < .01 ? 'hidden' : 'visible'; cta.inert = ct < .5;
   }
-  const wTick = () => { wRun = false; if (linear || !document.body.contains(how)) return; wC += (wT - wC) * .18; if (Math.abs(wT - wC) < .0003) wC = wT; howLayout(wC); if (wC !== wT) { wRun = true; requestAnimationFrame(wTick); } };
+  const wTick = () => { wRun = false; if (linear || !document.body.contains(how)) return; wC += (wT - wC) * .085; if (Math.abs(wT - wC) < .0002) wC = wT; howLayout(wC); if (wC !== wT) { wRun = true; requestAnimationFrame(wTick); } };
   function howFrame() {
     if (!how) return;
     if (linear) { hCards.forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) hwDraw(i); }); return; }

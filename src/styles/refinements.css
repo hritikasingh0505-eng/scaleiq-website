@@ -56,3 +56,9 @@ nav.solid { background: rgba(255, 255, 255, .72) !important; backdrop-filter: bl
 .sx-imp-tabs button, .sx-cs .cnav button { transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform 120ms ease-out; }
 
 @media (prefers-contrast: more) { #view .eyebrow { color: #0A1726; } .btn-line { border-color: #0A1726 !important; } }
+.sx-how { height: 540vh; }   /* more scroll per card: the cards move slower */
+/* case studies: round carousel — cards are placed around the centre by JS (translate), so the track is a positioned stage */
+.sx-cs-track{position:relative;display:block;width:100%;gap:clamp(18px,2vw,32px);column-gap:clamp(18px,2vw,32px);transform:none!important}
+.sx-cs .cslide{position:absolute;top:0;left:50%;margin-left:calc(min(600px,80vw) / -2)}
+@media (max-width:760px){.sx-cs .cslide{margin-left:-42vw}}
+.sx-cs .cslide{transition:transform 1.1s cubic-bezier(.23,1,.32,1),opacity .9s cubic-bezier(.23,1,.32,1),box-shadow .8s}
