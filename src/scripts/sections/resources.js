@@ -49,15 +49,18 @@ const SXRES = (() => {
         <div class="rx-crumb rv" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><b class="rx-crumb-cur">${T.h}</b></div>
         ${typeof SXSCH !== 'undefined' ? `<div class="rx-sch" aria-hidden="false">${SXSCH.resources()}</div>` : ''}
         <h1 class="rx-h1 rv">${T.h}</h1><p class="rx-lead rv">${T.p}</p>
-        <div class="rx-tabs rv" role="tablist" aria-label="Resources">
+        <div class="rx-tabs rv"><div class="rx-tl" role="tablist" aria-label="Resources">
           <button type="button" role="tab" class="rx-tab${tab === 'cases' ? ' on' : ''}" aria-selected="${tab === 'cases'}" aria-controls="rx-p-cases" data-tab="cases">Case Studies</button>
-          <button type="button" role="tab" class="rx-tab${tab === 'blogs' ? ' on' : ''}" aria-selected="${tab === 'blogs'}" aria-controls="rx-p-blogs" data-tab="blogs">Blogs</button></div></div></section>
+          <button type="button" role="tab" class="rx-tab${tab === 'blogs' ? ' on' : ''}" aria-selected="${tab === 'blogs'}" aria-controls="rx-p-blogs" data-tab="blogs">Blogs</button></div>
+          <div class="rx-fdd"${tab === 'cases' ? '' : ' hidden'}><button type="button" class="rx-fdd-btn" aria-expanded="false" aria-controls="rx-fdd-menu" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter <span class="rx-f-cnt"></span></button>
+            <div class="rx-fdd-menu" id="rx-fdd-menu" hidden><div class="rx-fdd-nav" role="group" aria-label="Filter by">${FG.map(([k, h], i) => `<button type="button" class="rx-fdd-g${i === 0 ? ' on' : ''}" data-k="${k}" aria-pressed="${i === 0}">${h}<span class="rx-fdd-n"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`).join('')}</div>
+            ${filterPanel(S.cards).replace('<aside class="rx-filt"', '<aside class="rx-filt rx-fdd-pane" id="rx-filt"')}</div></div></div></div></section>
       <section class="rx-body" data-scene="none"><div class="wrap">
-        <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}><button type="button" class="rx-f-open" aria-expanded="false" aria-controls="rx-filt">Filters <span class="rx-f-cnt"></span></button>
-          <div class="rx-cwrap"><div class="rx-cmain"><div class="rx-fbar"><p class="rx-f-res" aria-live="polite">${S.cards.length} case studies</p><div class="rx-chips"></div></div>
+        <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}>
+          <div class="rx-cwrap rx-cwrap-1"><div class="rx-cmain"><div class="rx-fbar"><p class="rx-f-res" aria-live="polite">${S.cards.length} case studies</p><div class="rx-chips"></div></div>
           <div class="rx-grid">${S.cards.map(card).join('')}</div>
           <div class="rx-f-empty" hidden><p>No case study matches these filters.</p><button type="button" class="btn btn-line rx-f-clear2">Clear all filters</button></div></div>
-          ${filterPanel(S.cards).replace('<aside class="rx-filt"', '<aside class="rx-filt" id="rx-filt"')}</div></div>
+          </div></div>
         <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><div class="rx-blogs">${blogs}</div></div></div></section>`;
     return { title: T.title, html };
   }
@@ -92,6 +95,7 @@ const SXRES = (() => {
     const tabs = [...document.querySelectorAll('.rx-tab')];
     const swap = key => {
       const T = TABS[key]; if (!T) return;
+      { const f = document.querySelector('.rx-fdd'); if (f) f.hidden = key !== 'cases'; }
       tabs.forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       document.querySelectorAll('.rx-panel').forEach(p => { const on = p.id === 'rx-p-' + key; if (on) { p.hidden = false; p.classList.remove('rx-in'); void p.offsetWidth; p.classList.add('rx-in'); p.querySelectorAll('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; e.style.filter = 'none'; }); } else p.hidden = true; });
       const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('.rx-crumb-cur');
@@ -108,8 +112,9 @@ const SXRES = (() => {
       const items = [...document.querySelectorAll('.rx-card')].map(c => ({ c, f: JSON.parse(c.dataset.f) }));
       const grps = [...fp.querySelectorAll('.rx-f-grp')], sel = {}; grps.forEach(g => sel[g.dataset.k] = new Set());
       const chips = document.querySelector('.rx-chips'), res = document.querySelector('.rx-f-res'), empty = document.querySelector('.rx-f-empty');
-      const clr = fp.querySelector('.rx-f-clear'), cnt = document.querySelector('.rx-f-cnt'), opener = document.querySelector('.rx-f-open');
+      const clr = fp.querySelector('.rx-f-clear'), cnt = document.querySelector('.rx-f-cnt'), opener = document.querySelector('.rx-fdd-btn');
       const hit = (f, skip) => Object.keys(sel).every(k => k === skip || !sel[k].size || f[k].some(v => sel[k].has(v)));
+      const gbs2 = () => [...document.querySelectorAll('.rx-fdd-g')];
       const LAB = { cat: 'Category', sub: 'Sub-Category', ind: 'Industry', tech: 'Technology' };
       const render = () => {
         let shown = 0; items.forEach(it => { const ok = hit(it.f); it.c.hidden = !ok; if (ok) shown++; });
@@ -118,6 +123,7 @@ const SXRES = (() => {
           b.closest('label').querySelector('.rx-f-n').textContent = `(${n})`; b.closest('li').classList.toggle('rx-f-zero', !n && !b.checked); }); });
         const on = Object.entries(sel).flatMap(([k, set]) => [...set].map(v => [k, v]));
         chips.innerHTML = on.map(([k, v]) => `<button type="button" class="rx-chip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(LAB[k])}: ${esc(v)}">${esc(v)}<span aria-hidden="true">×</span></button>`).join('');
+        gbs2().forEach(b => { const n = sel[b.dataset.k].size; b.querySelector('.rx-fdd-n').textContent = n ? n : ''; });
         res.textContent = `${shown} case ${shown === 1 ? 'study' : 'studies'}`; empty.hidden = shown > 0; clr.hidden = !on.length; cnt.textContent = on.length ? `(${on.length})` : '';
       };
       const clearAll = () => { Object.values(sel).forEach(x => x.clear()); fp.querySelectorAll('input[type=checkbox]').forEach(b => b.checked = false); render(); };
@@ -128,7 +134,15 @@ const SXRES = (() => {
       fp.querySelectorAll('.rx-f-more').forEach(m => m.addEventListener('click', () => { const g = m.closest('.rx-f-grp'), o = g.classList.toggle('rx-f-open-all'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Show less' : `+ ${g.querySelectorAll('.rx-f-x').length} more`; }));
       fp.querySelectorAll('.rx-f-search input').forEach(q => q.addEventListener('input', () => { const g = q.closest('.rx-f-grp'), t = q.value.trim().toLowerCase();
         g.classList.toggle('rx-f-searching', !!t); g.querySelectorAll('li').forEach(li => { li.classList.toggle('rx-f-miss', !!t && !li.textContent.toLowerCase().includes(t)); }); }));
-      opener.addEventListener('click', () => { const o = fp.classList.toggle('rx-f-show'); opener.setAttribute('aria-expanded', o); });
+      // dropdown: Filter button opens the group list; choosing a group shows its options beside it
+      const dd = document.querySelector('.rx-fdd'), menu = document.getElementById('rx-fdd-menu'), gbs = [...menu.querySelectorAll('.rx-fdd-g')];
+      const pick = k => { gbs.forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); grps.forEach(g => g.classList.toggle('rx-f-cur', g.dataset.k === k)); };
+      const openM = o => { menu.hidden = !o; opener.setAttribute('aria-expanded', o); dd.classList.toggle('open', o); };
+      opener.addEventListener('click', e => { e.stopPropagation(); openM(menu.hidden); });
+      gbs.forEach(b => { b.addEventListener('click', () => pick(b.dataset.k)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) pick(b.dataset.k); }); });
+      document.addEventListener('click', e => { if (!menu.hidden && !dd.contains(e.target)) openM(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { openM(false); opener.focus(); } });
+      pick(gbs[0].dataset.k);
       render();
     }
     // case-study cards: summary ⇄ details on each card's own clock

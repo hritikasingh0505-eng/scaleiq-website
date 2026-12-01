@@ -2306,9 +2306,67 @@ html body[data-route="/serve"] #view#view#view>section.sp-join{padding-top:0!imp
    S  everything else: body, card text, lists, tags, labels, form fields, buttons, eyebrows, footer   16px
    Hierarchy below the three sizes comes from weight and colour, not new sizes. */
 :root{--fs-l:clamp(32px,3.4vw,48px);--fs-m:clamp(20px,1.55vw,22px);--fs-s:16px}
-html body #view#view#view#view#view :where(*:not(svg):not(svg *)),
-html body footer#footer :where(*:not(svg):not(svg *)),html body footer.foot :where(*:not(svg):not(svg *)),html body footer :is(a,p,li,span,h1,h2,h3,h4,h5,h6,b,strong,small,button,input,label){font-size:var(--fs-s)!important}
-html body #view#view#view#view#view :is(h3,h4,h5,h6),html body #view#view#view#view#view :is(h3,h4,h5,h6) :where(*:not(svg):not(svg *)),
-html body #view#view#view#view#view :is(.stats4 strong,.g1 b,blockquote p,.pg-quote p,.rx-quote p){font-size:var(--fs-m)!important;line-height:1.3!important}
-html body #view#view#view#view#view :is(h1,h2),html body #view#view#view#view#view :is(h1,h2) :where(*:not(svg):not(svg *)),
-html body #view#view#view#view#view :is(.ib-core span,.sx-statement){font-size:var(--fs-l)!important;line-height:1.1!important;letter-spacing:-.02em!important}
+html body:not([data-route="/"]) #view#view#view#view#view :where(*:not(svg):not(svg *)){font-size:var(--fs-s)!important}
+
+html body:not([data-route="/"]) #view#view#view#view#view :is(h3,h4,h5,h6),html body:not([data-route="/"]) #view#view#view#view#view :is(h3,h4,h5,h6) :where(*:not(svg):not(svg *)),
+html body:not([data-route="/"]) #view#view#view#view#view :is(.stats4 strong,.g1 b,blockquote p,.pg-quote p,.rx-quote p,blockquote){font-size:var(--fs-m)!important;line-height:1.3!important}
+html body:not([data-route="/"]) #view#view#view#view#view :is(h1,h2),html body:not([data-route="/"]) #view#view#view#view#view :is(h1,h2) :where(*:not(svg):not(svg *)),
+html body:not([data-route="/"]) #view#view#view#view#view :is(.ib-core span,.sx-statement){font-size:var(--fs-l)!important;line-height:1.1!important;letter-spacing:-.02em!important}
+
+/* page body only: the footer and the home page keep their own type */
+/* mobile drawer: CLOSE sits top-right; single links match the expandable rows */
+#drawer .x{position:absolute!important;top:28px!important;right:24px!important}
+#drawer a.dr-solo{padding:18px 0;font-family:var(--f-display);font-size:2rem;color:#fff;font-weight:400;border-bottom:1px solid rgba(255,255,255,.14)}
+/* Contact: "Send us a message" on navy, same light as the founder's note band */
+#view section.ct-msg{background:radial-gradient(60% 70% at 50% 0%,#1B3A5E 0%,rgba(27,58,94,0) 70%),linear-gradient(180deg,#0E2238 0%,#0A1726 100%)!important;color:#fff}
+#view section.ct-msg h2,#view section.ct-msg h5{color:#fff}
+#view section.ct-msg .lead,#view section.ct-msg .info p{color:rgba(255,255,255,.72)}
+#view section.ct-msg .info a{color:#D8B25A}
+#view section.faq-sec{background:#fff}
+
+/* Case studies: filter as a dropdown at the right end of the Case Studies / Blogs bar (replaces the side panel) */
+#view .rx-tabs{align-items:flex-end;position:relative;z-index:5}
+#view .rx-tl{display:flex;gap:6px}
+#view .rx-fdd{position:relative;margin-left:auto;align-self:center;padding-bottom:6px}
+#view .rx-fdd[hidden]{display:none}
+#view .rx-fdd-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(10,23,38,.18);border-radius:999px;background:#fff;color:#0A1726;font:600 16px/1 Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+#view .rx-fdd-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#view .rx-fdd-btn:hover,#view .rx-fdd.open .rx-fdd-btn{border-color:#D8B25A}
+#view .rx-fdd.open .rx-fdd-btn{background:#0A1726;color:#fff;border-color:#0A1726}
+#view .rx-f-cnt{color:#D8B25A}
+#view .rx-fdd-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(640px,calc(100vw - 32px));display:grid;grid-template-columns:220px 1fr;
+  background:#fff;border:1px solid rgba(10,23,38,.1);border-radius:14px;box-shadow:0 24px 60px -24px rgba(10,23,38,.35);overflow:hidden;transform-origin:top right;animation:rxDd .18s ease-out}
+#view .rx-fdd-menu[hidden]{display:none}
+@keyframes rxDd{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#view .rx-fdd-menu{animation:none}}
+#view .rx-fdd-nav{display:flex;flex-direction:column;padding:8px;background:#F6F8FB;border-right:1px solid rgba(10,23,38,.08)}
+#view .rx-fdd-g{display:flex;align-items:center;gap:8px;padding:12px 12px;border:0;border-radius:8px;background:none;text-align:left;font:500 16px/1.2 Inter,sans-serif;color:#46586E;cursor:pointer}
+#view .rx-fdd-g svg{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2}
+#view .rx-fdd-g.on{background:#fff;color:#0A1726;font-weight:600;box-shadow:0 1px 0 rgba(10,23,38,.06)}
+#view .rx-fdd-g.on svg{color:#D8B25A}
+#view .rx-fdd-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#D8B25A;color:#0A1726;font-weight:700;display:none;place-items:center}
+#view .rx-fdd-n:not(:empty){display:inline-grid}
+#view .rx-fdd-pane.rx-filt{position:static;max-height:420px;overflow:auto;border:0;border-radius:0;display:block}
+#view .rx-fdd-pane .rx-f-grp{display:none;border:0}
+#view .rx-fdd-pane .rx-f-grp.rx-f-cur{display:block}
+#view .rx-cwrap.rx-cwrap-1{display:block}
+#view .rx-cwrap-1 .rx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){#view .rx-cwrap-1 .rx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#view .rx-cwrap-1 .rx-grid{grid-template-columns:1fr}
+  #view .rx-fdd-menu{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;grid-template-columns:1fr;max-height:75vh}
+  #view .rx-fdd-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(10,23,38,.08)}
+  #view .rx-fdd-g{white-space:nowrap}#view .rx-fdd-g svg{display:none}}
+#view section.rx-head{position:relative;z-index:6;overflow:visible!important}
+/* Our Services: metrics band on white */
+#view section.svc-metrics{background:#fff!important;color:#0A1726}
+#view section.svc-metrics .stats4 strong{color:#0A1726}
+#view section.svc-metrics .stats4 span,#view section.svc-metrics .svc-close{color:#46586E}
+/* Leadership: white section; the four team cards are navy */
+#view section.lx-dark{background:#fff!important}
+#view .lx-dark .lx-founder{border-color:rgba(10,23,38,.08);box-shadow:0 24px 60px -30px rgba(10,23,38,.3)}
+#view .lx-dark .lx-card{background:#0A1726;border-radius:16px;box-shadow:0 24px 50px -24px rgba(10,23,38,.45)}
+#view .lx-dark .lx-card .lx-cap{padding:20px 16px 22px}
+#view .lx-dark .lx-card h3{color:#fff}
+#view .lx-dark .lx-card:hover h3{color:#D8B25A}
+#view .lx-dark .lx-card .lx-role{color:rgba(255,255,255,.62)!important}
+#view .lx-dark .lx-card .lx-rule{background:rgba(255,255,255,.18)}
