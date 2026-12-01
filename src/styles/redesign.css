@@ -2023,3 +2023,7 @@ html:not(.sx-linear) #view .sx-hero:has(.sx-hstage) .sx-hero-grid{grid-template-
 .sx-hsvg{top:7%;height:44%}
 .sx-hstage::after{top:4%;height:46%;background:radial-gradient(48% 55% at 50% 50%,rgba(10,23,38,.55),rgba(10,23,38,0) 80%)}
 @media (min-width:641px){.sx-hand-img{bottom:-26%;width:112%;right:-4%}.sx-hsvg{top:9%;height:46%}.sx-hbeam{top:40%}}
+/* Case Studies / Blogs: clear space between the drawing and the tabs, less space under the tabs */
+#view .rx-head .rx-tabs{margin-top:36px!important}
+html body:not([data-route="/"]) #view#view#view>section.rx-body{padding-top:40px!important}
+#view .rx-head .rx-tabs{margin-top:clamp(48px,6.4vw,92px)!important}
