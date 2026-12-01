@@ -1874,7 +1874,7 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 /* Our Services heading in brand navy */
 [data-grp=work] #view .phero.wr-hero-dark h1,[data-grp=work] #view .phero.wr-hero-dark h1 *{-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
 /* Our Services header: same layout as Whom We Serve (text left, framed picture right), heading in navy */
-[data-grp=work] #view .phero.wr-hero-svc2 h1,[data-grp=work] #view .phero.wr-hero-svc2 h1 *{background:none!important;-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
+body[data-route="/services"] #view .phero.wr-hero-svc2 h1,body[data-route="/services"] #view .phero.wr-hero-svc2 h1 *{background:none!important;-webkit-text-fill-color:#0A1726!important;color:#0A1726!important}
 /* Our Services metrics: every figure on one line at the same size, labels start on the same line */
 #view .pg-stats3>div strong{font-size:clamp(1.9rem,2.9vw,2.9rem)!important;line-height:1.1!important;white-space:nowrap;display:block;margin-bottom:14px}
 #view .pg-stats3>div{display:flex;flex-direction:column;justify-content:flex-start}
@@ -2152,3 +2152,5 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 [data-route="/serve"] .wr-ic2 .b{stroke:#fff}
 [data-route="/serve"] .wr-ic2 .a{stroke:#D8B25A}
 [data-route="/serve"] .wr-cell:hover .wr-tile,[data-route="/serve"] .wr-row:hover .wr-tile{border-color:#D8B25A}
+/* Whom We Serve hero: same frameless illustration treatment as Our Services; heading stays gold-on-white like before */
+@media (max-width:900px){.sv-holo{margin:24px -16px 0!important}}
