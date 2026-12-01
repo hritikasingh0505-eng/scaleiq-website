@@ -45,7 +45,9 @@ const sec = (inner, o = {}) => `<section class="${o.cls || ''}" data-scene="${o.
 let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
 const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? `<a href="#${x[1]}">${E(x[0])}</a><i></i>` : `<b>${E(x[0])}</b>`).join('')}</div>`;
-const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
+// low-poly isometric diorama for this page (sections/diorama.js); every page except Home
+const dioOr = p => (window.DIORAMA && DIORAMA.forPath(p)) ? DIORAMA.svg(DIORAMA.forPath(p), 'Low-poly isometric diorama illustrating this page') : '';
+const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || dioOr(VIZ_PATH) || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
 const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div></div>`, { cls: 'band' + (dark ? ' dark' : ''), scene: dark ? 'none' : 'page' });
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
@@ -397,7 +399,7 @@ function topic(kind, key) {
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
   const ai = key === 'ai-enablement';
   let h = phero({ crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: d.name, title: d.title, leads: d.intro,
-    viz: isServe ? scene3d('eco', '3D animation of an energy site being built and connected: refinery, processing plant, pipelines, power station, wind and solar, linked by gold lines to the digital systems that run them') : scene3d('digital', DIG_LABEL, 'stack') });
+    viz: dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
   h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
     <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`);
@@ -598,7 +600,7 @@ function culture() {
 }
 function join() {
   const j = C.join;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], viz: scene3d('digital', '3D animation of a server hall with rows of racks, linked by gold data lines to an engineering floor and to field operations', 'hall') });
+  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], viz: dioOr('/about/join-us') || scene3d('digital', '3D animation of a server hall with rows of racks, linked by gold data lines to an engineering floor and to field operations', 'hall') });
   h += sec(`<div class="wrap"><div class="rv">${pgTabs('job', PG().join, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.t)}</span><h3>${E(x.h)}</h3></div><div>${pgChecks(x.b)}</div></div>
     <div class="pg-none"><div><b>No specific openings posted right now.</b><p>We're a small team and roles open infrequently — reach out directly and we'll keep you in mind for ${E(x.none)}.</p></div><a class="btn btn-gold" href="#/contact">Contact us about a role ${A}</a></div>`)}</div></div>`);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_h)}</span><h2 class="rv">What every role at ScaleIQ offers</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });

@@ -2370,3 +2370,14 @@ html body:not([data-route="/"]) #view#view#view#view#view :is(.ib-core span,.sx-
 #view .lx-dark .lx-card:hover h3{color:#D8B25A}
 #view .lx-dark .lx-card .lx-role{color:rgba(255,255,255,.62)!important}
 #view .lx-dark .lx-card .lx-rule{background:rgba(255,255,255,.18)}
+
+/* Low-poly isometric dioramas (sections/diorama.js) in the page heroes */
+#view .ph-viz .dz{width:100%;display:grid;place-items:center}
+#view .ph-viz .dz svg{width:100%;height:auto;max-height:min(460px,56vh);overflow:visible;filter:drop-shadow(0 30px 40px rgba(10,23,38,.14))}
+#view .dz .dz-i{animation:dzIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(120ms + var(--i) * 28ms)}
+#view .dz .dz-base{animation:dzBase .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dzIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes dzBase{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#view .dz .dz-i,#view .dz .dz-base{animation:none}}
+@media(max-width:760px){html body #view#view#view section.phero{padding-top:112px!important}}
+html body:not([data-route="/"]) #view#view#view#view#view blockquote :where(*:not(svg):not(svg *)){font-size:inherit!important}
