@@ -635,11 +635,65 @@ function companies() {
     <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/portfolio-companies">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
+
+/* Impact & Growth, "For the Industry": a scroll-driven energy site (sections/diorama.js → DIORAMA.site) beside a project dashboard.
+   Every figure in the dashboard comes from this site's own case studies; areas without published figures show their projects only. */
+const IX_AREAS = [
+  { q: 'What has ScaleIQ delivered in reservoir and subsurface work?', cases: c => c.cat === 'Upstream AI & Analytics', out: [['95%', 'production forecast accuracy'], ['6 weeks → 3 days', 'reservoir modeling turnaround']] },
+  { q: 'What has ScaleIQ delivered in drilling and completions?', cases: c => c.slug === 'drilling-optimization-predictive-analytics' || c.cat === 'Completion Engineering', out: [['35%', 'less non-productive time'], ['20%', 'better rate of penetration'], ['15%', 'cost savings per well'], ['Up to 50%', 'less completion design time']] },
+  { q: 'What has ScaleIQ delivered for fleet and field operations?', cases: c => c.slug === 'hvms-heavy-vehicle-management' || c.slug === 'upstream-command-control-center', out: [['30%', 'lower operating cost per kilometer'], ['35%', 'higher asset utilization'], ['40%', 'faster executive decisions'], ['25%', 'less unplanned downtime']] },
+  { q: 'What has ScaleIQ delivered for safety and risk?', cases: c => c.cat === 'HSEQ', out: [] },
+  { q: 'What has ScaleIQ delivered for well intervention?', cases: c => c.cat === 'Well Operations', out: [] },
+  { q: 'What has ScaleIQ delivered for innovation programs?', cases: c => c.slug === 'udbhav-ai-innovation-ecosystem', out: [] }];
+const ixPanel = (cats, i) => { const a = IX_AREAS[i], c = cats[i], list = ((window.SXCS && SXCS.cards) || []).filter(a.cases), n = list.length;
+  const ans = `${n} delivered project${n === 1 ? '' : 's'}: ${list.slice(0, 2).map(x => x.sub).join(' and ')}${n > 2 ? `, plus ${n - 2} more` : ''}.` + (a.out.length ? ` Reported results include ${a.out[0][0]} ${a.out[0][1]}.` : ' Results are set out in each case study.');
+  return `<div class="ix-p" data-i="${i}">
+    <div class="ix-row"><div class="ix-tile ix-area"><small>Area ${String(i + 1).padStart(2, '0')} of ${String(cats.length).padStart(2, '0')}</small><b>${E(c.t)}</b><p>${E(c.d)}</p></div>
+      <div class="ix-tile ix-count"><small>Projects delivered</small><b>${n}</b><span class="ix-meter">${Array.from({ length: 5 }, (_, k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span></div></div>
+    ${a.out.length ? `<div class="ix-tile"><small>Reported results</small><div class="ix-outs">${a.out.map(o => `<div><b>${E(o[0])}</b><span>${E(o[1])}</span></div>`).join('')}</div></div>` : ''}
+    <div class="ix-tile ix-list"><small>Projects</small>${list.map(x => `<a href="#/resources/case-studies/${E(x.slug)}"><span>${E(x.sub)}</span><em>Delivered</em></a>`).join('')}</div>
+    <div class="ix-tile ix-ai"><small>Ask ScaleIQ · example</small><p class="ix-q">${E(a.q)}</p><p class="ix-a">${E(ans)}</p><span class="ix-src">Answers come from ScaleIQ's published case studies.</span></div></div>`; };
+const ixStage = cats => { if (!window.DIORAMA || !DIORAMA.site) return '';
+  const st = DIORAMA.site(); window.__IX = st;
+  return `<div class="ix" style="--n:${cats.length}"><div class="ix-pin"><div class="wrap ix-grid">
+    <div class="ix-scene"><div class="ix-tabs" role="tablist" aria-label="Operational areas">${cats.map((c, i) => `<button type="button" role="tab" data-ix="${i}" aria-selected="false">${E(c.t)}</button>`).join('')}</div>
+      <div class="ix-view">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span><span class="ix-chip"><i></i>Integrated energy site</span><span class="ix-hint" aria-hidden="true">Scroll to move through the site</span></div></div>
+    <aside class="ix-dash" aria-live="polite"><header><div><b>ScaleIQ</b><small>Projects across energy operations</small></div><span class="ix-step">Overview</span></header>
+      <div class="ix-body">${cats.map((c, i) => ixPanel(cats, i)).join('')}<div class="ix-p ix-ov on" data-i="-1"><div class="ix-tile"><small>Overview</small><b class="ix-ovh">Six operational areas, one connected site</b><p>${E(cats.map(c => c.t).join(' · '))}</p></div>
+        <div class="ix-tile ix-ovl">${cats.map((c, i) => `<button type="button" data-ix="${i}"><span>${E(c.t)}</span><em>${parseInt(c.n, 10) || 0}</em></button>`).join('')}</div></div></div></aside>
+  </div></div></div>`; };
+function ixInit() {
+  if (window.__ixOff) { window.__ixOff(); window.__ixOff = null; }
+  const root = $('.ix'), st = window.__IX; if (!root || !st) return;
+  const svg = $('.ix-svg', root), view = $('.ix-view', root), pin = $('.ix-pin-l', root), tabs = $$('.ix-tabs [data-ix]', root), panels = $$('.ix-p', root), stepL = $('.ix-step', root), halos = $$('.ix-halo', root);
+  const names = tabs.map(t => t.textContent), N = names.length, full = st.vb.slice();
+  let cur = -2, vb = full.slice(), goal = full.slice(), raf = 0;
+  const pinned = () => matchMedia('(min-width: 1001px)').matches;
+  const fit = r => { const ar = view.clientWidth / Math.max(1, view.clientHeight); let [x, y, w, h] = r; if (w / h > ar) { const nh = w / ar; y -= (nh - h) / 2; h = nh; } else { const nw = h * ar; x -= (nw - w) / 2; w = nw; } return [x, y, w, h]; };
+  const target = i => { if (i < 0) return fit(full); const z = st.zones[i], m = .55; return fit([z.x - z.w * m / 2, z.y - z.h * m / 2, z.w * (1 + m), z.h * (1 + m)]); };
+  const loop = () => { let d = 0; vb = vb.map((v, k) => { const n = v + (goal[k] - v) * .09; d += Math.abs(goal[k] - n); return n; }); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); raf = d > .5 ? requestAnimationFrame(loop) : 0; };
+  const place = () => { if (cur < 0) { pin.classList.remove('on'); return; } const z = st.zones[cur], r = view.getBoundingClientRect(), sx = r.width / vb[2], sy = r.height / vb[3];
+    pin.style.transform = `translate(${((z.pin[0] - vb[0]) * sx).toFixed(1)}px,${((z.pin[1] - vb[1]) * sy).toFixed(1)}px)`; };
+  const set = (i, instant) => { if (i === cur) return; cur = i; goal = target(i);
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.classList.toggle('on', k === i); }); halos.forEach((h, k) => h.classList.toggle('on', k === i));
+    panels.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); stepL.textContent = i < 0 ? 'Overview' : `Area ${String(i + 1).padStart(2, '0')} of ${String(N).padStart(2, '0')}`;
+    if (i >= 0) { pin.querySelector('b').textContent = names[i]; pin.classList.add('on'); }
+    if (instant || reduce) { vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); } else if (!raf) raf = requestAnimationFrame(loop); };
+  // scroll: the section is N + 1 screens tall; each screen-length moves to the next area
+  const onScroll = () => { if (!pinned()) return; const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len)));
+    set(Math.min(N - 1, Math.floor(p * (N + 1)) - 1)); };
+  const go = i => { if (pinned()) { const len = root.offsetHeight - innerHeight, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (i + 1.5) / (N + 1) * len, behavior: reduce ? 'auto' : 'smooth' }); } else set(i); };
+  $$('[data-ix]', root).forEach(b => b.addEventListener('click', () => go(+b.dataset.ix)));
+  const onResize = () => { goal = target(cur); vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
+  set(-1, true); if (!pinned()) set(0, true); onScroll();
+  window.__ixOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf); };
+}
 function impact() {
   const m = C.impact, P = PG(), mx = 5;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div><div class="ba pg-ba"><div class="b rv"><h4>BEFORE SCALEIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div class="pg-ba-arw rv" aria-hidden="true">${A}</div><div class="a rv"><h4>AFTER SCALEIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div></div>`);
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}</div><div class="pg-cats">${m.cats.map(c => { const n = parseInt(c.n, 10) || 0; return `<article class="rv"><h3>${E(c.t)}</h3><p>${E(c.d)}</p><div class="pg-meter" role="img" aria-label="${E(c.n)}">${Array.from({ length: mx }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div><span class="pg-k">${E(c.n)}</span></article>`; }).join('')}</div></div>`);
+  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}</div></div>${ixStage(m.cats)}`, { cls: 'ix-sec' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div><div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
@@ -816,6 +870,7 @@ function ecoInit() {
 }
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
+  ixInit();
   // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
   $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; inn.style.setProperty('--rx', cy.toFixed(3) + 'deg'); inn.style.setProperty('--ry', cx.toFixed(3) + 'deg'); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };

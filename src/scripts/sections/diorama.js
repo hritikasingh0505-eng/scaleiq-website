@@ -235,6 +235,59 @@
     const c = p.match(/^\/contact(?:\/([^/]+))?$/); if (c) return c[1] && SC[c[1]] ? c[1] : 'contact';
     return null; };
 
+
+  /* ---- Impact & Growth: one integrated energy site with six operational areas (scroll-driven) ---- */
+  // zone rectangles on a 20 × 14 slab: [x0, y0, x1, y1]
+  const ZONES = [[0.6, 8.6, 6.6, 13.6], [0.6, 0.6, 6.6, 6.6], [8.8, 0.6, 13.4, 6.4], [8.8, 8.4, 13.4, 13.4], [14.2, 0.6, 19.4, 6.4], [14.2, 8.4, 19.4, 13.4]];
+  function site() {
+    seed = 99; RID = 0; KEY = 'site'; const S = new Scene(), W = 20, D = 14;
+    slab(S, W, D, '#EEF1F5', { side: K.navy, t: .7, jit: .02, zone: (i, j) => (Math.abs(j - 7.5) < .9 && i > .2) || Math.abs(i - 7.7) < .9 ? '#C9D0DA' : '#EEF1F5' });
+    // reservoir cut-away on the front-left face: strata and a gold reservoir layer under the reservoir zone
+    { let g = ''; const lay = [[0, -.18, '#8C9BAD'], [-.18, -.34, '#B9A98A'], [-.34, -.48, K.gold], [-.48, -.7, '#46586E']];
+      lay.forEach(([z0, z1, c]) => { g += S.poly([[0.6, D + .002, z1], [6.6, D + .002, z1], [6.6, D + .002, z0], [0.6, D + .002, z0]], c); });
+      S.put(-9e5, g, true); }
+    // zone pads
+    ZONES.forEach(([x0, y0, x1, y1]) => patch(S, x0, y0, x1 - x0, y1 - y0, '#F7F9FB'));
+    // A · Reservoir & Subsurface: pump jacks over the reservoir, a sensor well and a model screen
+    pumpjack(S, 1.4, 9.4); pumpjack(S, 3.4, 11.4); prism(S, 5.4, 9.6, 0, .14, 1.8, K.steel, { n: 6 }); gem(S, 5.4, 9.6, 2, .28); screen(S, 1.6, 12.4, 0, 2.2, 1.3, { bars: [.4, .55, .7, .85] });
+    // B · Drilling & Completions: derrick on a pad, pipe racks, mud tanks
+    box(S, 2.2, 1.6, 0, 2.4, 2.4, .35, K.slate); derrick(S, 3.4, 2.8, .35, 4.2); pipes(S, 1, 4.6, 5); box(S, 5, 1.2, 0, 1.2, 2.4, .7, K.white, { win: { rows: 1 } }); tank(S, 5.6, 5.2, .45, .7);
+    const [bx, by] = P(3.4, 2.8, 2.6); S.put(3.4 + 2.8 + .3, `<g class="ix-block"><rect x="${(bx - 5).toFixed(1)}" y="${(by - 4).toFixed(1)}" width="10" height="8" rx="1.5" fill="${K.navy}"/></g>`);
+    // C · Fleet & Field Operations: depot, control centre, trucks on the site road
+    box(S, 9.2, 1, 0, 2.6, 1.8, 1.2, K.pale, { win: { rows: 1 } }); office(S, 11.8, 3.4, 1.4, 1.6, 1.6); prism(S, 9.8, 4.6, 0, .08, 2.4, K.steel, { n: 6 }); gem(S, 9.8, 4.6, 2.6, .22);
+    // D · Safety & Risk Intelligence: camera mast with a scan cone, muster point, cones, crew
+    prism(S, 11, 10.8, 0, .1, 2.6, K.steel, { n: 6 }); box(S, 10.8, 10.6, 2.6, .4, .4, .3, K.navy2);
+    { const [a, b] = P(11, 10.8, 2.7); S.put(11 + 10.8 + 2, `<g class="ix-scan" style="transform-origin:${a.toFixed(1)}px ${b.toFixed(1)}px"><path d="M${a},${b} l90,40 a95,95 0 0 1 -30,40 z" fill="${K.gold}" opacity=".22"/></g>`); }
+    box(S, 9.2, 8.8, 0, 1.4, 1.2, .9, K.white, { win: { rows: 1 } }); [[12.4, 9.4], [12.9, 10.2], [12.2, 11.4]].forEach(([x, y]) => prism(S, x, y, 0, .18, .45, '#D8752E', { n: 6, r2: .03 }));
+    [[10.2, 12.2], [10.8, 12.6], [11.6, 12.3]].forEach(([x, y], i) => S.put(x + y, `<g class="ix-walk" style="--d:${i * .7}s">` + (() => { const T = new Scene(); person(T, x, y, i === 1 ? K.slate : K.navy2, 1); return T.items.map(t => t.s).join(''); })() + '</g>'));
+    // E · Well Intervention: wellhead, coiled-tubing unit, crane with a hook that lifts
+    prism(S, 16.2, 3, 0, .5, .3, K.slate, { n: 8 }); prism(S, 16.2, 3, .3, .22, 1.2, K.red, { n: 8 }); prism(S, 16.2, 3, 1.5, .3, .15, K.steel, { n: 8 });
+    truck(S, 14.6, 4.8, K.white); prism(S, 15.4, 5.15, 1, .45, .28, K.navy2, { n: 10 }); crane(S, 18.6, 2.2, 3.2);
+    { const [a, b] = P(17, 2.35, 2.2); S.put(18.6 + 2.2 + 1, `<g class="ix-hook"><line x1="${a}" y1="${(b - 30).toFixed(1)}" x2="${a}" y2="${b}" stroke="${K.navy}" stroke-width="1"/><rect x="${(a - 5).toFixed(1)}" y="${b}" width="10" height="8" fill="${K.gold}"/></g>`); }
+    // F · Innovation Ecosystem: the lab hub with ScaleIQ core and idea nodes feeding it
+    disc(S, 16.8, 10.8, 1.5, 1); core(S, 16.8, 10.8, 1.2);
+    [[14.8, 9.2], [18.8, 9], [14.8, 12.6], [18.9, 12.6]].forEach(([x, y]) => { disc(S, x, y, .45); gem(S, x, y, .9, .22); link(S, [x, y, .3], [16.8, 10.8, .4], K.gold, { w: 1.2, dash: '3 4', depth: (x + y + 27.6) / 2 - 1.2 }); });
+    // site road with trucks, pipeline and data links joining every area
+    route(S, [[0.2, 7.5], [19.8, 7.5]], { packets: 0 }); route(S, [[7.7, 0.2], [7.7, 13.8]], { packets: 0 });
+    const roadA = 'dzr-site-1', roadB = 'dzr-site-2';
+    [[roadA, 9, 0], [roadA, 9, 4.5], [roadB, 7, 1.5]].forEach(([id, dur, b], i) => { const T = new Scene(); truck(T, -1.3, -.35, i ? K.white : K.gold);
+      S.put(1e5 - 10, `<g class="ix-truck"><g transform="translate(0,-6) scale(.55)">${T.items.sort((a, c) => a.d - c.d).map(t => t.s).join('')}</g><animateMotion dur="${dur}s" begin="${b}s" repeatCount="indefinite" rotate="0" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#${id}"/></animateMotion></g>`); });
+    route(S, [[3.4, 6.6], [3.4, 7.1], [16.2, 7.1], [16.2, 6.4]], { at: .2, dur: 5, packets: 3 });   // drilling ↔ well intervention pipeline
+    route(S, [[5.4, 9.6], [5.4, 8.2], [16.8, 8.2], [16.8, 9.4]], { at: .4, dur: 6, packets: 3 });     // reservoir data → innovation hub
+    route(S, [[11, 10.8], [11, 8.6]], { at: .6, dur: 2.5, packets: 1 }); route(S, [[11, 4.6], [11, 6.6]], { at: .6, dur: 2.5, packets: 1 });
+    [[1, 13.2], [6.2, 13], [13.6, 13.6], [19.4, 7.9], [0.5, 6.9], [13.8, 0.4]].forEach(([x, y]) => pine(S, x, y, .8));
+    // render
+    const items = S.items.sort((a, b) => a.d - b.d); const pad = 16;
+    const vb = [S.minX - pad, S.minY - pad - 20, S.maxX - S.minX + pad * 2, S.maxY - S.minY + pad * 2 + 20];
+    let k = 0; const body = items.map(it => it.base ? `<g class="dz-base">${it.s}</g>` : `<g class="dz-i" style="--i:${Math.min(40, k++)}">${it.s}</g>`).join('');
+    // zone frames in screen space: centre, size and the halo drawn under the active area
+    const zones = ZONES.map(([x0, y0, x1, y1]) => { const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(q => P(q[0], q[1], 0)), xs = c.map(q => q[0]), ys = c.map(q => q[1]);
+      return { x: Math.min(...xs), y: Math.min(...ys) - 4.2 * U, w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) + 4.2 * U, poly: c.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), pin: P((x0 + x1) / 2, (y0 + y1) / 2, 0) }; });
+    const halos = zones.map((z, i) => `<polygon class="ix-halo" data-z="${i}" points="${z.poly}" fill="rgba(216,178,90,.10)" stroke="${K.gold}" stroke-width="2" stroke-dasharray="6 5"/>`).join('');
+    const baseEnd = body.indexOf('</g>') + 4;   // halos sit on the slab, under everything else
+    return { vb, zones, svg: `<svg class="ix-svg" viewBox="${vb.map(v => v.toFixed(0)).join(' ')}" role="img" aria-label="Low-poly isometric energy site with six operational areas: reservoir and subsurface, drilling and completions, fleet and field operations, safety and risk intelligence, well intervention, and the innovation ecosystem">${body.slice(0, baseEnd)}<g class="ix-halos">${halos}</g>${body.slice(baseEnd)}</svg>` };
+  }
+
   function svg(key, label) {
     const f = SC[key]; if (!f) return '';
     seed = 7 + key.length * 131; RID = 0; KEY = key.replace(/[^a-z]/g, ''); const S = new Scene(); f(S);
@@ -244,5 +297,5 @@
     const body = items.map(it => it.base ? `<g class="dz-base">${it.s}</g>` : `<g class="dz-i" style="--i:${k++}">${it.s}</g>`).join('');
     return `<div class="dz" data-dz="${key}"><svg viewBox="${vb}" role="img" aria-label="${(label || 'Low-poly isometric illustration').replace(/"/g, '&quot;')}">${body}</svg></div>`;
   }
-  window.DIORAMA = { svg, forPath, keys: Object.keys(SC) };
+  window.DIORAMA = { svg, forPath, site, keys: Object.keys(SC) };
 })();
