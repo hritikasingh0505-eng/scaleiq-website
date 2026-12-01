@@ -23,9 +23,136 @@
   };
   Scene.prototype.put = function (depth, svg, base) { this.items.push({ d: depth, s: svg, base }); };
 
+  /* ===================== 3D branch (WebGL2, engines/iso3d.js) =====================
+     The same scene functions build a real 3D model when S is a Scene3: every primitive below has a lit, shadowed,
+     fully modelled version with more structural detail than the flat drawing. Overlay items (labels, halos) stay SVG. */
+  const W3 = (x, y, z) => [x, z, y];
+  const rgb = c => { if (!c) return [1, 1, 1]; if (c[0] === '#') return ISO3D.hex(c); const m = c.match(/[\d.]+/g) || [255, 255, 255]; return [m[0] / 255, m[1] / 255, m[2] / 255]; };
+  const shc = (c, f) => rgb(sh(c, f));
+  function Scene3() { this.g3 = true; this.m = new ISO3D.Mesh(); this.dyn = []; this.ov = []; this.items = []; }
+  // generic polygon (used by props drawn as faces); oriented toward the viewer
+  Scene3.prototype.poly = function (pts, fill) { if (pts.length >= 3) face(this.m, pts.map(p => W3(p[0], p[1], p[2])), rgb(fill), 0); return ''; };
+  Scene3.prototype.put = function (d, s) { if (d >= 2e5) this.ov.push({ d, s }); };
+  Scene3.prototype.world = function () { const p = this.m.p, bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; let mx = 1e9, my = 1e9, Mx = -1e9, My = -1e9;
+    const acc = (x, y, z) => { bb[0] = Math.min(bb[0], x); bb[1] = Math.min(bb[1], y); bb[2] = Math.min(bb[2], z); bb[3] = Math.max(bb[3], x); bb[4] = Math.max(bb[4], y); bb[5] = Math.max(bb[5], z);
+      const a = (x - z) * C30 * U, b = ((x + z) * .5 - y) * U; mx = Math.min(mx, a); Mx = Math.max(Mx, a); my = Math.min(my, b); My = Math.max(My, b); };
+    for (let i = 0; i < p.length; i += 3) acc(p[i], p[i + 1], p[i + 2]);
+    this.dyn.forEach(d => (d.ext || []).forEach(q => acc(q[0], q[1], q[2])));
+    return { mesh: this.m, dyn: this.dyn, bb, b2: [mx, my, Mx, My] }; };
+  function face(m, pts, col, e = 0, nd) { // triangle fan; normal flipped to nd (or toward the viewer)
+    const a = pts[0], b = pts[1], c = pts[2]; const n = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])];
+    const ref = nd || [1, 1.2, 1]; const flip = n[0] * ref[0] + n[1] * ref[1] + n[2] * ref[2] < 0; const q = flip ? pts.slice().reverse() : pts;
+    for (let i = 1; i < q.length - 1; i++) m.tri(q[0], q[i], q[i + 1], col, e); }
+  // closed box in grid coordinates; windows (warm, emissive) on the two faces the viewer sees
+  function box3(S, x, y, z, w, d, h, col, o = {}) { const m = S.m, c = rgb(col), ct = o.top ? shc(col, o.top) : c, e = o.e || 0;
+    const v = (i, j, k) => W3(x + i * w, y + j * d, z + k * h);
+    face(m, [v(0, 0, 1), v(1, 0, 1), v(1, 1, 1), v(0, 1, 1)], ct, e, [0, 1, 0]);
+    face(m, [v(0, 1, 0), v(1, 1, 0), v(1, 1, 1), v(0, 1, 1)], c, e, [0, 0, 1]); face(m, [v(0, 0, 0), v(1, 0, 0), v(1, 0, 1), v(0, 0, 1)], c, e, [0, 0, -1]);
+    face(m, [v(1, 0, 0), v(1, 1, 0), v(1, 1, 1), v(1, 0, 1)], c, e, [1, 0, 0]); face(m, [v(0, 0, 0), v(0, 1, 0), v(0, 1, 1), v(0, 0, 1)], c, e, [-1, 0, 0]);
+    if (o.win) { const { rows, gap = .2, col: wc = K.glass, fx = true, fy = true, z0 = .28 } = o.win, rh = (h - z0 - .16) / rows, warm = wc !== K.gold && wc !== K.glass ? rgb(wc) : rgb(wc === K.gold ? K.gold : '#F3D9A0');
+      const lit = wc === K.gold ? .5 : .32, fr = shc(col, .7);
+      for (let r = 0; r < rows; r++) { const zz = z + z0 + r * rh, hh = rh * .58, on = (r * 7 + Math.floor(x * 3 + y * 5)) % 3 !== 0;
+        if (fy) for (let k = 0; ; k++) { const xx = x + gap + k * .5; if (xx + .32 > x + w - gap + .01) break; const q = [[xx, zz], [xx + .32, zz], [xx + .32, zz + hh], [xx, zz + hh]];
+          face(m, q.map(([a, b]) => W3(a, y + d + .006, b)), fr, 0, [0, 0, 1]); face(m, [[xx + .03, zz + .03], [xx + .29, zz + .03], [xx + .29, zz + hh - .03], [xx + .03, zz + hh - .03]].map(([a, b]) => W3(a, y + d + .012, b)), on ? warm : rgb('#41556E'), on ? lit : 0, [0, 0, 1]); }
+        if (fx) for (let k = 0; ; k++) { const yy = y + gap + k * .5; if (yy + .32 > y + d - gap + .01) break;
+          face(m, [[yy, zz], [yy + .32, zz], [yy + .32, zz + hh], [yy, zz + hh]].map(([a, b]) => W3(x + w + .006, a, b)), fr, 0, [1, 0, 0]); face(m, [[yy + .03, zz + .03], [yy + .29, zz + .03], [yy + .29, zz + hh - .03], [yy + .03, zz + hh - .03]].map(([a, b]) => W3(x + w + .012, a, b)), on ? warm : rgb('#41556E'), on ? lit * .8 : 0, [1, 0, 0]); } }
+      if (h > .9 && w > .8 && d > .8 && !o.noRoof) { // parapet and rooftop plant
+        const t = .06, pc = sh(col, .92); [[x, y, w, t], [x, y + d - t, w, t], [x, y, t, d], [x + w - t, y, t, d]].forEach(([a, b, ww, dd]) => box3(S, a, b, z + h, ww, dd, .12, pc));
+        box3(S, x + w * .2, y + d * .25, z + h, Math.min(.6, w * .3), Math.min(.45, d * .3), .22, K.pale); box3(S, x + w * .6, y + d * .55, z + h, Math.min(.4, w * .2), Math.min(.4, d * .25), .16, K.steel); } } }
+  function prism3(S, cx, cy, z, r, h, col, o = {}) { const m = S.m, n = o.n || 8, r2 = o.r2 != null ? o.r2 : r, rot = o.rot != null ? o.rot : Math.PI / n, c = rgb(col), e = o.e || 0;
+    for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n, b = rot + (i + 1) * 2 * Math.PI / n, mm = (a + b) / 2;
+      face(m, [W3(cx + r * Math.cos(a), cy + r * Math.sin(a), z), W3(cx + r * Math.cos(b), cy + r * Math.sin(b), z), W3(cx + r2 * Math.cos(b), cy + r2 * Math.sin(b), z + h), W3(cx + r2 * Math.cos(a), cy + r2 * Math.sin(a), z + h)], c, e, [Math.cos(mm), (r - r2) / Math.max(.01, Math.abs(h)) * Math.sign(h || 1), Math.sin(mm)]); }
+    if (r2 > 0) { const t = []; for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n; t.push(W3(cx + r2 * Math.cos(a), cy + r2 * Math.sin(a), z + h)); } face(m, t, o.cap ? rgb(o.cap) : shc(col, 1.06), o.capE || e, [0, h >= 0 ? 1 : -1, 0]); } }
+  // round bar between two grid points (pipes, braces, rails, cables)
+  function tube3(S, a, b, r, col, n = 6, e = 0) { const A = W3(...a), B = W3(...b), d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], L = Math.hypot(...d) || 1e-3, f = d.map(v => v / L);
+    const up = Math.abs(f[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; let s = [f[1] * up[2] - f[2] * up[1], f[2] * up[0] - f[0] * up[2], f[0] * up[1] - f[1] * up[0]]; const sl = Math.hypot(...s); s = s.map(v => v / sl);
+    const t = [f[1] * s[2] - f[2] * s[1], f[2] * s[0] - f[0] * s[2], f[0] * s[1] - f[1] * s[0]], c = rgb(col);
+    for (let i = 0; i < n; i++) { const a1 = i * 2 * Math.PI / n, a2 = (i + 1) * 2 * Math.PI / n, o1 = s.map((v, k) => (v * Math.cos(a1) + t[k] * Math.sin(a1)) * r), o2 = s.map((v, k) => (v * Math.cos(a2) + t[k] * Math.sin(a2)) * r), mid = s.map((v, k) => v * Math.cos((a1 + a2) / 2) + t[k] * Math.sin((a1 + a2) / 2));
+      face(S.m, [A.map((v, k) => v + o1[k]), A.map((v, k) => v + o2[k]), B.map((v, k) => v + o2[k]), B.map((v, k) => v + o1[k])], c, e, mid); } }
+  const rail3 = (S, a, b, h = .5, col = K.gold) => { const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .5)); for (let i = 0; i <= n; i++) { const p = [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n, a[2]]; tube3(S, p, [p[0], p[1], p[2] + h], .018, col, 4); }
+    tube3(S, [a[0], a[1], a[2] + h], [b[0], b[1], b[2] + h], .022, col, 4); tube3(S, [a[0], a[1], a[2] + h * .55], [b[0], b[1], b[2] + h * .55], .018, col, 4); };
+  const ladder3 = (S, x, y, z0, z1) => { [-.12, .12].forEach(o => tube3(S, [x + o, y, z0], [x + o, y, z1], .02, K.gold, 4)); for (let z = z0 + .2; z < z1; z += .22) tube3(S, [x - .12, y, z], [x + .12, y, z], .014, K.gold, 4); };
+  // lattice tower between two heights: four legs, horizontal ties and X bracing
+  function lattice3(S, x, y, z0, h, w0, w1, n, col) { const corner = (t, i) => { const w = (w0 + (w1 - w0) * t) / 2, c = [[-1, -1], [1, -1], [1, 1], [-1, 1]][i]; return [x + c[0] * w, y + c[1] * w, z0 + h * t]; };
+    for (let i = 0; i < 4; i++) tube3(S, corner(0, i), corner(1, i), .055, col, 5);
+    for (let k = 0; k < n; k++) for (let i = 0; i < 4; i++) { const t = k / n, u = (k + 1) / n, j = (i + 1) % 4; tube3(S, corner(t, i), corner(u, j), .022, col, 4); tube3(S, corner(u, i), corner(u, j), .028, col, 4); } }
+  function slab3(S, w, d, top, o = {}) { const t = o.t || .7, side = o.side || K.navy, zone = o.zone || (() => top), J = o.jit != null ? o.jit : .05;
+    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const c = zone(i + .5, j + .5), k1 = 1 - J * .5 + rnd() * J, k2 = 1 - J * .5 + rnd() * J;
+      face(S.m, [W3(i, j, 0), W3(i + 1, j, 0), W3(i + 1, j + 1, 0)], shc(c, k1), 0, [0, 1, 0]); face(S.m, [W3(i, j, 0), W3(i + 1, j + 1, 0), W3(i, j + 1, 0)], shc(c, k2), 0, [0, 1, 0]); }
+    // layered edge: light concrete lip, a gold hairline, then the navy body with two strata bands
+    const band = (z0, z1, col) => { box3(S, 0, 0, z0, w, d, z1 - z0, col); };
+    band(-.1, -.001, '#DCE2EA'); band(-.13, -.1, K.gold); band(-t, -.13, side); band(-t * .62, -t * .58, sh(side, 1.25)); band(-t * .32, -t * .29, sh(side, 1.18));
+    // site dressing that every diorama shares: a kerb round the edge, a security fence on the two far edges, lamp posts at the corners
+    const kc = '#D6DCE4'; [[0, 0, w, .1], [0, d - .1, w, .1], [0, 0, .1, d], [w - .1, 0, .1, d]].forEach(([a, b, ww, dd]) => box3(S, a, b, 0, ww, dd, .06, kc));
+    if (!o.noFence) { for (let i = .5; i < w; i += 1) tube3(S, [i, .06, .06], [i, .06, .42], .016, K.steel, 4); for (let j = .5; j < d; j += 1) tube3(S, [.06, j, .06], [.06, j, .42], .016, K.steel, 4);
+      [.24, .4].forEach(z => { tube3(S, [.3, .06, z], [w - .3, .06, z], .01, K.steel, 3); tube3(S, [.06, .3, z], [.06, d - .3, z], .01, K.steel, 3); }); }
+    [[.25, d - .25], [w - .25, .25], [w - .25, d - .25]].forEach(([x, y]) => { box3(S, x - .08, y - .08, 0, .16, .16, .06, K.slate); tube3(S, [x, y, .06], [x, y, 1.5], .028, K.navy2, 6); tube3(S, [x, y, 1.5], [x - .22, y - .22, 1.56], .02, K.navy2, 4); box3(S, x - .3, y - .3, 1.48, .16, .16, .06, '#FFF1C9', { e: 1 }); }); }
+  function route3(S, pts, o = {}) { const wd = .16, back = !!o.back;
+    for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], x0 = Math.min(a[0], b[0]) - wd, x1 = Math.max(a[0], b[0]) + wd, y0 = Math.min(a[1], b[1]) - wd, y1 = Math.max(a[1], b[1]) + wd;
+      box3(S, x0, y0, 0, x1 - x0, y1 - y0, .03, back ? sh(K.pale, .9) : '#E6D6AC');
+      const cw = .035; box3(S, (a[0] + b[0]) / 2 - (a[0] === b[0] ? cw : Math.abs(a[0] - b[0]) / 2), (a[1] + b[1]) / 2 - (a[1] === b[1] ? cw : Math.abs(a[1] - b[1]) / 2), .03, a[0] === b[0] ? cw * 2 : Math.abs(a[0] - b[0]), a[1] === b[1] ? cw * 2 : Math.abs(a[1] - b[1]), .012, back ? K.slate : K.gold, { e: back ? 0 : .5 }); }
+    const n = o.packets == null ? 2 : o.packets, dur = o.dur || 3.2; if (!n) return;
+    const segs = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push([pts[i - 1], pts[i], L, l]); L += l; }
+    for (let k = 0; k < n; k++) { const pm = new ISO3D.Mesh(), T = { m: pm }; box3(T, -.11, -.11, 0, .22, .22, .22, back ? K.slate : K.gold, { e: back ? .1 : .55, top: 1.15 });
+      const start = (o.at || 0) + 1.2, off = k / n;
+      S.dyn.push({ mesh: pm, at: t => { let u = t < start ? -1 : ((t - start) / dur + off) % 1; if (u < 0) return new Float32Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -50, 0, 1]);
+        const dd = u * L, sgm = segs.find(q => dd <= q[2] + q[3]) || segs[segs.length - 1], f = (dd - sgm[2]) / (sgm[3] || 1), gx = sgm[0][0] + (sgm[1][0] - sgm[0][0]) * f, gy = sgm[0][1] + (sgm[1][1] - sgm[0][1]) * f;
+        return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, gx, .05, gy, 1]); } }); } }
+  const translateM = (X, Y, Z, s = 1) => new Float32Array([s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, X, Y, Z, 1]);
+  // detailed props
+  const tank3 = (S, x, y, r, h, col) => { prism3(S, x, y, 0, r * 1.06, .08, K.conc, { n: 16 }); prism3(S, x, y, .08, r, h, col, { n: 16 }); for (let z = .3; z < h; z += .32) prism3(S, x, y, .08 + z, r * 1.015, .035, sh(col, .82), { n: 16 });
+    prism3(S, x, y, .08 + h, r, .16, col, { n: 16, r2: r * .5 }); prism3(S, x, y, .24 + h, r * .2, .08, K.steel, { n: 8 });
+    const pts = []; for (let i = 0; i <= 8; i++) { const a = -Math.PI / 4 + i * Math.PI / 8; pts.push([x + r * .98 * Math.cos(a), y + r * .98 * Math.sin(a), .08 + h]); } for (let i = 0; i < 8; i++) rail3(S, pts[i], pts[i + 1], .22);
+    ladder3(S, x + r + .03, y, .08, h + .08); };
+  const derrick3 = (S, x, y, z, h, col) => { box3(S, x - .75, y - .75, z, 1.5, 1.5, .28, K.navy2); rail3(S, [x - .75, y + .75, z + .28], [x + .75, y + .75, z + .28], .3); rail3(S, [x + .75, y - .75, z + .28], [x + .75, y + .75, z + .28], .3);
+    lattice3(S, x, y, z + .28, h, .95, .28, Math.max(5, Math.round(h / .55)), col); box3(S, x - .22, y - .22, z + .28 + h, .44, .44, .2, K.navy2);
+    box3(S, x - .5, y + .4, z + .28, .55, .45, .5, K.white, { win: { rows: 1 } }); [-.18, .18].forEach(o => tube3(S, [x + o, y, z + .28 + h], [x + o, y, z + .5], .012, K.navy, 3)); };
+  const pumpjack3 = (S, x, y) => { box3(S, x, y, 0, 1.7, .55, .14, K.conc); box3(S, x + .05, y + .1, .14, 1.6, .35, .1, K.slate);
+    [[.65, .12], [.65, .43], [.95, .12], [.95, .43]].forEach(([dx, dy]) => tube3(S, [x + dx, y + dy, .24], [x + .8, y + .275, 1.15], .035, K.navy2, 5));
+    box3(S, x + .05, y + .2, 1.12, 1.55, .15, .13, K.gold); box3(S, x - .05, y + .18, .75, .16, .19, .5, K.gold, { top: 1.1 }); box3(S, x + 1.35, y + .17, .45, .3, .21, .35, K.navy2);
+    tube3(S, [x + 1.5, y + .27, .8], [x + 1.55, y + .27, 1.15], .03, K.steel, 5); tube3(S, [x + .03, y + .27, .75], [x + .03, y + .27, .2], .012, K.navy, 3); prism3(S, x + .03, y + .27, .14, .08, .14, K.red, { n: 8 }); };
+  const truck3 = (S, x, y, col) => { box3(S, x, y + .05, .22, 2.7, .6, .1, K.navy2);     [.3, .55, 1.6, 2.3].forEach(dx => [-.03, .73].forEach(dy => tube3(S, [x + dx, y + dy, .2], [x + dx, y + dy - (dy < 0 ? -.1 : .1), .2], .17, '#1B2230', 10)));
+    box3(S, x + .05, y, .32, 1.85, .7, .62, col, { top: 1.08 }); [.45, .9, 1.35].forEach(dx => box3(S, x + dx, y - .01, .32, .04, .72, .62, sh(col, .85)));
+    box3(S, x + 1.95, y, .32, .7, .7, .55, K.white); box3(S, x + 2.0, y + .02, .87, .55, .66, .3, K.white); face(S.m, [[x + 2.56, y + .08, .9], [x + 2.56, y + .62, .9], [x + 2.56, y + .62, 1.12], [x + 2.56, y + .08, 1.12]].map(p => W3(...p)), rgb('#22354D'), .08, [1, 0, 0]); };
+  const turbine3 = (S, x, y, h, ang) => { prism3(S, x, y, 0, .3, .1, K.conc, { n: 10 }); prism3(S, x, y, .1, .13, h, K.white, { n: 10, r2: .07 }); box3(S, x - .12, y - .34, h + .02, .24, .6, .24, K.pale); prism3(S, x, y + .26, h + .14, .08, .14, K.white, { n: 8 });
+    const bm = new ISO3D.Mesh(), T = { m: bm }; for (let k = 0; k < 3; k++) { const a = k * 2 * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a), Lb = 1.55, wb = .09;
+      const p = (u, v) => [ca * u - sa * v, sa * u + ca * v, 0]; face(bm, [p(.05, -wb), p(Lb, -.02), p(Lb, .02), p(.05, wb)], rgb(K.white), 0, [0, 0, 1]); face(bm, [p(.05, -wb), p(Lb, -.02), p(Lb, .02), p(.05, wb)].map(q => [q[0], q[1], -.02]), rgb(K.white), 0, [0, 0, -1]); }
+    prism3({ m: bm }, 0, 0, 0, .09, .14, K.gold, { n: 8 });   // hub (drawn in its own frame)
+    const X = x, Y = h + .2, Z = y + .42, a0 = ang || 0;
+    S.dyn.push({ mesh: bm, ext: [[X - 1.6, Y - 1.6, Z], [X + 1.6, Y + 1.6, Z]], at: t => { const a = a0 + t * .9, c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, X, Y, Z, 1]); } }); };
+  const crane3 = (S, x, y, h) => { box3(S, x - .3, y - .3, 0, .9, .9, .25, K.navy2); lattice3(S, x + .15, y + .15, .25, h, .32, .32, Math.round(h / .5), K.gold); box3(S, x - .05, y - .05, .25 + h, .4, .4, .3, K.gold, { win: { rows: 1, col: K.glass, fx: false } });
+    // boom (lattice, horizontal) and counter-jib
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) tube3(S, [x + .15 - .12 + .24 * i, y + .15 - .12 + .24 * j, .55 + h + .24 * j], [x + .15 - 2.6 + .24 * i, y + .15 - .12 + .24 * j, .55 + h], .03, K.gold, 4);
+    for (let k = 0; k < 8; k++) tube3(S, [x + .15 - .3 * k, y + .15, .55 + h + .24], [x + .15 - .3 * (k + 1), y + .15, .55 + h], .015, K.gold, 3);
+    box3(S, x + .4, y, .55 + h, .9, .3, .14, K.gold); box3(S, x + .9, y - .05, .3 + h, .4, .4, .32, K.slate); };
+  const rack3 = (S, x, y) => { box3(S, x, y, 0, .7, .5, 1.65, K.navy2); for (let r = 0; r < 7; r++) { box3(S, x + .06, y + .505, .2 + r * .2, .58, .01, .12, '#16263C'); for (let k = 0; k < 3; k++) box3(S, x + .1 + k * .06, y + .515, .24 + r * .2, .03, .01, .03, (r + k) % 4 ? K.gold : '#5FD39B', { e: .9 }); } };
+  const tree3 = (S, x, y, s) => { prism3(S, x, y, 0, .07 * s, .4 * s, '#5B4636', { n: 5 }); prism3(S, x, y, .3 * s, .44 * s, .62 * s, '#4F7A4E', { n: 7, r2: .1 * s }); prism3(S, x, y, .78 * s, .34 * s, .5 * s, '#5E8A58', { n: 7, r2: .06 * s }); prism3(S, x, y, 1.15 * s, .2 * s, .42 * s, '#6E9963', { n: 6, r2: 0 }); };
+  const person3 = (S, x, y, col, hat) => { [-.05, .05].forEach(o => tube3(S, [x + o, y, 0], [x + o, y, .26], .035, '#22303F', 5)); box3(S, x - .1, y - .07, .26, .2, .14, .22, col); prism3(S, x, y, .5, .07, .1, '#D9A984', { n: 8 }); prism3(S, x, y, .6, .1, .06, hat ? K.gold : '#2B2B2B', { n: 8, r2: .07 }); };
+  const office3 = (S, x, y, w, d, h, col) => { box3(S, x - .08, y - .08, 0, w + .16, d + .16, .1, K.conc); box3(S, x, y, .1, w, d, h - .1, col, { win: { rows: Math.max(2, Math.round(h / .62)), col: K.glass } }); box3(S, x + w * .35, y + d, .1, w * .3, .3, .45, sh(col, .95), { noRoof: 1 }); box3(S, x + w * .3, y + d + .25, .55, w * .4, .15, .05, K.gold); };
+  const tower3 = (S, x, y, w, d, h) => { box3(S, x - .1, y - .1, 0, w + .2, d + .2, .12, K.conc); box3(S, x, y, .12, w, d, h * .78, K.glass, { win: { rows: Math.round(h * .78 / .38), col: '#F3D9A0', gap: .1 }, noRoof: 1 });
+    box3(S, x + w * .12, y + d * .12, .12 + h * .78, w * .76, d * .76, h * .22, sh(K.glass, 1.08), { win: { rows: Math.max(1, Math.round(h * .22 / .38)), col: '#F3D9A0', gap: .1 }, noRoof: 1 }); box3(S, x + w * .3, y + d * .3, .12 + h, w * .4, d * .4, .14, K.gold, { top: 1.12 });
+    [0, w].forEach(dx => tube3(S, [x + dx, y + d, .12], [x + dx, y + d, .12 + h * .78], .02, K.navy2, 4)); };
+  const screen3 = (S, x, y, z, w, h, bars) => { box3(S, x, y, z, w, .14, h, K.navy); box3(S, x + .08, y + .141, z + .08, w - .16, .005, h - .16, '#13243A');
+    bars.forEach((b, i) => { const bx = x + .22 + i * (w - .44) / bars.length, bw = (w - .44) / bars.length * .6; box3(S, bx, y + .147, z + .18, bw, .01, (h - .4) * b, i === bars.length - 1 ? K.gold : '#7FA7D6', { e: .55 }); }); };
+  const gem3 = (S, x, y, z, r) => { prism3(S, x, y, z, r, r * .9, K.gold, { n: 8, r2: 0, e: .12 }); prism3(S, x, y, z, r, -r * .9, sh(K.gold, .8), { n: 8, r2: 0 }); };
+  const core3 = (S, x, y, h) => { prism3(S, x, y, .27, .66, .12, K.navy, { n: 16 }); prism3(S, x, y, .39, .58, h, K.navy2, { n: 16, r2: .5 }); for (let z = .6; z < h; z += .35) prism3(S, x, y, .39 + z, .585 - z * .06, .04, K.gold, { n: 16, e: .35 });
+    prism3(S, x, y, .39 + h, .52, .1, K.gold, { n: 16, r2: .46, e: .4 }); prism3(S, x, y, .49 + h, .3, .05, '#FFE7A8', { n: 16, e: 1 }); };
+  const disc3 = (S, x, y, r, hub) => { prism3(S, x, y, 0, r + .06, .06, K.conc, { n: 24 }); prism3(S, x, y, .06, r, .16, hub ? K.navy : K.pale, { n: 24, cap: hub ? K.navy2 : K.white });
+    if (hub) { prism3(S, x, y, .22, r * .86, .03, K.gold, { n: 24, r2: r * .8, cap: K.navy2, e: .35 }); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; prism3(S, x + r * .93 * Math.cos(a), y + r * .93 * Math.sin(a), .22, .04, .14, '#FFE7A8', { n: 6, e: .9 }); } }
+    else { prism3(S, x, y, .22, r * .9, .012, '#E3E8EF', { n: 24 }); const pts = []; for (let i = 0; i <= 6; i++) { const a = Math.PI * 1.05 + i * Math.PI * .5 / 6; pts.push([x + r * .9 * Math.cos(a), y + r * .9 * Math.sin(a), .22]); } for (let i = 0; i < 6; i++) rail3(S, pts[i], pts[i + 1], .32, K.navy2);
+      box3(S, x - r * .62, y + r * .28, .22, .24, .2, .42, K.slate); box3(S, x - r * .62 + .05, y + r * .28 + .201, .4, .14, .01, .1, '#6FD4A0', { e: .8 }); } };
+  const frame3 = (S, x, y, w, d, h, col) => { const t = .08; box3(S, x - .05, y - .05, .22, w + .1, d + .1, .06, K.slate);
+    [[0, 0], [w, 0], [0, d], [w, d]].forEach(([dx, dy]) => box3(S, x + dx - t / 2, y + dy - t / 2, .28, t, t, h, col));
+    [[x, y, w, t], [x, y + d, w, t], [x, y, t, d], [x + w, y, t, d]].forEach(([a, b, ww, dd]) => box3(S, a - (ww === t ? t / 2 : 0), b - (dd === t ? t / 2 : 0), .28 + h - t, ww === t ? t : ww, dd === t ? t : dd, t, col));
+    tube3(S, [x, y + d, .28], [x + w, y + d, .28 + h], .02, col, 4); tube3(S, [x + w, y, .28], [x + w, y + d, .28 + h], .02, col, 4); box3(S, x + .15, y + .15, .28, w - .3, d - .3, h * .45, K.white); };
+  const gate3 = (S, x, y, h) => { [-.75, .55].forEach(o => box3(S, x - .1, y + o, .22, .2, .2, h, K.navy2)); box3(S, x - .12, y - .75, .22 + h, .24, 1.5, .16, K.navy2); box3(S, x - .03, y - .6, .22 + h - .05, .06, 1.2, .04, K.gold, { e: .9 });
+    box3(S, x - .4, y - .55, .22, .8, 1.1, .06, K.slate); };
+  const console3 = (S, x, y) => { box3(S, x - .45, y - .3, .22, .9, .6, .5, K.white); box3(S, x - .4, y - .25, .72, .8, .08, .55, K.navy); box3(S, x - .2, y - .16, .85, .4, .02, .28, K.gold, { e: .6 }); };
+  const antenna3 = (S, x, y) => { lattice3(S, x, y, .22, 2, .45, .1, 6, K.steel); [1.2, 1.6, 2].forEach(z => prism3(S, x, y, .22 + z, .09, .1, K.gold, { n: 8, e: .7 })); };
+
   /* ---- primitives ---- */
   // box: x,y,z origin, w along x, d along y, h up. Visible faces: top, +y (left, lighter), +x (right, darker)
-  function box(S, x, y, z, w, d, h, col, o = {}) {
+  function box(S, x, y, z, w, d, h, col, o = {}) { if (S.g3) return box3(S, x, y, z, w, d, h, col, o);
     let g = S.poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], sh(col, o.top || 1.06))
       + S.poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], sh(col, .84))
       + S.poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], sh(col, .66));
@@ -36,7 +163,7 @@
     S.put(o.depth != null ? o.depth : x + w / 2 + y + d / 2 + z * .02, g);
   }
   // low-poly prism / frustum / cone: n sides, radius r at the bottom and r2 at the top (0 = cone)
-  function prism(S, cx, cy, z, r, h, col, o = {}) {
+  function prism(S, cx, cy, z, r, h, col, o = {}) { if (S.g3) return prism3(S, cx, cy, z, r, h, col, o);
     const n = o.n || 8, r2 = o.r2 != null ? o.r2 : r, rot = o.rot != null ? o.rot : Math.PI / n, faces = [];
     for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n, b = rot + (i + 1) * 2 * Math.PI / n, m = (a + b) / 2;
       if (Math.cos(m) + Math.sin(m) <= -.05) continue;
@@ -46,7 +173,7 @@
     S.put(o.depth != null ? o.depth : cx + cy + z * .02, faces.join('') + top);
   }
   // the diorama base: a thick slab whose top is broken into faceted triangles (the low-poly look)
-  function slab(S, w, d, top, o = {}) {
+  function slab(S, w, d, top, o = {}) { if (S.g3) return slab3(S, w, d, top, o);
     const t = o.t || .7, z = 0; let g = '';
     g += S.poly([[0, d, -t], [w, d, -t], [w, d, z], [0, d, z]], sh(o.side || K.soil, 1));
     g += S.poly([[w, 0, -t], [w, d, -t], [w, d, z], [w, 0, z]], sh(o.side || K.soil, .78));
@@ -56,50 +183,50 @@
     S.put(-1e6, g, true);
   }
   // flat ground patch drawn on the slab (a road, a pad, water's edge)
-  function patch(S, x, y, w, d, col, z = .01) { S.put(-1e5 + x + y, S.poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], col)); }
+  function patch(S, x, y, w, d, col, z = .01) { if (S.g3) return box3(S, x, y, 0, w, d, .015, col); S.put(-1e5 + x + y, S.poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], col)); }
   // a screen-space line between two 3D points (cables, data links)
-  function link(S, a, b, col, o = {}) { const [x1, y1] = P(...a), [x2, y2] = P(...b), sag = o.sag || 0;
+  function link(S, a, b, col, o = {}) { if (S.g3) { const sag = o.sag || 0, r = (o.w || 1.4) * .012, N = sag ? 6 : 1, pt = k => { const u = k / N; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u - sag * 4 * u * (1 - u) * .6]; }; for (let k = 0; k < N; k++) tube3(S, pt(k), pt(k + 1), r, col.startsWith('rgba') ? K.pale : col, 4, col === K.gold ? .35 : 0); return; } const [x1, y1] = P(...a), [x2, y2] = P(...b), sag = o.sag || 0;
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag * U;
     S.put(o.depth != null ? o.depth : (a[0] + a[1] + b[0] + b[1]) / 2 + .3, `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${o.w || 1.4}" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`); }
 
   /* ---- props ---- */
-  const tree = (S, x, y, s = 1) => { prism(S, x, y, 0, .08 * s, .35 * s, '#6B5444', { n: 5 }); prism(S, x, y, .3 * s, .42 * s, .7 * s, K.tree, { n: 6, r2: 0, depth: x + y + .01 }); prism(S, x, y, .75 * s, .3 * s, .55 * s, sh(K.tree, 1.1), { n: 6, r2: 0, depth: x + y + .02 }); };
-  const pine = (S, x, y, s = 1) => { prism(S, x, y, 0, .07 * s, .25 * s, '#6B5444', { n: 5 }); prism(S, x, y, .2 * s, .32 * s, 1.1 * s, sh(K.tree, .92), { n: 5, r2: 0, depth: x + y + .01 }); };
-  const person = (S, x, y, col = K.navy2, hat) => { prism(S, x, y, 0, .13, .42, col, { n: 6, r2: .1 }); prism(S, x, y, .44, .1, .16, '#E2B999', { n: 6, r2: .08, depth: x + y + .01 }); if (hat) prism(S, x, y, .58, .13, .07, K.gold, { n: 6, r2: .09, depth: x + y + .02 }); };
-  const tank = (S, x, y, r = .7, h = .9, col = K.white) => { prism(S, x, y, 0, r, h, col, { n: 10 }); prism(S, x, y, h, r, .18, col, { n: 10, r2: r * .55, depth: x + y + .01 }); };
-  const derrick = (S, x, y, z = 0, h = 3.2, col = K.gold) => { prism(S, x, y, z, .55, h, col, { n: 4, r2: .14, rot: Math.PI / 4 }); prism(S, x, y, z + h, .22, .25, K.navy2, { n: 4, rot: Math.PI / 4, depth: x + y + .01 });
+  const tree = (S, x, y, s = 1) => { if (S.g3) return tree3(S, x, y, s); prism(S, x, y, 0, .08 * s, .35 * s, '#6B5444', { n: 5 }); prism(S, x, y, .3 * s, .42 * s, .7 * s, K.tree, { n: 6, r2: 0, depth: x + y + .01 }); prism(S, x, y, .75 * s, .3 * s, .55 * s, sh(K.tree, 1.1), { n: 6, r2: 0, depth: x + y + .02 }); };
+  const pine = (S, x, y, s = 1) => { if (S.g3) { prism3(S, x, y, 0, .06 * s, .3 * s, '#5B4636', { n: 5 }); [0, 1, 2].forEach(k => prism3(S, x, y, (.25 + k * .32) * s, (.36 - k * .09) * s, .5 * s, k % 2 ? '#4C7650' : '#456E4A', { n: 7, r2: .02 })); return; } prism(S, x, y, 0, .07 * s, .25 * s, '#6B5444', { n: 5 }); prism(S, x, y, .2 * s, .32 * s, 1.1 * s, sh(K.tree, .92), { n: 5, r2: 0, depth: x + y + .01 }); };
+  const person = (S, x, y, col = K.navy2, hat) => { if (S.g3) return person3(S, x, y, col, hat); prism(S, x, y, 0, .13, .42, col, { n: 6, r2: .1 }); prism(S, x, y, .44, .1, .16, '#E2B999', { n: 6, r2: .08, depth: x + y + .01 }); if (hat) prism(S, x, y, .58, .13, .07, K.gold, { n: 6, r2: .09, depth: x + y + .02 }); };
+  const tank = (S, x, y, r = .7, h = .9, col = K.white) => { if (S.g3) return tank3(S, x, y, r, h, col); prism(S, x, y, 0, r, h, col, { n: 10 }); prism(S, x, y, h, r, .18, col, { n: 10, r2: r * .55, depth: x + y + .01 }); };
+  const derrick = (S, x, y, z = 0, h = 3.2, col = K.gold) => { if (S.g3) return derrick3(S, x, y, z, h, col); prism(S, x, y, z, .55, h, col, { n: 4, r2: .14, rot: Math.PI / 4 }); prism(S, x, y, z + h, .22, .25, K.navy2, { n: 4, rot: Math.PI / 4, depth: x + y + .01 });
     for (let k = 1; k < 4; k++) { const zz = z + k * h / 4, rr = .55 - (.41 * k / 4); link(S, [x - rr * .7, y + rr * .7, zz], [x + rr * .7, y + rr * .7, zz], sh(K.navy, 1), { w: 1, depth: x + y + .02 }); } };
-  const turbine = (S, x, y, h = 3.4, ang = 0) => { prism(S, x, y, 0, .12, h, K.white, { n: 6, r2: .06 }); box(S, x - .12, y - .3, h - .05, .24, .55, .22, K.pale, { depth: x + y + .02 });
+  const turbine = (S, x, y, h = 3.4, ang = 0) => { if (S.g3) return turbine3(S, x, y, h, ang); prism(S, x, y, 0, .12, h, K.white, { n: 6, r2: .06 }); box(S, x - .12, y - .3, h - .05, .24, .55, .22, K.pale, { depth: x + y + .02 });
     const [hx2, hy2] = P(x, y + .25, h + .06); let bl = '';
     for (let k = 0; k < 3; k++) { const a = ang + k * 2.0944, L = 1.55 * U, ca = Math.cos(a), sa = Math.sin(a);
       bl += `<polygon points="${hx2},${hy2} ${(hx2 + ca * L - sa * 4).toFixed(1)},${(hy2 + sa * L + ca * 4).toFixed(1)} ${(hx2 + ca * L).toFixed(1)},${(hy2 + sa * L).toFixed(1)}" fill="${sh(K.white, k ? .9 : 1)}" stroke="${sh(K.pale, .9)}" stroke-width=".5"/>`; }
     S.put(x + y + .05, `<g class="dz-rotor" style="transform-origin:${hx2.toFixed(1)}px ${hy2.toFixed(1)}px">${bl}<circle cx="${hx2}" cy="${hy2}" r="3" fill="${K.gold}"/></g>`); };
-  const panel = (S, x, y, w = 1.6, d = .7) => { const z0 = .25, z1 = .65; S.put(x + y + w / 2, S.poly([[x, y + d, z0], [x + w, y + d, z0], [x + w, y, z1], [x, y, z1]], '#2D4D72') + S.poly([[x + w, y + d, z0], [x + w, y + d, 0], [x + w, y + d - .05, 0], [x + w, y, z1]], K.slate));
+  const panel = (S, x, y, w = 1.6, d = .7) => { if (S.g3) { [[0, 0], [w, 0]].forEach(([dx]) => { tube3(S, [x + dx + .05, y + d - .05, 0], [x + dx + .05, y + d - .05, .3], .025, K.steel, 4); tube3(S, [x + dx + .05, y + .1, 0], [x + dx + .05, y + .1, .66], .025, K.steel, 4); }); face(S.m, [[x, y + d, .28], [x + w, y + d, .28], [x + w, y, .68], [x, y, .68]].map(q => W3(...q)), rgb('#24456B'), .04, [0, 1, 1]); for (let i = 1; i < 4; i++) tube3(S, [x + i * w / 4, y + d, .29], [x + i * w / 4, y, .69], .008, '#9FB4CC', 3); tube3(S, [x, y + d / 2, .485], [x + w, y + d / 2, .485], .008, '#9FB4CC', 3); return; } const z0 = .25, z1 = .65; S.put(x + y + w / 2, S.poly([[x, y + d, z0], [x + w, y + d, z0], [x + w, y, z1], [x, y, z1]], '#2D4D72') + S.poly([[x + w, y + d, z0], [x + w, y + d, 0], [x + w, y + d - .05, 0], [x + w, y, z1]], K.slate));
     for (let i = 1; i < 4; i++) link(S, [x + i * w / 4, y + d, z0], [x + i * w / 4, y, z1], 'rgba(255,255,255,.35)', { w: .6, depth: x + y + w / 2 + .01 }); };
-  const ttower = (S, x, y, h = 3.6) => { prism(S, x, y, 0, .45, h, K.steel, { n: 4, r2: .08, rot: Math.PI / 4 }); box(S, x - .7, y - .06, h * .72, 1.4, .12, .08, K.steel, { depth: x + y + .01 }); box(S, x - .5, y - .06, h * .9, 1, .12, .08, K.steel, { depth: x + y + .02 }); };
-  const truck = (S, x, y, col = K.gold) => { box(S, x, y, .15, 1.9, .7, .65, col); box(S, x + 1.95, y, .15, .65, .7, .8, K.white, { win: { rows: 1, col: K.glass, fy: false, z0: .4 } });
+  const ttower = (S, x, y, h = 3.6) => { if (S.g3) { lattice3(S, x, y, 0, h, .9, .16, Math.round(h / .5), K.steel); [h * .72, h * .9].forEach((z, i) => { tube3(S, [x - .75 + i * .2, y, z], [x + .75 - i * .2, y, z], .03, K.steel, 4); [-.7 + i * .2, .7 - i * .2].forEach(o => prism3(S, x + o, y, z - .14, .03, .14, '#C9D3DF', { n: 6 })); }); return; } prism(S, x, y, 0, .45, h, K.steel, { n: 4, r2: .08, rot: Math.PI / 4 }); box(S, x - .7, y - .06, h * .72, 1.4, .12, .08, K.steel, { depth: x + y + .01 }); box(S, x - .5, y - .06, h * .9, 1, .12, .08, K.steel, { depth: x + y + .02 }); };
+  const truck = (S, x, y, col = K.gold) => { if (S.g3) return truck3(S, x, y, col); box(S, x, y, .15, 1.9, .7, .65, col); box(S, x + 1.95, y, .15, .65, .7, .8, K.white, { win: { rows: 1, col: K.glass, fy: false, z0: .4 } });
     [[.3], [1.5], [2.25]].forEach(([dx]) => prism(S, x + dx, y + .74, 0, .17, .02, K.navy, { n: 8, depth: x + dx + y + .9 })); };
-  const screen = (S, x, y, z, w, h, o = {}) => { box(S, x, y, z, w, .14, h, K.navy); const bars = o.bars || [.35, .55, .45, .75, .9]; let g = '';
+  const screen = (S, x, y, z, w, h, o = {}) => { if (S.g3) return screen3(S, x, y, z, w, h, o.bars || [.35, .55, .45, .75, .9]); box(S, x, y, z, w, .14, h, K.navy); const bars = o.bars || [.35, .55, .45, .75, .9]; let g = '';
     bars.forEach((b, i) => { const bx = x + .25 + i * (w - .5) / bars.length, bw = (w - .5) / bars.length * .6, bh = (h - .5) * b; g += S.poly([[bx, y + .15, z + .25], [bx + bw, y + .15, z + .25], [bx + bw, y + .15, z + .25 + bh], [bx, y + .15, z + .25 + bh]], i === bars.length - 1 ? K.gold : sh(K.glass, 1.25)); });
     S.put(x + w / 2 + y + .2, g); };
-  const gem = (S, x, y, z, r = .6) => { prism(S, x, y, z, r, r * .9, K.gold, { n: 6, r2: 0 }); prism(S, x, y, z, r, -r * .9, sh(K.gold, .85), { n: 6, r2: 0, depth: x + y - .01 }); };
-  const office = (S, x, y, w, d, h, col = K.white) => box(S, x, y, 0, w, d, h, col, { win: { rows: Math.max(2, Math.round(h / .7)), col: K.glass } });
-  const tower = (S, x, y, w, d, h) => { box(S, x, y, 0, w, d, h, K.glass, { win: { rows: Math.round(h / .45), col: sh(K.glass, 1.35), gap: .12 } }); box(S, x + w * .25, y + d * .25, h, w * .5, d * .5, .2, K.gold); };
-  const cooling = (S, x, y) => { prism(S, x, y, 0, .95, 1.1, K.pale, { n: 12, r2: .62 }); prism(S, x, y, 1.1, .62, .9, K.pale, { n: 12, r2: .78, depth: x + y + .01 }); };
-  const stack = (S, x, y, h = 3.2) => { prism(S, x, y, 0, .2, h, K.white, { n: 8, r2: .15 }); prism(S, x, y, h * .75, .2, .2, K.red, { n: 8, depth: x + y + .01 }); prism(S, x, y, h * .45, .21, .2, K.red, { n: 8, depth: x + y + .01 }); };
-  const rack = (S, x, y) => box(S, x, y, 0, .7, .45, 1.6, K.navy2, { win: { rows: 5, col: K.gold, fx: false, gap: .12 } });
-  const pumpjack = (S, x, y) => { box(S, x, y, 0, 1.6, .5, .25, K.slate); prism(S, x + .8, y + .25, .25, .18, 1.1, K.navy2, { n: 4 }); box(S, x + .05, y + .17, 1.25, 1.6, .16, .16, K.gold, { depth: x + y + 1.2 }); };
-  const crane = (S, x, y, h = 3) => { box(S, x, y, 0, .3, .3, h, K.gold); box(S, x - 1.8, y + .07, h, 2.6, .16, .16, K.gold, { depth: x + y + .5 }); link(S, [x - 1.6, y + .15, h], [x - 1.6, y + .15, h - 1.2], K.navy, { w: 1 }); };
-  const pipes = (S, x, y, n = 4) => { for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) box(S, x + i * .24, y, .05 + r * .2, .2, 1.6, .18, r ? sh(K.steel, 1.1) : K.steel, { depth: x + y + i * .01 + r * .1 }); };
+  const gem = (S, x, y, z, r = .6) => { if (S.g3) return gem3(S, x, y, z, r); prism(S, x, y, z, r, r * .9, K.gold, { n: 6, r2: 0 }); prism(S, x, y, z, r, -r * .9, sh(K.gold, .85), { n: 6, r2: 0, depth: x + y - .01 }); };
+  const office = (S, x, y, w, d, h, col = K.white) => S.g3 ? office3(S, x, y, w, d, h, col) : box(S, x, y, 0, w, d, h, col, { win: { rows: Math.max(2, Math.round(h / .7)), col: K.glass } });
+  const tower = (S, x, y, w, d, h) => { if (S.g3) return tower3(S, x, y, w, d, h); box(S, x, y, 0, w, d, h, K.glass, { win: { rows: Math.round(h / .45), col: sh(K.glass, 1.35), gap: .12 } }); box(S, x + w * .25, y + d * .25, h, w * .5, d * .5, .2, K.gold); };
+  const cooling = (S, x, y) => { if (S.g3) { prism3(S, x, y, 0, 1, .2, K.conc, { n: 20 }); prism3(S, x, y, .2, .95, 1, K.pale, { n: 20, r2: .64 }); prism3(S, x, y, 1.2, .64, .9, K.pale, { n: 20, r2: .8, cap: '#C7CED8' }); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; tube3(S, [x + .98 * Math.cos(a), y + .98 * Math.sin(a), 0], [x + .9 * Math.cos(a + .3), y + .9 * Math.sin(a + .3), .22], .03, K.steel, 4); } return; } prism(S, x, y, 0, .95, 1.1, K.pale, { n: 12, r2: .62 }); prism(S, x, y, 1.1, .62, .9, K.pale, { n: 12, r2: .78, depth: x + y + .01 }); };
+  const stack = (S, x, y, h = 3.2) => { if (S.g3) { prism3(S, x, y, 0, .32, .12, K.conc, { n: 10 }); prism3(S, x, y, .12, .2, h, K.white, { n: 12, r2: .15 }); [.45, .75].forEach(f => prism3(S, x, y, h * f, .205 - f * .05, .22, K.red, { n: 12 })); ladder3(S, x + .24, y, .12, h * .9); return; } prism(S, x, y, 0, .2, h, K.white, { n: 8, r2: .15 }); prism(S, x, y, h * .75, .2, .2, K.red, { n: 8, depth: x + y + .01 }); prism(S, x, y, h * .45, .21, .2, K.red, { n: 8, depth: x + y + .01 }); };
+  const rack = (S, x, y) => S.g3 ? rack3(S, x, y) : box(S, x, y, 0, .7, .45, 1.6, K.navy2, { win: { rows: 5, col: K.gold, fx: false, gap: .12 } });
+  const pumpjack = (S, x, y) => { if (S.g3) return pumpjack3(S, x, y); box(S, x, y, 0, 1.6, .5, .25, K.slate); prism(S, x + .8, y + .25, .25, .18, 1.1, K.navy2, { n: 4 }); box(S, x + .05, y + .17, 1.25, 1.6, .16, .16, K.gold, { depth: x + y + 1.2 }); };
+  const crane = (S, x, y, h = 3) => { if (S.g3) return crane3(S, x, y, h); box(S, x, y, 0, .3, .3, h, K.gold); box(S, x - 1.8, y + .07, h, 2.6, .16, .16, K.gold, { depth: x + y + .5 }); link(S, [x - 1.6, y + .15, h], [x - 1.6, y + .15, h - 1.2], K.navy, { w: 1 }); };
+  const pipes = (S, x, y, n = 4) => { if (S.g3) { [y, y + 1.4].forEach(yy => { box3(S, x - .15, yy, 0, .1, .1, .5, K.navy2); box3(S, x + n * .24, yy, 0, .1, .1, .5, K.navy2); box3(S, x - .15, yy, .5, n * .24 + .25, .1, .08, K.navy2); }); for (let i = 0; i < n; i++) { tube3(S, [x + .07 + i * .24, y - .3, .66], [x + .07 + i * .24, y + 1.9, .66], .085, i % 2 ? K.steel : '#C8CFD8', 8); [y + .3, y + 1.2].forEach(yy => tube3(S, [x + .07 + i * .24, yy, .66], [x + .07 + i * .24, yy + .05, .66], .11, K.navy2, 8)); } return; } for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) box(S, x + i * .24, y, .05 + r * .2, .2, 1.6, .18, r ? sh(K.steel, 1.1) : K.steel, { depth: x + y + i * .01 + r * .1 }); };
   const laptop = (S, x, y, z = 0) => { box(S, x, y, z, 1.6, 1.1, .08, K.pale); screen(S, x, y - .02, z + .08, 1.6, 1.05, { bars: [.4, .6, .5, .8] }); };
 
   /* ---- workflow language (Contact pages): stations on discs, gold routes on the ground, packets moving along them ---- */
   let RID = 0, KEY = '';
   // a station platform: low-poly disc, white top, navy rim; hub = navy with a gold ring
-  const disc = (S, x, y, r = 1.2, hub) => { prism(S, x, y, 0, r, .22, hub ? K.navy : K.pale, { n: 12, cap: hub ? K.navy2 : K.white, depth: x + y - 2 });
+  const disc = (S, x, y, r = 1.2, hub) => { if (S.g3) return disc3(S, x, y, r, hub); prism(S, x, y, 0, r, .22, hub ? K.navy : K.pale, { n: 12, cap: hub ? K.navy2 : K.white, depth: x + y - 2 });
     if (hub) prism(S, x, y, .22, r * .82, .05, K.gold, { n: 12, r2: r * .78, cap: K.navy2, depth: x + y - 1.9 }); };
   // a route on the ground between stations (axis-aligned points), plus the screen path used for motion
-  function route(S, pts, o = {}) { const z = .23, wd = .16; let g = '';
+  function route(S, pts, o = {}) { if (S.g3) return route3(S, pts, o); const z = .23, wd = .16; let g = '';
     for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], x0 = Math.min(a[0], b[0]) - wd, x1 = Math.max(a[0], b[0]) + wd, y0 = Math.min(a[1], b[1]) - wd, y1 = Math.max(a[1], b[1]) + wd;
       g += S.poly([[x0, y0, .02], [x1, y0, .02], [x1, y1, .02], [x0, y1, .02]], o.back ? sh(K.pale, .9) : '#E9DDBE'); }
     const d = pts.map((p, i) => { const [a, b] = P(p[0], p[1], z); return (i ? 'L' : 'M') + a.toFixed(1) + ',' + b.toFixed(1); }).join(' ');
@@ -116,23 +243,23 @@
       + (num ? `<text x="${(bx + 12).toFixed(1)}" y="${(by + 17.5).toFixed(1)}" fill="${K.gold2}" font-size="13" font-weight="700" font-family="Inter,sans-serif">${num}</text>` : '')
       + `<text x="${(bx + (num ? 33 : 10)).toFixed(1)}" y="${(by + 17.5).toFixed(1)}" fill="${o.hub ? K.gold : K.navy}" font-size="${o.hub ? 14 : 13.5}" font-weight="${o.hub ? 700 : 600}" font-family="${o.hub ? "'Orbitron',Inter,sans-serif" : 'Inter,sans-serif'}">${txt}</text></g>`); }
   // structural frame: four columns and a top ring of beams (an engineering skid / truss)
-  const frame = (S, x, y, w, d, h, col = K.navy2) => { const t = .09;
+  const frame = (S, x, y, w, d, h, col = K.navy2) => { if (S.g3) return frame3(S, x, y, w, d, h, col); const t = .09;
     [[0, 0], [w, 0], [0, d], [w, d]].forEach(([dx, dy]) => box(S, x + dx - t / 2, y + dy - t / 2, .22, t, t, h, col, { depth: x + dx + y + dy }));
     box(S, x, y - t / 2, .22 + h, w, t, t, col, { depth: x + y + w / 2 - .2 }); box(S, x - t / 2, y, .22 + h, t, d, t, col, { depth: x + y + d / 2 - .2 });
     box(S, x, y + d - t / 2, .22 + h, w, t, t, col, { depth: x + w / 2 + y + d + .05 }); box(S, x + w - t / 2, y, .22 + h, t, d, t, col, { depth: x + w + y + d / 2 + .05 });
     link(S, [x, y + d, .22], [x + w, y + d, .22 + h], col, { w: 1, depth: x + w / 2 + y + d + .06 }); link(S, [x + w, y, .22], [x + w, y + d, .22 + h], col, { w: 1, depth: x + w + y + d / 2 + .06 }); };
   // the ScaleIQ hub: navy core with a gold ring that pulses
-  const core = (S, x, y, h = 1.4) => { prism(S, x, y, .27, .62, h, K.navy2, { n: 10, r2: .55, cap: K.navy }); prism(S, x, y, .27 + h, .58, .12, K.gold, { n: 10, r2: .5, depth: x + y + .1 });
+  const core = (S, x, y, h = 1.4) => { if (S.g3) return core3(S, x, y, h); prism(S, x, y, .27, .62, h, K.navy2, { n: 10, r2: .55, cap: K.navy }); prism(S, x, y, .27 + h, .58, .12, K.gold, { n: 10, r2: .5, depth: x + y + .1 });
     const [a, b] = P(x, y, .27 + h + .12); S.put(x + y + .2, `<ellipse class="dz-pulse" cx="${a}" cy="${b}" rx="${(.9 * U).toFixed(1)}" ry="${(.45 * U).toFixed(1)}" fill="none" stroke="${K.gold}" stroke-width="1.5"/>`); };
-  const console1 = (S, x, y) => { box(S, x - .45, y - .3, .22, .9, .6, .5, K.white); box(S, x - .4, y - .25, .72, .8, .08, .55, K.navy, { depth: x + y }); const [a, b] = P(x, y - .16, 1.0);
+  const console1 = (S, x, y) => { if (S.g3) return console3(S, x, y); box(S, x - .45, y - .3, .22, .9, .6, .5, K.white); box(S, x - .4, y - .25, .72, .8, .08, .55, K.navy, { depth: x + y }); const [a, b] = P(x, y - .16, 1.0);
     S.put(x + y + .1, `<g class="dz-blink"><rect x="${(a - 9).toFixed(1)}" y="${(b - 6).toFixed(1)}" width="18" height="12" rx="1.5" fill="${K.gold}"/><path d="M${(a - 9).toFixed(1)},${(b - 6).toFixed(1)} l9,7 l9,-7" fill="none" stroke="${K.navy}" stroke-width="1.4"/></g>`); };
-  const gate = (S, x, y, h = 1.5) => { box(S, x - .1, y - .75, .22, .2, .2, h, K.navy2); box(S, x - .1, y + .55, .22, .2, .2, h, K.navy2, { depth: x + y + .7 }); box(S, x - .12, y - .75, .22 + h, .24, 1.5, .16, K.navy2, { depth: x + y + .3 });
+  const gate = (S, x, y, h = 1.5) => { if (S.g3) return gate3(S, x, y, h); box(S, x - .1, y - .75, .22, .2, .2, h, K.navy2); box(S, x - .1, y + .55, .22, .2, .2, h, K.navy2, { depth: x + y + .7 }); box(S, x - .12, y - .75, .22 + h, .24, 1.5, .16, K.navy2, { depth: x + y + .3 });
     const [a1, b1] = P(x, y - .6, .22 + h - .05), [a2, b2] = P(x, y + .6, .22 + h - .05); S.put(x + y + .35, `<line class="dz-scan" x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${K.gold}" stroke-width="3" stroke-linecap="round"/>`); };
   const person2 = (S, x, y, col = K.navy2) => person(S, x, y, col);
   const blocks = (S, x, y, n = 3) => { for (let i = 0; i < n; i++) box(S, x - .35 + (i % 2) * .4, y - .3 + Math.floor(i / 2) * .4, .22 + Math.floor(i / 2) * 0, .34, .34, .3 + i * .12, K.gold, { top: 1.12 }); };
   const company = (S, x, y, h, col = K.white, roof = K.navy2) => { box(S, x - .4, y - .4, .22, .8, .8, h, col, { win: { rows: Math.max(1, Math.round(h / .6)), col: K.glass, gap: .14 } }); box(S, x - .4, y - .4, .22 + h, .8, .8, .08, roof, { depth: x + y + .05 }); };
-  const bar = (S, x, y, h, i) => { S.put(x + y, `<g class="dz-grow" style="--g:${i}">` + (() => { const T = new Scene(); box(T, x - .22, y - .22, .27, .44, .44, h, i === 3 ? K.gold : K.navy2, { top: 1.1 }); return T.items.map(t => t.s).join(''); })() + '</g>'); };
-  const antenna = (S, x, y) => { prism(S, x, y, .22, .3, 1.8, K.steel, { n: 4, r2: .05, rot: Math.PI / 4 }); [1, 1.4, 1.8].forEach((z, i) => { const [a, b] = P(x, y, .22 + z); S.put(x + y + .1 + i * .01, `<circle class="dz-wave" style="--w:${i}" cx="${a}" cy="${b}" r="6" fill="none" stroke="${K.gold}" stroke-width="1.2"/>`); }); };
+  const bar = (S, x, y, h, i) => { if (S.g3) { prism3(S, x, y, .22, .32, .05, K.conc, { n: 4, rot: Math.PI / 4 }); return box3(S, x - .22, y - .22, .27, .44, .44, h, i === 3 ? K.gold : K.navy2, { top: 1.1, e: i === 3 ? .12 : 0 }); } S.put(x + y, `<g class="dz-grow" style="--g:${i}">` + (() => { const T = new Scene(); box(T, x - .22, y - .22, .27, .44, .44, h, i === 3 ? K.gold : K.navy2, { top: 1.1 }); return T.items.map(t => t.s).join(''); })() + '</g>'); };
+  const antenna = (S, x, y) => { if (S.g3) return antenna3(S, x, y); prism(S, x, y, .22, .3, 1.8, K.steel, { n: 4, r2: .05, rot: Math.PI / 4 }); [1, 1.4, 1.8].forEach((z, i) => { const [a, b] = P(x, y, .22 + z); S.put(x + y + .1 + i * .01, `<circle class="dz-wave" style="--w:${i}" cx="${a}" cy="${b}" r="6" fill="none" stroke="${K.gold}" stroke-width="1.2"/>`); }); };
   const gear = (S, x, y, z) => { prism(S, x, y, z, .45, .14, K.gold, { n: 12 }); prism(S, x, y, z + .14, .2, .06, K.navy2, { n: 8, depth: x + y + .02 }); };
   const docs = (S, x, y) => { for (let i = 0; i < 3; i++) box(S, x - .35, y - .45, .22 + i * .06, .7, .9, .05, i === 2 ? K.gold : K.white, { top: 1.02 }); box(S, x + .5, y - .2, .22, .5, .4, .35, K.navy2); };
   const base12 = S => slab(S, 12, 12, '#EEF1F5', { side: K.navy, t: .55, jit: .025, zone: () => '#EEF1F5' });
@@ -239,8 +366,7 @@
   /* ---- Impact & Growth: one integrated energy site with six operational areas (scroll-driven) ---- */
   // zone rectangles on a 20 × 14 slab: [x0, y0, x1, y1]
   const ZONES = [[0.6, 8.6, 6.6, 13.6], [0.6, 0.6, 6.6, 6.6], [8.8, 0.6, 13.4, 6.4], [8.8, 8.4, 13.4, 13.4], [14.2, 0.6, 19.4, 6.4], [14.2, 8.4, 19.4, 13.4]];
-  function site() {
-    seed = 99; RID = 0; KEY = 'site'; const S = new Scene(), W = 20, D = 14;
+  function drawSite(S) { const W = 20, D = 14;
     slab(S, W, D, '#EEF1F5', { side: K.navy, t: .7, jit: .02, zone: (i, j) => (Math.abs(j - 7.5) < .9 && i > .2) || Math.abs(i - 7.7) < .9 ? '#C9D0DA' : '#EEF1F5' });
     // reservoir cut-away on the front-left face: strata and a gold reservoir layer under the reservoir zone
     { let g = ''; const lay = [[0, -.18, '#8C9BAD'], [-.18, -.34, '#B9A98A'], [-.34, -.48, K.gold], [-.48, -.7, '#46586E']];
@@ -276,6 +402,21 @@
     route(S, [[5.4, 9.6], [5.4, 8.2], [16.8, 8.2], [16.8, 9.4]], { at: .4, dur: 6, packets: 3 });     // reservoir data → innovation hub
     route(S, [[11, 10.8], [11, 8.6]], { at: .6, dur: 2.5, packets: 1 }); route(S, [[11, 4.6], [11, 6.6]], { at: .6, dur: 2.5, packets: 1 });
     [[1, 13.2], [6.2, 13], [13.6, 13.6], [19.4, 7.9], [0.5, 6.9], [13.8, 0.4]].forEach(([x, y]) => pine(S, x, y, .8));
+    if (S.g3) site3(S);
+  }
+  // 3D-only moving parts of the energy site: trucks on the roads, the rig's travelling block, the crane hook, the crew
+  function site3(S) {
+    const mover = (build, path, dur, off) => { const m = new ISO3D.Mesh(), T = { m, g3: true }; build(T); let L = 0; const seg = []; for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); seg.push([path[i - 1], path[i], L, l]); L += l; }
+      S.dyn.push({ mesh: m, at: t => { let u = ((t / dur + off) % 2); u = u > 1 ? 2 - u : u; const d = u * L, q = seg.find(z => d <= z[2] + z[3]) || seg[seg.length - 1], f = (d - q[2]) / (q[3] || 1), gx = q[0][0] + (q[1][0] - q[0][0]) * f, gy = q[0][1] + (q[1][1] - q[0][1]) * f;
+        const along = Math.abs(q[1][0] - q[0][0]) > Math.abs(q[1][1] - q[0][1]); return along ? new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, gx, 0, gy, 1]) : new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, gx, 0, gy, 1]); } }); };
+    mover(T => truck3(T, -1.4, -.35, K.gold), [[1.5, 7.5], [18.5, 7.5]], 14, 0); mover(T => truck3(T, -1.4, -.35, K.white), [[2, 7.5], [18, 7.5]], 11, .9); mover(T => truck3(T, -1.4, -.35, K.white), [[7.7, 1.2], [7.7, 12.8]], 9, .4);
+    const bob = (build, X, Y, Z, amp, dur) => { const m = new ISO3D.Mesh(); build({ m, g3: true }); S.dyn.push({ mesh: m, at: t => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, X, Y + amp * (.5 - .5 * Math.cos(t * 2 * Math.PI / dur)), Z, 1]) }); };
+    bob(T => { box3(T, -.2, -.2, 0, .4, .4, .3, K.navy); tube3(T, [0, 0, .3], [0, 0, 1.4], .012, K.navy, 3); }, 3.4, 1.6, 2.8, 1.6, 4);
+    bob(T => { tube3(T, [0, 0, 0], [0, 0, 1.2], .01, K.navy, 3); box3(T, -.15, -.15, -.25, .3, .3, .25, K.gold); }, 16.1, 1.9, 2.35, .7, 3.6);
+    [[10.2, 12.2], [10.8, 12.6], [11.6, 12.3]].forEach(([x, y], i) => { const m = new ISO3D.Mesh(); person3({ m, g3: true }, 0, 0, i === 1 ? K.slate : K.navy2, 1); S.dyn.push({ mesh: m, at: t => { const u = Math.sin(t * .8 + i * 2) * .35; return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x + u, 0, y + u * .4, 1]); } }); });
+  }
+  function site() {
+    seed = 99; RID = 0; KEY = 'site'; const S = new Scene(); drawSite(S);
     // render
     const items = S.items.sort((a, b) => a.d - b.d); const pad = 16;
     const vb = [S.minX - pad, S.minY - pad - 20, S.maxX - S.minX + pad * 2, S.maxY - S.minY + pad * 2 + 20];
@@ -285,17 +426,84 @@
       return { x: Math.min(...xs), y: Math.min(...ys) - 4.2 * U, w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) + 4.2 * U, poly: c.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), pin: P((x0 + x1) / 2, (y0 + y1) / 2, 0) }; });
     const halos = zones.map((z, i) => `<polygon class="ix-halo" data-z="${i}" points="${z.poly}" fill="rgba(216,178,90,.10)" stroke="${K.gold}" stroke-width="2" stroke-dasharray="6 5"/>`).join('');
     const baseEnd = body.indexOf('</g>') + 4;   // halos sit on the slab, under everything else
-    return { vb, zones, svg: `<svg class="ix-svg" viewBox="${vb.map(v => v.toFixed(0)).join(' ')}" role="img" aria-label="Low-poly isometric energy site with six operational areas: reservoir and subsurface, drilling and completions, fleet and field operations, safety and risk intelligence, well intervention, and the innovation ecosystem">${body.slice(0, baseEnd)}<g class="ix-halos">${halos}</g>${body.slice(baseEnd)}</svg>` };
+    return { vb, zones, svg: `<svg class="ix-svg" viewBox="${vb.map(v => v.toFixed(0)).join(' ')}" role="img" aria-label="Low-poly isometric energy site with six operational areas: reservoir and subsurface, drilling and completions, fleet and field operations, safety and risk intelligence, well intervention, and the innovation ecosystem"><g class="dz-flat">${body.slice(0, baseEnd)}</g><g class="ix-halos">${halos}</g><g class="dz-flat">${body.slice(baseEnd)}</g></svg>` };
   }
 
   function svg(key, label) {
     const f = SC[key]; if (!f) return '';
     seed = 7 + key.length * 131; RID = 0; KEY = key.replace(/[^a-z]/g, ''); const S = new Scene(); f(S);
-    const items = S.items.sort((a, b) => a.d - b.d); const pad = 14;
-    const vb = [S.minX - pad, S.minY - pad - 10, S.maxX - S.minX + pad * 2, S.maxY - S.minY + pad * 2 + 10].map(v => v.toFixed(0)).join(' ');
-    let k = 0;
-    const body = items.map(it => it.base ? `<g class="dz-base">${it.s}</g>` : `<g class="dz-i" style="--i:${k++}">${it.s}</g>`).join('');
-    return `<div class="dz" data-dz="${key}"><svg viewBox="${vb}" role="img" aria-label="${(label || 'Low-poly isometric illustration').replace(/"/g, '&quot;')}">${body}</svg></div>`;
+    const items = S.items.sort((a, b) => a.d - b.d); const pad = 18;
+    const vb = [S.minX - pad, S.minY - pad - 14, S.maxX - S.minX + pad * 2, S.maxY - S.minY + pad * 2 + 14].map(v => v.toFixed(0)).join(' ');
+    let k = 0; const flat = [], ov = [];
+    items.forEach(it => { if (it.d >= 2e5) ov.push(it.s); else flat.push(it.base ? `<g class="dz-base">${it.s}</g>` : `<g class="dz-i" style="--i:${k++}">${it.s}</g>`); });
+    return `<div class="dz" data-dz="${key}" data-dz3="${key}"><svg viewBox="${vb}" role="img" aria-label="${(label || 'Low-poly isometric illustration').replace(/"/g, '&quot;')}"><g class="dz-flat">${flat.join('')}</g><g class="dz-ov">${ov.join('')}</g></svg></div>`;
   }
-  window.DIORAMA = { svg, forPath, site, keys: Object.keys(SC) };
+
+  /* ---------- Before / After ScaleIQ: one plant, two states, same camera ---------- */
+  function plant(S, after) {
+    const W = 24, D = 12, A = after;
+    slab(S, W, D, '#EEF1F5', { side: K.navy, t: .6, jit: .03, zone: (i, j) => Math.abs(j - 6.6) < .8 || Math.abs(i - 11.6) < .7 ? '#CDD4DD' : (A ? '#EEF1F5' : '#E9EAEC') });
+    [[0.4, 0.4, 4.6, 4.8], [5.4, 0.4, 5.4, 4.8], [12.6, 0.4, 4.8, 4.8], [18, 0.4, 5.6, 4.8], [0.4, 8, 4.6, 3.6], [5.4, 8, 5.4, 3.6], [12.6, 8, 4.8, 3.6], [18, 8, 5.6, 3.6]].forEach(([x, y, w, d]) => patch(S, x, y, w, d, A ? '#F7F9FB' : '#EFEFEF'));
+    // road markings
+    for (let x = .6; x < W; x += 1.2) if (Math.abs(x - 11.6) > 1) box(S, x, 6.56, 0, .6, .08, .012, '#F4F6F9');
+    // HQ
+    if (A) { office(S, 1, 1, 2.6, 2, 1.9); tower(S, 3.7, 1.2, 1.1, 1.1, 3.4); [0, 1].forEach(r => panel(S, .9 + r * 1.7, 3.6, 1.5, .7)); }
+    else { box(S, 1, 1, 0, 2.6, 2, 1.2, '#D5D8DC', { win: { rows: 1, col: K.glass } }); box(S, 3.9, 1.4, 0, .7, .6, .6, '#BFC4CA'); }
+    // field: pump jacks
+    pumpjack(S, 6, 1.2); pumpjack(S, 6, 3.2); if (A) { pumpjack(S, 8.6, 1.2); pumpjack(S, 8.6, 3.2); [[8, 2.6], [10.6, 2.6]].forEach(([x, y]) => { prism(S, x, y, 0, .06, 1.6, K.steel, { n: 6 }); prism(S, x, y, 1.6, .12, .12, K.gold, { n: 8, e: .8 }); }); }
+    else { box(S, 8.8, 1.4, 0, .6, .5, .5, '#BFC4CA'); box(S, 9, 3.4, 0, .5, .5, .25, '#A9AFB7'); }
+    // tank farm
+    tank(S, 13.8, 1.8, .8, 1.3); tank(S, 16, 1.8, .8, 1.3); if (A) { tank(S, 13.8, 4, .8, 1.3); tank(S, 16, 4, .8, 1.3); } else { prism(S, 13.8, 4, 0, .85, .08, '#C9CDD2', { n: 16 }); prism(S, 16, 4, 0, .85, .08, '#C9CDD2', { n: 16 }); }
+    // process unit
+    prism(S, 19.6, 2, 0, .5, A ? 4.2 : 3.2, K.white, { n: 12, r2: .42 }); stack(S, 22.6, 1.4, 3.4);
+    if (A) { prism(S, 21, 2.4, 0, .42, 3.2, K.white, { n: 12 }); cooling(S, 21.6, 4.1); frame(S, 18.6, 3.4, 1.4, 1.2, 1.1); }
+    else { frame(S, 18.6, 3.4, 1.4, 1.2, .8, '#7E8794'); }
+    // pipe rack: continuous after, broken runs before
+    if (A) { for (let i = 0; i < 3; i++) { link(S, [13, 5.6 + i * .14, .7], [23, 5.6 + i * .14, .7], i ? K.steel : K.gold, { w: 7 }); } for (let x = 13; x <= 23; x += 2) { box(S, x - .05, 5.45, 0, .1, .1, .7, K.navy2); box(S, x - .05, 5.45, .62, .1, .5, .06, K.navy2); } }
+    else { link(S, [13, 5.6, .5], [15.4, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [17.4, 5.6, .5], [19, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [20.8, 5.6, .5], [22, 5.6, .5], '#9AA3AE', { w: 7 }); }
+    // bottom row
+    if (A) { frame(S, 1.2, 8.8, 1.6, 1.4, 1.3); gear(S, 2, 9.5, 1.6); box(S, 3.2, 8.7, 0, 1.4, 1.6, 1, K.white, { win: { rows: 1 } }); [[1.4, 10.9], [1.9, 11.1], [2.6, 10.9]].forEach(([x, y], i) => person(S, x, y, i === 1 ? K.gold : K.navy2, 1)); }
+    else { [[1.4, 9], [2.1, 9.3], [1.7, 9.9], [3.3, 10.4]].forEach(([x, y], i) => box(S, x, y, 0, .5, .45, .35 + (i % 2) * .2, '#B8A88C')); box(S, 2.4, 8.8, 0, .8, .6, .5, '#BFC4CA'); }
+    if (A) { box(S, 6, 8.6, 0, 2.6, 1.6, 1.2, K.pale, { win: { rows: 1 } }); } else { truck(S, 6.2, 9.2, '#B9BEC5'); truck(S, 6.6, 10.6, '#C7CBD0'); }
+    if (A) { disc(S, 14.9, 9.8, 1.6, 1); core(S, 14.9, 9.8, 1.4); [[13, 8.5], [13, 10.6], [16.4, 8.5]].forEach(([x, y]) => rack(S, x, y)); label(S, 14.9, 9.8, 2.4, 'ScaleIQ', '', { hub: 1 }); }
+    else { docs(S, 13.6, 9.2); docs(S, 15, 10.2); screen(S, 15.8, 8.8, 0, 1.4, 1, { bars: [.3, .4, .2] }); }
+    if (A) { antenna(S, 19.4, 9.6); office(S, 20.6, 8.6, 2.2, 1.6, 1.3, K.pale); turbine(S, 22.8, 11, 3.2, .4); }
+    else { box(S, 20.6, 8.6, 0, 2.2, 1.6, .9, '#D5D8DC', { win: { rows: 1, col: K.glass } }); }
+    // isolated server sheds and warning beacons (before) / connected data routes (after)
+    if (!A) { [[4.2, 3.6], [10.2, 4.2], [17.6, 3], [11, 10.8]].forEach(([x, y]) => { box(S, x - .3, y - .25, 0, .6, .5, .55, '#A9AFB7'); prism(S, x, y, .55, .05, .5, K.steel, { n: 6 }); prism(S, x, y, 1.05, .1, .12, '#D9483B', { n: 8, e: .9 }); }); }
+    else { route(S, [[3.6, 4.6], [3.6, 6.1], [14.9, 6.1], [14.9, 8.2]], { at: .2, dur: 5, packets: 3 }); route(S, [[10.4, 4.6], [10.4, 6.1]], { at: .3, dur: 2, packets: 1 }); route(S, [[16.9, 5], [16.9, 7.2], [16.2, 7.2], [16.2, 8.4]], { at: .4, dur: 2.5, packets: 1 });
+      route(S, [[2.4, 8.6], [2.4, 7.2], [13.4, 7.2]], { at: .5, dur: 4, packets: 2 }); route(S, [[19.4, 8.6], [19.4, 7.2], [16.6, 7.2]], { at: .6, dur: 2.6, packets: 1 }); }
+    [[.6, 5.6], [4.8, 5.4], [11.2, .6], [17.6, 11.6], [23.4, 6], [10.8, 11.4]].forEach(([x, y]) => (A ? tree : pine)(S, x, y, A ? .8 : .7));
+    if (A && S.g3) { const m = new ISO3D.Mesh(), T = { m, g3: true }; truck3(T, -1.4, -.35, K.gold); S.dyn.push({ mesh: m, at: t => { let u = (t / 12) % 2; u = u > 1 ? 2 - u : u; return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 2 + u * 19, 0, 6.7, 1]); } }); }
+  }
+  const compare = () => { seed = 31; const A = new Scene(); plant(A, 0); const B = new Scene(); seed = 31; plant(B, 1);
+    const mn = [Math.min(A.minX, B.minX), Math.min(A.minY, B.minY)], mx = [Math.max(A.maxX, B.maxX), Math.max(A.maxY, B.maxY)], pad = 20;
+    const vb = [mn[0] - pad, mn[1] - pad, mx[0] - mn[0] + pad * 2, mx[1] - mn[1] + pad * 2].map(v => v.toFixed(0)).join(' ');
+    const flat = S => S.items.sort((a, b) => a.d - b.d).filter(i => i.d < 2e5).map(i => i.s).join(''), ov = S => S.items.filter(i => i.d >= 2e5).map(i => i.s).join('');
+    return { vb, before: flat(A), after: flat(B), ovA: ov(A), ovB: ov(B) }; };
+
+  /* ---------- mounting: swap each flat drawing for the lit 3D model when WebGL2 is available ---------- */
+  const reduceM = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fitVB = (vb, w, h) => { let [x, y, W, H] = vb; const ar = w / Math.max(1, h); if (W / H > ar) { const nh = W / ar; y -= (nh - H) / 2; H = nh; } else { const nw = H * ar; x -= (nw - W) / 2; W = nw; } return [x, y, W, H]; };
+  function build3(key) { const S = new Scene3(); RID = 0; KEY = key.replace(/[^a-z]/g, '');
+    if (key === 'site') { seed = 99; drawSite(S); } else if (key === 'ba-before' || key === 'ba-after') { seed = 31; plant(S, key === 'ba-after'); } else { seed = 7 + key.length * 131; SC[key](S); }
+    return S.world(); }
+  function mount(root) {
+    if (typeof ISO3D === 'undefined') return;
+    (root || document).querySelectorAll('[data-dz3]:not([data-dz3-on])').forEach(el => {
+      const key = el.dataset.dz3, svgEl = el.querySelector('svg'); el.setAttribute('data-dz3-on', '1'); if (!svgEl) return;
+      const cv = document.createElement('canvas'); cv.className = 'dz-cv'; cv.setAttribute('aria-hidden', 'true'); el.insertBefore(cv, el.firstChild);
+      let R; try { R = new ISO3D.Renderer(cv); if (key === 'ba') { R.add(build3('ba-before')); R.add(build3('ba-after')); R.split = .5; } else R.add(build3(key)); } catch (e) { console.warn('dz3', key, e && e.message); cv.remove(); return; }
+      cv.__r = R; el.classList.add('dz3-on');
+      const place = () => { const a = el.getBoundingClientRect(), b = svgEl.getBoundingClientRect(); Object.assign(cv.style, { left: (b.left - a.left) + 'px', top: (b.top - a.top) + 'px', width: b.width + 'px', height: b.height + 'px' }); return b; };
+      const vbOf = () => svgEl.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+      let raf = 0, t0 = performance.now(), seen = true;
+      const frame = now => { raf = 0; const b = place(); R.setView(fitVB(vbOf(), b.width, b.height)); R.draw(reduceM ? 0 : (now - t0) / 1000); if (!reduceM && seen && cv.isConnected) raf = requestAnimationFrame(frame); };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick(); }).observe(el);
+      if ('ResizeObserver' in window) new ResizeObserver(kick).observe(el);
+      cv.__kick = kick; kick(); });
+  }
+  window.DIORAMA = { svg, forPath, site, compare, mount, build3, keys: Object.keys(SC) };
 })();
+

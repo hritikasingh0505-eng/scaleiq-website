@@ -657,7 +657,7 @@ const ixStage = cats => { if (!window.DIORAMA || !DIORAMA.site) return '';
   const st = DIORAMA.site(); window.__IX = st; const N = cats.length, pad2 = i => String(i + 1).padStart(2, '0');
   // same scroll motion as "Our Model" on About: the site stays pinned on the left while one card per area
   // slides up on the right and stacks over the one before; the site zooms to the area of the top card
-  return `<div class="ix2"><div class="ix2-left"><div class="ix2-stick"><div class="ix-view">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span>
+  return `<div class="ix2"><div class="ix2-left"><div class="ix2-stick"><div class="ix-view" data-dz3="site">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span>
       <div class="ix2-bar"><span class="ix2-cnt"><b>01</b> / ${String(N).padStart(2, '0')}</span><span class="ix2-name">${E(cats[0].t)}</span><span class="ix2-prog"><i></i></span></div></div></div></div>
     <div class="ix2-stack">${cats.map((c, i) => { const n = parseInt(c.n, 10) || 0; return `<article class="ix2-card" style="--i:${i}" data-i="${i}">
       <div class="ix2-top"><span class="ix2-n">${pad2(i)}</span><span class="ix2-k">Operational area</span></div>
@@ -686,10 +686,33 @@ function ixInit() {
   set(0, true); onScroll();
   window.__ixOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf); };
 }
+
+/* Impact & Growth, "For the Company": one plant shown before and after joining ScaleIQ, same camera; drag the divider to compare */
+const baCompare = m => { if (!window.DIORAMA || !DIORAMA.compare) return '';
+  const c = DIORAMA.compare(), AR = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7.5 7.5 3 12l4.5 4.5M16.5 7.5 21 12l-4.5 4.5"/></svg>`;
+  return `<div class="ba3" data-dz3="ba" style="--p:50%">
+      <svg class="ba3-s ba3-a" viewBox="${c.vb}" role="img" aria-label="Energy company infrastructure before ScaleIQ: isolated server sheds, broken pipe runs, idle trucks, empty tank pads and warning beacons"><g class="dz-flat">${c.before}</g><g class="dz-ov">${c.ovA}</g></svg>
+      <svg class="ba3-s ba3-b" viewBox="${c.vb}" role="img" aria-label="The same infrastructure after joining ScaleIQ: connected systems, a shared engineering and data hub, a continuous pipe rack, working fleet and added capacity"><g class="dz-flat">${c.after}</g><g class="dz-ov">${c.ovB}</g></svg>
+      <button type="button" class="ba3-lab ba3-la" data-to="100">Before ScaleIQ</button><button type="button" class="ba3-lab ba3-lb" data-to="0">After ScaleIQ</button>
+      <div class="ba3-h" role="slider" tabindex="0" aria-label="Drag to compare before and after ScaleIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><span>${AR}</span></div></div>
+    <div class="ba3-lists"><div><h4>Before ScaleIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h4>After ScaleIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`; };
+function baInit() {
+  const root = $('.ba3'); if (!root) return;
+  const h = $('.ba3-h', root); let p = 50, drag = false;
+  const set = v => { p = Math.max(0, Math.min(100, v)); root.style.setProperty('--p', p + '%'); h.setAttribute('aria-valuenow', Math.round(p)); const cv = $('.dz-cv', root); if (cv && cv.__r) { cv.__r.split = p / 100; cv.__kick && cv.__kick(); } };
+  const at = e => { const r = root.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  h.addEventListener('pointerdown', e => { drag = true; h.setPointerCapture(e.pointerId); at(e); e.preventDefault(); });
+  root.addEventListener('pointerdown', e => { if (e.target.closest('.ba3-lab,.ba3-h')) return; drag = true; root.setPointerCapture(e.pointerId); at(e); });
+  root.addEventListener('pointermove', e => { if (drag) at(e); });
+  ['pointerup', 'pointercancel'].forEach(n => root.addEventListener(n, () => drag = false));
+  h.addEventListener('keydown', e => { const v = { ArrowLeft: p - 5, ArrowRight: p + 5, Home: 0, End: 100 }[e.key]; if (v != null) { e.preventDefault(); set(v); } });
+  $$('.ba3-lab', root).forEach(b => b.addEventListener('click', () => set(+b.dataset.to)));
+  set(50);
+}
 function impact() {
   const m = C.impact, P = PG(), mx = 5;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div><div class="ba pg-ba"><div class="b rv"><h4>BEFORE SCALEIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div class="pg-ba-arw rv" aria-hidden="true">${A}</div><div class="a rv"><h4>AFTER SCALEIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div></div>`);
+  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div>${baCompare(m)}</div>`);
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}${ixStage(m.cats)}</div>`, { cls: 'ix-sec' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div><div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
@@ -867,6 +890,8 @@ function ecoInit() {
 }
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
+  if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
+  baInit();
   ixInit();
   // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
   $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
