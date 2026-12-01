@@ -37,7 +37,7 @@ const ISO3D = (() => {
   void main(){ vec4 w = uM * vec4(aP, 1.); vW = w.xyz; vN = mat3(uM) * aN; vC = aC; vLP = uL * w; gl_Position = uVP * w; }`;
   const FS = `#version 300 es
   precision highp float; precision highp sampler2DShadow;
-  in vec3 vN; in vec4 vC; in vec4 vLP; in vec3 vW; uniform sampler2DShadow uS; uniform vec3 uLd; uniform float uTs, uGlow; out vec4 o;
+  in vec3 vN; in vec4 vC; in vec4 vLP; in vec3 vW; uniform sampler2DShadow uS; uniform vec3 uLd; uniform float uTs, uGlow, uDim; uniform vec3 uBg; out vec4 o;
   float shadow(){ vec3 p = vLP.xyz / vLP.w * .5 + .5; if (p.x < 0. || p.x > 1. || p.y < 0. || p.y > 1.) return 1.;
     float s = 0.; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) s += texture(uS, vec3(p.xy + vec2(i, j) * uTs, p.z - .0012)); return s / 25.; }
   void main(){
@@ -50,7 +50,7 @@ const ISO3D = (() => {
     vec3 c = base * (amb * ao + vec3(1., .95, .86) * 1.5 * d * mix(.18, 1., s)) * side;
     c += base * vC.a * 2.4 * uGlow;
     c = c / (c + vec3(.85)) * 1.5;
-    o = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), 1.); }`;
+    vec3 g = pow(clamp(c, 0., 1.), vec3(1. / 2.2)); float l = dot(g, vec3(.299, .587, .114)); g = mix(g, mix(vec3(l), uBg, .55), uDim); o = vec4(g, 1.); }`;
   const SVS = `#version 300 es
   in vec3 aP; uniform mat4 uL, uM; void main(){ gl_Position = uL * uM * vec4(aP, 1.); }`;
   const SFS = `#version 300 es
@@ -80,7 +80,7 @@ const ISO3D = (() => {
   Renderer.prototype.size = function () { const r = this.cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } };
   Renderer.prototype.setView = function (vb) { this.vb = vb.slice(); };
   Renderer.prototype.drawWorld = function (W, t, scissor) { const gl = this.gl;
-    const items = [[W.st, ident()]].concat(W.dyn.map(d => [d.g, d.at(t)]));
+    const items = [[W.st, ident(), 0]].concat(W.dyn.map(d => { const r = d.at(t); return r && r.m ? [d.g, r.m, r.dim || 0] : [d.g, r, 0]; }));
     // shadow pass
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, this.SM, this.SM); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.colorMask(false, false, false, false);
     gl.useProgram(this.S); gl.uniformMatrix4fv(gl.getUniformLocation(this.S, 'uL'), false, W.LVP);
@@ -94,8 +94,8 @@ const ISO3D = (() => {
     gl.useProgram(this.P); const P = this.P, bb = W.bb, zc = (bb[0] + bb[1] + bb[2] + bb[3] + bb[4] + bb[5]) / 2, zr = (bb[3] + bb[4] + bb[5] - bb[0] - bb[1] - bb[2]) / 2 + 2;
     gl.uniformMatrix4fv(gl.getUniformLocation(P, 'uVP'), false, isoVP(this.vb, zc, zr)); gl.uniformMatrix4fv(gl.getUniformLocation(P, 'uL'), false, W.LVP);
     gl.uniform3fv(gl.getUniformLocation(P, 'uLd'), this.L); gl.uniform1f(gl.getUniformLocation(P, 'uTs'), 1.1 / this.SM); gl.uniform1f(gl.getUniformLocation(P, 'uGlow'), this.glow);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.dt); gl.uniform1i(gl.getUniformLocation(P, 'uS'), 0);
-    for (const [g, m] of items) { gl.uniformMatrix4fv(gl.getUniformLocation(P, 'uM'), false, m); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.dt); gl.uniform1i(gl.getUniformLocation(P, 'uS'), 0); gl.uniform3fv(gl.getUniformLocation(P, 'uBg'), this.bg || [.96, .97, .98]);
+    for (const [g, m, dm] of items) { gl.uniformMatrix4fv(gl.getUniformLocation(P, 'uM'), false, m); gl.uniform1f(gl.getUniformLocation(P, 'uDim'), dm || 0); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); }
   };
   Renderer.prototype.draw = function (t = 0) { const gl = this.gl; gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); this.size();
     if (this.worlds.length > 1 && this.split != null) { const sx = Math.round(this.cv.width * this.split);

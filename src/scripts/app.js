@@ -709,11 +709,37 @@ function baInit() {
   $$('.ba3-lab', root).forEach(b => b.addEventListener('click', () => set(+b.dataset.to)));
   set(50);
 }
+
+/* Impact & Growth, "For the Industry": six areas as one isometric journey (DIORAMA.mountJourney), scroll-driven */
+const jrHead = m => { const total = m.cats.reduce((a, c) => a + (parseInt(c.n, 10) || 0), 0);
+  return `<div class="jr-head"><div><span class="eyebrow rv">For the Industry</span><h2 class="rv">${E(m.ind_h)}</h2></div>
+    <div class="jr-side"><div class="jr-stats rv"><div><b>${total}</b><span>Real projects delivered</span></div><div><b>${String(m.cats.length).padStart(2, '0')}</b><span>Areas of energy operations</span></div></div><p class="lead rv">${E(m.ind_p)}</p></div></div>`; };
+const jrStage = (cats, head) => `<div class="jr" style="--n:${cats.length}"><div class="jr-pin"><div class="wrap">${head}
+    <div class="jr-stage" role="img" aria-label="Six isometric industrial scenes in a row, one per area: a cut-away reservoir, a drilling rig, a fleet yard, a process unit with safety systems, a well-intervention spread and an innovation centre with solar"></div>
+    <ol class="jr-line"><i class="jr-track" aria-hidden="true"><b></b></i>${cats.map((c, i) => `<li data-i="${i}"><span class="jr-dot">${String(i + 1).padStart(2, '0')}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p><span class="jr-n">${E(c.n)}</span></li>`).join('')}</ol>
+  </div></div></div>`;
+function jrInit() {
+  if (window.__jrOff) { window.__jrOff(); window.__jrOff = null; }
+  const root = $('.jr'); if (!root) return;
+  const stage = $('.jr-stage', root), lis = $$('.jr-line li', root), bar = $('.jr-track b', root), N = lis.length;
+  const J = window.DIORAMA && DIORAMA.mountJourney ? DIORAMA.mountJourney(stage) : null; if (!J) root.classList.add('jr-flat');
+  const wide = () => matchMedia('(min-width: 1001px)').matches;
+  let cur = -1, key = '';
+  const apply = (pos, act) => { const rev = Array.from({ length: N }, (_, i) => Math.min(1, Math.max(0, (pos - i) * 1.4 + 1)));
+    const k = rev.map(v => v.toFixed(2)).join() + act; if (k === key) return; key = k;
+    if (J) J.set(rev, act, wide() ? -1 : act);
+    if (act !== cur) { cur = act; lis.forEach((li, i) => { li.classList.toggle('on', i === act); li.classList.toggle('done', i < act); li.classList.toggle('seen', rev[i] > .5); }); bar.style.transform = `${wide() ? 'scaleX' : 'scaleY'}(${N > 1 ? act / (N - 1) : 1})`; } };
+  const onScroll = () => {
+    if (wide()) { const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len))), pos = p * (N - .001); apply(pos, Math.min(N - 1, Math.floor(pos))); }
+    else { let a = 0; const line = innerHeight * .62; lis.forEach((li, i) => { if (li.getBoundingClientRect().top < line) a = i; }); apply(a + .99, a); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  window.__jrOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+}
 function impact() {
   const m = C.impact, P = PG(), mx = 5;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div>${baCompare(m)}</div>`);
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Industry', E(m.ind_h), `<p class="lead rv">${E(m.ind_p)}</p>`)}${ixStage(m.cats)}</div>`, { cls: 'ix-sec' });
+  h += sec(jrStage(m.cats, jrHead(m)), { cls: 'jr-sec' });
   h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div><div class="pg-three">${m.enablers.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
   h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
   h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
@@ -893,6 +919,7 @@ function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
   baInit();
   ixInit();
+  jrInit();
   // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
   $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; inn.style.setProperty('--rx', cy.toFixed(3) + 'deg'); inn.style.setProperty('--ry', cx.toFixed(3) + 'deg'); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
