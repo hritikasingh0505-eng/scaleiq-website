@@ -691,7 +691,7 @@ function indexPage(kind) {
     // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
     h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
       <nav class="sv-rail" aria-label="Services"><ol>${items.map((x, i) => `<li><button type="button" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button></li>`).join('')}</ol></nav>
-      <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}"><div class="sv-art" aria-hidden="true"><img src="img/${SV_ART[x.k] || 'svc-app.svg'}" alt="" loading="lazy" decoding="async"></div>
+      <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}">
         <div class="sv-top"><span class="sv-n">${pad(i + 1)}</span>${wrIcon(x.k)}</div>
         <h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>
         <ul class="wr-tags">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul>

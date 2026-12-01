@@ -2116,3 +2116,6 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 .sv-top{justify-content:flex-start;gap:16px}
 .sv-top .wr-tile{order:-1}
 .sv-art{top:28px}
+/* service cards without illustrations: text uses the full card width */
+#view .sv-card h3,#view .sv-card>p,#view .sv-card .wr-tags{max-width:none!important}
+.sv-art{display:none}
