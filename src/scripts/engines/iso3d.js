@@ -50,7 +50,7 @@ const ISO3D = (() => {
     vec3 c = base * (amb * ao + vec3(1., .95, .86) * 1.5 * d * mix(.18, 1., s)) * side;
     c += base * vC.a * 2.4 * uGlow;
     c = c / (c + vec3(.85)) * 1.5;
-    vec3 g = pow(clamp(c, 0., 1.), vec3(1. / 2.2)); float l = dot(g, vec3(.299, .587, .114)); g = mix(g, mix(vec3(l), uBg, .55), uDim); o = vec4(g, 1.); }`;
+    vec3 g = pow(clamp(c, 0., 1.), vec3(1. / 2.2)); float l = dot(g, vec3(.299, .587, .114)); g = mix(vec3(l), g, 1.14) * vec3(1.01, 1., .985); g = mix(g, mix(vec3(l), uBg, .55), uDim); o = vec4(g, 1.); }`;
   const SVS = `#version 300 es
   in vec3 aP; uniform mat4 uL, uM; void main(){ gl_Position = uL * uM * vec4(aP, 1.); }`;
   const SFS = `#version 300 es

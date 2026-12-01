@@ -89,11 +89,11 @@
     [[.25, d - .25], [w - .25, .25], [w - .25, d - .25]].forEach(([x, y]) => { box3(S, x - .08, y - .08, 0, .16, .16, .06, K.slate); tube3(S, [x, y, .06], [x, y, 1.5], .028, K.navy2, 6); tube3(S, [x, y, 1.5], [x - .22, y - .22, 1.56], .02, K.navy2, 4); box3(S, x - .3, y - .3, 1.48, .16, .16, .06, '#FFF1C9', { e: 1 }); }); }
   function route3(S, pts, o = {}) { const wd = .16, back = !!o.back;
     for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], x0 = Math.min(a[0], b[0]) - wd, x1 = Math.max(a[0], b[0]) + wd, y0 = Math.min(a[1], b[1]) - wd, y1 = Math.max(a[1], b[1]) + wd;
-      box3(S, x0, y0, 0, x1 - x0, y1 - y0, .03, back ? sh(K.pale, .9) : '#E6D6AC');
-      const cw = .035; box3(S, (a[0] + b[0]) / 2 - (a[0] === b[0] ? cw : Math.abs(a[0] - b[0]) / 2), (a[1] + b[1]) / 2 - (a[1] === b[1] ? cw : Math.abs(a[1] - b[1]) / 2), .03, a[0] === b[0] ? cw * 2 : Math.abs(a[0] - b[0]), a[1] === b[1] ? cw * 2 : Math.abs(a[1] - b[1]), .012, back ? K.slate : K.gold, { e: back ? 0 : .5 }); }
+      box3(S, x0, y0, 0, x1 - x0, y1 - y0, .03, back ? sh(K.pale, .9) : (o.bed || '#E6D6AC'));
+      const cw = .035; box3(S, (a[0] + b[0]) / 2 - (a[0] === b[0] ? cw : Math.abs(a[0] - b[0]) / 2), (a[1] + b[1]) / 2 - (a[1] === b[1] ? cw : Math.abs(a[1] - b[1]) / 2), .03, a[0] === b[0] ? cw * 2 : Math.abs(a[0] - b[0]), a[1] === b[1] ? cw * 2 : Math.abs(a[1] - b[1]), .012, back ? K.slate : (o.tint || K.gold), { e: back ? 0 : .6 }); }
     const n = o.packets == null ? 2 : o.packets, dur = o.dur || 3.2; if (!n) return;
     const segs = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push([pts[i - 1], pts[i], L, l]); L += l; }
-    for (let k = 0; k < n; k++) { const pm = new ISO3D.Mesh(), T = { m: pm }; box3(T, -.11, -.11, 0, .22, .22, .22, back ? K.slate : K.gold, { e: back ? .1 : .55, top: 1.15 });
+    for (let k = 0; k < n; k++) { const pm = new ISO3D.Mesh(), T = { m: pm }; box3(T, -.11, -.11, 0, .22, .22, .22, back ? K.slate : (o.tint || K.gold), { e: back ? .1 : .75, top: 1.15 });
       const start = (o.at || 0) + 1.2, off = k / n;
       S.dyn.push({ mesh: pm, at: t => { let u = t < start ? -1 : ((t - start) / dur + off) % 1; if (u < 0) return new Float32Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -50, 0, 1]);
         const dd = u * L, sgm = segs.find(q => dd <= q[2] + q[3]) || segs[segs.length - 1], f = (dd - sgm[2]) / (sgm[3] || 1), gx = sgm[0][0] + (sgm[1][0] - sgm[0][0]) * f, gy = sgm[0][1] + (sgm[1][1] - sgm[0][1]) * f;
@@ -442,10 +442,10 @@
   /* ---------- Before / After ScaleIQ: one plant, two states, same camera ---------- */
   function plant(S, after) {
     const W = 24, D = 12, A = after;
-    slab(S, W, D, '#EEF1F5', { side: K.navy, t: .6, jit: .03, zone: (i, j) => Math.abs(j - 6.6) < .8 || Math.abs(i - 11.6) < .7 ? '#CDD4DD' : (A ? '#EEF1F5' : '#E9EAEC') });
-    [[0.4, 0.4, 4.6, 4.8], [5.4, 0.4, 5.4, 4.8], [12.6, 0.4, 4.8, 4.8], [18, 0.4, 5.6, 4.8], [0.4, 8, 4.6, 3.6], [5.4, 8, 5.4, 3.6], [12.6, 8, 4.8, 3.6], [18, 8, 5.6, 3.6]].forEach(([x, y, w, d]) => patch(S, x, y, w, d, A ? '#F7F9FB' : '#EFEFEF'));
+    slab(S, W, D, A ? '#EEF1F5' : '#E6E0D2', { side: K.navy, t: .6, jit: .03, zone: (i, j) => Math.abs(j - 6.6) < .8 || Math.abs(i - 11.6) < .7 ? (A ? '#5C6B7E' : '#B9B4A8') : (A ? ((i < 1 || j < 1 || i > W - 2 || j > D - 2) ? '#8FB27A' : '#EEF1F5') : '#E6E0D2') });
+    [[0.4, 0.4, 4.6, 4.8], [5.4, 0.4, 5.4, 4.8], [12.6, 0.4, 4.8, 4.8], [18, 0.4, 5.6, 4.8], [0.4, 8, 4.6, 3.6], [5.4, 8, 5.4, 3.6], [12.6, 8, 4.8, 3.6], [18, 8, 5.6, 3.6]].forEach(([x, y, w, d], k) => patch(S, x, y, w, d, A ? (k === 4 || k === 7 ? '#A6C390' : '#F7F9FB') : (k % 3 ? '#EAE4D6' : '#DCD3BF')));
     // road markings
-    for (let x = .6; x < W; x += 1.2) if (Math.abs(x - 11.6) > 1) box(S, x, 6.56, 0, .6, .08, .012, '#F4F6F9');
+    for (let x = .6; x < W; x += 1.2) if (Math.abs(x - 11.6) > 1) box(S, x, 6.56, 0, .6, .08, .012, A ? '#F2C45A' : '#F4F6F9');
     // HQ
     if (A) { office(S, 1, 1, 2.6, 2, 1.9); tower(S, 3.7, 1.2, 1.1, 1.1, 3.4); [0, 1].forEach(r => panel(S, .9 + r * 1.7, 3.6, 1.5, .7)); }
     else { box(S, 1, 1, 0, 2.6, 2, 1.2, '#D5D8DC', { win: { rows: 1, col: K.glass } }); box(S, 3.9, 1.4, 0, .7, .6, .6, '#BFC4CA'); }
@@ -471,9 +471,11 @@
     else { box(S, 20.6, 8.6, 0, 2.2, 1.6, .9, '#D5D8DC', { win: { rows: 1, col: K.glass } }); }
     // isolated server sheds and warning beacons (before) / connected data routes (after)
     if (!A) { [[4.2, 3.6], [10.2, 4.2], [17.6, 3], [11, 10.8]].forEach(([x, y]) => { box(S, x - .3, y - .25, 0, .6, .5, .55, '#A9AFB7'); prism(S, x, y, .55, .05, .5, K.steel, { n: 6 }); prism(S, x, y, 1.05, .1, .12, '#D9483B', { n: 8, e: .9 }); }); }
-    else { route(S, [[3.6, 4.6], [3.6, 6.1], [14.9, 6.1], [14.9, 8.2]], { at: .2, dur: 5, packets: 3 }); route(S, [[10.4, 4.6], [10.4, 6.1]], { at: .3, dur: 2, packets: 1 }); route(S, [[16.9, 5], [16.9, 7.2], [16.2, 7.2], [16.2, 8.4]], { at: .4, dur: 2.5, packets: 1 });
-      route(S, [[2.4, 8.6], [2.4, 7.2], [13.4, 7.2]], { at: .5, dur: 4, packets: 2 }); route(S, [[19.4, 8.6], [19.4, 7.2], [16.6, 7.2]], { at: .6, dur: 2.6, packets: 1 }); }
+    else { route(S, [[3.6, 4.6], [3.6, 6.1], [14.9, 6.1], [14.9, 8.2]], { at: .2, dur: 5, packets: 3, tint: '#27A9C9', bed: '#CFE6EE' }); route(S, [[10.4, 4.6], [10.4, 6.1]], { at: .3, dur: 2, packets: 1 }); route(S, [[16.9, 5], [16.9, 7.2], [16.2, 7.2], [16.2, 8.4]], { at: .4, dur: 2.5, packets: 1 });
+      route(S, [[2.4, 8.6], [2.4, 7.2], [13.4, 7.2]], { at: .5, dur: 4, packets: 2, tint: '#27A9C9', bed: '#CFE6EE' }); route(S, [[19.4, 8.6], [19.4, 7.2], [16.6, 7.2]], { at: .6, dur: 2.6, packets: 1 }); }
     [[.6, 5.6], [4.8, 5.4], [11.2, .6], [17.6, 11.6], [23.4, 6], [10.8, 11.4]].forEach(([x, y]) => (A ? tree : pine)(S, x, y, A ? .8 : .7));
+    if (A) [[1.2, 11.5], [4.4, 11.5], [9.4, 11.5], [12.2, 11.5], [18.2, 11.5], [.5, 7.6], [23.5, 4.2], [23.5, 9.2], [7.2, .5], [12.2, .5]].forEach(([x, y], k) => tree(S, x, y, .62 + (k % 3) * .14));
+    else [[3.4, 11.4], [9.6, .7], [21.4, 11.4]].forEach(([x, y]) => prism(S, x, y, 0, .22, .12, '#B5A77F', { n: 6, r2: .12 }));
     if (A && S.g3) { const m = new ISO3D.Mesh(), T = { m, g3: true }; truck3(T, -1.4, -.35, K.gold); S.dyn.push({ mesh: m, at: t => { let u = (t / 12) % 2; u = u > 1 ? 2 - u : u; return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 2 + u * 19, 0, 6.7, 1]); } }); }
   }
   const compare = () => { seed = 31; const A = new Scene(); plant(A, 0); const B = new Scene(); seed = 31; plant(B, 1);
@@ -535,7 +537,7 @@
   const BEDS = [[.2, 4.7, 1.6, 1.1], [4.4, 4.2, 1.4, 1.5], [4.1, 1.3, .75, 1.9], [5.15, 2.2, .7, 1.5], [.3, 4.75, 2, 1], [3.7, 4.9, .75, .9]];
   const CREW = [[2.3, 2.9], [3.3, 4.6], [4.5, 4.5], [2.6, 4.2], [2.8, 2.7], [3.9, 3.3]];
   function dress(S, i) { const [x, y, w, d] = BEDS[i];
-    box3(S, x, y, 0, w, d, .05, K.conc); box3(S, x + .05, y + .05, .05, w - .1, d - .1, .04, '#7E9C69');
+    box3(S, x, y, 0, w, d, .05, K.conc); box3(S, x + .05, y + .05, .05, w - .1, d - .1, .04, '#86A86F');
     const n = Math.max(2, Math.round(w * d * 1.6)); for (let k = 0; k < n; k++) { const tx = x + .25 + rnd() * (w - .5), ty = y + .25 + rnd() * (d - .5); tree3(S, tx, ty, .55 + rnd() * .45); }
     box3(S, x + .08, y + d - .22, .09, w - .16, .14, .16, '#4E7347');
     if (i) { rail3(S, [.15, JW - .06, 0], [JW - .15, JW - .06, 0], .3, K.gold); tube3(S, [.15, JW - .06, .3], [JW - .15, JW - .06, .3], .02, K.gold, 4); rail3(S, [JW - .06, .15, 0], [JW - .06, JW - .15, 0], .3, K.gold); tube3(S, [JW - .06, .15, .3], [JW - .06, JW - .15, .3], .02, K.gold, 4); }
@@ -543,10 +545,10 @@
     const [px, py] = CREW[i]; person3(S, px, py, '#E8A33A', 1); person3(S, px + .35, py + .15, '#F2F4F7', 1); }
   const AREAS3 = [
     // 01 Reservoir & Subsurface — a cut-away block: strata, a gold reservoir layer and a wellbore with a lateral
-    S => { const L = [[0, -.32, '#C9B694'], [-.32, -.7, '#8C97A6'], [-.7, -.98, '#BAC1CA'], [-.98, -1.42, '#C9A24E'], [-1.42, -1.72, '#6B7787'], [-1.72, -2.3, K.navy]];
+    S => { const L = [[0, -.32, '#8E7656'], [-.32, -.7, '#B49B76'], [-.7, -.98, '#BAC1CA'], [-.98, -1.42, '#C9A24E'], [-1.42, -1.72, '#6B7787'], [-1.72, -2.3, K.navy]];
       const quads = [[0, 0, 6, 3], [0, 3, 3, 3]]; L.forEach(([z0, z1, c], i) => quads.forEach(([x, y, w, d]) => box3(S, x, y, z1, w, d, z0 - z1, i === 3 ? c : c, { e: i === 3 ? .18 : 0 })));
       box3(S, 3, 3, -2.3, 3, 3, .08, K.navy); box3(S, -.02, -.02, -.07, 6.04, 6.04, .07, '#DCE2EA');
-      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if (!(i >= 3 && j >= 3)) { const c = (i + j) % 2 ? '#E7E2D6' : '#E2DCCD'; face(S.m, [W3(i, j, .001), W3(i + 1, j, .001), W3(i + 1, j + 1, .001), W3(i, j + 1, .001)], rgb(c), 0, [0, 1, 0]); }
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if (!(i >= 3 && j >= 3)) { const c = (i + j) % 2 ? '#E7E2D6' : '#E2DCCD'; face(S.m, [W3(i, j, .001), W3(i + 1, j, .001), W3(i + 1, j + 1, .001), W3(i, j + 1, .001)], rgb((i + j) % 2 ? '#93B27B' : '#8DAD75'), 0, [0, 1, 0]); }
       // wellbore down the cut face and a horizontal lateral through the reservoir
       tube3(S, [3.02, 4.4, 0], [3.02, 4.4, -1.15], .05, '#2B3A4E', 6); tube3(S, [3.02, 4.4, -1.15], [3.02, 4.9, -1.2], .05, '#2B3A4E', 6); tube3(S, [3.05, 4.9, -1.2], [3.05, 5.95, -1.2], .05, K.gold, 6, .6);
       [4.9, 5.3, 5.7].forEach(y => prism3(S, 3.06, y, -1.27, .09, .14, '#F4D58A', { n: 6, e: .9 }));
@@ -558,7 +560,7 @@
       mv(S, T => box3(T, -.06, -.06, 0, .12, .12, .12, K.gold, { e: .8 }), t => { const u = (t * .35) % 1; return at3(3.05, 4.9 + u * 1.05, -1.26); }); },
 
     // 02 Drilling & Completions — rig on a substructure, pipe deck and catwalk, mud tanks, doghouse, BOP under the floor
-    S => { plinth(S, '#E6E1D6');
+    S => { plinth(S, (i, j) => (i < 1 || j > 5) ? '#9BB884' : '#E2D6BC');
       box3(S, 1.2, 1.2, 0, 2.6, 2.6, .12, K.slate); [[1.3, 1.3], [3.5, 1.3], [1.3, 3.5], [3.5, 3.5]].forEach(([x, y]) => box3(S, x, y, .12, .2, .2, .95, K.navy2));
       [[1.3, 1.3, 3.5, 3.5], [3.5, 1.3, 1.3, 3.5]].forEach(([a, b, c, d]) => tube3(S, [a + .1, b + .1, .15], [c + .1, d + .1, 1.05], .03, K.navy2, 4));
       grate(S, 1.2, 1.2, 2.6, 2.6, 1.07); prism3(S, 2.5, 2.5, .12, .28, .55, K.red, { n: 10 }); prism3(S, 2.5, 2.5, .67, .34, .14, K.navy2, { n: 10 }); prism3(S, 2.5, 2.5, .81, .22, .26, K.red, { n: 10 });
@@ -574,7 +576,7 @@
         t => at3(2.5, 2.5, 2.1 + 1.6 * (.5 - .5 * Math.cos(t * 1.4)))); },
 
     // 03 Fleet & Field Operations — a yard road loop, tanker and flatbed on the move, canopy depot, container stack, light tower
-    S => { plinth(S, (i, j) => (i < 1 || i > 5 || j < 1 || j > 5) ? '#C9D0DA' : '#E8EBEF');
+    S => { plinth(S, (i, j) => (i < 1 || i > 5 || j < 1 || j > 5) ? '#C9D0DA' : '#A3BF8C');
       // the loop road with kerbs and centre dashes
       [[.15, .15, 5.7, .7], [.15, 5.15, 5.7, .7], [.15, .15, .7, 5.7], [5.15, .15, .7, 5.7]].forEach(([x, y, w, d]) => box3(S, x, y, 0, w, d, .02, '#3E4C5E'));
       for (let k = .6; k < 5.4; k += .7) { box3(S, k, .48, .02, .35, .04, .005, '#E9EDF2'); box3(S, k, 5.48, .02, .35, .04, .005, '#E9EDF2'); box3(S, .48, k, .02, .04, .35, .005, '#E9EDF2'); box3(S, 5.48, k, .02, .04, .35, .005, '#E9EDF2'); }
@@ -592,7 +594,7 @@
       [[0, 1], [.5, 0]].forEach(([off, tank]) => mv(S, T => veh(T, tank), t => { const [x, y, a] = along(off + t * .05); return mmul(at3(x, y, 0), ROT('y', -a)); })); },
 
     // 04 Safety & Risk Intelligence — process train, flare, gas detectors with beacons, CCTV mast, muster point
-    S => { plinth(S, '#E4E8ED');
+    S => { plinth(S, (i, j) => (j > 5 || i > 5) ? '#9BB884' : '#E1E6EC');
       grate(S, .5, .6, 3, 2.2, 0);
       [[1, 1.2, .38, 2.6], [1.9, 1.3, .3, 2.1], [2.7, 1.2, .34, 2.4]].forEach(([x, y, r, h]) => { prism3(S, x, y, .05, r, h, K.white, { n: 14 }); prism3(S, x, y, .05 + h, r, .18, K.white, { n: 14, r2: r * .4 }); for (let z = .6; z < h; z += .55) { prism3(S, x, y, z, r + .07, .03, '#5B6B80', { n: 14 }); } ladder3(S, x + r + .04, y, .05, h); });
       for (let i = 0; i < 3; i++) tube3(S, [.6, 2.2 + i * .14, .7], [3.4, 2.2 + i * .14, .7], .05, i ? '#B9C1CC' : K.gold, 6); [.7, 1.7, 2.7].forEach(x => { box3(S, x, 2.1, .05, .08, .5, .08, K.navy2); box3(S, x, 2.1, .6, .08, .5, .06, K.navy2); });
@@ -609,7 +611,7 @@
       box3(S, .9, 4.6, 0, 1.2, .9, .02, '#2E7D57'); box3(S, 1.4, 5.35, 0, .06, .06, .8, K.navy2); box3(S, 1.2, 5.38, .62, .46, .03, .3, '#2E7D57'); prism3(S, 2.7, 4.3, 0, .1, .5, K.red, { n: 8 }); tube3(S, [2.7, 4.3, .5], [2.95, 4.1, .62], .05, K.red, 6); },
 
     // 05 Well Intervention — wellhead with an injector head held by a crane, coiled-tubing reel trailer, control cab, pump skid
-    S => { plinth(S, '#E3DDCF');
+    S => { plinth(S, (i, j) => j > 4.6 && i < 2.6 ? '#93B27B' : '#DDD3BE');
       box3(S, 3.2, 3, 0, 1.6, 1.6, .1, K.conc); valveTree(S, 4, 3.8, .1); prism3(S, 4, 3.8, 1.05, .16, .9, '#C9CFD7', { n: 8 }); box3(S, 3.72, 3.52, 1.95, .56, .56, .55, K.gold); box3(S, 3.66, 3.46, 2.5, .68, .68, .08, K.navy2);
       // goose-neck guiding the tubing down into the injector
       for (let k = 0; k < 6; k++) { const a1 = Math.PI * k / 6, a2 = Math.PI * (k + 1) / 6; tube3(S, [4 - .45 + .45 * Math.cos(a1), 3.8, 2.6 + .45 * Math.sin(a1)], [4 - .45 + .45 * Math.cos(a2), 3.8, 2.6 + .45 * Math.sin(a2)], .04, K.navy2, 5); }
@@ -626,7 +628,7 @@
       mv(S, T => { tube3(T, [0, 0, 0], [0, 0, .5], .01, K.navy, 3); box3(T, -.08, -.08, -.12, .16, .16, .12, K.gold); }, t => at3(4.1, 3.9, 2.95 + .08 * Math.sin(t * 1.6))); },
 
     // 06 Innovation Ecosystems — glass engineering centre with a solar roof, solar field, data modules, connected lab
-    S => { plinth(S, (i, j) => j > 3.5 ? '#E1E6DF' : '#E8EBEF');
+    S => { plinth(S, (i, j) => j > 3.5 ? '#9BBB84' : (i > 3.5 && j > 2.6 ? '#9BBB84' : '#E8EBEF'));
       box3(S, .5, .5, 0, 3, 2.2, .12, K.conc); box3(S, .6, .6, .12, 2.8, 2, 1.7, '#5F7FA5', { win: { rows: 4, col: '#F3D9A0', gap: .1 }, noRoof: 1 });
       box3(S, .55, .55, 1.82, 2.9, 2.1, .08, K.white); box3(S, 2.2, .6, 1.9, 1.2, 1.2, .75, K.white, { win: { rows: 1, col: K.glass }, noRoof: 1 });
       for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) face(S.m, [[.75 + i * .38, .75 + j * .55, 1.95], [1.08 + i * .38, .75 + j * .55, 1.95], [1.08 + i * .38, 1.2 + j * .55, 2.1], [.75 + i * .38, 1.2 + j * .55, 2.1]].map(q => W3(...q)), rgb('#24456B'), .05, [0, 1, 1]);
@@ -639,8 +641,8 @@
         [4.3, 4.85].forEach(x => prism3(S, x, 1.07 + k * 1.2, .9, .16, .08, K.steel, { n: 10 })); });
       // connected lab pods with data links to the centre
       [[4.4, 4.1], [5.2, 5.1]].forEach(([x, y]) => { prism3(S, x, y, 0, .45, .08, K.conc, { n: 16 }); prism3(S, x, y, .08, .38, .55, K.white, { n: 16 }); prism3(S, x, y, .63, .38, .12, K.gold, { n: 16, r2: .2, e: .2 }); });
-      tube3(S, [3.4, 2.7, .05], [4.4, 3.7, .05], .03, K.gold, 4, .6); tube3(S, [4.4, 4.5, .05], [5.2, 4.7, .05], .03, K.gold, 4, .6);
-      [[3.4, 2.7, 4.4, 3.7], [4.4, 4.5, 5.2, 4.7]].forEach(([a, b, c, d], i) => mv(S, T => box3(T, -.07, -.07, 0, .14, .14, .14, K.gold, { e: 1 }), t => { const u = (t * .5 + i * .5) % 1; return at3(a + (c - a) * u, b + (d - b) * u, .06); }));
+      tube3(S, [3.4, 2.7, .05], [4.4, 3.7, .05], .035, '#27A9C9', 4, .9); tube3(S, [4.4, 4.5, .05], [5.2, 4.7, .05], .035, '#27A9C9', 4, .9);
+      [[3.4, 2.7, 4.4, 3.7], [4.4, 4.5, 5.2, 4.7]].forEach(([a, b, c, d], i) => mv(S, T => box3(T, -.07, -.07, 0, .14, .14, .14, '#5FD0EA', { e: 1 }), t => { const u = (t * .5 + i * .5) % 1; return at3(a + (c - a) * u, b + (d - b) * u, .06); }));
       // small vertical-axis wind turbine on the roof
       tube3(S, [3, .9, 2.65], [3, .9, 3.3], .03, K.steel, 5);
       mv(S, T => { for (let k = 0; k < 3; k++) { const a = k * 2.094; tube3(T, [.28 * Math.cos(a), .28 * Math.sin(a), 0], [.28 * Math.cos(a), .28 * Math.sin(a), .55], .025, K.white, 5); tube3(T, [0, 0, .27], [.28 * Math.cos(a), .28 * Math.sin(a), .27], .012, K.steel, 3); } }, t => mmul(at3(3, .9, 3.05), ROT('y', t * 1.6))); }
@@ -671,7 +673,7 @@
     R.add({ mesh: lm, dyn, bb });
     // view: one column per platform, centres evenly spaced across the canvas
     const cx = i => (i * JS + JW / 2 - (-i * JS + JW / 2)) * C30 * U, sp = cx(1) - cx(0);
-    const viewFor = (w, h) => { if (state.focus >= 0) { const c = cx(state.focus), W = sp * 1.25, H = W * h / w; return [c - W / 2, 92 - H * .5, W, H]; }
+    const viewFor = (w, h) => { if (state.focus >= 0) { const c = cx(state.focus), W = sp * 1.4, H = W * h / w; return [c - W / 2, 85 - H * .5, W, H]; }
       const W = sp * 6, H = W * h / w; return [cx(0) - sp / 2, 95 - H * .54, W, H]; };
     let raf = 0, last = performance.now(), seen = true, vb = null;
     const frame = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; let moving = false;

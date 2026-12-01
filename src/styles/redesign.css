@@ -2695,3 +2695,7 @@ html body:not([data-route="/"]) #view#view#view#view#view .jr-stats b{color:#C79
 }
 @media(min-width:1001px){#view .jr-line li .jr-n,#view .jr-line li.on .jr-n{margin-top:auto;white-space:normal;align-self:stretch}}
 @media(min-width:1001px){#view .jr-line li .jr-n,#view .jr-line li.on .jr-n{min-height:calc(3.2em + 11px);line-height:1.6;box-sizing:border-box}}
+/* a soft sky behind the journey so the dioramas sit in light, not on flat white */
+#view .jr-stage{border-radius:20px;background:radial-gradient(120% 90% at 50% 100%,#EAF0F6 0%,#F6F8FB 55%,rgba(255,255,255,0) 100%)}
+#view .jr-stage{border-radius:0;background:linear-gradient(180deg,rgba(238,243,248,0) 0%,#EEF3F8 42%,#E9EFF5 72%,rgba(238,243,248,0) 100%)}
+@media(max-width:1000px){#view .jr-stage{background:linear-gradient(180deg,#fff 0%,#F3F6FA 35%,#EDF2F7 80%,#fff 100%);box-shadow:0 14px 18px -10px rgba(10,23,38,.08)}}
