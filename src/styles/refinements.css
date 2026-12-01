@@ -62,3 +62,4 @@ nav.solid { background: rgba(255, 255, 255, .72) !important; backdrop-filter: bl
 .sx-cs .cslide{position:absolute;top:0;left:50%;margin-left:calc(min(600px,80vw) / -2)}
 @media (max-width:760px){.sx-cs .cslide{margin-left:-42vw}}
 .sx-cs .cslide{transition:transform 1.1s cubic-bezier(.23,1,.32,1),opacity .9s cubic-bezier(.23,1,.32,1),box-shadow .8s}
+.sx-how { height: 980vh; }   /* two scrolls (about two screens) per card */

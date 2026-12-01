@@ -19,7 +19,20 @@ const SXRES = (() => {
     blogs: { h: 'Blogs', p: 'Articles on AI, digital transformation and engineering in the energy industry.', path: '/resources/blogs', title: 'Blogs | ScaleIQ' }
   };
   const detRow = (label, items) => `<div class="rx-dl"><h4>${label}</h4>${items.length > 1 ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(items[0] || '')}</p>`}</div>`;
-  const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}">
+  // Industry for each case study (the case-study data has no industry field; read from each case study's overview:
+  // HVMS is for an energy services company, the rest describe oil and gas operations)
+  const IND = { 'hvms-heavy-vehicle-management': 'Oil Service Companies' };
+  const facets = c => ({ cat: [c.cat], sub: [c.sub], ind: [IND[c.slug] || 'Oil & Gas Companies'], tech: c.tech || [] });
+  const FG = [['cat', 'Category'], ['sub', 'Sub-Category'], ['ind', 'Industry'], ['tech', 'Technology Used']];
+  const filterPanel = cards => { const all = cards.map(facets);
+    const opts = k => { const m = new Map(); all.forEach(f => f[k].forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+    return `<aside class="rx-filt" aria-label="Filter case studies"><div class="rx-f-top"><b>Filters</b><button type="button" class="rx-f-clear" hidden>Clear all</button></div>
+      ${FG.map(([k, h]) => { const o = opts(k), many = o.length > 6;
+        return `<fieldset class="rx-f-grp${many ? ' rx-f-many' : ''}" data-k="${k}"><legend>${h}</legend>
+          ${o.length > 8 ? `<label class="rx-f-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Search ${h.toLowerCase()}" aria-label="Search ${h}"></label>` : ''}
+          <ul>${o.map(([v, n], j) => `<li${many && j >= 6 ? ' class="rx-f-x"' : ''}><label><input type="checkbox" value="${esc(v)}"><span class="rx-f-box" aria-hidden="true"></span><span class="rx-f-lab">${esc(v)}</span><span class="rx-f-n">(${n})</span></label></li>`).join('')}</ul>
+          ${many ? `<button type="button" class="rx-f-more" aria-expanded="false">+ ${o.length - 6} more</button>` : ''}</fieldset>`; }).join('')}</aside>`; };
+  const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}" data-f='${esc(JSON.stringify(facets(c))).replace(/'/g, '&#39;')}'>
       <div class="rx-img">${img(c.img, i, c.title)}</div>
       <h3>${esc(c.title)}</h3>
       <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
@@ -40,7 +53,11 @@ const SXRES = (() => {
           <button type="button" role="tab" class="rx-tab${tab === 'cases' ? ' on' : ''}" aria-selected="${tab === 'cases'}" aria-controls="rx-p-cases" data-tab="cases">Case Studies</button>
           <button type="button" role="tab" class="rx-tab${tab === 'blogs' ? ' on' : ''}" aria-selected="${tab === 'blogs'}" aria-controls="rx-p-blogs" data-tab="blogs">Blogs</button></div></div></section>
       <section class="rx-body" data-scene="none"><div class="wrap">
-        <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}><div class="rx-grid">${S.cards.map(card).join('')}</div></div>
+        <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}><button type="button" class="rx-f-open" aria-expanded="false" aria-controls="rx-filt">Filters <span class="rx-f-cnt"></span></button>
+          <div class="rx-cwrap"><div class="rx-cmain"><div class="rx-fbar"><p class="rx-f-res" aria-live="polite">${S.cards.length} case studies</p><div class="rx-chips"></div></div>
+          <div class="rx-grid">${S.cards.map(card).join('')}</div>
+          <div class="rx-f-empty" hidden><p>No case study matches these filters.</p><button type="button" class="btn btn-line rx-f-clear2">Clear all filters</button></div></div>
+          ${filterPanel(S.cards).replace('<aside class="rx-filt"', '<aside class="rx-filt" id="rx-filt"')}</div></div>
         <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><div class="rx-blogs">${blogs}</div></div></div></section>`;
     return { title: T.title, html };
   }
@@ -85,6 +102,35 @@ const SXRES = (() => {
     };
     tabs.forEach((b, i) => { b.addEventListener('click', () => swap(b.dataset.tab));
       b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + 1) % tabs.length]; n.focus(); swap(n.dataset.tab); } }); });
+    // case-study filters (Myntra-style): OR inside a group, AND across groups; counts show what each tick would give
+    const fp = document.querySelector('.rx-filt');
+    if (fp) {
+      const items = [...document.querySelectorAll('.rx-card')].map(c => ({ c, f: JSON.parse(c.dataset.f) }));
+      const grps = [...fp.querySelectorAll('.rx-f-grp')], sel = {}; grps.forEach(g => sel[g.dataset.k] = new Set());
+      const chips = document.querySelector('.rx-chips'), res = document.querySelector('.rx-f-res'), empty = document.querySelector('.rx-f-empty');
+      const clr = fp.querySelector('.rx-f-clear'), cnt = document.querySelector('.rx-f-cnt'), opener = document.querySelector('.rx-f-open');
+      const hit = (f, skip) => Object.keys(sel).every(k => k === skip || !sel[k].size || f[k].some(v => sel[k].has(v)));
+      const LAB = { cat: 'Category', sub: 'Sub-Category', ind: 'Industry', tech: 'Technology' };
+      const render = () => {
+        let shown = 0; items.forEach(it => { const ok = hit(it.f); it.c.hidden = !ok; if (ok) shown++; });
+        grps.forEach(g => { const k = g.dataset.k; g.querySelectorAll('input[type=checkbox]').forEach(b => {
+          const n = items.filter(it => hit(it.f, k) && it.f[k].includes(b.value)).length;
+          b.closest('label').querySelector('.rx-f-n').textContent = `(${n})`; b.closest('li').classList.toggle('rx-f-zero', !n && !b.checked); }); });
+        const on = Object.entries(sel).flatMap(([k, set]) => [...set].map(v => [k, v]));
+        chips.innerHTML = on.map(([k, v]) => `<button type="button" class="rx-chip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(LAB[k])}: ${esc(v)}">${esc(v)}<span aria-hidden="true">×</span></button>`).join('');
+        res.textContent = `${shown} case ${shown === 1 ? 'study' : 'studies'}`; empty.hidden = shown > 0; clr.hidden = !on.length; cnt.textContent = on.length ? `(${on.length})` : '';
+      };
+      const clearAll = () => { Object.values(sel).forEach(x => x.clear()); fp.querySelectorAll('input[type=checkbox]').forEach(b => b.checked = false); render(); };
+      fp.addEventListener('change', e => { const b = e.target; if (b.type !== 'checkbox') return; const k = b.closest('.rx-f-grp').dataset.k; b.checked ? sel[k].add(b.value) : sel[k].delete(b.value); render(); });
+      chips.addEventListener('click', e => { const ch = e.target.closest('.rx-chip'); if (!ch) return; sel[ch.dataset.k].delete(ch.dataset.v);
+        const b = [...fp.querySelectorAll(`.rx-f-grp[data-k="${ch.dataset.k}"] input[type=checkbox]`)].find(x => x.value === ch.dataset.v); if (b) b.checked = false; render(); });
+      clr.addEventListener('click', clearAll); document.querySelector('.rx-f-clear2').addEventListener('click', clearAll);
+      fp.querySelectorAll('.rx-f-more').forEach(m => m.addEventListener('click', () => { const g = m.closest('.rx-f-grp'), o = g.classList.toggle('rx-f-open-all'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Show less' : `+ ${g.querySelectorAll('.rx-f-x').length} more`; }));
+      fp.querySelectorAll('.rx-f-search input').forEach(q => q.addEventListener('input', () => { const g = q.closest('.rx-f-grp'), t = q.value.trim().toLowerCase();
+        g.classList.toggle('rx-f-searching', !!t); g.querySelectorAll('li').forEach(li => { li.classList.toggle('rx-f-miss', !!t && !li.textContent.toLowerCase().includes(t)); }); }));
+      opener.addEventListener('click', () => { const o = fp.classList.toggle('rx-f-show'); opener.setAttribute('aria-expanded', o); });
+      render();
+    }
     // case-study cards: summary ⇄ details on each card's own clock
     const cards = [...document.querySelectorAll('.rx-card')];
     const st = cards.map(() => ({ det: false, t: 0, held: false, vis: false }));
