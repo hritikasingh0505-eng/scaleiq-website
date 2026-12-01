@@ -8,8 +8,8 @@ function initSxHome(page) {
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
   const heroUpd = SX.heroScene(heroSvg);
   // hero: the original energy-site model, rendered with the About section's 3D engine
-  const heroCanvas = document.querySelector('.sx-hero-gl'); let HG = null;
-  try { HG = (typeof SXGL !== 'undefined' && SXGL.createGlobe) ? SXGL.createGlobe(heroCanvas, { still: mReduce.matches }) : null; } catch (e) { HG = null; }
+  const heroCanvas = document.querySelector('.sx-hstage'); let HG = null;
+  try { HG = SXHAND.create(heroCanvas); } catch (e) { HG = null; }   // digital hand presenting the industries (replaces the globe)
   // industry label beside the globe follows the same scroll progress as the 3D scene
   const gUI = document.querySelector('.sx-globe-ui'), gName = gUI && gUI.querySelector('.sx-globe-name'), gNum = gUI && gUI.querySelector('.sx-globe-n'), gTicks = gUI ? [...gUI.querySelectorAll('.sx-globe-ticks li')] : [];
   const GN = ['Oil & Gas', 'GCCs', 'Energy Companies', 'Renewables & Utilities', 'Energy ISVs', 'Oil Service', 'Thermal & Power']; let gIdx = -1;
@@ -17,7 +17,7 @@ function initSxHome(page) {
   const gTrack = document.querySelector('.sx-globe-track');
   document.getElementById('top').classList.toggle('sx-gl-on', !!HG);
   let hT = 0, hC = 0, hRun = false;
-  const hSize = () => { if (!HG) return; const r = heroCanvas.getBoundingClientRect(); HG.resize(r.width || 600, r.height || 560, Math.min(1.75, devicePixelRatio || 1)); HG.setShift(0); };
+  const hSize = () => {};
   const hDraw = p => { HG.draw(p); gLabel(p); };
   const hTick = () => { hRun = false; if (!HG) return; hC += (hT - hC) * .16; if (Math.abs(hT - hC) < .0005) hC = hT; hDraw(hC); if (hC !== hT) { hRun = true; requestAnimationFrame(hTick); } };
   const hSet = p => { hT = p; if (!hRun) { hRun = true; requestAnimationFrame(hTick); } };

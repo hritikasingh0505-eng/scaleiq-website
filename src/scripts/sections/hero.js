@@ -1,6 +1,29 @@
-/* Hero (V2): scroll-driven industry globe — seven miniature energy environments inside one 3D globe
-   (scripts/engines/webgl-scenes.js · createGlobe). The globe stays pinned while the industries play;
-   scrolling back reverses them. Driven from home.js. The SVG stays as the no-WebGL fallback. */
+/* Hero (V3): scroll-driven digital hand presenting four industries (no globe). Pinned on desktop; driven from home.js. */
+const SX_HAND_IND = [['Oil & Gas Companies', 'ind-oil-gas'], ['GCCs', 'ind-gccs'], ['Renewables & Utilities', 'ind-renewables'], ['Oil Service Companies', 'ind-oil-service']];
+/* Hero visual: a navy-and-gold digital-engineering hand; as the visitor scrolls, it presents four industries one after
+   another (fade + rise out of the palm). Driven only by scroll progress p (0..1) from home.js; reverses on scroll up. */
+const SXHAND = {
+  create(stage) {
+    if (!stage) return null;
+    const figs = [...stage.querySelectorAll('.sx-hind')], beam = stage.querySelector('.sx-hbeam'), hand = stage.querySelector('.sx-hand-img');
+    const nEl = stage.querySelector('.sx-hui-n'), nameEl = stage.querySelector('.sx-hui-name'), ui = stage.querySelector('.sx-hui'), ticks = [...stage.querySelectorAll('.sx-hticks li')];
+    const N = figs.length, A = .06, B = .94, S = (B - A) / N; let idx = -1;
+    const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, sm = t => t * t * (3 - 2 * t);
+    requestAnimationFrame(() => stage.classList.add('in'));   // the hand fades in when the hero first shows
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {   // still version: the hand with the first industry
+      stage.classList.add('still'); ticks[0] && ticks[0].classList.add('on'); return { draw() {}, resize() {}, setShift() {}, dispose() {} }; }
+    const draw = p => {
+      const x = Math.min((p - A) / S, N - .5); let best = 0, bo = 0;
+      figs.forEach((f, i) => { const dd = x - (i + .5), o = sm(cl((.62 - Math.abs(dd)) / .24));
+        const ty = dd > 0 ? -(1 - o) * 26 : (1 - o) * 46, sc = .93 + .07 * o;
+        f.style.opacity = o.toFixed(3); f.style.transform = `translate3d(0,${ty.toFixed(1)}px,0) scale(${sc.toFixed(3)})`; f.style.visibility = o > .002 ? 'visible' : 'hidden';
+        if (o > bo) { bo = o; best = i; } });
+      beam.style.opacity = (bo * .9).toFixed(3); ui.style.opacity = bo.toFixed(3);
+      if (best !== idx) { idx = best; nEl.textContent = `0${best + 1} / 0${N}`; nameEl.textContent = SX_HAND_IND[best][0]; ticks.forEach((t, k) => t.classList.toggle('on', k === best)); }
+    };
+    return { draw, resize() {}, setShift() {}, dispose() {} };
+  }
+};
 const sxHero = () => `<section class="sx sx-hero" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="sx-stick"><div class="sx-grid-bg" aria-hidden="true"></div>
   <div class="wrap sx-hero-grid"><div class="sx-hero-copy">
     <h1 id="sx-h1">Investing today, <span class="sx-g">building for tomorrow</span></h1>
@@ -9,10 +32,16 @@ const sxHero = () => `<section class="sx sx-hero" id="top" data-scene="none" ari
     <form class="sx-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
       <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="How do I become a ScaleIQ portfolio company?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
       <p class="sx-ask-miss" hidden>We couldn't find a page for that. <a href="#/contact">Ask us directly</a> and a real person will reply.</p></form></div>
-  <div class="sx-hero-visual sx-globe"><div class="sx-globe-track"><div class="sx-globe-pin">
-    <canvas class="sx-hero-gl" aria-hidden="true"></canvas><svg id="sx-hero-svg" viewBox="0 0 580 560" aria-hidden="true"></svg>
-    <div class="sx-globe-ui" aria-hidden="true"><span class="sx-globe-n">01 / 07</span><span class="sx-globe-name">Oil &amp; Gas</span><ol class="sx-globe-ticks"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
-    <p class="sx-vh">Industries we serve, shown one after another in the globe as you scroll: Oil &amp; Gas, GCCs, Energy Companies, Renewables &amp; Utilities, Energy ISVs, Oil Service, Thermal &amp; Power.</p>
+  <div class="sx-hero-visual sx-globe sx-handv"><div class="sx-globe-track"><div class="sx-globe-pin">
+    <div class="sx-hstage" aria-hidden="true">
+      <img class="sx-hand-img" src="img/hero/hand.jpg" alt="" decoding="async">
+      <span class="sx-hbeam"></span>
+      ${SX_HAND_IND.map((d, i) => `<figure class="sx-hind" data-i="${i}"><img src="img/hero/${d[1]}.jpg" alt="" decoding="async"></figure>`).join('')}
+      <div class="sx-hui"><span class="sx-hui-n">01 / 04</span><span class="sx-hui-name">${SX_HAND_IND[0][0]}</span></div>
+      <ol class="sx-hticks">${SX_HAND_IND.map(() => '<li></li>').join('')}</ol>
+    </div>
+    <svg id="sx-hero-svg" viewBox="0 0 580 560" aria-hidden="true" style="display:none"></svg>
+    <p class="sx-vh">A digital engineering hand presents the industries we serve, one after another as you scroll: Oil &amp; Gas Companies, GCCs, Renewables &amp; Utilities, Oil Service Companies.</p>
   </div></div></div></div>
 </div></section>`;
 /* Ask ScaleIQ: same questions and page routing as the Ask box on scaleiqglobal.ogesone.com, pointed at this site's pages.

@@ -1953,3 +1953,51 @@ html body[data-route^="/resources/case-studies/"] #view#view#view h2,html body[d
 @keyframes sxmFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sxm-step.on::before{transition:none;animation:sxmFill 4.2s linear both}
 @media (prefers-reduced-motion:reduce){.sxm-step.on::before{animation:none;transform:none}}
+
+/* ================= Hero V3: digital hand presenting four industries (replaces the globe) ================= */
+html:not(.sx-linear) #view .sx-hero{height:430vh!important}
+.sx-linear #view .sx-globe-track{height:380vh}
+.sx-hstage{position:relative;width:100%;height:min(calc(100vh - 190px),640px);min-height:380px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(70% 60% at 45% 35%,#13294A 0%,#0A1726 60%,#071120 100%);border:1px solid rgba(216,178,90,.28);
+  box-shadow:0 40px 80px -40px rgba(10,23,38,.6)}
+/* the hand: enters from the right, palm up, along the bottom of the stage */
+.sx-hand-img{position:absolute;right:-6%;bottom:-4%;width:118%;max-width:none;height:auto;opacity:0;transform:translate3d(0,24px,0);
+  transition:opacity 1.4s ease .15s,transform 1.6s cubic-bezier(.2,.7,.2,1) .15s;-webkit-mask-image:radial-gradient(75% 85% at 55% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 85% at 55% 60%,#000 55%,transparent 100%)}
+.sx-hstage.in .sx-hand-img{opacity:1;transform:none}
+/* soft gold light rising from the palm towards the industry */
+.sx-hbeam{position:absolute;left:18%;width:44%;top:30%;height:42%;opacity:0;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(216,178,90,.32),rgba(216,178,90,0) 70%);filter:blur(6px)}
+/* industry pictures sit above the palm, same place and size each time */
+.sx-hind{position:absolute;left:12%;top:9%;width:56%;aspect-ratio:3/2;margin:0;border-radius:14px;overflow:hidden;opacity:0;visibility:hidden;will-change:opacity,transform;
+  border:1px solid rgba(216,178,90,.45);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 6px rgba(216,178,90,.06)}
+.sx-hind img{width:100%;height:100%;object-fit:cover;display:block}
+.sx-hind::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,23,38,0) 55%,rgba(10,23,38,.55));pointer-events:none}
+/* industry name + counter (top right), progress ticks (bottom) */
+.sx-hui{position:absolute;right:clamp(18px,2.4vw,30px);top:clamp(18px,2.4vw,28px);text-align:right;display:flex;flex-direction:column;gap:6px;opacity:0}
+.sx-hui-n{font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#D8B25A}
+.sx-hui-name{font:600 clamp(1.15rem,1.7vw,1.6rem)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em;color:#fff;max-width:14ch}
+.sx-hticks{position:absolute;left:50%;bottom:clamp(14px,2vw,22px);transform:translateX(-50%);list-style:none;display:flex;gap:8px;margin:0;padding:0}
+.sx-hticks li{width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:background-color .35s ease}
+.sx-hticks li.on{background:#D8B25A}
+/* reduced motion: the hand with the first industry, no movement */
+.sx-hstage.still .sx-hand-img{opacity:1;transform:none;transition:none}
+.sx-hstage.still .sx-hind[data-i="0"]{opacity:1;visibility:visible;transform:none}
+.sx-hstage.still .sx-hbeam,.sx-hstage.still .sx-hui{opacity:1}
+@media (prefers-reduced-motion:reduce){html #view .sx-hero{height:auto!important}.sx-linear #view .sx-globe-track{height:auto}.sx-linear #view .sx-globe-pin{position:relative;top:0;height:auto}}
+/* phones and tablets: the stage fills the pinned screen under the header; hand kept whole */
+.sx-linear #view .sx-hstage{height:min(calc(100svh - 120px),560px);min-height:360px}
+@media (max-width:640px){
+  .sx-hand-img{width:150%;right:-18%;bottom:-2%}
+  .sx-hind{left:8%;width:84%;top:16%}
+  .sx-hui{left:18px;right:auto;text-align:left;top:16px}
+  .sx-hui-name{max-width:none}
+  .sx-hbeam{left:20%;width:60%}
+}
+/* hero V3 layout tune: wider stage, label top-left, picture below it, centred over the palm */
+html:not(.sx-linear) #view .sx-hero:has(.sx-hstage) .sx-hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important}
+.sx-hstage{height:min(calc(100vh - 200px),600px)}
+.sx-hui{left:clamp(18px,2.4vw,30px);right:auto;text-align:left}
+.sx-hui-name{max-width:none}
+.sx-hind{top:22%;left:12%;width:58%}
+.sx-hbeam{top:40%;height:34%;left:20%;width:46%}
+@media (max-width:640px){.sx-hind{left:7%;width:86%;top:20%}.sx-hbeam{left:15%;width:70%;top:42%}.sx-hand-img{width:160%;right:-22%}}
