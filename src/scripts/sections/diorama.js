@@ -440,35 +440,69 @@
   }
 
   /* ---------- Before / After ScaleIQ: one plant, two states, same camera ---------- */
+
+  /* Before ScaleIQ, in 3D: the same yard, fully built but worn and disconnected — every zone has real, older kit, not placeholders */
+  const RUST = '#9A6447', RUST2 = '#7C4F3A', FADE = '#CFC8BA', CARD = '#B9A27A';
+  const drums = (S, x, y, n, col) => { for (let k = 0; k < n; k++) { const dx = (k % 3) * .26, dy = Math.floor(k / 3) * .26; prism3(S, x + dx, y + dy, 0, .11, .3, k % 2 ? col : RUST, { n: 10 }); prism3(S, x + dx, y + dy, .3, .115, .025, '#5A4A3E', { n: 10 }); } };
+  const cartons = (S, x, y, n) => { for (let k = 0; k < n; k++) { const z = k > 3 ? .3 : 0, dx = (k % 2) * .34 + (k > 3 ? .12 : 0), dy = (Math.floor(k / 2) % 2) * .3; box3(S, x + dx, y + dy, z, .3, .26, .28, k % 3 ? CARD : '#A88F66'); box3(S, x + dx + .13, y + dy, z + .281, .04, .26, .005, '#D8C6A0'); } };
+  const portacabin = (S, x, y, w, d, col) => { box3(S, x, y, 0, w, d, .12, '#8C8577'); box3(S, x + .03, y + .03, .12, w - .06, d - .06, .72, col, { win: { rows: 1, col: '#7A8796' }, noRoof: 1 }); box3(S, x, y, .84, w, d, .05, sh(col, .82)); for (let k = .2; k < w; k += .22) box3(S, x + k, y + d - .02, .14, .03, .02, .68, sh(col, .9)); };
+  function before3(S) {
+    // cracked, patched ground and dirt tracks
+    [[1.2, 5.2, 1.4, .5], [7.6, 7.6, 2.2, .45], [14.2, 5.3, 1.6, .4], [19.4, 7.5, 1.8, .5], [9.4, 11.2, 1.6, .5]].forEach(([x, y, w, d]) => box3(S, x, y, 0, w, d, .018, '#D2C4A4'));
+    [[3.1, 6.4], [8.2, 6.9], [16.6, 6.3], [21.2, 6.9], [11.4, 9.4]].forEach(([x, y], k) => prism3(S, x, y, 0, .18 + (k % 2) * .08, .02, '#9E9684', { n: 7 }));
+    // HQ: a tired two-storey block with AC units, a rooftop water tank and a site portacabin
+    box3(S, 1, 1, 0, 2.6, 2, 1.25, FADE, { win: { rows: 2, col: '#8494A6' } }); box3(S, .95, .95, 1.25, 2.7, 2.1, .06, '#B8B0A0');
+    [[1.3, 1.4], [1.9, 1.4]].forEach(([x, y]) => box3(S, x, y, 1.31, .4, .3, .22, '#A39C8E')); prism3(S, 3.1, 2.3, 1.31, .26, .42, RUST, { n: 10 });
+    portacabin(S, 3.9, 1.2, 1, .7, '#C8BFA9'); portacabin(S, 3.9, 2.3, 1, .7, '#BDB49E');
+    // field: two working pump jacks, a manual gauge board and a crew logging readings by hand
+    drums(S, 9, 1.3, 6, '#56636F'); box3(S, 9.3, 3.3, 0, .06, .06, .7, '#6B6457'); box3(S, 9.05, 3.32, .5, .56, .04, .36, '#F2EDE1'); [0, 1, 2].forEach(k => box3(S, 9.12 + k * .16, 3.31, .6, .1, .01, .12, k === 1 ? '#C2563E' : '#56636F'));
+    person3(S, 9.9, 3.7, '#C9A24E', 0); person3(S, 7.9, 4.6, '#7A6E5D', 0); box3(S, 9.98, 3.55, .33, .14, .02, .17, '#F4F0E6');
+    // tank farm: two tanks in service, the second pair still bare pads with abandoned scaffold
+    frame3(S, 13.2, 3.4, 1.2, 1.1, 1.3, RUST2); for (let k = 0; k < 3; k++) box3(S, 13.2, 3.4 + k * .37, .65, 1.2, .06, .03, '#8B7A63');
+    drums(S, 15.6, 3.6, 5, '#6A7783'); box3(S, 16.6, 4.6, 0, .6, .4, .22, '#A39C8E');
+    // process: one column, patched pipe runs on timber sleepers, a diesel generator
+    [[13, 15.4], [17.4, 19], [20.8, 22]].forEach(([a, b]) => { tube3(S, [a, 5.6, .45], [b, 5.6, .45], .07, '#8E8A80', 7); [a + .2, b - .2].forEach(x => box3(S, x - .1, 5.45, 0, .2, .3, .38, '#7D6A52')); });
+    [15.6, 19.3].forEach(x => { box3(S, x, 5.45, 0, .5, .3, .08, '#B9A27A'); tube3(S, [x, 5.6, .1], [x + .5, 5.6, .15], .06, RUST, 6); });
+    box3(S, 21.3, 3.6, 0, 1.1, .7, .55, '#C9A24E'); box3(S, 21.3, 3.6, .55, 1.1, .7, .04, '#8D7432'); tube3(S, [22.2, 3.8, .59], [22.2, 3.8, .95], .04, '#3A3A3A', 6);
+    // bottom-left: paper office — portacabin, filing cartons stacked outside, a whiteboard of handwritten schedules
+    portacabin(S, 1.2, 8.5, 1.8, .9, '#D0C7B1'); cartons(S, 3.3, 8.6, 6); cartons(S, 1.4, 10.2, 4);
+    box3(S, 3.4, 10.4, 0, .05, .05, .75, '#6B6457'); box3(S, 3.1, 10.42, .45, .9, .03, .55, '#F4F2EC'); for (let k = 0; k < 3; k++) box3(S, 3.2, 10.45, .62 + k * .12, .5 + (k % 2) * .2, .005, .03, '#5A6E8A');
+    // bottom-middle: an idle older tanker and a stack of worn tyres next to the parked trucks
+    for (let k = 0; k < 4; k++) { prism3(S, 9.8 + (k % 2) * .03, 8.6, k * .15, .25, .13, '#2C2F35', { n: 14 }); prism3(S, 9.8 + (k % 2) * .03, 8.6, k * .15 + .131, .11, .005, '#4A4E56', { n: 12 }); }
+    // bottom-right: a lone CCTV pole and a fuel bowser, neither connected to anything
+    tube3(S, [19.2, 10.6, 0], [19.2, 10.6, 1.9], .045, '#6B6457', 6); box3(S, 19.05, 10.5, 1.9, .34, .2, .14, '#D6D1C6'); box3(S, 19.36, 10.55, 1.93, .05, .1, .08, '#2A2A2A');
+    tube3(S, [22, 9.2, .35], [23.3, 9.2, .35], .3, '#B7AE9A', 12); [22.2, 23.1].forEach(x => tube3(S, [x, 8.95, .12], [x, 9.45, .12], .12, '#2C2F35', 10)); box3(S, 21.9, 8.95, 0, .12, .5, .3, '#8C8577');
+    [[5.6, 11.4], [12.8, 7.6], [23.4, 11.2], [.6, 7.7]].forEach(([x, y]) => prism3(S, x, y, 0, .24, .14, '#A6987A', { n: 6, r2: .14 }));
+  }
   function plant(S, after) {
     const W = 24, D = 12, A = after;
-    slab(S, W, D, A ? '#EEF1F5' : '#E6E0D2', { side: K.navy, t: .6, jit: .03, zone: (i, j) => Math.abs(j - 6.6) < .8 || Math.abs(i - 11.6) < .7 ? (A ? '#5C6B7E' : '#B9B4A8') : (A ? ((i < 1 || j < 1 || i > W - 2 || j > D - 2) ? '#8FB27A' : '#EEF1F5') : '#E6E0D2') });
-    [[0.4, 0.4, 4.6, 4.8], [5.4, 0.4, 5.4, 4.8], [12.6, 0.4, 4.8, 4.8], [18, 0.4, 5.6, 4.8], [0.4, 8, 4.6, 3.6], [5.4, 8, 5.4, 3.6], [12.6, 8, 4.8, 3.6], [18, 8, 5.6, 3.6]].forEach(([x, y, w, d], k) => patch(S, x, y, w, d, A ? (k === 4 || k === 7 ? '#A6C390' : '#F7F9FB') : (k % 3 ? '#EAE4D6' : '#DCD3BF')));
+    slab(S, W, D, A ? '#EEF1F5' : '#E4DCCB', { side: K.navy, t: .6, jit: .03, zone: (i, j) => Math.abs(j - 6.6) < .8 || Math.abs(i - 11.6) < .7 ? (A ? '#5C6B7E' : '#B9B4A8') : (A ? ((i < 1 || j < 1 || i > W - 2 || j > D - 2) ? '#8FB27A' : '#EEF1F5') : '#E4DCCB') });
+    [[0.4, 0.4, 4.6, 4.8], [5.4, 0.4, 5.4, 4.8], [12.6, 0.4, 4.8, 4.8], [18, 0.4, 5.6, 4.8], [0.4, 8, 4.6, 3.6], [5.4, 8, 5.4, 3.6], [12.6, 8, 4.8, 3.6], [18, 8, 5.6, 3.6]].forEach(([x, y, w, d], k) => patch(S, x, y, w, d, A ? (k === 4 || k === 7 ? '#A6C390' : '#F7F9FB') : (k % 3 ? '#E9E1CF' : '#D9CDB3')));
     // road markings
     for (let x = .6; x < W; x += 1.2) if (Math.abs(x - 11.6) > 1) box(S, x, 6.56, 0, .6, .08, .012, A ? '#F2C45A' : '#F4F6F9');
     // HQ
     if (A) { office(S, 1, 1, 2.6, 2, 1.9); tower(S, 3.7, 1.2, 1.1, 1.1, 3.4); [0, 1].forEach(r => panel(S, .9 + r * 1.7, 3.6, 1.5, .7)); }
-    else { box(S, 1, 1, 0, 2.6, 2, 1.2, '#D5D8DC', { win: { rows: 1, col: K.glass } }); box(S, 3.9, 1.4, 0, .7, .6, .6, '#BFC4CA'); }
+    else if (!S.g3) { box(S, 1, 1, 0, 2.6, 2, 1.2, '#D5D8DC', { win: { rows: 1, col: K.glass } }); box(S, 3.9, 1.4, 0, .7, .6, .6, '#BFC4CA'); }
     // field: pump jacks
     pumpjack(S, 6, 1.2); pumpjack(S, 6, 3.2); if (A) { pumpjack(S, 8.6, 1.2); pumpjack(S, 8.6, 3.2); [[8, 2.6], [10.6, 2.6]].forEach(([x, y]) => { prism(S, x, y, 0, .06, 1.6, K.steel, { n: 6 }); prism(S, x, y, 1.6, .12, .12, K.gold, { n: 8, e: .8 }); }); }
-    else { box(S, 8.8, 1.4, 0, .6, .5, .5, '#BFC4CA'); box(S, 9, 3.4, 0, .5, .5, .25, '#A9AFB7'); }
+    else if (!S.g3) { box(S, 8.8, 1.4, 0, .6, .5, .5, '#BFC4CA'); box(S, 9, 3.4, 0, .5, .5, .25, '#A9AFB7'); }
     // tank farm
     tank(S, 13.8, 1.8, .8, 1.3); tank(S, 16, 1.8, .8, 1.3); if (A) { tank(S, 13.8, 4, .8, 1.3); tank(S, 16, 4, .8, 1.3); } else { prism(S, 13.8, 4, 0, .85, .08, '#C9CDD2', { n: 16 }); prism(S, 16, 4, 0, .85, .08, '#C9CDD2', { n: 16 }); }
     // process unit
-    prism(S, 19.6, 2, 0, .5, A ? 4.2 : 3.2, K.white, { n: 12, r2: .42 }); stack(S, 22.6, 1.4, 3.4);
-    if (A) { prism(S, 21, 2.4, 0, .42, 3.2, K.white, { n: 12 }); cooling(S, 21.6, 4.1); frame(S, 18.6, 3.4, 1.4, 1.2, 1.1); }
+    prism(S, 19.6, 2, 0, .5, A ? 3.4 : 2.8, A ? K.white : '#D8D2C6', { n: 12, r2: .42 }); stack(S, 22.6, 1.4, 2.8);
+    if (A) { prism(S, 21, 2.4, 0, .42, 2.7, K.white, { n: 12 }); cooling(S, 21.6, 4.1); frame(S, 18.6, 3.4, 1.4, 1.2, 1.1); }
     else { frame(S, 18.6, 3.4, 1.4, 1.2, .8, '#7E8794'); }
     // pipe rack: continuous after, broken runs before
     if (A) { for (let i = 0; i < 3; i++) { link(S, [13, 5.6 + i * .14, .7], [23, 5.6 + i * .14, .7], i ? K.steel : K.gold, { w: 7 }); } for (let x = 13; x <= 23; x += 2) { box(S, x - .05, 5.45, 0, .1, .1, .7, K.navy2); box(S, x - .05, 5.45, .62, .1, .5, .06, K.navy2); } }
-    else { link(S, [13, 5.6, .5], [15.4, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [17.4, 5.6, .5], [19, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [20.8, 5.6, .5], [22, 5.6, .5], '#9AA3AE', { w: 7 }); }
+    else if (!S.g3) { link(S, [13, 5.6, .5], [15.4, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [17.4, 5.6, .5], [19, 5.6, .5], '#9AA3AE', { w: 7 }); link(S, [20.8, 5.6, .5], [22, 5.6, .5], '#9AA3AE', { w: 7 }); }
     // bottom row
     if (A) { frame(S, 1.2, 8.8, 1.6, 1.4, 1.3); gear(S, 2, 9.5, 1.6); box(S, 3.2, 8.7, 0, 1.4, 1.6, 1, K.white, { win: { rows: 1 } }); [[1.4, 10.9], [1.9, 11.1], [2.6, 10.9]].forEach(([x, y], i) => person(S, x, y, i === 1 ? K.gold : K.navy2, 1)); }
-    else { [[1.4, 9], [2.1, 9.3], [1.7, 9.9], [3.3, 10.4]].forEach(([x, y], i) => box(S, x, y, 0, .5, .45, .35 + (i % 2) * .2, '#B8A88C')); box(S, 2.4, 8.8, 0, .8, .6, .5, '#BFC4CA'); }
+    else if (!S.g3) { [[1.4, 9], [2.1, 9.3], [1.7, 9.9], [3.3, 10.4]].forEach(([x, y], i) => box(S, x, y, 0, .5, .45, .35 + (i % 2) * .2, '#B8A88C')); box(S, 2.4, 8.8, 0, .8, .6, .5, '#BFC4CA'); }
     if (A) { box(S, 6, 8.6, 0, 2.6, 1.6, 1.2, K.pale, { win: { rows: 1 } }); } else { truck(S, 6.2, 9.2, '#B9BEC5'); truck(S, 6.6, 10.6, '#C7CBD0'); }
     if (A) { disc(S, 14.9, 9.8, 1.6, 1); core(S, 14.9, 9.8, 1.4); [[13, 8.5], [13, 10.6], [16.4, 8.5]].forEach(([x, y]) => rack(S, x, y)); label(S, 14.9, 9.8, 2.4, 'ScaleIQ', '', { hub: 1 }); }
     else { docs(S, 13.6, 9.2); docs(S, 15, 10.2); screen(S, 15.8, 8.8, 0, 1.4, 1, { bars: [.3, .4, .2] }); }
     if (A) { antenna(S, 19.4, 9.6); office(S, 20.6, 8.6, 2.2, 1.6, 1.3, K.pale); turbine(S, 22.8, 11, 3.2, .4); }
-    else { box(S, 20.6, 8.6, 0, 2.2, 1.6, .9, '#D5D8DC', { win: { rows: 1, col: K.glass } }); }
+    else if (!S.g3) { box(S, 20.6, 8.6, 0, 2.2, 1.6, .9, '#D5D8DC', { win: { rows: 1, col: K.glass } }); } else { box3(S, 20.4, 8.4, 0, 1.3, 1.1, .85, FADE, { win: { rows: 1, col: '#8494A6' } }); box3(S, 20.35, 8.35, .85, 1.4, 1.2, .05, '#B8B0A0'); }
     // isolated server sheds and warning beacons (before) / connected data routes (after)
     if (!A) { [[4.2, 3.6], [10.2, 4.2], [17.6, 3], [11, 10.8]].forEach(([x, y]) => { box(S, x - .3, y - .25, 0, .6, .5, .55, '#A9AFB7'); prism(S, x, y, .55, .05, .5, K.steel, { n: 6 }); prism(S, x, y, 1.05, .1, .12, '#D9483B', { n: 8, e: .9 }); }); }
     else { route(S, [[3.6, 4.6], [3.6, 6.1], [14.9, 6.1], [14.9, 8.2]], { at: .2, dur: 5, packets: 3, tint: '#27A9C9', bed: '#CFE6EE' }); route(S, [[10.4, 4.6], [10.4, 6.1]], { at: .3, dur: 2, packets: 1 }); route(S, [[16.9, 5], [16.9, 7.2], [16.2, 7.2], [16.2, 8.4]], { at: .4, dur: 2.5, packets: 1 });
@@ -476,6 +510,7 @@
     [[.6, 5.6], [4.8, 5.4], [11.2, .6], [17.6, 11.6], [23.4, 6], [10.8, 11.4]].forEach(([x, y]) => (A ? tree : pine)(S, x, y, A ? .8 : .7));
     if (A) [[1.2, 11.5], [4.4, 11.5], [9.4, 11.5], [12.2, 11.5], [18.2, 11.5], [.5, 7.6], [23.5, 4.2], [23.5, 9.2], [7.2, .5], [12.2, .5]].forEach(([x, y], k) => tree(S, x, y, .62 + (k % 3) * .14));
     else [[3.4, 11.4], [9.6, .7], [21.4, 11.4]].forEach(([x, y]) => prism(S, x, y, 0, .22, .12, '#B5A77F', { n: 6, r2: .12 }));
+    if (!A && S.g3) before3(S);
     if (A && S.g3) { const m = new ISO3D.Mesh(), T = { m, g3: true }; truck3(T, -1.4, -.35, K.gold); S.dyn.push({ mesh: m, at: t => { let u = (t / 12) % 2; u = u > 1 ? 2 - u : u; return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 2 + u * 19, 0, 6.7, 1]); } }); }
   }
   const compare = () => { seed = 31; const A = new Scene(); plant(A, 0); const B = new Scene(); seed = 31; plant(B, 1);
@@ -500,7 +535,7 @@
     w.bb = [-24, -1, -24, 24, 6, 24]; return w; }
   const baScreen = (gx, gy, h) => { const r = rotP(gx, h, gy); return [(r[0] - r[2]) * C30 * U, ((r[0] + r[2]) * .5 - h) * U]; };
   // frame: inside the yard's side fences, from just behind the back fence to just in front of the front edge — the site fills the box
-  const BA_VB = [-438, -258, 876, 470];
+  const BA_VB = [-438, -268, 876, 474];
   const coverVB = (vb, w, h) => { let [x, y, W, H] = vb; const ar = w / Math.max(1, h); if (W / H > ar) { const nw = H * ar; x += (W - nw) / 2; W = nw; } else { const nh = W / ar; y += (H - nh) * .7; H = nh; } return [x, y, W, H]; };
   function build3(key) { const S = new Scene3(); RID = 0; KEY = key.replace(/[^a-z]/g, '');
     if (key === 'site') { seed = 99; drawSite(S); } else if (key === 'ba-before' || key === 'ba-after') { seed = 31; plant(S, key === 'ba-after'); } else { seed = 7 + key.length * 131; SC[key](S); }
