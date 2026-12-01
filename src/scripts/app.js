@@ -707,13 +707,23 @@ function baInit() {
     la.style.opacity = Math.max(0, Math.min(1, (x - (la.offsetLeft + la.offsetWidth + 8)) / 48)); lb.style.opacity = Math.max(0, Math.min(1, ((lb.offsetLeft - 8) - x) / 48));
     la.style.pointerEvents = +la.style.opacity < .2 ? 'none' : ''; lb.style.pointerEvents = +lb.style.opacity < .2 ? 'none' : ''; const cv = $('.dz-cv', root); if (cv && cv.__r) { cv.__r.split = p / 100; cv.__kick && cv.__kick(); } };
   const at = e => { const r = root.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  // animated moves (label clicks, first-view hint): start from the divider's current position; any grab cancels them at once
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, ez = t => { const c = [.32, .72, 0, 1]; let lo = 0, hi = 1, x = t; for (let i = 0; i < 18; i++) { x = (lo + hi) / 2; const bx = 3 * c[0] * x * (1 - x) ** 2 + 3 * c[2] * x * x * (1 - x) + x ** 3; if (bx < t) lo = x; else hi = x; } return 3 * c[1] * x * (1 - x) ** 2 + 3 * c[3] * x * x * (1 - x) + x ** 3; };
+  let anim = 0; const stop = () => { if (anim) cancelAnimationFrame(anim); anim = 0; };
+  const glide = (to, ms = 450, then) => { stop(); if (rm) { set(to); then && then(); return; } const from = p, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / ms); set(from + (to - from) * ez(k)); if (k < 1) anim = requestAnimationFrame(step); else { anim = 0; then && then(); } }; anim = requestAnimationFrame(step); };
+  root.addEventListener('pointerdown', stop, true); h.addEventListener('keydown', stop, true);
   h.addEventListener('pointerdown', e => { drag = true; h.setPointerCapture(e.pointerId); at(e); e.preventDefault(); });
   root.addEventListener('pointerdown', e => { if (e.target.closest('.ba3-lab,.ba3-h')) return; drag = true; root.setPointerCapture(e.pointerId); at(e); });
   root.addEventListener('pointermove', e => { if (drag) at(e); });
   ['pointerup', 'pointercancel'].forEach(n => root.addEventListener(n, () => drag = false));
   h.addEventListener('keydown', e => { const v = { ArrowLeft: p - 5, ArrowRight: p + 5, Home: 0, End: 100 }[e.key]; if (v != null) { e.preventDefault(); set(v); } });
-  $$('.ba3-lab', root).forEach(b => b.addEventListener('click', () => set(+b.dataset.to)));
-  set(50); addEventListener('resize', () => set(p));
+  $$('.ba3-lab', root).forEach(b => b.addEventListener('click', () => glide(+b.dataset.to)));
+  set(50);
+  // first view, once per visit: a short nudge shows the picture can be dragged
+  let hinted = false; try { hinted = sessionStorage.getItem('ba3-hint') === '1'; } catch (e) {}
+  if (!hinted && !rm && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); try { sessionStorage.setItem('ba3-hint', '1'); } catch (e) {}
+      setTimeout(() => { if (!drag && !anim && p === 50) glide(44, 380, () => glide(50, 520)); }, 500); }, { threshold: .6 }); io.observe(root); } addEventListener('resize', () => set(p));
 }
 
 /* Impact & Growth, "For the Industry": six areas as one isometric journey (DIORAMA.mountJourney), scroll-driven */
