@@ -1910,3 +1910,5 @@ body:not([data-route="/"]) #view#view>section :is(.sec-head,.split,.vs-split,.wr
 .pr-dots li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#C9A24A}
 @media (max-height:800px){.pr-img{aspect-ratio:auto;height:min(440px,62vh)}}
 @media (max-width:760px){.pr-card{grid-template-columns:1fr;top:calc(84px + var(--i) * 10px)}.pr-img{aspect-ratio:16/10;height:auto}.pr-img img{object-position:50% 30%}}
+/* Oges card on Our Companies: white box */
+#view .oc-oges{background:#fff!important}
