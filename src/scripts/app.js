@@ -683,8 +683,19 @@ function indexPage(kind) {
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
   let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="wr-hero-stage"><span class="wr-bp" aria-hidden="true"></span><svg class="wr-trace" viewBox="0 0 200 120" aria-hidden="true"><path d="M0 100H60L80 80H140L160 60H200"/><circle cx="60" cy="100" r="3"/><circle cx="140" cy="80" r="3"/></svg><figure class="wr-hero-fig"><img src="img/serve/hero-multi-energy.jpg" alt="Scale models of wind turbines, solar panels, an offshore rig and a refinery on a table, with engineers in hard hats behind"></figure><span class="wr-crop tl" aria-hidden="true"></span><span class="wr-crop bl" aria-hidden="true"></span><div class="wr-chip" aria-hidden="true"><i></i>Oil &amp; Gas · Power · Renewables</div></div>` : `<div class="wr-hero-stage"><span class="wr-bp" aria-hidden="true"></span><svg class="wr-trace" viewBox="0 0 200 120" aria-hidden="true"><path d="M0 100H60L80 80H140L160 60H200"/><circle cx="60" cy="100" r="3"/><circle cx="140" cy="80" r="3"/></svg><figure class="wr-hero-fig"><img src="img/services-hero-bg.jpg" alt="A refinery lit at dusk beside wind turbines and solar panels, with pipelines in the foreground" style="object-position:60% 55%"></figure><span class="wr-crop tl" aria-hidden="true"></span><span class="wr-crop bl" aria-hidden="true"></span><div class="wr-chip" aria-hidden="true"><i></i>Engineering · AI · Consulting</div></div>`, cls: isServe ? 'wr-hero wr-hero-pic' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
-  h += sec(`<div class="wrap">${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
-  h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${isServe ? 'Industries we serve' : 'Services we offer'}</h2></div>${wrRows(kind, items, isServe ? 'Industry' : 'Service')}</div>`, { cls: 'wr-sec' });
+  if (isServe) {
+    h += sec(`<div class="wrap">${wrStrip(kind, items)}</div>`, { cls: 'wr-strip-sec' });
+    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Industries we serve</h2></div>${wrRows(kind, items, 'Industry')}</div>`, { cls: 'wr-sec' });
+  } else {
+    // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
+    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
+      <nav class="sv-rail" aria-label="Services"><ol>${items.map((x, i) => `<li><button type="button" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button></li>`).join('')}</ol></nav>
+      <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}">
+        <div class="sv-top"><span class="sv-n">${pad(i + 1)}</span>${wrIcon(x.k)}</div>
+        <h3>${E(x.t)}</h3><p>${E(x.c.d)}</p>
+        <ul class="wr-tags">${x.c.b.map(b => `<li>${E(b)}</li>`).join('')}</ul>
+        <a class="sv-more" href="#/${kind}/${x.k}">Explore service <span class="sv-ar" aria-hidden="true">→</span><span class="sx-vh">: ${E(x.t)}</span></a></article>`).join('')}</div></div></div>`, { cls: 'wr-sec sv-sec' });
+  }
   if (isServe) {
     const w = P.serve_why;
     // partnerships "wider ecosystem" format: heading left, intro right, then ruled rows (icon · label · text · tag)
@@ -790,6 +801,8 @@ function initPg() {
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
   // Our Culture: draw each card's line art when it scrolls into view
+  // Our Services: highlight the service in the left list whose card is in view
+  { const rb = $$('.sv-rail button'); if (rb.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rb.forEach(b => b.classList.toggle('on', b.dataset.to === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); $$('.sv-card').forEach(c => io.observe(c)); } }
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
