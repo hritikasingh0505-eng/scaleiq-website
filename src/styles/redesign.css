@@ -2140,3 +2140,8 @@ html body #view#view>section.oc-change{background:radial-gradient(70% 90% at 50%
 @media (max-width:900px){[data-grp=work] #view .phero.wr-hero-svc2 .ph-grid{grid-template-columns:1fr!important}.sv-holo{margin:0 -20px}}
 /* Services we offer: space between the heading and the list/cards */
 #view .sv-sec .wr-head{margin-bottom:clamp(28px,3vw,44px)}
+/* Services hero illustration: still (no float, pulses or cursor drift); edges already fade to white in the image */
+.sv-holo-in{animation:none!important;transform:none!important;transition:none}
+.sv-pulse{display:none}
+.sv-holo{margin:-60px -60px 0 -10px}
+.sv-holo img{-webkit-mask-image:none;mask-image:none}
