@@ -2069,3 +2069,8 @@ body[data-route^="/contact"] #view .phero h1 .gold-t{-webkit-text-fill-color:#C9
   [data-route="/services"] .wr-row:nth-child(even)::after{background:linear-gradient(90deg,#C9A24A,rgba(201,162,74,.15));transform-origin:0 50%}}
 @media (max-width:560px){[data-route="/services"] .wr-cell{padding:16px 12px;min-height:90px;gap:10px}[data-route="/services"] .wr-cell .wr-tile{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){[data-route="/services"] .wr-row .wr-logo,[data-route="/services"] .wr-row .wr-body,[data-route="/services"] .wr-row::after{transition:none}}
+/* Our Services strip: back to the earlier layout (icon above, name below), left-aligned in each cell */
+[data-route="/services"] .wr-cell{flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;text-align:left;padding:24px 20px;min-height:150px}
+[data-route="/services"] .wr-cell .wr-tile{width:54px;height:54px;border-radius:14px}
+[data-route="/services"] .wr-cell span:not(.wr-tile){font-size:.74rem;line-height:1.35}
+@media (max-width:560px){[data-route="/services"] .wr-cell{padding:18px 14px;min-height:118px;gap:12px}[data-route="/services"] .wr-cell .wr-tile{width:46px;height:46px}}
