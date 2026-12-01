@@ -658,14 +658,13 @@ const ixStage = cats => { if (!window.DIORAMA || !DIORAMA.site) return '';
   return `<div class="ix" style="--n:${cats.length}"><div class="ix-pin"><div class="wrap ix-grid">
     <div class="ix-scene"><div class="ix-tabs" role="tablist" aria-label="Operational areas">${cats.map((c, i) => `<button type="button" role="tab" data-ix="${i}" aria-selected="false">${E(c.t)}</button>`).join('')}</div>
       <div class="ix-view">${st.svg}<span class="ix-pin-l" aria-hidden="true"><i></i><b></b></span><span class="ix-chip"><i></i>Integrated energy site</span><span class="ix-hint" aria-hidden="true">Scroll to move through the site</span></div></div>
-    <aside class="ix-dash" aria-live="polite"><header><div><b>ScaleIQ</b><small>Projects across energy operations</small></div><span class="ix-step">Overview</span></header>
-      <div class="ix-body">${cats.map((c, i) => ixPanel(cats, i)).join('')}<div class="ix-p ix-ov on" data-i="-1"><div class="ix-tile"><small>Overview</small><b class="ix-ovh">Six operational areas, one connected site</b><p>${E(cats.map(c => c.t).join(' · '))}</p></div>
-        <div class="ix-tile ix-ovl">${cats.map((c, i) => `<button type="button" data-ix="${i}"><span>${E(c.t)}</span><em>${parseInt(c.n, 10) || 0}</em></button>`).join('')}</div></div></div></aside>
+    <div class="ix-side"><div class="ix-cards">${cats.map((c, i) => { const n = parseInt(c.n, 10) || 0; return `<article class="ix-card ix-p" data-i="${i}"><h3>${E(c.t)}</h3><p>${E(c.d)}</p><div class="pg-meter" role="img" aria-label="${E(c.n)}">${Array.from({ length: 5 }, (_, k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</div><span class="pg-k">${E(c.n)}</span></article>`; }).join('')}</div>
+      <div class="ix-dots" aria-hidden="true">${cats.map(() => '<i></i>').join('')}</div></div>
   </div></div></div>`; };
 function ixInit() {
   if (window.__ixOff) { window.__ixOff(); window.__ixOff = null; }
   const root = $('.ix'), st = window.__IX; if (!root || !st) return;
-  const svg = $('.ix-svg', root), view = $('.ix-view', root), pin = $('.ix-pin-l', root), tabs = $$('.ix-tabs [data-ix]', root), panels = $$('.ix-p', root), stepL = $('.ix-step', root), halos = $$('.ix-halo', root);
+  const svg = $('.ix-svg', root), view = $('.ix-view', root), pin = $('.ix-pin-l', root), tabs = $$('.ix-tabs [data-ix]', root), panels = $$('.ix-p', root), dots = $$('.ix-dots i', root), halos = $$('.ix-halo', root);
   const names = tabs.map(t => t.textContent), N = names.length, full = st.vb.slice();
   let cur = -2, vb = full.slice(), goal = full.slice(), raf = 0;
   const pinned = () => matchMedia('(min-width: 1001px)').matches;
@@ -676,17 +675,17 @@ function ixInit() {
     pin.style.transform = `translate(${((z.pin[0] - vb[0]) * sx).toFixed(1)}px,${((z.pin[1] - vb[1]) * sy).toFixed(1)}px)`; };
   const set = (i, instant) => { if (i === cur) return; cur = i; goal = target(i);
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.classList.toggle('on', k === i); }); halos.forEach((h, k) => h.classList.toggle('on', k === i));
-    panels.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); stepL.textContent = i < 0 ? 'Overview' : `Area ${String(i + 1).padStart(2, '0')} of ${String(N).padStart(2, '0')}`;
+    panels.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i));
     if (i >= 0) { pin.querySelector('b').textContent = names[i]; pin.classList.add('on'); }
     if (instant || reduce) { vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); } else if (!raf) raf = requestAnimationFrame(loop); };
   // scroll: the section is N + 1 screens tall; each screen-length moves to the next area
   const onScroll = () => { if (!pinned()) return; const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len)));
-    set(Math.min(N - 1, Math.floor(p * (N + 1)) - 1)); };
-  const go = i => { if (pinned()) { const len = root.offsetHeight - innerHeight, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (i + 1.5) / (N + 1) * len, behavior: reduce ? 'auto' : 'smooth' }); } else set(i); };
+    set(Math.min(N - 1, Math.floor(p * N))); };
+  const go = i => { if (pinned()) { const len = root.offsetHeight - innerHeight, top = root.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (i + .5) / N * len, behavior: reduce ? 'auto' : 'smooth' }); } else set(i); };
   $$('[data-ix]', root).forEach(b => b.addEventListener('click', () => go(+b.dataset.ix)));
   const onResize = () => { goal = target(cur); vb = goal.slice(); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); place(); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
-  set(-1, true); if (!pinned()) set(0, true); onScroll();
+  set(0, true); onScroll();
   window.__ixOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf); };
 }
 function impact() {
