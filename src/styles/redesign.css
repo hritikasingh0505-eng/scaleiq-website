@@ -2817,3 +2817,44 @@ html,body{overflow-x:clip}
   #view .ib-a .ib-art,#view .ib-c .ib-art{top:22px;bottom:70px;left:8%;right:8%}
 }
 @media(min-width:901px){#view .ib-b .ib-art,#view .ib-d .ib-art,#view .ib-e .ib-art,#view .ib-f .ib-art{bottom:52px;top:12px}}
+
+/* ===== For Investors — layout after appliedcomputing.com/research-and-insights (hero → featured → metrics → numbered series) ===== */
+#view section.iv-sec{padding:clamp(48px,6vw,88px) 0}
+#view section.iv-top{padding-top:8px}
+#view [id="inv-why"],#view [id="inv-deck"]{scroll-margin-top:96px}
+#view .iv-k{display:block;color:#B8902F;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+html body:not([data-route="/"]) #view#view#view#view#view .iv-fig{display:block;font-size:var(--fs-l)!important;line-height:1!important;font-weight:700;letter-spacing:-.03em;color:#0A1726;font-variant-numeric:tabular-nums}
+html body:not([data-route="/"]) #view#view#view#view#view .iv-fig *{font-size:inherit!important;line-height:inherit!important}
+/* featured card */
+#view .iv-feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);border:1px solid rgba(10,23,38,.1);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -34px rgba(10,23,38,.35)}
+#view .iv-feat-copy{padding:clamp(28px,3.4vw,48px)}
+#view .iv-feat-copy h2{margin:12px 0 12px;color:#0A1726}
+#view .iv-feat-copy p{margin:0 0 20px;color:#46586E;max-width:56ch;line-height:1.6}
+#view .iv-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0A1726;border-bottom:1px solid #D8B25A;padding-bottom:2px}
+#view .iv-link:hover{color:#B8902F}
+#view .iv-feat-stat{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(28px,3.4vw,48px);background:#0A1726;position:relative}
+#view .iv-feat-stat::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 100%,rgba(216,178,90,.22),transparent 70%)}
+html body:not([data-route="/"]) #view#view#view#view#view .iv-feat-stat .iv-fig{color:#D8B25A;position:relative}
+#view .iv-feat-stat span{color:rgba(255,255,255,.75);position:relative}
+/* metric cards: figure above its caption */
+#view .iv-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+#view .iv-metric{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid rgba(10,23,38,.1);border-radius:20px;background:#F7F8FA}
+#view .iv-metric span{color:#46586E}
+/* the four reasons as a numbered series */
+#view .iv-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;border-bottom:1px solid rgba(10,23,38,.1);padding-bottom:20px}
+#view .iv-head h2{margin:0}
+#view .iv-count{color:#46586E;font-weight:600}
+#view .iv-series{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#view .iv-card{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(10,23,38,.1);border-radius:20px;padding:12px 12px 24px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+@media(hover:hover) and (pointer:fine){#view .iv-card:hover{border-color:rgba(216,178,90,.6);box-shadow:0 24px 44px -30px rgba(10,23,38,.4);transform:translateY(-2px)}}
+#view .iv-thumb{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0A1726;display:grid;place-items:end start;padding:16px;margin-bottom:8px;
+  background-image:linear-gradient(rgba(216,178,90,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(216,178,90,.08) 1px,transparent 1px),radial-gradient(80% 70% at 85% 110%,rgba(216,178,90,.28),transparent 70%);background-size:22px 22px,22px 22px,100% 100%}
+html body:not([data-route="/"]) #view#view#view#view#view .iv-thumb span{font-size:var(--fs-l)!important;line-height:1!important;font-weight:700;color:#D8B25A;letter-spacing:-.02em}
+#view .iv-card .iv-k,#view .iv-card h3,#view .iv-card p{padding:0 12px}
+#view .iv-card h3{margin:0;color:#0A1726}
+#view .iv-card p{margin:0;color:#46586E;line-height:1.55}
+@media(prefers-reduced-motion:reduce){#view .iv-card{transition:none}}
+@media(max-width:1100px){#view .iv-series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#view .iv-feat{grid-template-columns:1fr}#view .iv-metrics{grid-template-columns:1fr}#view .iv-series{grid-template-columns:1fr}#view .iv-head{flex-direction:column;align-items:flex-start}}
+html body:not([data-route="/"]) #view#view#view#view#view .iv-fig .cnt{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important;opacity:1!important}
+@media(max-width:760px){#view .iv-thumb{aspect-ratio:16/6}}

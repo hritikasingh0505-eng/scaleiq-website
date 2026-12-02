@@ -909,11 +909,23 @@ const PART_FAQ = [['Who does ScaleIQ partner with?', 'We work with M&A advisors 
   ['What kind of technology partners do you work with?', 'Integration partners, data and AI vendors and service providers who extend what we deliver to energy clients.'],
   ['What happens after I send an enquiry?', 'It goes to the team that evaluates partnerships. We will follow up personally.']];
 function investors() {
-  const v = C.investors;
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', titleHtml: goldPre(v.h, 'For investors:'), leads: [v.p], compact: true });
-  h += sec(`<div class="wrap"><div class="stats4">${[['378', '+', 'Projects delivered by Oges'], ['17', '', 'Public case studies with measured outcomes'], ['715', '+', 'Energy-technology specialists in the group'], ['171', '+', 'Customers in the group']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>${s[1]}</strong><span>${E(s[2])}</span></div>`).join('')}</div></div>`, { cls: 'pg-tight' });
-  h += sec(`<div class="wrap"><h2 class="sx-vh">Why investors back ScaleIQ</h2><div class="longs">${v.blocks.map((b, i) => `<article class="rv"><div><span class="n">${pad(i + 1)}</span><h3>${E(b.t)}</h3></div><p>${E(b.d)}</p></article>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
+  const v = C.investors, B = v.blocks;
+  // layout after appliedcomputing.com/research-and-insights: hero with two jump links → featured card with a stat callout →
+  // metric cards (figure above its caption) → the four reasons as a numbered series in a four-column grid. The deck form and FAQ are unchanged.
+  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', titleHtml: goldPre(v.h, 'For investors:'), leads: [v.p], compact: true,
+    btns: `<a class="btn btn-gold" href="#inv-why" data-jump>Why ScaleIQ ${A}</a><a class="btn btn-line" href="#inv-deck" data-jump>Request the investor deck ${A}</a>` });
+  const M = [['378', '+', 'Projects delivered by Oges'], ['17', '', 'Public case studies with measured outcomes'], ['715', '+', 'Energy-technology specialists in the group'], ['171', '+', 'Customers in the group']];
+  const num = m => `<b class="iv-fig"><span class="cnt" data-to="${m[0]}">${m[0]}</span>${m[1]}</b>`;
+  const feat = B[2].d.split(/(?<=\.)\s+/)[0];   // "Our first portfolio company, Oges, has delivered 378+ projects …"
+  h += sec(`<div class="wrap">
+    <article class="iv-feat rv"><div class="iv-feat-copy"><span class="iv-k">Featured · Our first portfolio company</span><h2>${E(B[2].t)}</h2><p>${E(feat)}</p>
+      <a class="iv-link" href="#/resources/case-studies">Read the case studies ${A}</a></div>
+      <div class="iv-feat-stat">${num(M[0])}<span>${E(M[0][2])}</span></div></article>
+    <div class="iv-metrics">${M.slice(1).map(m => `<div class="iv-metric rv">${num(m)}<span>${E(m[2])}</span></div>`).join('')}</div></div>`, { cls: 'iv-sec iv-top' });
+  h += sec(`<div class="wrap"><div class="iv-head" id="inv-why"><h2 class="rv">Why investors back ScaleIQ</h2><span class="iv-count rv" aria-hidden="true">${pad(B.length)} reasons</span></div>
+    <ol class="iv-series">${B.map((b, i) => `<li class="iv-card rv" style="--i:${i}"><div class="iv-thumb" aria-hidden="true"><span>${pad(i + 1)}</span></div>
+      <span class="iv-k">${pad(i + 1)} of ${pad(B.length)}</span><h3>${E(b.t)}</h3><p>${E(b.d)}</p></li>`).join('')}</ol></div>`, { cls: 'iv-sec iv-why' });
+  h += sec(`<div class="wrap form-wrap" id="inv-deck"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
   h += faqSec('Questions investors ask', INV_FAQ);
   return { title: 'For Investors | ScaleIQ', html: h };
 }
@@ -1077,6 +1089,7 @@ function showIndustry(k) {
   $$('.ib-card.ib-pick').forEach(c => c.classList.remove('ib-pick'));
   if (card) { card.classList.add('ib-pick'); clearTimeout(showIndustry.t); showIndustry.t = setTimeout(() => card.classList.remove('ib-pick'), 4000); }
 }
+document.addEventListener('click', e => { const j = e.target.closest('a[data-jump]'); if (j) { e.preventDefault(); const t = document.getElementById(j.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
 document.addEventListener('click', e => { const a = e.target.closest('a[data-ind]'); if (!a) return;
   const k = a.dataset.ind; $('#drawer').classList.remove('open');
   const li = a.closest('.links>li'); if (li) { li.classList.add('dd-x'); li.addEventListener('mouseleave', () => li.classList.remove('dd-x'), { once: true }); } document.activeElement && document.activeElement.blur && document.activeElement.blur();
