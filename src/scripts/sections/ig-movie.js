@@ -14,10 +14,11 @@
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ramp = (t, a, b) => cl((t - a) / (b - a)), ease = k => k * k * (3 - 2 * k);
   const M = (x, y, z, sx = 1, sy = 1, sz = 1, ry = 0) => mat(x, z, y, sx, sz, sy, ry); // grid order (x, y, z up)
 
-  /* ---------- the stage: open land fading into navy dusk ---------- */
+  /* ---------- the stage: open land fading into the white frame (Hritika, 2 Dec 2026: white frames) ---------- */
+  const SKY = '#FFFFFF', GROUND = '#E4EAF1', LINE = K.goldD; // deeper gold for glowing lines so they read on white
   function land(m, r = 64) { const S = 4;
     for (let x = -r; x < r; x += S) for (let y = -r; y < r; y += S) { const d = Math.hypot(x + 2, (y + 2) * 1.15), k = cl((d - 12) / 46);
-      box(m, x, y, -.36, S, S, .3, mix('#34485F', FOG, k * k * (3 - 2 * k))); } }
+      box(m, x, y, -.36, S, S, .3, mix(GROUND, SKY, k * k * (3 - 2 * k))); } }
   // the company: same building, same sign, in every chapter
   function hq(m, x, y, floors = 2) { const h = floors * 1.2;
     box(m, x - .3, y - .3, -.06, 4.6, 4.6, .08, K.conc2); building(m, x, y, 4, 4, h, K.white, K.glass, 1.2);
@@ -25,10 +26,10 @@
   const slab = (m, x, y, w, d, c = K.conc) => box(m, x, y, -.08, w, d, .1, c);
   const road = (m, pts, w = 1.6) => { for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]]; box(m, Math.min(a[0], b[0]) - w / 2, Math.min(a[1], b[1]) - w / 2, -.07, Math.abs(b[0] - a[0]) + w, Math.abs(b[1] - a[1]) + w, .05, K.lane); } };
   const coin = m => { cyl(m, 0, 0, 0, .55, .16, K.gold, 14, .35); };
-  const spark = m => box(m, -.1, -.1, -.1, .2, .2, .2, K.gold, 1);
-  const pulse = (m, r = .16) => box(m, -r, -r, -r, r * 2, r * 2, r * 2, K.gold, 1);
+  const spark = m => box(m, -.1, -.1, -.1, .2, .2, .2, LINE, 1);
+  const pulse = (m, r = .16) => box(m, -r, -r, -r, r * 2, r * 2, r * 2, LINE, 1);
   const arcPts = (a, b, h, n = 22) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u + Math.sin(u * Math.PI) * h]; });
-  const drawArc = (m, pts, c = K.gold, r = .05) => { for (let i = 0; i < pts.length - 1; i++) tube(m, pts[i], pts[i + 1], r, c, 5, .8); };
+  const drawArc = (m, pts, c = LINE, r = .05) => { for (let i = 0; i < pts.length - 1; i++) tube(m, pts[i], pts[i + 1], r, c, 5, .8); };
   const along = (pts, u) => pointAt(pts, cl(u, 0, .9999));
   const fan = m => { for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; box(m, -.06, -.06, 0, .12, .12, .05, K.navy); tube(m, [0, 0, .03], [.55 * Math.cos(a), .55 * Math.sin(a), .03], .09, K.navy, 4); } cyl(m, 0, 0, 0, .12, .1, K.gold, 8, .5); };
   const beacon = (m, c) => cyl(m, 0, 0, 0, .16, .26, c, 8, 1);
@@ -161,7 +162,7 @@
     const views = [viewA, viewB], R = []; try { views.forEach(v => R.push(new Renderer(v.querySelector('canvas'), { shadow: 2048 }))); } catch (e) { return null; }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = views.map((v, s) => CH.map(c => { const w = R[s].add(world(s ? c.after : c.before)); w.bb = [-90, -2, -90, 90, 30, 90]; w.sp = s ? c.after : c.before; return w; }));
-    R.forEach(r => { r.bg = hex(FOG); });
+    R.forEach(r => { r.bg = hex(SKY); });
     const fades = views.map(v => v.querySelector('.mv-fade')), caps = views.map(v => v.querySelector('.mv-cap'));
     let ch = 0, start = performance.now(), paused = reduce, pausedAt = 0, raf = 0, visible = true, t0 = performance.now();
     const setCap = () => { caps.forEach((c, s) => { c.querySelector('i').textContent = String(ch + 1).padStart(2, '0'); c.querySelector('b').textContent = CH[ch].t; c.querySelector('span').textContent = s ? CH[ch].a : CH[ch].b; }); opt.onChapter && opt.onChapter(ch); };

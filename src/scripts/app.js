@@ -862,14 +862,12 @@ function impact() {
   const m = C.impact, P = PG();
   const btns = `<a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#portfolio-impact" data-jump="portfolio-impact">See portfolio impact <span aria-hidden="true">&darr;</span></a>`;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
-  h += sec(igStats(m), { cls: 'ig-stats-sec' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
   h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
   h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
   h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
-    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div>
-    <p class="igv-cta-links rv"><a href="#/contact/investors">For investors</a> <span aria-hidden="true">·</span> <a href="#/contact/partners">For partners</a></p></div>`, { cls: 'dark igv-cta-sec', scene: 'none' });
+    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
   return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 
