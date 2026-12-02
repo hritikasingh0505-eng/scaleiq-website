@@ -6,10 +6,9 @@ function initSxHome(page) {
   const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
-  const heroUpd = SX.heroScene(heroSvg);
+  const heroUpd = () => {};   // V4: the hero runs its own live landscape (sections/hero.js)
   // hero: the original energy-site model, rendered with the About section's 3D engine
   const heroCanvas = document.querySelector('.sx-hstage'); let HG = null;
-  try { HG = SXHAND.create(heroCanvas); } catch (e) { HG = null; }   // digital hand presenting the industries (replaces the globe)
   // industry label beside the globe follows the same scroll progress as the 3D scene
   const gUI = document.querySelector('.sx-globe-ui'), gName = gUI && gUI.querySelector('.sx-globe-name'), gNum = gUI && gUI.querySelector('.sx-globe-n'), gTicks = gUI ? [...gUI.querySelectorAll('.sx-globe-ticks li')] : [];
   const GN = ['Oil & Gas', 'GCCs', 'Energy Companies', 'Renewables & Utilities', 'Energy ISVs', 'Oil Service', 'Thermal & Power']; let gIdx = -1;
