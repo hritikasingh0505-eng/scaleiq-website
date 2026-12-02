@@ -2949,6 +2949,13 @@ html,body{overflow-x:clip}
 @media(max-width:1100px){.pg-cyc-l{white-space:normal;max-width:42%;text-align:center}.pg-cyc-l.l1{left:auto;right:0;transform:translateY(-170%)}.pg-cyc-l.l3{right:auto;left:0;transform:translateY(70%)}}
 /* services hologram: bleed inside the column, not past the viewport */
 @media(max-width:1320px){.sv-holo{margin-right:0}}
+/* Whom We Serve hero: Hritika's animated camera tour (img/serve/hero-camera.svg, 2 Dec 2026). Its edges already fade to white,
+   so no mask or blend; it keeps its 1600:920 shape and is never cropped. Reduced motion: the SVG shows its still wide shot. */
+body[data-route="/serve"] #view .sv-cam{margin:-24px -40px -24px -8px!important}
+body[data-route="/serve"] #view .sv-cam .sv-holo-in{animation:none!important;transform:none!important}
+body[data-route="/serve"] #view .sv-cam img{aspect-ratio:1600/920;width:100%;height:auto;object-fit:contain;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
+@media(max-width:1320px){body[data-route="/serve"] #view .sv-cam{margin-right:0!important}}
+@media(max-width:900px){body[data-route="/serve"] #view .sv-cam{margin:16px -8px 0!important}}
 /* Portfolio network on tablets: diagram and list side by side only when there is room */
 @media(min-width:700px) and (max-width:1000px){#view .pn-net{max-width:360px}}
 @media(max-width:400px){#view .sx-hero-copy{min-width:0;max-width:100%;box-sizing:border-box}#view .sx-hero-copy *{min-width:0;max-width:100%;overflow-wrap:anywhere}#view .hero-ctas{flex-wrap:wrap}#view .hero-ctas .btn{white-space:normal;text-align:center}}
