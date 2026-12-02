@@ -814,16 +814,20 @@ const igPortfolio = m => `<div class="wrap"><div class="igv-head"><span class="e
     <div class="ig-pf">${m.pf.map(c => { const ext = /^https?:/.test(c.href);
       return `<article class="ig-pf-card rv${c.img ? '' : ' ig-pf-open'}">${c.img ? `<span class="ig-pf-logo"><img src="${c.img}" alt="${E(c.alt)}" loading="lazy"></span>` : `<span class="ig-pf-plus" aria-hidden="true">+</span>`}
         <h3>${E(c.t)}</h3><p>${E(c.d)}</p><a class="pg-link" href="${c.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${E(c.l)} ${ext ? '<span aria-hidden="true">&#8599;</span>' : A}</a></article>`; }).join('')}</div></div>`;
-/* Growth that compounds (design v5): a small cycle (company joins → platform → network → standards, which the next company starts with) beside one line of text, on navy */
-const igCompound = m => { const [c0, c1, c2, c3] = m.comp_cycle;
-  return `<div class="wrap igv-comp"><div class="igv-cycle rv" role="img" aria-label="${E(`${c0}, then ${c1}, ${c2} and ${c3}, which the next company starts with`)}">
-      <svg viewBox="0 0 300 300" aria-hidden="true"><circle class="igv-ring" cx="150" cy="150" r="96"/>
-        <circle class="igv-run" r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M150 54 A96 96 0 1 1 149.9 54"/></circle><text x="150" y="162" text-anchor="middle" class="igv-c">&#8635;</text></svg>
-      <span class="igv-n n0">${E(c0)}</span><span class="igv-n n1">${E(c1)}</span><span class="igv-n n2">${E(c2)}</span><span class="igv-n n3">${E(c3)}</span></div>
-    <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`; };
+/* Growth that compounds: Hritika's supplied illustration (sections/ig-compound.js, from growth-compounds_2.svg), four plinths
+   joined by a gold line (Company joins → Platform → Network → Standards), text on the right, on navy */
+const igCompound = m => `<div class="wrap igv-comp"><div class="igc3 rv" role="img" aria-label="${E(`${m.comp_cycle.join(', then ')}: what each company brings in strengthens what the next one starts with`)}">
+      <div class="igc3-view">${window.IGCOMP_SVG || ''}</div><div class="igc3-ls" aria-hidden="true">${m.comp_cycle.map(c => `<span class="igc3-l">${E(c)}</span>`).join('')}</div></div>
+    <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`;
 /* Portfolio impact (design v5): heading and source, then one card per result (the six-scene journey strip was removed at Hritika's request, 2 Dec 2026) */
+/* Portfolio impact: Hritika's project cards (photo with its data card, number, title and icon, Before line, gold figures) */
+const IGV_IC = {layers:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',drill:'<path d="M12 2v6"/><path d="M8 8h8l-2 9h-4L8 8Z"/><path d="M12 17v5"/>',truck:'<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',string:'<path d="M3 12h18"/><rect x="6" y="9" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',bars:'<path d="M5 20V14"/><path d="M10 20V10"/><path d="M15 20V6"/><path d="M20 20V3"/>',sun:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/>'};
+const igvIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IGV_IC[k] || ''}</svg>`;
 const igResults = m => `<div class="wrap igv-head"><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
-  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f]) => `<article class="igv-rc rv"><h3>${E(t)}</h3><p>${E(b)}</p><b>${E(f)}</b></article>`).join('')}</div>
+  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f, img, alt, ic, fi], i) => `<article class="igv-rc rv">
+      <div class="igv-rc-m"><img src="img/impact/results/${img}.jpg" alt="${E(alt)}" loading="lazy" decoding="async"><span class="igv-rc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="igv-rc-b"><div class="igv-rc-h"><h3>${E(t)}</h3><span class="igv-rc-i">${igvIc(ic)}</span></div><p>${E(b)}</p>
+      <b class="igv-rc-f">${igvIc(fi)}<span>${E(f)}</span></b></div></article>`).join('')}</div>
     <a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a></div>`;
 function igFilmInit() {
   if (window.__igfOff) { window.__igfOff(); window.__igfOff = null; }

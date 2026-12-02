@@ -2797,25 +2797,33 @@ html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt,html body
 /* ===== Impact & Growth v5 (design "Impact & Growth page layout v5", 2 Dec 2026): Growth that compounds, Portfolio impact cards,
    The portfolio today, closing call to action. Site fonts and type scale; colour and layout only. ===== */
 #view .igv-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}#view .igv-head h2{margin:0;max-width:820px}#view .igv-head p{margin:0;color:#46586E}
-/* Growth that compounds: navy band, small cycle beside the text */
-#view .igv-comp-sec{padding-top:72px!important;padding-bottom:72px!important}
-#view .igv-comp{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}
-#view .igv-cycle{position:relative;flex:0 1 300px;aspect-ratio:1;max-width:300px}
-#view .igv-cycle svg{position:absolute;inset:0;width:100%;height:100%}
-#view .igv-ring{fill:none;stroke:rgba(207,224,242,.3);stroke-width:1.5;stroke-dasharray:4 6}
-#view .igv-run{fill:#D8B25A}
-#view .igv-c{fill:#D8B25A;font-family:var(--f-mono)}
-#view .igv-n{position:absolute;transform:translate(-50%,-50%);padding:8px 12px;border-radius:10px;border:1px solid rgba(207,224,242,.35);background:#0A1726;color:#CFE0F2;white-space:nowrap}
-#view .igv-n.n0{left:50%;top:18%;border-color:#D8B25A;color:#fff}#view .igv-n.n1{left:82%;top:50%}#view .igv-n.n2{left:50%;top:82%}#view .igv-n.n3{left:18%;top:50%}
-#view .igv-comp-t{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+/* Growth that compounds: navy band; Hritika's illustration (four plinths on a gold line) on the left, the text on the right */
+#view .igv-comp-sec{padding-top:64px!important;padding-bottom:64px!important;overflow:hidden;
+  background:radial-gradient(60% 80% at 28% 55%,rgba(22,48,75,.9),transparent 70%),#0A1726!important}
+#view .igv-comp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+#view .igc3{position:relative;min-width:0}
+#view .igc3-view svg{display:block;width:100%;height:auto;overflow:visible}
+#view .igc3-ls{display:none}
+#view .igv-comp-t{min-width:0;display:flex;flex-direction:column;gap:16px}
 #view .igv-comp-t h2{margin:0;color:#fff}#view .igv-comp-t .lead{margin:0;max-width:620px;color:#CFE0F2}
-@media(prefers-reduced-motion:reduce){#view .igv-run{display:none}}
+@media(max-width:1000px){#view .igv-comp{grid-template-columns:1fr}#view .igv-comp-t{order:-1}}
+/* phones: the drawing's own labels get too small to read, so a row of readable labels replaces them */
+@media(max-width:600px){#view .igc3-view .gc-pill{display:none}#view .igc3-ls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:-4vw;position:relative}
+#view .igc3-l{padding:8px 10px;border-radius:999px;border:1px solid rgba(216,178,90,.75);background:#0A1628;color:#fff;font-weight:600;line-height:1.25!important;text-align:center;white-space:nowrap}}
 /* Portfolio impact: journey pictures only, then one card per result */
 #view .igv-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){#view .igv-res{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){#view .igv-res{grid-template-columns:1fr}}
-#view .igv-rc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid rgba(64,117,173,.18);border-radius:10px;background:#fff}
-#view .igv-rc::before{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:#D8B25A}
-#view .igv-rc h3{margin:0;color:#0A1726}#view .igv-rc p{margin:0;color:#46586E}#view .igv-rc b{color:#8C6A22;font-weight:600}
+#view .igv-rc{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #E4E9F0;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(10,23,38,.04),0 8px 24px rgba(10,23,38,.06)}
+#view .igv-rc-m{position:relative;aspect-ratio:16/9;border-bottom:1px solid #E4E9F0;background:#0A1726}
+#view .igv-rc-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#view .igv-rc-n{position:absolute;top:14px;left:18px;color:#D8B25A;font-weight:700;letter-spacing:.02em;line-height:1;text-shadow:0 1px 8px rgba(10,23,38,.45)}
+#view .igv-rc-b{display:flex;flex-direction:column;gap:12px;flex:1;padding:24px 26px 26px}
+#view .igv-rc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#view .igv-rc h3{margin:0;color:#0A1726}#view .igv-rc p{margin:0;color:#46586E}
+#view .igv-rc-i{flex:none;width:44px;height:44px;border-radius:12px;background:#FBF6EA;border:1px solid rgba(216,178,90,.6);display:grid;place-items:center}
+#view .igv-rc svg{width:22px;height:22px;fill:none;stroke:#8C6A22;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body:not([data-route="/"]) #view#view#view#view#view .igv-rc-n{font-size:var(--fs-m)!important}
+#view .igv-rc-f{margin-top:auto;padding-top:8px;display:flex;gap:12px;align-items:flex-start;color:#8C6A22;font-weight:600}
 #view .igv-more{display:inline-flex;margin-top:28px}
 /* The portfolio today: light grey band, two cards */
 #view .igv-grey{background:#F6F8FA}
@@ -2834,7 +2842,6 @@ html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt,html body
 #view .igv-cta .btn-gold{background:#D8B25A!important;color:#0A1726!important;border:1px solid #D8B25A!important}
 #view .igv-cta .btn-line{background:transparent!important;color:#fff!important;border:1px solid rgba(207,224,242,.4)!important}
 #view .igv-cta-links{margin:8px 0 0;color:#CFE0F2}#view .igv-cta-links a{color:#CFE0F2;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){#view .igv-cycle{flex-basis:100%;max-width:280px;margin:0 auto}}
 
 /* 4 · three stages (navy): three nodes joined by a gold line that draws once */
 #view .ig-stages{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;position:relative}
