@@ -117,7 +117,10 @@ const SXRES = (() => {
       const gbs2 = () => [...document.querySelectorAll('.rx-fdd-g')];
       const LAB = { cat: 'Category', sub: 'Sub-Category', ind: 'Industry', tech: 'Technology' };
       const render = () => {
-        let shown = 0; items.forEach(it => { const ok = hit(it.f); it.c.hidden = !ok; if (ok) shown++; });
+        let shown = 0; items.forEach(it => { const ok = hit(it.f); it.c.hidden = !ok; if (ok) shown++;
+          // a matching card is always visible: its scroll fade-in was planned for the old layout and may never fire after the grid reflows
+          if (ok) { if (window.gsap) gsap.killTweensOf(it.c); it.c.style.opacity = 1; it.c.style.transform = 'none'; it.c.style.filter = 'none'; } });
+        if (window.ScrollTrigger && ScrollTrigger.refresh) requestAnimationFrame(() => ScrollTrigger.refresh());
         grps.forEach(g => { const k = g.dataset.k; g.querySelectorAll('input[type=checkbox]').forEach(b => {
           const n = items.filter(it => hit(it.f, k) && it.f[k].includes(b.value)).length;
           b.closest('label').querySelector('.rx-f-n').textContent = `(${n})`; b.closest('li').classList.toggle('rx-f-zero', !n && !b.checked); }); });
