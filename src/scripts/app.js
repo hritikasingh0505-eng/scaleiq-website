@@ -24,7 +24,7 @@ const MENU = [
   { l: 'About', href: '/about/overview' },
   { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us']] },
   { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
-  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve'], ...SERVE.map(k => [SERVE_N[k].replace(/ Companies$/, ''), '/serve', k]), ['Our Services', '/services']] },
+  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services']] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
   { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio', '/contact/portfolio-companies']] }
 ];
@@ -1043,11 +1043,11 @@ function resolve(path) {
 
 /* ---------- chrome: nav, drawer, footer ---------- */
 function buildChrome() {
-  const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => i[2] ? `<a class="dd-sub" href="#${i[1]}" data-ind="${i[2]}">${E(i[0])}</a>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
+  const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => i[3] ? `<div class="dd-has"><a href="#${i[1]}" aria-haspopup="true">${E(i[0])}<span class="dd-chev" aria-hidden="true">›</span></a><div class="dd-fly" role="menu" aria-label="${E(i[3].h)}"><h6>${E(i[3].h)}</h6>${i[3].items.map(j => `<a href="#${j[1]}" data-ind="${j[2]}" role="menuitem">${E(j[0])}</a>`).join('')}</div></div>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#nav').innerHTML = `<div class="wrap nav-in"><a class="logo" href="#/" aria-label="ScaleIQ home">SCALEIQ</a>
     <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
     <a class="btn btn-gold nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
-  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => i[2] ? `<a class="dr-sub" href="#${i[1]}" data-ind="${i[2]}">${E(i[0])}</a>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</details>`).join('')}`;
+  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>` + (i[3] ? `<details class="dr-nest"><summary>${E(i[3].h)}</summary>${i[3].items.map(j => `<a class="dr-sub" href="#${j[1]}" data-ind="${j[2]}">${E(j[0])}</a>`).join('')}</details>` : '')).join('')}</details>`).join('')}`;
   const col = (h, items) => `<div><h5>${h}</h5>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
     ${col('ABOUT', [['Home', '/'], ['About ScaleIQ', '/about/overview'], ['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us'], ['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']])}

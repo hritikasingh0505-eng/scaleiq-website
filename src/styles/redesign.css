@@ -2793,3 +2793,20 @@ html,body{overflow-x:clip}
 .links>li.dd-x .dd{opacity:0!important;visibility:hidden!important;transition:none!important}
 #view .ib-card.ib-pick .ib-art{opacity:.14;transform:scale(.97)}
 #view .ib-card{scroll-margin-top:84px}
+
+/* Our Work dropdown: hovering "Whom We Serve" opens a second panel, "Industries we serve", beside it */
+.dd .dd-has{position:relative}
+.dd .dd-has>a{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dd .dd-chev{color:#B8902F;font-size:1.1rem;line-height:1;transition:transform .15s ease}
+.dd .dd-has:hover>a,.dd .dd-has:focus-within>a{background:linear-gradient(90deg,var(--gold-pale,#FBF4E2),#fff);color:var(--navy,#0A1726)}
+.dd .dd-has:hover .dd-chev,.dd .dd-has:focus-within .dd-chev{transform:translateX(2px)}
+.dd .dd-fly{position:absolute;top:-10px;left:calc(100% + 10px);min-width:250px;padding:10px;display:grid;gap:2px;background:rgba(255,255,255,.98);border:1px solid rgba(216,178,90,.35);border-radius:20px;box-shadow:0 30px 60px -20px rgba(10,23,38,.35);
+  opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
+.dd .dd-fly::before{content:"";position:absolute;top:0;bottom:0;left:-12px;width:12px}
+.dd .dd-has:hover .dd-fly,.dd .dd-has:focus-within .dd-fly{opacity:1;visibility:visible;transform:none;transition:opacity .15s ease,transform .15s ease,visibility 0s}
+.dd .dd-fly h6{margin:0;padding:8px 12px 6px;font-family:var(--f-body,Inter),sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B8902F}
+.dd .dd-fly a{white-space:nowrap}
+#drawer .dr-nest{margin:0 0 4px 12px}
+#drawer .dr-nest summary{padding:8px 16px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B8902F;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.dd .dd-fly{transition:none}}
+.links>li.dd-x .dd .dd-fly{opacity:0!important;visibility:hidden!important;transition:none!important}
