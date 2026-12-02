@@ -2380,3 +2380,154 @@ html body #view#view#view#view#view :is(.ib-core span,.sx-statement){font-size:v
   #view #model .sxm-tag{padding:6px 12px;max-width:180px;line-height:1.3}
   #view #model .sxm-tag.sxm-big{padding:8px 14px}
 }
+
+/* ================= Home hero (V5): "Investing today, building for tomorrow" as a sunrise over a live energy landscape =================
+   desktop: a long 420vh track with a sticky full-screen stage (a slow scroll drives the sunrise); only the first half of the
+   headline shows at the start, the rest arrives with the morning. Ask ScaleIQ sits in a slim band right under the hero. */
+#view>section#top.sxh{padding:0!important;margin:0!important;min-height:0!important;height:auto!important;background:#EEF0F2;overflow:visible}
+#view #top .sxh-track{position:relative;height:460vh}
+#view #top .sxh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#view #top .sxh-scene{position:absolute;inset:0}
+#view #top .sxh-cv{display:block;width:100%;height:100%}
+#view #top .sxh-copy{position:absolute;left:0;right:0;top:calc(76px + clamp(40px,10vh,120px));margin-inline:auto;z-index:2;text-align:left;pointer-events:none}
+#view #top .sxh-copy>*{pointer-events:auto}
+#view #top .sxh-copy::before{content:"";position:absolute;z-index:-1;top:-50vh;bottom:-40vh;left:-50vw;width:calc(50vw + min(760px,64%));pointer-events:none;
+  background:linear-gradient(90deg,rgba(244,245,246,.72) 0%,rgba(244,245,246,.42) 55%,rgba(244,245,246,0) 100%)}
+#view #top .sxh-copy h1{max-width:640px;margin:0!important;color:#0A1726;letter-spacing:-.02em}
+#view #top .sxh-l1,#view #top .sxh-l2{display:block}
+#view #top .sx-g{color:#BE9443!important;-webkit-text-fill-color:#BE9443}
+#view #top .sxh-l1{animation:sxhIn 1.6s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes sxhIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+#view #top .sxh-later{max-width:540px}
+#view #top .sxh-later .sx-lede{margin:clamp(14px,2.2vh,22px) 0 0!important;color:#3D4F64}
+#view #top .sxh-later .hero-ctas{justify-content:flex-start;margin-top:clamp(20px,3vh,30px)}
+#view #top .sxh-w1,#view #top .sxh-w2{display:inline-block}
+#view #top.sxh-scroll .sxh-w1,#view #top.sxh-scroll .sxh-w2,#view #top.sxh-scroll .sxh-later{opacity:0;visibility:hidden;will-change:opacity,transform}
+#view #top .sxh-cue{position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#46586E;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+#view #top .sxh-cue i{position:relative;width:1px;height:38px;background:rgba(22,48,75,.2);overflow:hidden}
+#view #top .sxh-cue i::after{content:"";position:absolute;left:-2px;top:-6px;width:5px;height:6px;border-radius:3px;background:#D8B25A;animation:sxhCue 2.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sxhCue{to{transform:translateY(46px)}}
+#view #top.sxh-static .sxh-scene{background:linear-gradient(180deg,#E2EAF3 0%,#F5E7CF 62%,#ECE8E1 100%)}
+#view #top .sxh-askband{position:relative;z-index:2;background:#fff;border-bottom:1px solid rgba(22,48,75,.08);padding:clamp(22px,3.2vh,32px) 0}
+#view #top .sxh-askband .sx-ask{display:flex;align-items:center;gap:24px;max-width:none;margin:0}
+#view #top .sxh-askband .sx-ask-k{flex:none;margin:0}
+#view #top .sxh-askband .sx-ask-box{flex:1;max-width:720px}
+#view #top .sxh-askband .sx-ask-miss{flex-basis:100%}
+html.sx-linear #view #top .sxh-track{height:auto}
+html.sx-linear #view #top .sxh-stage{position:relative}
+html.sx-linear #view #top .sxh-cue{display:none}
+@media (max-width:980px){
+  #view #top .sxh-stage{height:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#F4F5F6 0%,#EEF0F2 100%)}
+  #view #top .sxh-copy{position:relative;top:auto;order:1;padding-top:calc(76px + 28px);padding-bottom:24px}
+  #view #top .sxh-copy::before{display:none}
+  #view #top .sxh-scene{position:relative;order:2;height:min(112vw,560px)}
+  #view #top .sxh-askband .sx-ask{flex-direction:column;align-items:stretch;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){#view #top .sxh-l1,#view #top .sxh-cue{animation:none}#view #top .sxh-cue i::after{animation:none}}
+/* Today -> Tomorrow: a thin timeline under the scene; the gold dot moves with the story */
+#view #top .sxh-time{position:absolute;left:50%;bottom:clamp(64px,9vh,96px);z-index:2;transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:min(520px,70vw);pointer-events:none;
+  letter-spacing:.16em;text-transform:uppercase;color:#7A8797;font-weight:600}
+#view #top .sxh-time i{position:relative;flex:1;height:1px;background:rgba(22,48,75,.22)}
+#view #top .sxh-time b{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#D8B25A;box-shadow:0 0 0 5px rgba(216,178,90,.2)}
+#view #top .sxh-time .t0,#view #top .sxh-time .t1{transition:color .6s}
+#view #top .sxh-time.at-t .t0,#view #top .sxh-time.at-m .t1{color:#0A1726}
+html.sx-linear #view #top .sxh-time{bottom:18px}
+@media (max-width:980px){#view #top .sxh-time{width:80vw}}
+/* hero V6: the growth chart on white (no 3D); the stage is plain white, the canvas draws everything */
+#view>section#top.sxh-chart{background:#FAF8F4}
+#view #top.sxh-chart .sxh-track{height:400vh}
+#view #top.sxh-chart .sxh-stage{background:#FAF8F4}
+#view #top.sxh-chart .sxh-copy::before{display:none}
+/* desktop: the headline owns the left column, the chart the right; the copy sits a little above the middle */
+html:not(.sx-linear) #view #top.sxh-chart .sxh-copy{top:clamp(150px,27vh,270px)}
+#view #top.sxh-chart .sxh-copy h1{max-width:520px}
+#view #top.sxh-chart .sxh-later{max-width:440px}
+#view #top.sxh-chart.sxh-scroll .sxh-later .sx-lede,#view #top.sxh-chart.sxh-scroll .sxh-later .hero-ctas{opacity:0;visibility:hidden}
+#view #top.sxh-chart .sxh-time{display:none}
+@media (max-width:980px){#view #top.sxh-chart .sxh-stage{background:#fff}#view #top.sxh-chart .sxh-scene{height:min(96vw,480px)}}
+/* hero V7 text: the headline in the left column, vertically centred; one supporting line per beat in a fixed slot under it
+   (the slot later holds the paragraph and buttons), so nothing jumps */
+html:not(.sx-linear) #view #top.sxh-chart .sxh-copy{top:50%;transform:translateY(-58%)}
+#view #top.sxh-chart .sxh-stack{display:grid;margin-top:clamp(16px,2.4vh,24px);max-width:460px}
+#view #top.sxh-chart .sxh-stack>*{grid-area:1/1}
+#view #top.sxh-chart .sxh-sub{margin:0!important;color:#3D4F64;line-height:1.55}
+#view #top.sxh-chart .sxh-later .sx-lede{margin:0!important}
+#view #top.sxh-chart.sxh-scroll .sxh-sub{opacity:0;visibility:hidden}
+#view #top.sxh-chart.sxh-scroll .sxh-sub:first-child{opacity:1;visibility:visible}
+#view #top.sxh-chart:not(.sxh-scroll) .sxh-sub{display:none}
+
+/* ================= Homepage: apple-design pass (scoped to the homepage only) =================
+   1 Response: feedback on press (pointer-down), no tap flash, no tap delay, no text selection on controls.
+   2 Hover only where there is a real hover: touch screens never keep a card lifted or a button filled after a tap.
+   3 Type: size-specific tracking and leading (tight on the big lines, open on the small labels).
+   4 Materials: the nav floats as a translucent layer over the hero, content moving under it.
+   5 Accessibility: reduced motion rests, reduced transparency goes solid, more contrast darkens the quiet text. */
+body.sx-home{-webkit-tap-highlight-color:transparent}
+body.sx-home :is(a,button,[role=button],[role=tab],.btn,summary){touch-action:manipulation}
+body.sx-home :is(button,[role=button],[role=tab],.btn,.sxm-step,.pg-case){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 1 press feedback, instant and small */
+body.sx-home .pg-case:active,body.sx-home .pg-leader:active{transform:scale(.985)!important;transition-duration:100ms!important}
+body.sx-home .sx-ask-go:active{transform:scale(.92)}
+body.sx-home .sx-imp-tabs button:active,body.sx-home .sx-points li[data-mod]:active{transform:scale(.97);transition:transform 100ms ease-out}
+body.sx-home .pg-case:focus-visible,body.sx-home .pg-leader:focus-visible{outline:2px solid #D8B25A;outline-offset:4px}
+/* 2 no sticky hover on touch */
+@media (hover:none){
+  body.sx-home .pg-case:hover,body.sx-home .pg-leader:hover{transform:none;box-shadow:none}
+  body.sx-home .pg-case:hover .pg-case-img img{transform:none}
+  body.sx-home #view .sx-cs .cnav button:hover{background:#D8B25A;border-color:#D8B25A;color:#fff}
+  body.sx-home .sx-imp-tabs button:hover{color:#46586E}
+  body.sx-home .sx-ask-go:hover{background:#B8913F}
+  body.sx-home #view .sx-points li[data-mod]:hover{color:inherit}
+}
+/* 3 type: tight, slightly negative tracking on the large lines; small caps labels open up */
+html body.sx-home #view#view#view#view#view :is(h1,h2){letter-spacing:-.024em!important;line-height:1.06!important}
+html body.sx-home #view#view#view#view#view h3{letter-spacing:-.012em!important}
+body.sx-home #view :is(p,li){line-height:1.6}
+body.sx-home #view :is(.sx-lede,.sxh-sub,.sxm-desc){letter-spacing:-.003em}
+/* 4 the nav as a translucent layer over the hero (it is already one once you scroll) */
+body.sx-home #nav:not(.solid){background:rgba(250,248,244,.58)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 10px 24px -24px rgba(10,23,38,.45)}
+/* 5 accessibility */
+@media (prefers-reduced-transparency:reduce){body.sx-home #nav:not(.solid){background:#FAF8F4!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){
+  body.sx-home #view :is(.sxh-sub,.sxm-desc,.sx-lede){color:#0A1726!important}
+  body.sx-home #view .sxm-step .sxm-st,body.sx-home #view .sxm-step .sxm-n{color:#0A1726!important}
+  body.sx-home #view .sxm-tag{border-color:#0A1726}
+}
+@media (prefers-reduced-motion:reduce){
+  body.sx-home .pg-case,body.sx-home .pg-leader{transition:box-shadow .2s ease!important}
+  body.sx-home .pg-case:hover,body.sx-home .pg-leader:hover,body.sx-home .pg-case:hover .pg-case-img img{transform:none!important}
+}
+
+/* hero text and layout (rev): the animation has its own area on the right (its left edge fades into the stage), the text column
+   on the left never covers it. First screen: the animation and Ask ScaleIQ; the headline arrives with the first scroll. */
+/* Ask ScaleIQ: centred near the bottom of the first screen */
+#view #top .sxh-askpos{position:absolute;left:50%;bottom:clamp(40px,9vh,96px);z-index:3;width:min(640px,calc(100% - 48px));transform:translateX(-50%)}
+#view #top .sxh-askpos .sx-ask{margin:0;width:100%;text-align:center}
+#view #top .sxh-askpos .sx-ask-box{width:100%}
+@media (max-width:980px){#view #top .sxh-askpos{position:relative;left:auto;bottom:auto;transform:none;order:2;width:auto;margin:0 24px 28px}#view #top.sxh-chart .sxh-scene{order:3}}
+html:not(.sx-linear) #view #top.sxh-chart .sxh-copy{top:50%;transform:translateY(-50%)}
+html:not(.sx-linear) #view #top.sxh-chart .sxh-copy>*{max-width:min(530px,36vw)}
+#view #top.sxh-chart .sxh-copy{display:grid}
+#view #top.sxh-chart .sxh-copy>.sxh-ask,#view #top.sxh-chart .sxh-copy>.sxh-head{grid-area:1/1;align-self:center}
+#view #top.sxh-chart .sxh-ask{margin:0;width:100%}
+#view #top.sxh-chart .sxh-ask .sx-ask-box{width:100%}
+#view #top.sxh-chart.sxh-scroll .sxh-l1{opacity:0;visibility:hidden;animation:none}
+#view #top .sxh-cue,#view #top .sxh-askband{display:none!important}
+@media (max-width:980px){
+  #view #top.sxh-chart .sxh-copy{display:flex;flex-direction:column}
+  #view #top.sxh-chart .sxh-head{order:1}
+  #view #top.sxh-chart .sxh-ask{order:2;margin-top:28px}
+}
+/* the numbers: large, confident figures in gold with a fine rule above each, set like a key-figures panel */
+html body.sx-home #view#view#view#view#view .lps-grid strong,html body.sx-home #view#view#view#view#view .lps-grid strong *{font-size:clamp(56px,5.6vw,84px)!important;line-height:.95!important;letter-spacing:-.035em!important}
+html body.sx-home #view#view#view#view#view .lps-grid strong{font-weight:600!important;color:#C9A04A}
+body.sx-home #view .lps-grid li{position:relative;padding-top:24px;border-top:1px solid rgba(22,48,75,.14)}
+body.sx-home #view .lps-grid li::before{content:"";position:absolute;left:0;top:-1px;width:40px;height:2px;background:#D8B25A}
+body.sx-home #view .lps-lbl{margin-top:18px;color:#16304B;font-weight:500}
+@media (max-width:1023px){html body.sx-home #view#view#view#view#view .lps-grid strong,html body.sx-home #view#view#view#view#view .lps-grid strong *{font-size:clamp(44px,9vw,64px)!important}}
+#view #top .sxh-askpos{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html:not(.sx-linear) #view #top .sxh-askpos.docked{transform:none;width:min(530px,36vw);top:calc(76px + clamp(16px,3vh,32px));bottom:auto}
+#view #top .sxh-askpos.docked .sx-ask{text-align:left}
+@media (prefers-reduced-motion:reduce){#view #top .sxh-askpos{transition:none}}
+/* the whole headline shows from the first screen, pale; the script brings each part to full colour */
+#view #top.sxh-chart.sxh-scroll .sxh-l1,#view #top.sxh-chart.sxh-scroll .sxh-w1,#view #top.sxh-chart.sxh-scroll .sxh-w2{opacity:.24;visibility:visible;transform:none;transition:none;animation:none}
