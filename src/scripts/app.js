@@ -810,10 +810,22 @@ const igStats = m => `<div class="wrap"><div class="sec-head"><div><span class="
     <dl class="ig-stats rv">${m.stats.map(([n, sfx, l]) => `<div><dt><span class="ig-count" data-to="${n}">${n}</span>${E(sfx)}</dt><dd>${E(l)}</dd></div>`).join('')}</dl></div>`;
 const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead(m.st_l, E(m.st_h))}</div>
     <ol class="ig-stages">${m.stages.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ig-st-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3><small>${String(i + 1).padStart(2, '0')} —</small> ${E(t)}</h3><p>${E(d)}</p></li>`).join('')}</ol></div>`;
-const igPortfolio = m => `<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">The portfolio today</span><h2 class="rv">${E(m.pf_h)}</h2></div></div>
+const igPortfolio = m => `<div class="wrap"><div class="igv-head"><span class="eyebrow rv">The portfolio today</span><h2 class="rv">${E(m.pf_h)}</h2></div>
     <div class="ig-pf">${m.pf.map(c => { const ext = /^https?:/.test(c.href);
-      return `<article class="ig-pf-card rv${c.img ? '' : ' ig-pf-open'}">${c.img ? `<div class="ig-pf-img"><img src="${c.img}" alt="${E(c.alt)}" loading="lazy"></div>` : `<div class="ig-pf-img ig-pf-slot" aria-hidden="true"><span>+</span></div>`}
-        <div class="ig-pf-body"><h3>${E(c.t)}</h3><p>${E(c.d)}</p><a class="pg-link" href="${c.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${E(c.l)} ${ext ? '<span aria-hidden="true">&#8599;</span>' : A}</a></div></article>`; }).join('')}</div></div>`;
+      return `<article class="ig-pf-card rv${c.img ? '' : ' ig-pf-open'}">${c.img ? `<span class="ig-pf-logo"><img src="${c.img}" alt="${E(c.alt)}" loading="lazy"></span>` : `<span class="ig-pf-plus" aria-hidden="true">+</span>`}
+        <h3>${E(c.t)}</h3><p>${E(c.d)}</p><a class="pg-link" href="${c.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${E(c.l)} ${ext ? '<span aria-hidden="true">&#8599;</span>' : A}</a></article>`; }).join('')}</div></div>`;
+/* Growth that compounds (design v5): a small cycle (company joins → platform → network → standards, which the next company starts with) beside one line of text, on navy */
+const igCompound = m => { const [c0, c1, c2, c3] = m.comp_cycle;
+  return `<div class="wrap igv-comp"><div class="igv-cycle rv" role="img" aria-label="${E(`${c0}, then ${c1}, ${c2} and ${c3}, which the next company starts with`)}">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><circle class="igv-ring" cx="150" cy="150" r="96"/>
+        <circle class="igv-run" r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M150 54 A96 96 0 1 1 149.9 54"/></circle><text x="150" y="162" text-anchor="middle" class="igv-c">&#8635;</text></svg>
+      <span class="igv-n n0">${E(c0)}</span><span class="igv-n n1">${E(c1)}</span><span class="igv-n n2">${E(c2)}</span><span class="igv-n n3">${E(c3)}</span></div>
+    <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`; };
+/* Portfolio impact (design v5): heading and source, the six-scene journey, then one card per result */
+const igResults = m => `<div class="wrap igv-head"><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
+  ${jrStage(m.res_cards.map(([t]) => ({ t, d: '', n: '' })), '')}
+  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f]) => `<article class="igv-rc rv"><h3>${E(t)}</h3><p>${E(b)}</p><b>${E(f)}</b></article>`).join('')}</div>
+    <a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a></div>`;
 function igFilmInit() {
   if (window.__igfOff) { window.__igfOff(); window.__igfOff = null; }
   const root = $('.igf-sec'); if (!root) return;
@@ -849,13 +861,12 @@ function impact() {
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
   h += sec(igStats(m), { cls: 'ig-stats-sec' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
-  h += sec(igStages(m), { cls: 'dark ig-stages-sec', scene: 'none' });
-  h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
-  const res = m.results.map(([t, d, outs]) => ({ t, d, outs }));
-  h += sec(jrStage(res, jrHead(m), `<p class="jr-src rv"><span>${E(m.ind_src)}</span><a class="pg-link" href="#/resources/case-studies">Read the case studies ${A}</a></p>`), { cls: 'jr-sec', id: 'portfolio-impact' });
-  h += sec(igPortfolio(m), { cls: 'ig-pf-sec' });
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div>
-    <p class="ig-cta-links">For investors: <a href="#/contact/investors">talk to us</a> <span aria-hidden="true">·</span> For partners: <a href="#/contact/partners">talk to us</a></p></div></div>`);
+  h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
+  h += sec(igResults(m), { cls: 'jr-sec igv-res-sec', id: 'portfolio-impact' });
+  h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
+  h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
+    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div>
+    <p class="igv-cta-links rv"><a href="#/contact/investors">For investors</a> <span aria-hidden="true">·</span> <a href="#/contact/partners">For partners</a></p></div>`, { cls: 'dark igv-cta-sec', scene: 'none' });
   return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 

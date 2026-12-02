@@ -91,12 +91,15 @@
       ['Join', 'Permanent capital comes in. Your name, your leadership and your team stay exactly as they are.'],
       ['Plug in', "Your team builds on the group's shared infrastructure, works with an engineering bench that already knows energy workflows, and draws on upstream, midstream and downstream expertise from across the group."],
       ['Scale', 'Group-wide business development, a peer network of founders, and the runway to invest in product, people and market expansion, without chasing the next funding round.']],
+    comp_l: 'Growth that compounds',
     comp_h: 'Every company that joins makes the portfolio stronger.',
+    comp_p: 'Every company that joins adds to the platform, the network and the standards the next company starts with.',
+    comp_cycle: ['Company joins', 'Platform', 'Network', 'Standards'],
     comp: ['Shared infrastructure gets more capable with every company that builds on it.', 'The peer network gets more useful as it grows: more scaling problems already solved, more patterns already recognized.', "Business development relationships grow with the group's track record, not with one company's sales effort alone.", 'Engineering standards get sharper with every project delivered, and every new company inherits them.'],
     ind_l: 'Portfolio impact',
     ind_h: 'Results from real projects delivered by ScaleIQ companies.',
     ind_p: 'This is what the platform makes possible: portfolio companies solving real problems for energy operators, with results we can measure.',
-    ind_src: 'Source: ScaleIQ case studies',
+    ind_src: 'Source: ScaleIQ case studies.',
     // ordered to match the six journey pictures: reservoir, rig, fleet, process unit, well site, innovation centre
     results: [
       ['Reservoir & Subsurface', 'Subsurface models were rebuilt in a slow, manual process, disconnected from live field data.', [['6 weeks → 3 days', 'per modeling cycle'], ['95%', 'forecast accuracy']]],
@@ -105,12 +108,20 @@
       ['Upstream Command & Control', 'Field data scattered across separate systems, slowing every decision.', [['50+ fields', 'unified'], ['40%', 'faster decisions'], ['25%', 'less unplanned downtime']]],
       ['Completion String Design', 'Engineers checking tool configurations and compatibility by hand.', [['Up to 50%', 'less design time']]],
       ['Innovation Ecosystems (Udbhav)', 'Scattered AI enthusiasm with no route to real work.', [['918', 'employees'], ['394', 'teams'], ['591', 'problem statements'], ['20', 'AI prototypes']]]],
+    // result cards under the journey (design v5): the short Before line and one line of figures per card
+    res_cards: [
+      ['Reservoir & Subsurface', 'Before: models rebuilt in a slow, manual process, disconnected from live field data.', '6 weeks → 3 days · 95% forecast accuracy'],
+      ['Drilling Optimization', 'Before: decisions relied on data only a few engineers knew how to read.', '35% less NPT · 20% better ROP · $5M saved a year'],
+      ['Fleet & Field Operations (HVMS)', 'Before: field coordination run on spreadsheets and reactive phone calls.', '30% lower cost per km · 35% higher utilization'],
+      ['Upstream Command & Control', 'Before: field data scattered across separate systems, slowing every decision.', '50+ fields unified · 40% faster decisions'],
+      ['Completion String Design', 'Before: engineers checking tool configurations and compatibility by hand.', 'Up to 50% less design time'],
+      ['Innovation Ecosystems (Udbhav)', 'Before: scattered AI enthusiasm with no route to real work.', '918 employees · 591 problems · 20 AI prototypes']],
     pf_h: 'Built to hold more than one company.',
     pf: [
       { k: 'oges', t: 'Oges — our first portfolio company', d: 'Digital products for oil and gas operations: OgesOne, WIPA, HVMS and Udbhav.', l: 'Visit Oges', href: 'https://oges.co', img: 'img/portfolio/oges-visual.jpg', alt: 'Oges logo over a refinery at dusk' },
       { k: 'open', t: 'Your company could be next', d: 'ScaleIQ has room for the companies that join next.', l: 'See what we look for', href: '#/contact/portfolio-companies' }],
     cta_h: 'Curious what this looks like for your company?',
-    cta_p: 'Every enabler on this page is real infrastructure already running, not a plan for someday.' });
+    cta_p: 'Start with a conversation about where your company is today.' });
   const en = [['Engineering and product team', 'Engineers who already know energy workflows.'], ['Group-wide business development', 'Deals and client relationships shared across the portfolio.'], ['Peer company network', 'Founders and teams who have already solved your scaling problem.'], ['Shared domain expertise', 'Upstream, midstream and downstream knowledge across the group.'], ['Access to global talent', 'Engineers hired wherever they are, without relocating.'], ['A proven delivery standard', 'The discipline built running Oges is where every new company starts.']];
   C.impact.enablers.forEach((e, i) => set(e, { t: en[i][0], d: en[i][1] }));
   P.compound_short = ['Shared infrastructure', 'Peer network', 'Business development', 'Engineering standards'];
