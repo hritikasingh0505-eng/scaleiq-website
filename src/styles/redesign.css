@@ -2811,8 +2811,7 @@ html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt,html body
 #view .igv-comp-t h2{margin:0;color:#fff}#view .igv-comp-t .lead{margin:0;max-width:620px;color:#CFE0F2}
 @media(prefers-reduced-motion:reduce){#view .igv-run{display:none}}
 /* Portfolio impact: journey pictures only, then one card per result */
-#view .igv-res-sec .jr-line p:empty,#view .igv-res-sec .jr-n:empty{display:none}
-#view .igv-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+#view .igv-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){#view .igv-res{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){#view .igv-res{grid-template-columns:1fr}}
 #view .igv-rc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid rgba(64,117,173,.18);border-radius:10px;background:#fff}
 #view .igv-rc::before{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:#D8B25A}

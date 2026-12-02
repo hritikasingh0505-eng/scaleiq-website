@@ -821,9 +821,8 @@ const igCompound = m => { const [c0, c1, c2, c3] = m.comp_cycle;
         <circle class="igv-run" r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M150 54 A96 96 0 1 1 149.9 54"/></circle><text x="150" y="162" text-anchor="middle" class="igv-c">&#8635;</text></svg>
       <span class="igv-n n0">${E(c0)}</span><span class="igv-n n1">${E(c1)}</span><span class="igv-n n2">${E(c2)}</span><span class="igv-n n3">${E(c3)}</span></div>
     <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`; };
-/* Portfolio impact (design v5): heading and source, the six-scene journey, then one card per result */
+/* Portfolio impact (design v5): heading and source, then one card per result (the six-scene journey strip was removed at Hritika's request, 2 Dec 2026) */
 const igResults = m => `<div class="wrap igv-head"><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
-  ${jrStage(m.res_cards.map(([t]) => ({ t, d: '', n: '' })), '')}
   <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f]) => `<article class="igv-rc rv"><h3>${E(t)}</h3><p>${E(b)}</p><b>${E(f)}</b></article>`).join('')}</div>
     <a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a></div>`;
 function igFilmInit() {
@@ -862,7 +861,7 @@ function impact() {
   h += sec(igStats(m), { cls: 'ig-stats-sec' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
-  h += sec(igResults(m), { cls: 'jr-sec igv-res-sec', id: 'portfolio-impact' });
+  h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
   h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
   h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
     <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div>
