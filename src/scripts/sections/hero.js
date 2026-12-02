@@ -274,7 +274,7 @@ const SX_ASK_ROUTES = [
   [['what services', 'operations offer'], '/services'],
   [['serve', 'clients', 'who do you work with'], '/serve'],
   [['who is scaleiq', 'what is scaleiq', 'tell me about scaleiq', 'what does scaleiq do', 'your business model'], '/about/overview'],
-  [['culture', 'work environment', "what's it like to work there"], '/about/culture'],
+  [['culture', 'work environment', "what's it like to work there"], '/about/join-us'],
   [['careers', 'jobs', 'hiring', 'open roles', 'join the team'], '/about/join-us'],
   [['case study', 'case studies', 'examples of your work', 'past projects'], '/resources/case-studies'],
   [['blog', 'articles', 'insights'], '/resources/blogs'],

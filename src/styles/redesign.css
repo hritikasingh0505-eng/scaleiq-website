@@ -3204,3 +3204,255 @@ html:not(.sx-linear) #view #top .sxh-askpos.docked{transform:none;width:min(530p
 @media (prefers-reduced-motion:reduce){#view #top .sxh-askpos{transition:none}}
 /* the whole headline shows from the first screen, pale; the script brings each part to full colour */
 #view #top.sxh-chart.sxh-scroll .sxh-l1,#view #top.sxh-chart.sxh-scroll .sxh-w1,#view #top.sxh-chart.sxh-scroll .sxh-w2{opacity:.24;visibility:visible;transform:none;transition:none;animation:none}
+
+/* Founder's note on Leadership: the full note in the quote-band design (navy band, quote type, portrait) */
+#view section.fn-note-sec .cx-state{align-items:start}
+#view .fn-note .cx-state-ph{position:sticky;top:120px}
+#view .fn-note blockquote{max-width:26ch}
+#view .fn-note .fn-body{margin-top:32px;max-width:62ch}
+#view .fn-note .fn-body p{color:rgba(255,255,255,.78);line-height:1.7;margin:0 0 16px;text-align:left}
+#view .fn-note .fn-body b{color:#fff;font-weight:600}
+@media (max-width:820px){#view .fn-note .cx-state-ph{position:static;grid-row:1;max-width:220px}}
+
+/* Leadership portraits: a curtain reveal on first view. The photo is uncovered from the bottom while it settles
+   from a slight zoom, then a gold line draws under it. Staggered across the team grid. Plays once per visit. */
+.lx-rev{--ease-rev:cubic-bezier(.23,1,.32,1)}
+.lx-rev .lx-ph img,.lx-rev.cx-state-ph img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.1s var(--ease-rev) calc(var(--i,0) * 90ms),transform 1.4s var(--ease-rev) calc(var(--i,0) * 90ms),filter 1s ease}
+.lx-rev.on .lx-ph img,.lx-rev.on.cx-state-ph img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.lx-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#B8913F,#E9C977);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease-rev,ease-out) calc(var(--i,0) * 90ms + .7s);z-index:4}
+.lx-rev.on .lx-line{transform:scaleX(1)}
+.cx-state-ph.lx-rev{position:relative;background:#13263D}
+@media (hover:hover) and (pointer:fine){.lx-rev.on:hover .lx-ph img{transform:scale(1.05);transition-delay:0s}}
+@media (prefers-reduced-motion:reduce){.lx-rev .lx-ph img,.lx-rev.cx-state-ph img{clip-path:none;transform:none;transition:opacity .3s ease}.lx-line{transform:none;transition:none}}
+/* the founder's sign-off carries his LinkedIn link, since his portrait card no longer sits above the team */
+.fn-by{flex-direction:row!important;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;max-width:62ch}
+.fn-by>div{display:flex;flex-direction:column;gap:4px}
+.fn-in{padding:12px 20px;border:1px solid rgba(216,178,90,.5);color:#fff}
+.fn-in .lx-in{color:#D8B25A}.fn-in .lx-ar{opacity:1;transform:none}
+.fn-in:hover{background:#D8B25A;color:#0A1726}.fn-in:hover .lx-in{color:#0A1726}
+#view section.lx-team{padding-top:clamp(72px,8vw,120px)!important}
+/* Culture card 3: label on the link between the two companies */
+.cu-share{position:absolute;left:47%;top:30%;transform:translateX(-50%);font:600 9.5px 'Inter',sans-serif;letter-spacing:.04em;color:#9A7520;background:#FBF6EA;border:1px solid rgba(216,178,90,.45);border-radius:999px;padding:3px 9px;white-space:nowrap;z-index:2}
+
+/* Join Us hero picture: product-style panels (same family as the Culture cards), on the navy hero */
+.jx-art{position:relative;width:100%;aspect-ratio:1/1;max-width:520px;margin-left:auto}
+.jx-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jx-lines path{fill:none;stroke:#D8B25A;stroke-width:1.5;stroke-dasharray:4 5;opacity:.75;stroke-dashoffset:0}
+.jx-art .cu-panel{font-size:11px}
+.jx-me{left:0;top:30%;width:42%}
+.jx-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.jx-chips span{font:600 9.5px 'Inter',sans-serif;color:#0A1726;background:#F3F4F6;border-radius:999px;padding:3px 8px}
+.jx-teams{position:absolute;right:0;top:12%;bottom:12%;width:38%;display:flex;flex-direction:column;justify-content:space-between}
+.jx-teams .cu-panel{position:relative}
+.jx-team.m{border-color:#D8B25A;box-shadow:0 0 0 3px rgba(216,178,90,.18),0 18px 40px -18px rgba(10,23,38,.28)}
+.jx-team .cu-bar{margin-bottom:2px}
+.jx-team small{margin-top:2px}
+.jx-stat{left:4%;bottom:4%;width:40%;display:flex;align-items:baseline;gap:8px}
+.jx-stat b{font-size:22px;font-weight:700;color:#B8913F;line-height:1}
+.jx-stat small{margin:0}
+/* entrance: panels settle in one after another, then the match lines draw (plays once, on load) */
+@keyframes jxIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes jxDraw{from{stroke-dashoffset:120;opacity:0}}
+.jx-art .cu-panel{animation:jxIn .7s cubic-bezier(.23,1,.32,1) both}
+.jx-me{animation-delay:.3s!important}.jx-teams .cu-panel:nth-child(1){animation-delay:.55s!important}.jx-teams .cu-panel:nth-child(2){animation-delay:.65s!important}.jx-teams .cu-panel:nth-child(3){animation-delay:.75s!important}.jx-stat{animation-delay:.9s!important}
+.jx-lines path{animation:jxDraw 1s cubic-bezier(.23,1,.32,1) 1s both}
+@media (prefers-reduced-motion:reduce){.jx-art .cu-panel,.jx-lines path{animation:none}}
+@media (max-width:900px){.jx-art{margin:24px auto 0;max-width:420px}}
+/* Join Us role finder */
+.jx-find-p{max-width:60ch;margin:-8px 0 32px}
+.jx-roles .pg-vbody{grid-template-columns:1fr}
+.jx-area h3{margin:0 0 10px}
+.jx-area>p{color:#46586E;line-height:1.65;max-width:60ch;margin:0 0 18px}
+.jx-open{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 22px;border-radius:16px;background:#F7F5F1;border:1px solid #ECE6DA}
+.jx-st{display:flex;gap:14px;align-items:flex-start;max-width:52ch}
+.jx-st b{display:block;color:#0A1726;font-weight:600}
+.jx-st p{margin:4px 0 0;color:#5B6B7F;font-size:.95rem;line-height:1.55}
+.jx-dot{flex-shrink:0;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#B9C2CD;box-shadow:0 0 0 4px rgba(185,194,205,.25)}
+.jx-any{margin-top:clamp(32px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:20px;border:1px dashed rgba(216,178,90,.7)}
+.jx-any b{display:block;font-size:1.15rem;color:#0A1726}
+.jx-any p{margin:4px 0 0;color:#5B6B7F}
+.jx-art .cu-panel{opacity:1;transform:none}
+#view .jx-hero .btn-gold{background:#D8B25A!important;color:#0A1726!important;border-color:#D8B25A}#view .jx-hero .btn-gold:hover{background:#E9C977!important}
+/* Join Us hero picture: wider panels so labels sit on one or two lines */
+.jx-me{width:47%;top:31%}
+.jx-teams{width:45%}
+.jx-stat{left:0;width:47%;bottom:8%}
+.jx-art .cu-pill{white-space:nowrap}
+.jx-art .cu-bar b{line-height:1.3}
+/* Culture card 3: the "Shared in the group" label sits in the open space under the first company */
+.cu-2 .cu-share{left:28%;top:66%}
+/* Join Us hero picture on small screens: panels stack in one column, the match lines are dropped */
+@media (max-width:900px){
+  .jx-art{aspect-ratio:auto;display:grid;gap:10px;max-width:420px}
+  .jx-lines{display:none}
+  .jx-art .cu-panel,.jx-teams{position:static;width:auto}
+  .jx-teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .jx-teams .cu-pill{display:none}
+  .jx-team .cu-dot{display:none}
+}
+@media (max-width:420px){.jx-teams{grid-template-columns:1fr}}
+
+/* ===== Leadership v3: scroll scene (founder first, team reveals from behind him), collapsible founder's note ===== */
+#view section.lxs-sec{padding:0!important;background:linear-gradient(180deg,#F7F5F1,#fff 70%)!important;overflow:hidden}
+.lxs{position:relative;padding:clamp(120px,14vh,150px) 0 clamp(64px,8vw,100px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)}
+.lxs-intro .eyebrow{margin-top:28px}
+#view .lxs-name{margin:14px 0 0;font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.04;letter-spacing:-.02em;font-weight:600;color:#0A1726}
+#view .lxs-quote{margin:20px 0 32px;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.45;color:#46586E;max-width:28ch}
+.lxs-head{text-align:center}
+#view .lxs-head h1{margin:0}
+#view .lxs-head .lead{margin:14px auto 0;max-width:60ch}
+.lxs-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);max-width:1240px;align-items:start}
+.lxs-card{position:relative;background:#fff;border-radius:10px;box-shadow:0 22px 48px -26px rgba(10,23,38,.35),0 2px 6px rgba(10,23,38,.04);will-change:transform}
+.lxs-card[data-k=f]{z-index:3}.lxs-card[data-k=l0],.lxs-card[data-k=r0]{z-index:2}.lxs-card[data-k=l1],.lxs-card[data-k=r1]{z-index:1}
+.lxs-ph{position:relative;aspect-ratio:4/5;border-radius:10px 10px 0 0;overflow:hidden;background:#EEF0F3}
+.lxs-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.lxs-cap{padding:14px 14px 16px}
+#view .lxs-cap h3{margin:0;font-size:clamp(1rem,1.15vw,1.12rem);font-weight:600;color:#0A1726;line-height:1.3}
+#view .lxs-cap p{margin:4px 0 0;font-size:.86rem;line-height:1.4;color:#5B6B7F}
+/* LinkedIn: one small round icon on the photo's corner, in the site's navy and gold */
+.lxs-in{position:absolute;right:10px;bottom:10px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#0A1726;box-shadow:0 6px 16px -6px rgba(10,23,38,.45);transition:background-color .2s ease,color .2s ease,transform .2s cubic-bezier(.23,1,.32,1)}
+.lxs-in svg{width:15px;height:15px;fill:currentColor}
+.lxs-in:hover{background:#0A1726;color:#D8B25A}
+.lxs-in:focus-visible{outline:2px solid #D8B25A;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.lxs-card:hover .lxs-ph img{transform:scale(1.04)}.lxs-in:hover{transform:scale(1.06)}}
+/* desktop scene: the intro sits over the left half of the first screen; the row is the final state */
+.lxs.is-scene{height:100vh;min-height:640px;justify-content:center;padding:84px 0 32px;box-sizing:border-box}
+.lxs.is-scene .lxs-intro{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);z-index:4}
+.lxs.is-scene .lxs-intro>*{max-width:46%}
+.lxs.is-scene .lxs-row{width:min(100%,calc((100vh - 360px) * 4.2))}
+/* phones / reduced motion: founder first, then the team two by two */
+@media (max-width:899px){
+  .lxs-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lxs-card.is-f{grid-column:1 / -1;order:-1;max-width:340px;width:100%;justify-self:center}
+}
+@media (max-width:420px){.lxs-row{grid-template-columns:1fr}.lxs-card{max-width:340px;width:100%;justify-self:center}}
+
+/* founder's note: navy band, opening shown, the rest opens in place */
+#view section.fn-sec{background:radial-gradient(70% 90% at 50% 0%,#1A3A60 0%,#0A1726 70%)!important;padding:clamp(88px,10vw,140px) 0!important}
+.fn-wrap{max-width:780px}
+#view .fn-wrap .eyebrow{color:#D8B25A!important}
+#view .fn-wrap blockquote{margin:22px 0 0;color:#fff;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.2;letter-spacing:-.015em;font-weight:500;max-width:26ch}
+#view .fn-wrap p{color:rgba(255,255,255,.78);line-height:1.75;margin:0 0 16px}
+#view .fn-wrap p b{color:#fff;font-weight:600}
+#view .fn-first{margin-top:30px!important}
+.fn-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.23,1,.32,1)}
+.fn-more>div{overflow:hidden}
+.fn-more.open{grid-template-rows:1fr}
+.fn-more .fn-by{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.fn-more .fn-by>div{display:flex;flex-direction:column;gap:3px}
+.fn-more .fn-by b{color:#fff;font-weight:600}.fn-more .fn-by span{color:rgba(255,255,255,.6);font-size:.92rem}
+.fn-more .lxs-in{position:static}
+.fn-toggle{margin-top:18px;display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;color:#D8B25A;font:600 .82rem/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.fn-toggle i{width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.fn-toggle[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
+.fn-toggle:hover span{text-decoration:underline;text-underline-offset:5px}
+.fn-toggle:focus-visible{outline:2px solid #D8B25A;outline-offset:4px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.fn-more,.fn-toggle i{transition:none}}
+/* Leadership scene: keep to the site's type scale (name at heading size, quote at the medium size) */
+html body #view#view#view#view#view#view .lxs-name{font-size:clamp(2.4rem,4.2vw,3.75rem)!important;line-height:1.05!important}
+html body #view#view#view#view#view#view .lxs-quote{font-size:var(--fs-m)!important;line-height:1.45!important}
+/* the card's white belongs to its caption, so the large first-screen portrait shows no empty white box */
+.lxs-card{background:none;box-shadow:none}
+.lxs-ph{box-shadow:0 22px 48px -26px rgba(10,23,38,.35);border-radius:10px 10px 0 0}
+.lxs-cap{background:#fff;border-radius:0 0 10px 10px;box-shadow:0 22px 48px -26px rgba(10,23,38,.35)}
+/* founder's note: a reading column, and the opening line at the large size of the type scale */
+/* (note width now follows the site frame) */
+html body #view#view#view#view#view#view .fn-wrap blockquote{font-size:var(--fs-l)!important;line-height:1.18!important}
+html body #view#view#view#view#view#view .fn-wrap p{font-size:var(--fs-s)!important}
+/* Leadership round 4 */
+/* 1. first-screen intro: centred in the screen with flex (GSAP owns its transform, so no translate centring) */
+.lxs.is-scene .lxs-intro{top:0;bottom:0;transform:none;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+/* 2. LinkedIn icon always visible in gold; tap a leader to highlight them */
+.lxs-in{background:#0A1726;color:#D8B25A;box-shadow:0 6px 16px -6px rgba(10,23,38,.55)}
+.lxs-in:hover{background:#D8B25A;color:#0A1726}
+.lxs-card{cursor:pointer;outline:none}
+.lxs-ph,.lxs-cap{transition:transform .35s cubic-bezier(.23,1,.32,1),box-shadow .35s ease}
+.lxs-ph img{transition:transform .7s cubic-bezier(.23,1,.32,1),filter .35s ease}
+.lxs-card.is-active .lxs-ph,.lxs-card.is-active .lxs-cap{transform:translateY(-10px)}
+.lxs-card.is-active .lxs-ph{box-shadow:0 0 0 3px #D8B25A,0 30px 60px -24px rgba(183,120,11,.45)}
+.lxs-card.is-active .lxs-cap{box-shadow:0 0 0 3px #D8B25A,0 30px 60px -24px rgba(183,120,11,.35)}
+#view .lxs-card.is-active .lxs-cap h3{color:#B8913F}
+.lxs-card.is-active .lxs-ph img{transform:scale(1.05)}
+.lxs-row.has-active .lxs-card:not(.is-active) .lxs-ph img{filter:grayscale(.85) brightness(.92)}
+.lxs-row.has-active .lxs-card:not(.is-active) .lxs-cap{opacity:.6}
+.lxs-card:focus-visible .lxs-ph{box-shadow:0 0 0 3px #D8B25A}
+@media (prefers-reduced-motion:reduce){.lxs-ph,.lxs-cap,.lxs-ph img{transition:none}.lxs-card.is-active .lxs-ph,.lxs-card.is-active .lxs-cap{transform:none}}
+/* 4. founder's note starts at the same left edge as every other section */
+#view .fn-wrap>*{max-width:780px}
+#view .fn-wrap>blockquote{max-width:24ch}
+.lxs.is-scene .lxs-intro{align-items:flex-start}
+/* ===== Leadership round 5: alignment pass ===== */
+/* the scene starts at the very top (a site rule pads the first section; the scene sets its own top spacing) */
+html body #view#view#view > section.lxs-sec{padding:0!important}
+/* first screen: breadcrumb, eyebrow and name on the same lines as every other page's hero (150 / 216 / 254) */
+.lxs{padding-top:150px}
+.lxs.is-scene{padding:96px 0 40px}
+.lxs.is-scene .lxs-intro{top:0;bottom:auto;padding-top:150px;justify-content:flex-start;display:block}
+#view .lxs-intro .crumb{margin:0}
+#view .lxs-intro .eyebrow{margin-top:40px}
+#view .lxs-name{margin-top:18px}
+.lxs-intro .btn{margin-top:4px}
+/* equal-height cards: the caption fills, so every card ends on one line whatever the role length */
+.lxs-row{align-items:stretch}
+.lxs-card{display:flex;flex-direction:column}
+.lxs-cap{flex:1}
+/* founder's note in two columns from the page's left edge: opening line + sign-off | the text */
+#view .wrap.fn-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);align-items:start}
+#view .fn-wrap>*{max-width:none}
+#view .fn-l blockquote{margin:22px 0 0;max-width:18ch}
+.fn-l{position:sticky;top:120px}
+#view .fn-first{margin-top:0!important}
+#view .fn-r{max-width:62ch;padding-top:6px}
+.fn-sig{display:flex;align-items:center;gap:16px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);max-width:360px}
+.fn-sig>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.fn-sig b{color:#fff;font-weight:600}.fn-sig span{color:rgba(255,255,255,.6);font-size:.92rem}
+.fn-sig .lxs-in{position:static}
+@media (max-width:899px){#view .wrap.fn-wrap{grid-template-columns:1fr}.fn-l{position:static}}
+/* LinkedIn on the navy note: gold ring so it reads on dark */
+.fn-sig .lxs-in{background:transparent;border:1px solid rgba(216,178,90,.6);color:#D8B25A;box-shadow:none}
+.fn-sig .lxs-in:hover{background:#D8B25A;color:#0A1726}
+/* highlight: one gold outline around the whole card (no seam), lifted with the CSS translate property,
+   which composes with the scroll scene's GSAP transform instead of overwriting it */
+.lxs-card{transition:translate .35s cubic-bezier(.23,1,.32,1)}
+.lxs-card::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:0 0 0 3px #D8B25A,0 30px 60px -24px rgba(183,120,11,.45);opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:3}
+.lxs-card.is-active{translate:0 -10px}
+.lxs-card.is-active::after{opacity:1}
+.lxs-card.is-active .lxs-ph,.lxs-card.is-active .lxs-cap{transform:none;box-shadow:0 22px 48px -26px rgba(10,23,38,.35)}
+@media (prefers-reduced-motion:reduce){.lxs-card{transition:none}}
+/* "The Leadership" heading starts at the left edge, like every other heading on the page */
+.lxs-head{text-align:left}
+#view .lxs-head .lead{margin:14px 0 0}
+/* phones: room between the founder intro and the team heading; the note's sign-off moves after the text */
+@media (max-width:899px){
+  .lxs-head{margin-top:clamp(40px,10vw,64px)}
+  #view .wrap.fn-wrap{display:flex;flex-direction:column}
+  .fn-l{display:contents}
+  .fn-l .eyebrow{order:0}.fn-l blockquote{order:1}.fn-r{order:2;margin-top:28px}.fn-sig{order:3}
+}
+@media (max-width:899px){
+  .fn-r{display:contents}
+  .fn-first{order:2;margin-top:28px!important}.fn-more{order:3}.fn-sig{order:4;max-width:none;margin-top:24px}.fn-toggle{order:5;align-self:flex-start}
+}
+@media (max-width:899px){#view .fn-sig{width:100%;max-width:none}}
+/* Leadership first screen: founder line and scroll cue */
+#view .lxs-why{margin:-12px 0 32px;color:#5B6B7F;line-height:1.65;max-width:44ch}
+/* Join Us culture cards: picture fixes */
+.cu-0 .cu-main{top:13%}
+.cu-0 .cu-main .cu-list{gap:9px}
+.cu-0 .cu-back{right:7%;bottom:11%;flex-direction:row;align-items:center;gap:8px}
+.cu-back small{margin:0;color:#0A1726;font-weight:600}
+.cu-mark{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E9C977,#B8913F);flex-shrink:0}
+.cu-2 .cu-share{left:7%;top:64%;transform:none}
+/* culture cards on small screens: keep every label inside its card and clear of the others */
+@media (max-width:900px){
+  .cu-depth{left:6%;right:7%}
+  .cu-layer{padding:8px 10px;gap:8px}
+  .cu-layer em{font-size:9px;padding:3px 7px}
+  .cu-2 .cu-share{top:auto;bottom:7%;left:7%}
+}
+/* culture cards at medium widths (three narrow columns): lay the picture out at 125% and scale it to 80%,
+   so it keeps the exact arrangement of the wide layout, only smaller */
+@media (min-width:901px) and (max-width:1240px){
+  #view .cx-step .cx-art.cu{right:auto;width:125%;height:82.5%;transform:scale(.8);transform-origin:0 0}
+}
+.cu-2 .cu-share{top:auto;bottom:7%;left:7%;transform:none}

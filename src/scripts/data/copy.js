@@ -45,7 +45,17 @@
   set(P.about.what_tabs[1], { k: 'For companies we build for', h: 'Technology built by teams who know energy',
     p: 'You run an oil and gas company, a GCC, an energy major, or a renewables or utilities business. Our portfolio companies deliver technology built around how your operations really work. Their teams already know upstream, midstream and downstream workflows.',
     link: ['See our services', '/services'] });
-  set(C.founder, { h: 'Three decades inside the energy industry teaches you where the real gaps are.' });   // reference wording
+  /* Founder's note (refined Dec 2026). Shown once, at the end of the Leadership page, in the quote-band design.
+     Rationale and sources: docs/content/pages/people-culture.md */
+  set(C.founder, { h: 'Three decades in the energy industry show you where the real gaps are.',
+    p: ['I spent most of that time in global technology leadership, working with operators of every size. Some were the largest majors. Others ran on a fraction of their resources.',
+      'The same pattern showed up everywhere. Energy companies, especially small and mid-sized ones, were trying to modernize with less support than other industries take for granted. Teams worked in silos and budgets were thin. The same digital problems were solved again and again by companies that could have shared the effort.',
+      'Today AI has moved from pilots into the core of energy operations. The work that matters most is complex. It needs people who understand how wells, plants and grids really run.',
+      'Those people often work in small, specialist companies. Their knowledge is deep, but on their own they grow slowly. The energy companies that need them struggle to find them, or to trust a small firm with a large project.',
+      '**ScaleIQ exists to close that gap.** We bring specialist energy AI companies together in one group, the ScaleIQ universe. Each company keeps its own leaders, clients and IP, and gains the reach and backing to grow. Energy companies get one place to find the specialists they need.',
+      'There is a second belief behind ScaleIQ. Some of the best talent in energy technology works far from where people expect to find it. Through the companies in our group, that talent can work on the problems that matter most, for energy companies anywhere in the world.',
+      'This is the work I want to spend the next part of my career on.'],
+    by: 'Rajeev Sonthalia', role: 'Founder & CEO' });
 
   /* About page (#/about/overview), written as one story (Dec 2026, see docs/content/messaging-guide.md):
      who we are → why we exist → our model → the two sides we work with → how we invest → proof → people → next step.
@@ -89,27 +99,59 @@
     proof: { k: 'The group today', h: 'ScaleIQ in numbers',
       nums: [['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech and leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']] },
     lead: { h: 'Led by people from the energy industry',
-      p: 'Our leadership team comes from SLB, Cairn India and SAS.',
+      p: 'Our leadership team has spent decades in energy and energy technology.',
       cta: ['Meet our leadership', '/about/leadership'], cta2: ["Read the founder's note", '/about/founders-note'] },
     close: { h: 'Start with a conversation',
       p: 'Founders thinking about what comes next and energy companies with a problem to solve both start in the same place.',
       btns: [['For founders: talk to us about joining', '/contact/portfolio-companies'], ['For energy companies: tell us what you need', '/contact']] }
   };
 
-  /* ---------- People & Culture ---------- */
-  /* Leadership page: wording as on scaleiqglobal.ogesone.com/people-culture/leadership (kept from pages.js) */
-  set(C.culture, { h: 'Our culture: small teams with the backing of a group',
-    p: ['We work in an industry where mistakes are expensive and downtime is not an option.', 'That shapes how we work every day.'],
-    items: [{ n: '01', t: 'Small, accountable teams', d: 'Ownership stays with the people doing the work.' },
-      { n: '02', t: 'Depth over breadth', d: 'We hire people who want to go deep into one hard problem.' },
-      { n: '03', t: 'Investing and engineering together', d: 'Our people work on both sides of ScaleIQ, which keeps judgment sharp.' }] });
-  set(C.join, { h: 'Careers at ScaleIQ: engineering, investing and business development',
-    p: 'We are a small team that invests in energy-technology companies and builds the systems energy runs on. We hire people who know energy, or want to.',
-    every_h: 'In every role at ScaleIQ' });
-  P.join[0].h = 'Engineering: build the systems energy operations run on';
-  P.join[0].b = ['Own real production systems, not tickets in a queue.', 'Work across data, AI and product engineering.', 'See how energy operators use what you build.'];
-  P.join[1].h = 'Investing and business development: choose and grow companies';
-  P.join[1].b = ['Evaluate energy-technology companies and their founders.', 'Build long-term relationships across the industry.', 'Combine financial judgment with domain expertise.'];
+  /* ---------- People & Culture (rewritten Dec 2026; rationale in docs/content/pages/people-culture.md) ----------
+     Spine: ScaleIQ's senior team backs and connects; the specialists inside the companies do the work. */
+  set(C.leadership, { why: 'He founded ScaleIQ to bring specialist energy AI companies together, so they grow faster and energy companies can find them.', intro: 'ScaleIQ is led by people who have spent their careers in energy and energy technology. They bring that experience to every company in the group.' });
+  P.leadership.approach_h = 'How ScaleIQ is led';
+  P.leadership.approach = [
+    { t: 'Built on energy experience', d: "ScaleIQ's leaders have spent their careers in energy and energy technology. That experience guides which companies we back and how we help them grow." },
+    { t: 'One leader for each lever', d: 'Business, solutions, new markets and corporate development each have a leader. Together they cover what a company needs to grow inside the group.' },
+    { t: 'Working beside company leaders', d: "We work alongside each company's own leaders. They run their company, and ScaleIQ brings capital, reach and operating support." }];
+
+  set(C.culture, { k: 'Our Culture', h: 'How we work across the group',
+    p: ['ScaleIQ is a group of specialist energy technology companies. Each one keeps its own team and its own way of working.',
+      'What we share is a small set of habits. They come from working in energy, where mistakes are expensive and downtime is not an option.'],
+    items: [{ n: '01', t: 'Decisions close to the work', d: 'Each company runs itself. Its leaders make the calls for their clients, and ScaleIQ backs them.' },
+      { n: '02', t: 'Depth in one domain', d: 'Every company in the group is a specialist. We hire and grow people who want to know one part of energy in depth.' },
+      { n: '03', t: 'Sharing what works', d: 'Companies in the group learn from each other and work together. We call this the ScaleIQ universe: independent companies, connected.' }],
+    close_h: 'Work with specialists in energy',
+    close_p: 'Open roles at ScaleIQ and at companies in the group are posted on our careers page.' });
+
+  /* Join Us: one careers page for the whole group. Roles are not split into "ScaleIQ" and "ScaleIQ companies";
+     visitors pick their field and see the work, the open roles (none yet) and a way to introduce themselves. */
+  set(C.join, { h: 'Careers across the ScaleIQ group',
+    p: 'Join specialists who turn deep energy knowledge into AI and software that energy companies run on. Open roles across the group are posted here as they open.',
+    how_k: 'Our culture', how_h: 'How we work across the group',
+    how_p: 'ScaleIQ is a group of specialist energy technology companies. Here is what that means for the people in it.',
+    how: [
+      { t: 'Each company keeps its own way', d: 'Every company in the group keeps its own leaders, its own team and its own way of working. ScaleIQ backs it.' },
+      { t: 'Specialists in one part of energy', d: 'Every company is a specialist. You work with people who know one part of energy in depth.' },
+      { t: 'Companies work together', d: 'Companies in the group bring each other in on larger projects. We call this the ScaleIQ universe: independent companies, connected.' }],
+    find_k: 'Open roles', find_h: 'Find where you fit',
+    find_p: 'Pick your field to see the work we do across the group and the roles open right now.',
+    areas: [
+      { t: 'Energy operations', h: 'Turn field knowledge into working software', p: 'You know how drilling, production, maintenance or the grid really run. In the group, that knowledge shapes the AI and software energy companies use.', b: ['Shape products with the people who build them.', 'Work with operators, contractors and utilities.', 'Bring field sense to data and AI work.'] },
+      { t: 'Software and product', h: 'Build products energy teams use every day', p: 'Field data systems, planning tools and platforms that run inside energy operations.', b: ['Own real production systems.', 'Work close to the people who use them.', 'Build for sites where downtime is not an option.'] },
+      { t: 'Data and AI', h: 'Put AI to work on real operational data', p: 'Forecasting, optimization, maintenance and safety models, built on data from real energy assets.', b: ['Work with live operational data.', 'Take models from pilot to production.', 'Learn the domain from the specialists around you.'] },
+      { t: 'Projects and clients', h: 'Lead work with energy companies', p: 'Scope, plan and deliver projects with energy companies, from the first conversation to rollout in the field.', b: ['Own client relationships.', 'Bring in other companies in the group on larger projects.', 'See the result in the field.'] },
+      { t: 'Corporate development', h: 'Find and grow specialist companies', p: 'Find and assess specialist energy technology companies, open new markets and help the companies in the group grow.', b: ['Assess companies and the founders behind them.', 'Open new markets and new clients.', 'Support companies as they grow.'] }],
+    none_h: 'No open roles in this field right now.',
+    none_p: "New roles are posted here first. Send us your profile and we'll keep it in mind for future roles.",
+    none_cta: 'Send us your profile',
+    any_h: "Don't see your field?",
+    any_p: 'Write to us anyway. Tell us what you know and what you want to work on.',
+    any_cta: 'Introduce yourself',
+    every_k: 'Across the group', every_h: 'What every role offers',
+    every: ['Work in energy, alongside people who know it well.',
+      'Direct access to senior leaders with decades in the industry.',
+      'Work on real projects for energy companies across the world.'] });
 
   /* ---------- Portfolio ---------- */
   /* Our Companies page: wording as on scaleiqglobal.ogesone.com/portfolio/our-companies (kept from content.js / pages.js) */
@@ -170,7 +212,7 @@
   const ib = [['An underserved market', 'Energy is huge and mission-critical, but its software has been left to legacy vendors. Generalist investors rarely know the domain well enough to invest. That gap is the opportunity: a large market with real, recurring demand.'],
     ['Buy-and-build, focused on energy', 'We back founder-led energy-technology companies with strong products and real customers. We then grow them with permanent capital, shared infrastructure and group-wide business development.'],
     ['Traction you can check', 'Our first portfolio company, Oges, has delivered 378+ projects for operators, drilling contractors and service companies. 17 public case studies document the results. The group has 715+ energy-technology specialists and 171+ customers.'],
-    ['Led by energy operators', 'Our founder spent three decades in global energy technology leadership at SLB. The rest of the leadership team also has real operating experience in energy.']];
+    ['Led by energy operators', 'Our founder spent three decades in global energy technology leadership. The rest of the leadership team also has real operating experience in energy.']];
   C.investors.blocks.forEach((b, i) => set(b, { t: ib[i][0], d: ib[i][1] }));
   set(C.partners, { h: 'For partners: advisors, technology partners and domain experts',
     p: 'We work with M&A advisors, technology and delivery partners, and energy specialists who help us find, evaluate and grow companies.',
@@ -192,9 +234,9 @@
   window.SXMETA = {
     '/': ['AI Services Partner for the Energy Industry | ScaleIQ', 'ScaleIQ delivers AI services to energy operators and backs energy-technology companies with permanent capital to grow.'],
     '/about/overview': ['About ScaleIQ | Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales domain-led AI and software companies for the energy industry, helping each one sell more, sell new and deliver for less.'],
-    '/about/leadership': ['Leadership Team | ScaleIQ', 'Meet the ScaleIQ leadership team: energy industry veterans led by founder and CEO Rajeev Sonthalia.'],
-    '/about/culture': ['Our Culture: Small, Accountable Teams | ScaleIQ', 'How ScaleIQ works: small accountable teams, depth over breadth, and people who work across investing and engineering.'],
-    '/about/join-us': ['Careers in Energy Technology | ScaleIQ', 'Engineering, investing and business development roles at ScaleIQ. No openings right now; get in touch to be considered.'],
+    '/about/leadership': ['Leadership Team | ScaleIQ', 'Meet the ScaleIQ leadership team, led by founder and CEO Rajeev Sonthalia, and read why he started ScaleIQ.'],
+    '/about/culture': ['Join Us: Careers Across the ScaleIQ Group | ScaleIQ', 'How ScaleIQ and its specialist energy technology companies work: decisions close to the work, depth in one domain, and sharing what works.'],
+    '/about/join-us': ['Careers Across the ScaleIQ Group | ScaleIQ', 'Open roles at ScaleIQ and at the specialist energy technology companies in its group, posted as they open.'],
     '/about/founders-note': ["Founder's Note from Rajeev Sonthalia | ScaleIQ", 'Why ScaleIQ exists, in the words of founder and CEO Rajeev Sonthalia, after three decades in the energy industry.'],
     '/about/companies': ['Our Companies | ScaleIQ', 'Oges, the first ScaleIQ portfolio company, and its products OgesOne, WIPA, HVMS and Udbhav for oil and gas operations.'],
     '/about/impact': ['Impact and Growth | ScaleIQ', 'What changes for a company after it joins ScaleIQ, projects delivered across energy operations, and the support every company gets.'],

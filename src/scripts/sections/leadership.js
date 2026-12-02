@@ -8,7 +8,7 @@ const SXLEAD = [
   { k: 'Leadership', img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people who have worked inside energy',
     p: 'Our leaders are energy industry veterans who know how operations really work.', cta: ['Meet our leadership', '#/about/leadership'] },
   { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'Small teams with the backing of a group',
-    p: 'Small, accountable teams with shared expertise, focused on getting things done.', cta: ['Read about our culture', '#/about/culture'] }
+    p: 'Small, accountable teams with shared expertise, focused on getting things done.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
 // Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
 const sxLeadTeam = () => { const L = (window.CONTENT && CONTENT.leadership.leaders) || [], ph = (window.SXPG && SXPG.leadership.photos) || {};
