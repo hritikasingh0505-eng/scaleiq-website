@@ -2810,3 +2810,10 @@ html,body{overflow-x:clip}
 #drawer .dr-nest summary{padding:8px 16px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B8902F;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.dd .dd-fly{transition:none}}
 .links>li.dd-x .dd .dd-fly{opacity:0!important;visibility:hidden!important;transition:none!important}
+/* Industries we serve: the isometric illustrations (portrait SVGs) — larger in the short cards, no edge fade (they already sit on transparent ground) */
+#view .ib-art img,#view .ib-a .ib-art img,#view .ib-c .ib-art img{-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal;filter:drop-shadow(0 18px 22px rgba(10,23,38,.10))}
+@media(min-width:901px){
+  #view .ib-b .ib-art,#view .ib-d .ib-art,#view .ib-e .ib-art,#view .ib-f .ib-art{top:10px;bottom:14px;left:44%;right:16px}
+  #view .ib-a .ib-art,#view .ib-c .ib-art{top:22px;bottom:70px;left:8%;right:8%}
+}
+@media(min-width:901px){#view .ib-b .ib-art,#view .ib-d .ib-art,#view .ib-e .ib-art,#view .ib-f .ib-art{bottom:52px;top:12px}}
