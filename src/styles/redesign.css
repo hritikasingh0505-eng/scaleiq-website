@@ -2720,6 +2720,132 @@ html body:not([data-route="/"]) #view#view#view#view#view .jr-stats b{color:#C79
 #view .ba3:not(.dz3-on) .ba3-hub{display:none}
 @media(max-width:760px){#view .ba3{aspect-ratio:16/10.5}#view .ba3-full{display:none}}
 
+/* ===== Impact & Growth v4 (copy v4, 2 Dec 2026): stats band, Before/After ledger, three stages, results in the journey, portfolio cards =====
+   Classes are page-only (ig-, jr-before/jr-outs/jr-cap); type stays on the three-size scale (L figures, M titles, S everything else). */
+#view .ig-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#view .phero.stack-head .phero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* 2 · stats band */
+#view .ig-stats-sec .sec-head{margin-bottom:40px}
+#view .ig-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin:0}
+#view .ig-stats>div{border-top:2px solid rgba(10,23,38,.14);padding-top:18px;position:relative}
+#view .ig-stats>div::before{content:"";position:absolute;left:0;top:-2px;width:22px;height:2px;background:#D8B25A}
+#view .ig-stats dd{margin:10px 0 0;color:#46586E}
+html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt,html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt *{font-size:var(--fs-l)!important;line-height:1!important;color:#0A1726;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* 3 · Before/After ledger under the slider (white Before column, navy After column) */
+#view .ig-ledger{margin-top:40px;border-radius:10px;overflow:hidden;border:1px solid rgba(10,23,38,.12)}
+#view .ig-lg-row{display:grid;grid-template-columns:minmax(150px,.55fr) minmax(0,1fr) minmax(0,1fr)}
+#view .ig-lg-row>*{padding:16px 22px;border-top:1px solid rgba(10,23,38,.08)}
+#view .ig-lg-row>.ig-lg-a{background:#0A1726;color:#fff;border-top-color:rgba(255,255,255,.08)}
+#view .ig-lg-row>b{color:#0A1726;font-weight:600;display:flex;gap:10px;align-items:baseline}
+#view .ig-lg-row>b i{font-style:normal;font-family:var(--f-mono);color:#8C6A22;letter-spacing:.08em}
+#view .ig-lg-b{color:#46586E}
+#view .ig-lg-head>*{border-top:0;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:#46586E}
+#view .ig-lg-head>:last-child{color:#D8B25A;background:#0A1726}
+#view .ig-keep{margin-top:40px;display:grid;grid-template-columns:minmax(150px,.55fr) minmax(0,2fr);gap:8px 22px;padding:24px 22px;border-left:2px solid #D8B25A;background:#F6F7F8;border-radius:0 10px 10px 0}
+#view .ig-keep h3{margin:0;color:#0A1726}#view .ig-keep p{margin:0;color:#46586E;max-width:70ch}
+/* 3 · "Before ScaleIQ. After ScaleIQ." as two short films (sections/ig-movie.js). Fonts and sizes come from the site's own
+   type scale; only colour, layout and the screen chrome are set here. */
+#view .igf-head{text-align:center;max-width:900px;margin:0 auto clamp(28px,3.4vw,48px)}
+#view .igf-head .eyebrow{justify-content:center}#view .igf-head h2{margin:12px 0 0}#view .igf-head .lead{margin:14px auto 0;max-width:56ch}
+#view .igf-screens{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px)}
+#view .igf-scr{position:relative;margin:0}
+#view .igf-scr::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid rgba(10,23,38,.18);border-radius:14px;pointer-events:none}
+#view .igf-b::before{inset:14px -14px -14px 14px;border-color:rgba(216,178,90,.8)}
+#view .igf-frame{position:relative;border-radius:12px;overflow:hidden;background:#0E1F33;box-shadow:0 60px 90px -50px rgba(10,23,38,.75),0 0 0 1px rgba(10,23,38,.9)}
+#view .igf-b .igf-frame{box-shadow:0 60px 90px -50px rgba(10,23,38,.75),0 0 0 1.5px rgba(216,178,90,.85)}
+#view .igf-frame::after{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:#D8B25A;z-index:6}
+#view .igf-view{position:relative;aspect-ratio:16/10;width:100%}
+#view .igf-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#view .igf-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 48%,transparent 58%,rgba(10,23,38,.6))}
+#view .igf-view .mv-fade{position:absolute;inset:0;background:#0E1F33;opacity:1;pointer-events:none;z-index:2}
+#view .igf-badge{position:absolute;top:16px;left:16px;z-index:4;padding:6px 12px;border-radius:6px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em}
+#view .igf-a .igf-badge{background:rgba(255,255,255,.9);color:#46586E}#view .igf-b .igf-badge{background:#D8B25A;color:#0A1726}
+#view .igf-view .mv-cap{position:absolute;left:16px;bottom:16px;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;max-width:calc(100% - 32px);margin:0;
+  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+#view .igf-b .mv-cap{background:rgba(22,48,75,.66);border-color:rgba(216,178,90,.6)}
+#view .mv-cap i{font-family:var(--f-mono);font-style:normal;color:#8C6A22}#view .igf-b .mv-cap i{color:#D8B25A}
+#view .mv-cap b{font-weight:600;color:#0A1726}#view .igf-b .mv-cap b{color:#fff}
+#view .mv-cap span{color:#46586E}#view .igf-b .mv-cap span{color:#D8B25A}
+#view .mv-cap span::before{content:"·";margin-right:10px;color:rgba(10,23,38,.3)}#view .igf-b .mv-cap span::before{color:rgba(216,178,90,.5)}
+#view .igf-ill{margin:12px 0 0;text-align:right;color:#46586E}
+/* chapter strip */
+#view .igf-strip{display:flex;align-items:center;gap:14px;margin-top:36px}
+#view .igf-pp{flex:none;width:44px;height:44px;border-radius:6px;border:1px solid rgba(10,23,38,.16);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+#view .igf-pp svg{width:16px;height:16px;fill:#0A1726}
+#view .igf-chs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+#view .igf-chs button{width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:#46586E;min-height:44px}
+#view .igf-bar{display:block;height:3px;border-radius:2px;background:rgba(10,23,38,.12);overflow:hidden;margin-bottom:8px}
+#view .igf-bar b{display:block;height:100%;width:0;background:#D8B25A}
+#view .igf-chs i{font-family:var(--f-mono);font-style:normal;color:#8C6A22;margin-right:6px}
+#view .igf-chs button.on{color:#0A1726;font-weight:600}
+#view .igf-chs button:focus-visible,#view .igf-pp:focus-visible{outline:2px solid #D8B25A;outline-offset:3px}
+/* the six points, below the screens */
+#view .igf-pts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(10,23,38,.12)}
+#view .igf-pts li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:4px 40px;padding:14px 10px;border-bottom:1px solid rgba(10,23,38,.08);border-radius:6px;transition:background .3s}
+#view .igf-pts li[data-i]{cursor:pointer}#view .igf-pts li.on{background:#F3F5F8}
+#view .igf-pts-h{border-bottom-color:rgba(10,23,38,.12)!important}
+#view .igf-pts-h span{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:#46586E}#view .igf-pts-h span:last-child{color:#8C6A22}
+#view .igf-pts b{color:#0A1726;font-weight:600}#view .igf-pts b i{font-family:var(--f-mono);font-style:normal;color:#8C6A22;margin-right:8px}
+#view .igf-pb{color:#46586E}#view .igf-pa{color:#0A1726;font-weight:500}
+#view .igf-sec .ig-keep{margin-top:48px}
+#view .igf-off .igf-screens,#view .igf-off .igf-strip,#view .igf-off .igf-ill{display:none}
+@media(prefers-reduced-motion:reduce){#view .igf-pts li{transition:none}}
+@media(max-width:1000px){#view .igf-screens{grid-template-columns:1fr;gap:40px}#view .igf-chs{grid-template-columns:repeat(3,minmax(0,1fr))}#view .igf-pts li{grid-template-columns:1fr}#view .igf-pts-h{display:none!important}
+  #view .igf-pb::before{content:"Before: ";font-weight:600;color:#0A1726}#view .igf-pa::before{content:"After: ";font-weight:600;color:#8C6A22}}
+@media(max-width:600px){#view .igf-view{aspect-ratio:4/3}#view .mv-cap span{display:none}#view .igf-chs{grid-template-columns:repeat(2,minmax(0,1fr))}#view .igf-scr::before{display:none}}
+
+/* 4 · three stages (navy): three nodes joined by a gold line that draws once */
+#view .ig-stages{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;position:relative}
+#view .ig-stages::before,#view .ig-stages::after{content:"";position:absolute;left:24px;right:calc(33.333% - 24px);top:23px;height:2px;background:rgba(207,224,242,.18)}
+#view .ig-stages::after{background:#D8B25A;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .2s}
+#view .ig-stages.on::after{transform:none}
+#view .ig-stages li{position:relative;z-index:1}
+#view .ig-st-node{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#0F2236;border:2px solid #D8B25A;color:#D8B25A;font-family:var(--f-mono);letter-spacing:.06em}
+#view .ig-stages h3{margin:22px 0 10px;color:#fff}#view .ig-stages h3 small{color:#D8B25A;font-family:var(--f-mono);font-weight:500}
+#view .ig-stages p{margin:0;color:#CFE0F2;max-width:38ch}
+@media(prefers-reduced-motion:reduce){#view .ig-stages::after{transform:none;transition:none}}
+/* 6 · results inside the journey: figures on each card, the active card's Before line in one caption bar */
+#view .jr-line .jr-before{display:none}
+#view .jr-after{display:block;margin:6px 0 4px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:#8C6A22}
+#view .jr-outs{margin:0;display:grid;gap:6px}
+#view .jr-outs>div{display:block}
+#view .jr-outs dt{display:inline;color:#0A1726;font-weight:700;font-variant-numeric:tabular-nums}
+#view .jr-outs dd{display:inline;margin:0 0 0 6px;color:#46586E}
+#view .jr-line li.cur .jr-outs dt{color:#8C6A22}
+#view .jr-cap{margin:22px 0 0;min-height:3.2em;display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-left:2px solid #D8B25A;background:#F6F7F8;border-radius:0 10px 10px 0;color:#46586E}
+#view .jr-cap b{color:#0A1726;white-space:nowrap}#view .jr-cap small{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;margin-right:10px;color:#8C6A22}
+#view .jr-src{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 0;color:#46586E}
+/* 7 · portfolio cards: one card per company, plus the open slot */
+#view .ig-pf-sec .sec-head{margin-bottom:40px}
+#view .ig-pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+#view .ig-pf-card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(10,23,38,.12);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -28px rgba(10,23,38,.35)}
+#view .ig-pf-card::before{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:#D8B25A;z-index:1}
+#view .ig-pf-img{aspect-ratio:16/7;background:#0A1726}#view .ig-pf-img img{width:100%;height:100%;object-fit:cover;display:block}
+#view .ig-pf-slot{display:grid;place-items:center;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(64,117,173,.12) 47px 48px),repeating-linear-gradient(90deg,#F6F7F8 0 47px,rgba(64,117,173,.12) 47px 48px)}
+#view .ig-pf-slot span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px dashed #8C6A22;color:#8C6A22}
+#view .ig-pf-open{border-style:dashed}
+#view .ig-pf-body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+#view .ig-pf-body h3{margin:0;color:#0A1726}#view .ig-pf-body p{margin:0 0 6px;color:#46586E}#view .ig-pf-body .pg-link{margin-top:auto}
+/* 8 · small links under the closing buttons */
+#view .ig-cta-links{margin:28px 0 0;text-align:center;color:#46586E}#view .ig-cta-links a{color:#0A1726;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){
+  #view .ig-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+  #view .ig-stages{grid-template-columns:1fr;gap:32px;padding-left:64px}
+  #view .ig-stages::before,#view .ig-stages::after{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;transform-origin:top}
+  #view .ig-stages::after{transform:scaleY(0)}#view .ig-stages.on::after{transform:none}
+  #view .ig-st-node{position:absolute;left:-64px;top:0}#view .ig-stages h3{margin-top:10px}
+  #view .jr-line .jr-before{display:block;margin:4px 0 0}#view .jr-before small{display:block;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;color:#46586E;margin-bottom:2px}
+  #view .jr-cap{display:none}
+}
+@media(max-width:700px){
+  #view .ig-lg-head{display:none}
+  #view .ig-lg-row{grid-template-columns:1fr}
+  #view .ig-lg-row>b{border-top:1px solid rgba(10,23,38,.12);padding-bottom:6px}
+  #view .ig-lg-row>.ig-lg-b,#view .ig-lg-row>.ig-lg-a{border-top:0}
+  #view .ig-lg-b::before{content:"Before: ";font-weight:600;color:#0A1726}#view .ig-lg-a::before{content:"After: ";font-weight:600;color:#D8B25A}
+  #view .ig-keep{grid-template-columns:1fr}
+}
+
 /* ===== Impact & Growth — For the Portfolio: live support network ===== */
 #view section.pn-sec{padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
 #view .pn{position:relative;height:calc(100vh + (var(--n) - 1) * 45vh)}

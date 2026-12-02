@@ -64,21 +64,53 @@
 
   /* ---------- Portfolio ---------- */
   /* Our Companies page: wording as on scaleiqglobal.ogesone.com/portfolio/our-companies (kept from content.js / pages.js) */
+  /* Impact & Growth: page copy v4 (project doc "ScaleIQ-Impact-Growth-Copy.md"), told from the portfolio's point of view.
+     Approved figures only (GLOBAL §5). */
   set(C.impact, {
-    h: 'Impact and growth: what ScaleIQ changes for companies and for energy',
-    p: 'This page covers two things: what changes for a company that joins ScaleIQ, and what that adds up to for the energy industry.',
+    tag: 'Portfolio · Impact & Growth',
+    h: 'How companies grow inside ScaleIQ, and the impact they deliver.',
+    p: 'Every company in the ScaleIQ portfolio keeps its name and its leadership, and gains a platform built to help it grow. This page shows what that looks like.',
+    stats_l: 'Across the ScaleIQ portfolio',
+    stats_h: 'The platform every company joins.',
+    stats: [[715, '+', 'Global energy experts'], [250, '+', 'Years of cumulative experience'], [378, '+', 'Projects delivered'], [171, '+', 'Customers served']],
+    co_l: 'Portfolio growth',
     co_h: 'What changes for a company after it joins',
-    co_p: 'The real shift in what a portfolio company has access to.',
-    before: ['Growth paid for from your own cash, or by giving up equity and control.', 'Data platforms, AI tools and back-office systems built alone, from zero.', 'Business development limited to what your own team can do.', 'No one to learn from on the scaling problems ahead of you.'],
-    after: ['Permanent capital, with your name, leaders and decisions still yours.', 'Shared infrastructure already running across the group.', 'Group-wide business development that reaches clients you could not reach alone.', 'Peer companies that have already solved the problem in front of you.'],
-    ind_h: 'Projects delivered across six areas of energy operations',
-    ind_p: 'Smaller and mid-sized energy companies have modernized with less support than other industries. This is the work that changes that.',
-    port_h: 'Support every portfolio company gets',
-    port_p: ['Capital is one part of joining ScaleIQ. The rest is a support system that is already running.', 'Each item below exists because a real company needed it.'],
-    comp_h: 'What gets stronger the longer a company stays',
-    comp: ['Shared infrastructure improves with every company that builds on it.', 'The peer network grows more useful as more scaling problems get solved.', "Business development grows with the group's track record.", 'Engineering standards improve with every project, and new companies inherit them.'],
-    cta_h: 'See what joining ScaleIQ could mean for your company',
-    cta_p: 'Everything on this page is already running today.' });
+    co_p: "This is what changes when a company joins the portfolio. It isn't a promise; it's support that is already in place.",
+    ba: [
+      ['Capital', 'Growth funded from your own cash flow, or by giving up equity and control to outside investors.', 'Permanent capital behind you, with your name, your leadership and your decisions still yours.'],
+      ['Infrastructure', 'Data platforms, AI tooling and back-office systems built alone, from zero.', 'Shared infrastructure already built and running across the group, ready to build on.'],
+      ['Market reach', 'Business development is whatever your own team can generate.', "Group-wide business development opens doors a single company usually can't reach alone."],
+      ['Talent', 'Hiring limited to whoever is willing to relocate.', 'Engineering strength sourced wherever it actually is.'],
+      ['Know-how', "You're the first company to face the scaling problem in front of you.", "A network of peer founders and teams who've already solved it."],
+      ['Delivery', 'Every process and standard written from scratch.', 'A delivery standard already proven across the group becomes your starting point.']],
+    keep_h: "What doesn't change",
+    keep_p: 'You keep your brand, your leadership and the technical culture your team already built. Your company keeps hiring and keeps operating under its own leadership. What changes is what your team no longer has to build alone.',
+    st_l: 'From joining to scaling',
+    st_h: 'Three stages of growth inside the portfolio.',
+    stages: [
+      ['Join', 'Permanent capital comes in. Your name, your leadership and your team stay exactly as they are.'],
+      ['Plug in', "Your team builds on the group's shared infrastructure, works with an engineering bench that already knows energy workflows, and draws on upstream, midstream and downstream expertise from across the group."],
+      ['Scale', 'Group-wide business development, a peer network of founders, and the runway to invest in product, people and market expansion, without chasing the next funding round.']],
+    comp_h: 'Every company that joins makes the portfolio stronger.',
+    comp: ['Shared infrastructure gets more capable with every company that builds on it.', 'The peer network gets more useful as it grows: more scaling problems already solved, more patterns already recognized.', "Business development relationships grow with the group's track record, not with one company's sales effort alone.", 'Engineering standards get sharper with every project delivered, and every new company inherits them.'],
+    ind_l: 'Portfolio impact',
+    ind_h: 'Results from real projects delivered by ScaleIQ companies.',
+    ind_p: 'This is what the platform makes possible: portfolio companies solving real problems for energy operators, with results we can measure.',
+    ind_src: 'Source: ScaleIQ case studies',
+    // ordered to match the six journey pictures: reservoir, rig, fleet, process unit, well site, innovation centre
+    results: [
+      ['Reservoir & Subsurface', 'Subsurface models were rebuilt in a slow, manual process, disconnected from live field data.', [['6 weeks → 3 days', 'per modeling cycle'], ['95%', 'forecast accuracy']]],
+      ['Drilling Optimization', 'Drilling decisions relied on high-volume data that only a few engineers knew how to read.', [['35%', 'less non-productive time'], ['20%', 'better rate of penetration'], ['$5M', 'annual savings']]],
+      ['Fleet & Field Operations (HVMS)', 'Field coordination run on spreadsheets and reactive phone calls.', [['30%', 'lower cost per km'], ['35%', 'higher asset utilization']]],
+      ['Upstream Command & Control', 'Field data scattered across separate systems, slowing every decision.', [['50+ fields', 'unified'], ['40%', 'faster decisions'], ['25%', 'less unplanned downtime']]],
+      ['Completion String Design', 'Engineers checking tool configurations and compatibility by hand.', [['Up to 50%', 'less design time']]],
+      ['Innovation Ecosystems (Udbhav)', 'Scattered AI enthusiasm with no route to real work.', [['918', 'employees'], ['394', 'teams'], ['591', 'problem statements'], ['20', 'AI prototypes']]]],
+    pf_h: 'Built to hold more than one company.',
+    pf: [
+      { k: 'oges', t: 'Oges — our first portfolio company', d: 'Digital products for oil and gas operations: OgesOne, WIPA, HVMS and Udbhav.', l: 'Visit Oges', href: 'https://oges.co', img: 'img/portfolio/oges-visual.jpg', alt: 'Oges logo over a refinery at dusk' },
+      { k: 'open', t: 'Your company could be next', d: 'ScaleIQ has room for the companies that join next.', l: 'See what we look for', href: '#/contact/portfolio-companies' }],
+    cta_h: 'Curious what this looks like for your company?',
+    cta_p: 'Every enabler on this page is real infrastructure already running, not a plan for someday.' });
   const en = [['Engineering and product team', 'Engineers who already know energy workflows.'], ['Group-wide business development', 'Deals and client relationships shared across the portfolio.'], ['Peer company network', 'Founders and teams who have already solved your scaling problem.'], ['Shared domain expertise', 'Upstream, midstream and downstream knowledge across the group.'], ['Access to global talent', 'Engineers hired wherever they are, without relocating.'], ['A proven delivery standard', 'The discipline built running Oges is where every new company starts.']];
   C.impact.enablers.forEach((e, i) => set(e, { t: en[i][0], d: en[i][1] }));
   P.compound_short = ['Shared infrastructure', 'Peer network', 'Business development', 'Engineering standards'];
