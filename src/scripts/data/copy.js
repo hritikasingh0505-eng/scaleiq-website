@@ -47,6 +47,55 @@
     link: ['See our services', '/services'] });
   set(C.founder, { h: 'Three decades inside the energy industry teaches you where the real gaps are.' });   // reference wording
 
+  /* About page (#/about/overview), written as one story (Dec 2026, see docs/content/messaging-guide.md):
+     who we are → why we exist → our model → the two sides we work with → how we invest → proof → people → next step.
+     ScaleIQ owns and connects; the companies in the group do the work. */
+  P.aboutStory = {
+    hero: { k: 'About ScaleIQ', h: 'We acquire and scale domain-driven AI companies for the global energy industry',
+      p: 'We bring specialist energy AI companies together in one group, the ScaleIQ universe. Each company gains the reach and the AI investment to grow, and energy companies get one place to find the specialists they need.' },
+    why: { k: 'Why ScaleIQ', h: 'AI has moved from pilots to production', p: [
+      'Energy companies now run AI in their core operations. The work that matters most is complex, and it needs people who know the domain.',
+      'That knowledge often sits in small, specialist companies. On their own, the specialists grow slowly, and energy companies struggle to find them or to trust a small firm with a large project.',
+      'ScaleIQ closes that gap, for both sides.'] },
+    model: { k: 'Our model', h: 'Acquire, federate, re-rate',
+      p: 'Behind both sides sits one model: three steps that turn a strong specialist company into a larger, more valuable one.',
+      btn: 'See what we look for',
+      steps: [
+        ['Acquire', 'We buy profitable, domain-focused AI and software companies in energy.', ['Profitable', 'Domain-focused', 'Right-sized'], 'acquire'],
+        ['Federate', 'Each company joins the group and keeps its own identity: its leaders, its clients and its IP. Inside the group, all of them sell through one enterprise sales team, with shared governance, partners and new markets.', ['Own identity', 'One sales team', 'Shared governance'], 'connect'],
+        ['Re-rate', 'Each company shifts its work toward high-complexity AI services, delivered as software, with AI built into every solution.', ['High-complexity AI', 'Delivered as software', 'Higher value'], 'grow']] },
+    sides: { k: 'Who we work with', h: 'How we close the gap',
+      tabs: [
+        { id: 'f', k: 'For founders', sub: 'Specialist energy AI companies',
+          who: 'You lead a profitable, domain-focused company in energy: AI models, software or systems built on deep knowledge of how energy operations run. Your clients trust your team with work that general firms cannot do.',
+          gap: 'Large energy clients buy through big tenders and want partners with scale. New AI products need investment, and a global sales team takes years to build. On your own, growth is slow.',
+          brings: [['Sell more', 'One global sales team and technology partners take you to large energy clients and bigger tenders.'],
+            ['Sell new', 'Investment in new AI products built on your domain knowledge.'],
+            ['Deliver for less', 'AI in how the work gets done lowers the cost of every project.']],
+          note: 'Your leaders, your clients and your IP stay yours.',
+          start: 'It starts with a confidential conversation with our corporate development team.', cta: ['Start a confidential conversation', '/contact/portfolio-companies'] },
+        { id: 'e', k: 'For energy companies', sub: 'Operators, majors, utilities and GCCs',
+          who: 'You run energy operations, or the technology behind them: oil and gas operators, drilling contractors, refining and downstream, renewables and utilities, energy majors and their global capability centers.',
+          gap: 'The AI work that matters most is complex and needs people who know the domain. Large IT firms are slow to show value, and the specialists who know the work are small and hard to find.',
+          brings: [['Specialists', 'Teams who already know your operations and your data.'],
+            ['One contact', 'One conversation reaches every company in the group.'],
+            ['Scale', 'Companies combine their teams for larger projects, with the group behind them.']],
+          start: 'Tell us the problem. We bring in the company best placed to solve it, or several together.', cta: ['Bring us a problem', '/contact'] }] },
+    principles: { k: 'How we invest', h: 'What we look for', p: 'Every company is scored on the same four things before it joins.', items: [
+      ['Profitability', 'A business that already earns well from paying clients.'],
+      ['Domain strength', 'Deep knowledge of an energy domain, shown in products and work that clients rely on.'],
+      ['Delivery capability', 'A team with a record of delivering complex work for energy companies.'],
+      ['Strategic fit', 'Clients, markets and products that add to what the other companies in the group do.']] },
+    proof: { k: 'The group today', h: 'ScaleIQ in numbers',
+      nums: [['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech and leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']] },
+    lead: { h: 'Led by people from the energy industry',
+      p: 'Our leadership team comes from SLB, Cairn India and SAS.',
+      cta: ['Meet our leadership', '/about/leadership'], cta2: ["Read the founder's note", '/about/founders-note'] },
+    close: { h: 'Start with a conversation',
+      p: 'Founders thinking about what comes next and energy companies with a problem to solve both start in the same place.',
+      btns: [['For founders: talk to us about joining', '/contact/portfolio-companies'], ['For energy companies: tell us what you need', '/contact']] }
+  };
+
   /* ---------- People & Culture ---------- */
   /* Leadership page: wording as on scaleiqglobal.ogesone.com/people-culture/leadership (kept from pages.js) */
   set(C.culture, { h: 'Our culture: small teams with the backing of a group',
@@ -142,7 +191,7 @@
   /* ---------- page titles and search descriptions (Google: unique, descriptive, brand at the end) ---------- */
   window.SXMETA = {
     '/': ['AI Services Partner for the Energy Industry | ScaleIQ', 'ScaleIQ delivers AI services to energy operators and backs energy-technology companies with permanent capital to grow.'],
-    '/about/overview': ['About ScaleIQ: Permanent Capital for Energy Technology | ScaleIQ', 'Why ScaleIQ exists, our buy-and-build model, who we work with, how we grow companies, and a note from our founder.'],
+    '/about/overview': ['About ScaleIQ | Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales domain-led AI and software companies for the energy industry, helping each one sell more, sell new and deliver for less.'],
     '/about/leadership': ['Leadership Team | ScaleIQ', 'Meet the ScaleIQ leadership team: energy industry veterans led by founder and CEO Rajeev Sonthalia.'],
     '/about/culture': ['Our Culture: Small, Accountable Teams | ScaleIQ', 'How ScaleIQ works: small accountable teams, depth over breadth, and people who work across investing and engineering.'],
     '/about/join-us': ['Careers in Energy Technology | ScaleIQ', 'Engineering, investing and business development roles at ScaleIQ. No openings right now; get in touch to be considered.'],

@@ -492,9 +492,9 @@ const SXBB = (() => {
 
 const sxModel = () => {
   const STEPS = [
-    ['01', 'Acquire', 'We buy energy-technology companies across oil and gas, renewables, pipelines and monitoring.'],
-    ['02', 'Grow independently', 'We give each company capital, people, new clients and a network of peer companies.'],
-    ['03', 'The ScaleIQ universe', 'ScaleIQ brings energy clients to our companies. Some are served by one company, some by several together.']
+    ['01', 'Acquire', 'We buy energy technology companies across oil and gas, renewables, pipelines and monitoring.'],
+    ['02', 'Grow', 'We back each company with capital, people, new clients and a network of peer companies.'],
+    ['03', 'Connect', 'Our companies work together in the ScaleIQ universe. We bring them energy clients, served by one company or several together.']
   ];
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">

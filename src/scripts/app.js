@@ -44,7 +44,7 @@ const ICON = {
 const sec = (inner, o = {}) => `<section class="${o.cls || ''}" data-scene="${o.scene || 'page'}"${o.id ? ` id="${o.id}"` : ''}>${inner}</section>`;
 let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
-const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? `<a href="#${x[1]}">${E(x[0])}</a><i></i>` : `<b>${E(x[0])}</b>`).join('')}</div>`;
+const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? (x[1] ? `<a href="#${x[1]}">${E(x[0])}</a>` : `<span>${E(x[0])}</span>`) + '<i></i>' : `<b>${E(x[0])}</b>`).join('')}</div>`;
 // low-poly isometric diorama for this page (sections/diorama.js); every page except Home
 // Contact pages use the supplied isometric graphics; the ScaleIQ sign on the building is live text in Orbitron
 // (l/b = sign's left and baseline as % of the picture, w = sign width %, a = slope of the facade in degrees)
@@ -62,8 +62,8 @@ const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
-// the closing section (Rethink Your Digital Roadmap) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">Planning your digital transformation? Talk to us in confidence about your roadmap.</p><a class="btn rt-btn" href="#/contact">Book a confidential conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+// the closing section (Let's scale with intelligence: the deck's closing line) — the same on every page; added once per page in navigate()
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Let’s scale with<br>intelligence.</h2><div class="rt-side"><p class="lead">For founders ready for their next stage, and for energy companies with a hard problem to solve.</p><div class="rt-btns"><a class="btn rt-btn" href="#/contact/portfolio-companies">Talk to us about joining</a><a class="btn rt-btn rt-btn--line" href="#/contact">Bring us a problem</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -517,30 +517,44 @@ const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><b
 const goldWords = (html, words, tags = 'h[123]') => html.replace(new RegExp('<(' + tags + ')([^>]*)>([^<]*)</\\1>', 'g'), (m, t, a, txt) => {
   let out = txt; words.forEach(w => { out = out.replace(new RegExp('(^|[^\\w-])(' + w.replace(/[-]/g, '\\-') + ')(?=[^\\w-]|$)', 'gi'), '$1<em class="gold-t">$2</em>'); });
   return `<${t}${a}>${out}</${t}>`; });
+const ABI = {   // About page line icons (24x24, stroke)
+  acquire: '<circle cx="13" cy="12" r="7"/><circle cx="13" cy="12" r="2.2"/><path d="M1.5 12h5"/><path d="M4.5 9.5L7 12l-2.5 2.5"/>',
+  grow: '<path d="M5 20v-5M11 20v-9M17 20V5"/><path d="M14 7.5l3-3 3 3"/>',
+  connect: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 8.4l2.7 7.3M15.8 8.4l-2.7 7.3M8.5 7h7"/>',
+  energy: '<path d="M13 2L4.5 13.5h6.5l-1 8.5 8.5-11.5H12l1-8.5z"/>',
+  founders: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 9.5l2 2 4-4"/>',
+  proven: '<path d="M12 2.5l2.4 1.8 3-.1.9 2.8 2.4 1.8-.9 2.9.9 2.8-2.4 1.8-.9 2.8-3-.1L12 21.5l-2.4-1.8-3 .1-.9-2.8-2.4-1.8.9-2.8-.9-2.9 2.4-1.8.9-2.8 3 .1z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+};
+const abIco = k => `<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true">${ABI[k]}</svg>`;
 function overview() {
-  // Layout follows valsoftcorp.com/about-us: split hero, purpose panel (navy card + photo), split heading + wide feature,
-  // a dark section whose left column stays put while numbered cards stack over each other on scroll, link cards, closing band.
-  const w = C.who, wd = C.whatwedo, g = C.grow, f = C.founder, ab = PG().about, pur = w.sections[0];
-  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">About ScaleIQ</span>
-    <div class="vs-split"><h1 class="rv">About ScaleIQ: permanent capital for energy technology.</h1><p class="lead rv">${E(wd.h)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
-  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">Our Purpose</span><h2>${E(pur.h)}</h2>${pur.p.map(x => `<p>${E(x)}</p>`).join('')}</div>
+  // One story, top to bottom: who we are → why we exist → our model → the two sides we work with → how we invest → proof → people → next step.
+  // Copy lives in copy.js (P.aboutStory).
+  const s = PG().aboutStory;
+  const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><span class="eyebrow rv">${E(o.k)}</span><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
+  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">${E(s.hero.k)}</span>
+    <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
+  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">${E(s.why.k)}</span><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
     <div class="vs-who-img rv"><img src="img/purpose-offshore.jpg" alt="An engineer in a hard hat looking out at a lit offshore platform, overlaid with digital lines" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div><p class="lead rv">${E(wd.std)}</p></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div></div>`, { id: 'ab-what', cls: 'vs-sec vs-what' });
-  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2><p class="lead rv">${E(ab.model_p)}</p>
-      <button type="button" class="btn btn-gold rv" data-to="ab-grow">See how we grow companies ${A}</button></div>
-    <div class="vs-stack-r">${ab.flow.map((x, i) => `<article class="vs-card" style="--i:${i}"><span class="vs-n">${pad(i + 1)}</span><h3>${E(x[0])}</h3><p>${E(x[1])}</p></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">How We Grow</span><h2 class="rv">${E(g.h)}</h2></div><div><h3 class="rv pg-h3">${E(g.gm_h)}</h3><p class="lead rv">${E(g.gm_p)}</p></div></div>
-    <div class="pg-fit rv"><h3>${E(g.look_h)}</h3><div class="pg-fit-row">${g.look.map(x => `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>${E(x)}</b></div>`).join('')}</div></div></div>`, { id: 'ab-grow' });
-  h += sec(`<div class="wrap">${secHead('Our Principles', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><div class="rv">${pgChecks(g.why)}</div></div>`, { cls: 'dark', scene: 'none' });
-  h += pgQuote(ab.proof[0], ab.proof[1]);
-  h += sec(`<div class="wrap"><div class="vs-split vs-head"><div><span class="eyebrow rv">Our Leadership</span><h2 class="rv">${E(ab.lead_h)}</h2></div><p class="lead rv">${E(ab.lead_p)}</p></div>
-    <div class="vs-links">
-      <a class="vs-link rv" href="#/about/leadership"><img src="img/lead-photo.jpg" alt="" loading="lazy"><span class="vs-link-t"><span class="eyebrow">Leadership</span><b>Meet our leadership</b></span></a>
-      <a class="vs-link rv" href="#/about/founders-note"><img src="img/rajeev.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="vs-link-t"><span class="eyebrow">Founder's Note</span><b>Why ScaleIQ, and why now</b></span></a>
-    </div></div>`, { id: 'ab-leaders', cls: 'vs-sec' });
-  h = goldWords(h, ['ScaleIQ', 'buy-and-build', 'exit']);
+  // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
+  const sd = s.sides;
+  const tabs = `<div class="ab-tabs" data-abtabs>
+      <div class="ab-tablist" role="tablist" aria-label="Who we work with">${sd.tabs.map((t, i) => `<button type="button" role="tab" id="ab-t-${t.id}" aria-controls="ab-p-${t.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.k)}</button>`).join('')}</div>
+      ${sd.tabs.map((t, i) => `<div class="ab-panel" role="tabpanel" id="ab-p-${t.id}" aria-labelledby="ab-t-${t.id}" tabindex="0"${i ? ' hidden' : ''}>
+        <div class="ab-pn-top"><span class="ab-pn-ico">${abIco(t.id === 'f' ? 'connect' : 'energy')}</span><h3 class="ab-pn-h">${E(t.sub)}</h3></div>
+        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who you are</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">What holds you back</span><p>${E(t.gap)}</p></div></div>
+        <div class="ab-pn-r"><span class="ab-pn-k">What ScaleIQ brings</span><ul class="ab-pn-list">${t.brings.map(b => `<li><b>${E(b[0])}</b><p>${E(b[1])}</p></li>`).join('')}</ul>
+          ${t.note ? `<p class="ab-pn-note">${E(t.note)}</p>` : ''}
+          <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="#${t.cta[1]}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
+    </div>`;
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(sd.k)}</span><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
+  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">${E(s.model.k)}</span><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
+      <button type="button" class="btn btn-gold rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
+    <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(s.principles.k)}</span><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
+  h += sec(`<div class="wrap">${secHead(s.proof.k, E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
+  h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-gold" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
+  h = goldWords(h, ['ScaleIQ universe']);
   return { title: 'About | ScaleIQ', html: h };
 }
 
@@ -559,7 +573,11 @@ function leadership() {
   h += sec(`<div class="wrap"><article class="lx-founder rv">${ph(f[0])}</div>
       <div class="lx-fbody"><span class="lx-pill">${E(f[1])}</span><h2>${E(f[0])}</h2><span class="lx-rule" aria-hidden="true"></span>${li(f[0], 'lx-btn lx-btn-dark')}</div></article>
     <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><div class="lx-cap"><h3>${E(p[0])}</h3><p class="lx-role">${E(p[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'lx-sec lx-dark' });
-  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership', `<div class="hero-ctas rv lx-ap-btns"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div>`)}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
+  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership', `<div class="hero-ctas rv lx-ap-btns"><button type="button" class="btn btn-gold" data-to="ab-note">Read the Founder's Note ${A}</button><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div>`)}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
+  // the founder's note, in full, closes the Leadership page (it has no menu item of its own)
+  const fn = C.founder;
+  h += sec(`<div class="wrap"><div class="ab-note"><div class="ab-note-l rv"><img src="img/rajeev.jpg" alt="${E(fn.by)}, ${E(fn.role)} of ScaleIQ" loading="lazy"><b>${E(fn.by)}</b><span>${E(fn.role)}</span></div>
+    <div class="ab-note-r"><span class="eyebrow rv">Founder's note</span><h2 class="rv">A note from our founder</h2><p class="ab-note-open rv">${E(fn.h)}</p>${fn.p.map(x => `<p class="rv">${E(x)}</p>`).join('')}</div></div></div>`, { id: 'ab-note', cls: 'vs-sec' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
@@ -1039,7 +1057,7 @@ function resolve(path) {
   if (p === '/about/leadership') return leadership();
   if (p === '/about/culture') return culture();
   if (p === '/about/join-us') return join();
-  if (p === '/about/founders-note') return founder();
+  if (p === '/about/founders-note') return Object.assign(leadership(), { title: "Founder's Note | ScaleIQ" });
   if (p === '/about/companies') return companies();
   if (p === '/about/impact') return impact();
   if (p === '/resources/case-studies') return caseStudies();
@@ -1117,6 +1135,7 @@ async function navigate(first) {
   window.__cases = CASES;
   initPage(page);
   requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && path === '/serve') { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
+  if (path === '/about/founders-note') setTimeout(() => { const n = document.getElementById('ab-note'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' }); }, 450);
   navigating = false;
   // a link clicked while this page was being swapped in: open it now
   if ((location.hash.slice(1) || '/') !== curPath) navigate(false);
@@ -1132,6 +1151,11 @@ function initPage(page) {
   // reveals
   gsap.set('.rv', { y: 12 });
   ScrollTrigger.batch('.rv', { start: 'top 93%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, filter: 'blur(0px)', duration: reduce ? 0 : .9, stagger: .08, ease: 'power3.out', overwrite: true }) });
+  // About: who-we-work-with tabs (click, or arrow keys between the two tabs)
+  $$('[data-abtabs]').forEach(box => { const tabs = $$('[role=tab]', box), pick = t => tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); }); });
+  // About: diagrams and accents that start when they scroll into view
+  $$('.ab-live').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('is-in') }));
   // counters
   $$('.cnt').forEach(el => { const o = { v: 0 }, to = +el.dataset.to; ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: reduce ? 0 : 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); });
   initEng();
