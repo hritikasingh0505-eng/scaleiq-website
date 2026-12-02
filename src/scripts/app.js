@@ -24,7 +24,7 @@ const MENU = [
   { l: 'About', href: '/about/overview' },
   { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us']] },
   { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
-  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve'], ['Our Services', '/services']] },
+  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve'], ...SERVE.map(k => [SERVE_N[k].replace(/ Companies$/, ''), '/serve', k]), ['Our Services', '/services']] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
   { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio', '/contact/portfolio-companies']] }
 ];
@@ -1043,11 +1043,11 @@ function resolve(path) {
 
 /* ---------- chrome: nav, drawer, footer ---------- */
 function buildChrome() {
-  const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
+  const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => i[2] ? `<a class="dd-sub" href="#${i[1]}" data-ind="${i[2]}">${E(i[0])}</a>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#nav').innerHTML = `<div class="wrap nav-in"><a class="logo" href="#/" aria-label="ScaleIQ home">SCALEIQ</a>
     <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
     <a class="btn btn-gold nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
-  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</details>`).join('')}`;
+  $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => i[2] ? `<a class="dr-sub" href="#${i[1]}" data-ind="${i[2]}">${E(i[0])}</a>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</details>`).join('')}`;
   const col = (h, items) => `<div><h5>${h}</h5>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
     ${col('ABOUT', [['Home', '/'], ['About ScaleIQ', '/about/overview'], ['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us'], ['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']])}
@@ -1067,6 +1067,20 @@ function markNav(path) {
 
 /* ---------- page lifecycle ---------- */
 let navigating = false, curPath = null;
+
+/* Header → Our Work → Whom We Serve → an industry: go to /serve (or stay there), scroll to "Industries we serve", open that industry's card */
+let indTarget = null;
+function showIndustry(k) {
+  const sec = $('.ib-sec'), card = document.getElementById('wr-' + k); if (!sec) return;
+  // wide screens: the whole grid fits, so land on the section; stacked phone/tablet layout: land on the chosen card
+  (innerWidth > 1000 || !card ? sec : card).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  $$('.ib-card.ib-pick').forEach(c => c.classList.remove('ib-pick'));
+  if (card) { card.classList.add('ib-pick'); clearTimeout(showIndustry.t); showIndustry.t = setTimeout(() => card.classList.remove('ib-pick'), 4000); }
+}
+document.addEventListener('click', e => { const a = e.target.closest('a[data-ind]'); if (!a) return;
+  const k = a.dataset.ind; $('#drawer').classList.remove('open');
+  const li = a.closest('.links>li'); if (li) { li.classList.add('dd-x'); li.addEventListener('mouseleave', () => li.classList.remove('dd-x'), { once: true }); } document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  if (curPath === '/serve') { e.preventDefault(); showIndustry(k); } else indTarget = k; });
 async function navigate(first) {
   const path = (location.hash.slice(1) || '/');
   if (path === curPath && !first) return;
@@ -1089,7 +1103,7 @@ async function navigate(first) {
   markNav(path);
   window.__cases = CASES;
   initPage(page);
-  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); });
+  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && path === '/serve') { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
   navigating = false;
   // a link clicked while this page was being swapped in: open it now
   if ((location.hash.slice(1) || '/') !== curPath) navigate(false);

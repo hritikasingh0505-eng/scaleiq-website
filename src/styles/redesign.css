@@ -2771,3 +2771,25 @@ html,body{overflow-x:clip}
 @media(min-width:700px) and (max-width:1000px){#view .pn-net{max-width:360px}}
 @media(max-width:400px){#view .sx-hero-copy{min-width:0;max-width:100%;box-sizing:border-box}#view .sx-hero-copy *{min-width:0;max-width:100%;overflow-wrap:anywhere}#view .hero-ctas{flex-wrap:wrap}#view .hero-ctas .btn{white-space:normal;text-align:center}}
 @media(max-width:1000px){#view .jr-stage{height:clamp(260px,44vh,380px)}}
+
+/* Leadership team cards: photo on a white card, name and role on white (no navy band) */
+#view .lx-dark .lx-card{background:#fff;border:1px solid rgba(10,23,38,.08);box-shadow:0 20px 44px -28px rgba(10,23,38,.35)}
+#view .lx-dark .lx-card h3{color:#0A1726}
+#view .lx-dark .lx-card:hover h3{color:#B8902F}
+#view .lx-dark .lx-card .lx-role{color:#46586E!important}
+#view .lx-dark .lx-card .lx-rule{background:rgba(10,23,38,.1)}
+
+/* Header: industries listed under Whom We Serve */
+.dd a.dd-sub{position:relative;padding:7px 12px 7px 28px;font-weight:600;font-size:.86rem;color:var(--slate,#46586E)}
+.dd a.dd-sub::before{content:"";position:absolute;left:14px;top:50%;width:6px;height:1px;background:#D8B25A}
+.dd a.dd-sub:hover{padding-left:32px;color:var(--navy,#0A1726)}
+#drawer a.dr-sub{padding-left:28px;font-weight:600;opacity:.85}
+/* the industry picked from the menu opens like a hovered card for a few seconds */
+#view section.ib-sec{scroll-margin-top:72px}
+#view .ib-card.ib-pick{background:#fff;border-color:rgba(216,178,90,.6);box-shadow:0 20px 44px -26px rgba(10,23,38,.35),0 0 0 4px rgba(216,178,90,.12)}
+#view .ib-card.ib-pick::before,#view .ib-card.ib-pick::after{opacity:1}
+#view .ib-card.ib-pick .ib-more{grid-template-rows:1fr}
+#view .ib-card.ib-pick .ib-more-in{opacity:1;transition-delay:.1s}
+.links>li.dd-x .dd{opacity:0!important;visibility:hidden!important;transition:none!important}
+#view .ib-card.ib-pick .ib-art{opacity:.14;transform:scale(.97)}
+#view .ib-card{scroll-margin-top:84px}
