@@ -19,24 +19,71 @@ const SXRES = (() => {
     blogs: { h: 'Blogs', p: 'Articles on AI, digital transformation and engineering in the energy industry.', path: '/resources/blogs', title: 'Blogs | ScaleIQ' }
   };
   const detRow = (label, items) => `<div class="rx-dl"><h4>${label}</h4>${items.length > 1 ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(items[0] || '')}</p>`}</div>`;
-  // Industry for each case study (the case-study data has no industry field; read from each case study's overview:
-  // HVMS is for an energy services company, the rest describe oil and gas operations)
+  // ---- Case-study filter taxonomy (Dec 2026) ----
+  // Built the way energy companies think about their operations, not from each case study's own wording:
+  //   Category     = where in the energy value chain the work sits
+  //   Sub-Category = the use case, grouped under its category
+  //   Industry     = the site's own industry names (Industries we serve)
+  //   Technology   = technology families, mapped from each case study's tool list
+  // The case data (cases.js) is untouched (the homepage reads its own categories); this layer maps each study once.
+  // An option only shows when at least one case study uses it, so new case studies slot straight in.
+  const TAX = {
+    'ai-reservoir-modelling': ['Reservoir & Subsurface', 'Reservoir modelling'],
+    'drilling-optimization-predictive-analytics': ['Drilling & Completions', 'Drilling optimization'],
+    'completion-string-design-optimization': ['Drilling & Completions', 'Completion design'],
+    'completion-tool-standardization-multi-well': ['Drilling & Completions', 'Completion design'],
+    'completion-tool-inventory-intelligence': ['Drilling & Completions', 'Completion tool management'],
+    'completion-tool-analytics-engineering': ['Drilling & Completions', 'Completion tool management'],
+    'upstream-command-control-center': ['Production & Well Operations', 'Operations command centre'],
+    'digitizing-well-intervention-opportunity-management': ['Production & Well Operations', 'Well intervention'],
+    'well-intervention-planning-unit-utilization': ['Production & Well Operations', 'Well intervention'],
+    'well-intervention-performance-analytics': ['Production & Well Operations', 'Well intervention'],
+    'ai-powered-risk-detection-hseq': ['Health, Safety & Environment', 'Risk detection & prediction'],
+    'predictive-safety-risk-analytics': ['Health, Safety & Environment', 'Risk detection & prediction'],
+    'digitizing-safety-observations-computer-vision': ['Health, Safety & Environment', 'Safety reporting digitization'],
+    'safety-card-digitization-oil-gas': ['Health, Safety & Environment', 'Safety reporting digitization'],
+    'ai-driven-safety-intelligence-platform': ['Health, Safety & Environment', 'Safety intelligence'],
+    'hvms-heavy-vehicle-management': ['Logistics & Fleet', 'Fleet management'],
+    'udbhav-ai-innovation-ecosystem': ['Enterprise AI & Innovation', 'AI innovation programs'] };
+  // value-chain order for categories (upstream to enterprise), so the list reads like the industry, not by count
+  const CAT_ORDER = ['Reservoir & Subsurface', 'Drilling & Completions', 'Production & Well Operations', 'Health, Safety & Environment', 'Logistics & Fleet', 'Enterprise AI & Innovation'];
+  // the client in each case study: HVMS is for an energy services company; the rest describe oil and gas operators
   const IND = { 'hvms-heavy-vehicle-management': 'Oil Service Companies' };
-  const facets = c => ({ cat: [c.cat], sub: [c.sub], ind: [IND[c.slug] || 'Oil & Gas Companies'], tech: c.tech || [] });
-  const FG = [['cat', 'Category'], ['sub', 'Sub-Category'], ['ind', 'Industry'], ['tech', 'Technology Used']];
+  const TECH = [
+    ['AI & Machine Learning', /LLM|Machine Learning|Artificial Intelligence|AI Data|^AI \/|^AI &/i],
+    ['Predictive Analytics', /Predictive/i],
+    ['Computer Vision & OCR', /Computer Vision|Optical Character/i],
+    ['Natural Language Processing', /\bNLP\b|Natural Language/i],
+    ['Data Platforms & Integration', /Data Platform|Data Integration|Database|Inventory Platform/i],
+    ['Dashboards & Operational Analytics', /Dashboard|Analytics Platform|Operational Analytics|Visuali[sz]ation|Monitoring|Analytics Engine|Safety Data Analytics/i],
+    ['Workflow Automation & Rules', /Workflow|Rule Engine|Scheduling/i],
+    ['Engineering Software', /Engineering Platform|Tool Intelligence|Tool Library|Search/i],
+    ['IoT & Telematics', /IoT|Telematics/i]];
+  const techFam = list => TECH.filter(([, re]) => (list || []).some(t => re.test(t))).map(([n]) => n);
+  const tax = c => TAX[c.slug] || [c.cat, c.sub];
+  const facets = c => ({ cat: [tax(c)[0]], sub: [tax(c)[1]], ind: [IND[c.slug] || 'Oil & Gas Companies'], tech: techFam(c.tech) });
+  const FG = [['cat', 'Category'], ['sub', 'Sub-Category'], ['tech', 'Technology']];   // Industry dropped: only two values, so it added nothing
+  const optRow = (v, n, x) => `<li${x ? ' class="rx-f-x"' : ''}><label><input type="checkbox" value="${esc(v)}"><span class="rx-f-box" aria-hidden="true"></span><span class="rx-f-lab">${esc(v)}</span><span class="rx-f-n">(${n})</span></label></li>`;
   const filterPanel = cards => { const all = cards.map(facets);
     const opts = k => { const m = new Map(); all.forEach(f => f[k].forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+    const catRank = v => { const i = CAT_ORDER.indexOf(v); return i < 0 ? 99 : i; };
     return `<aside class="rx-filt" aria-label="Filter case studies"><div class="rx-f-top"><b>Filters</b><button type="button" class="rx-f-clear" hidden>Clear all</button></div>
-      ${FG.map(([k, h]) => { const o = opts(k), many = o.length > 6;
+      ${FG.map(([k, h]) => { let o = opts(k), body;
+        if (k === 'cat') o = o.sort((a, b) => catRank(a[0]) - catRank(b[0]));
+        if (k === 'sub') {   // use cases grouped under their category, in value-chain order
+          const byCat = new Map(); cards.forEach(c => { const [ct, sb] = tax(c); if (!byCat.has(ct)) byCat.set(ct, new Set()); byCat.get(ct).add(sb); });
+          const n = Object.fromEntries(o);
+          body = [...byCat.keys()].sort((a, b) => catRank(a) - catRank(b)).map(ct => `<li class="rx-f-h" aria-hidden="true" data-c="${esc(ct)}">${esc(ct)}</li>${[...byCat.get(ct)].map(sb => optRow(sb, n[sb], false).replace('<li', `<li data-c="${esc(ct)}"`)).join('')}`).join('');
+          return `<fieldset class="rx-f-grp rx-f-grouped" data-k="${k}"><legend>${h}</legend><ul>${body}</ul></fieldset>`; }
+        const many = o.length > 9;
         return `<fieldset class="rx-f-grp${many ? ' rx-f-many' : ''}" data-k="${k}"><legend>${h}</legend>
-          ${o.length > 8 ? `<label class="rx-f-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Search ${h.toLowerCase()}" aria-label="Search ${h}"></label>` : ''}
-          <ul>${o.map(([v, n], j) => `<li${many && j >= 6 ? ' class="rx-f-x"' : ''}><label><input type="checkbox" value="${esc(v)}"><span class="rx-f-box" aria-hidden="true"></span><span class="rx-f-lab">${esc(v)}</span><span class="rx-f-n">(${n})</span></label></li>`).join('')}</ul>
+          <ul>${o.map(([v, n], j) => optRow(v, n, many && j >= 6)).join('')}</ul>
           ${many ? `<button type="button" class="rx-f-more" aria-expanded="false">+ ${o.length - 6} more</button>` : ''}</fieldset>`; }).join('')}</aside>`; };
   const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}" data-f='${esc(JSON.stringify(facets(c))).replace(/'/g, '&#39;')}'>
       <div class="rx-img">${img(c.img, i, c.title)}</div>
       <h3>${esc(c.title)}</h3>
       <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
-        <div class="rx-det" aria-hidden="true">${detRow('Category', [c.cat])}${detRow('Sub-Category', [c.sub])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
+        <div class="rx-det" aria-hidden="true">${detRow('Category', [tax(c)[0]])}${detRow('Sub-Category', [tax(c)[1]])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
       <div class="rx-foot"><span class="rx-btn">Read Full Case Study ${ARW}</span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
   const blogRow = (b, x, i) => `<a class="rx-blog rv" href="#/resources/blogs/${b.slug}">
       <div class="rx-bimg">${img(x ? x.img : '', i + 2, '')}</div>
@@ -124,6 +171,9 @@ const SXRES = (() => {
         grps.forEach(g => { const k = g.dataset.k; g.querySelectorAll('input[type=checkbox]').forEach(b => {
           const n = items.filter(it => hit(it.f, k) && it.f[k].includes(b.value)).length;
           b.closest('label').querySelector('.rx-f-n').textContent = `(${n})`; b.closest('li').classList.toggle('rx-f-zero', !n && !b.checked); }); });
+        // Sub-Category follows Category: once categories are chosen, only their use cases are listed
+        fp.querySelectorAll('.rx-f-grouped li[data-c]').forEach(li => { const b = li.querySelector('input');
+          li.hidden = sel.cat.size > 0 && !sel.cat.has(li.dataset.c) && !(b && b.checked); });
         const on = Object.entries(sel).flatMap(([k, set]) => [...set].map(v => [k, v]));
         chips.innerHTML = on.map(([k, v]) => `<button type="button" class="rx-chip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(LAB[k])}: ${esc(v)}">${esc(v)}<span aria-hidden="true">×</span></button>`).join('');
         gbs2().forEach(b => { const n = sel[b.dataset.k].size; b.querySelector('.rx-fdd-n').textContent = n ? n : ''; });
@@ -182,5 +232,7 @@ const SXRES = (() => {
     if (document.querySelector('.rx-hero')) { document.body.classList.add('sx-dark-top'); off.push(() => document.body.classList.remove('sx-dark-top')); }
     return () => off.forEach(f => f());
   }
-  return { list, detail, init };
+  // the case-study category for a slug (Contact Us brief builder shows related work by problem area)
+  const catOf = slug => (TAX[slug] || [])[0];
+  return { list, detail, init, catOf };
 })();

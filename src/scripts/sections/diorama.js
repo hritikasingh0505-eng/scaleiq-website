@@ -324,7 +324,7 @@
       disc(S, 2, 9.6, 1.15); console1(S, 2, 9.6); disc(S, 5.6, 9.6, 1); gate(S, 5.6, 9.6); disc(S, 9.4, 9.6, 1); frame(S, 8.95, 9.15, .9, .9, 1); gear(S, 9.4, 9.6, 1.25);
       disc(S, 9.4, 3.6, 1.4, 1); core(S, 9.4, 3.6, 1.1); person2(S, 8.3, 4.6); person2(S, 8.7, 5, K.slate); person2(S, 10.4, 4.4, K.slate);
       route(S, [[2, 9.6], [9.4, 9.6]], { at: .6, dur: 3 }); route(S, [[9.4, 9.6], [9.4, 3.6]], { at: 1, dur: 2.6 }); route(S, [[9.4, 3.6], [2, 3.6], [2, 9.6]], { at: 1.4, back: 1, packets: 1, dur: 4.4 });
-      label(S, 2, 9.6, 1.4, 'Your enquiry', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Reviewed', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Right team', '03', { i: 2 }); label(S, 9.4, 3.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 2, 3.6, .4, 'Reply in 1–2 business days', '04', { i: 4 }); },
+      label(S, 2, 9.6, 1.4, 'Your brief', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Matched', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Right company', '03', { i: 2 }); label(S, 9.4, 3.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 2, 3.6, .4, 'Specialists on your problem', '04', { i: 4 }); },
     // Investors: permanent capital → evaluate → acquire → companies grow together around the group
     investors: S => { base12(S);
       disc(S, 2, 9.6, 1.15); blocks(S, 2, 9.6, 5); disc(S, 5.6, 9.6, 1); gate(S, 5.6, 9.6); prism(S, 6.3, 10.3, .22, .12, .7, K.steel, { n: 6 });
@@ -332,7 +332,7 @@
       disc(S, 7.6, 3.6, 1.2, 1); core(S, 7.6, 3.6, 1);
       [[4.9, 3.6, .5, 0], [7.6, 6.3, .9, 1], [10.3, 3.6, 1.3, 2], [7.6, .9, 1.8, 3]].forEach(([x, y, h, i]) => { disc(S, x, y, .7); bar(S, x, y, h, i); route(S, x === 7.6 ? [[7.6, 3.6], [x, y]] : [[7.6, 3.6], [x, y]], { at: 1.2 + i * .15, packets: 1, dur: 2.2 }); });
       route(S, [[2, 9.6], [9.4, 9.6]], { at: .6, dur: 3 }); route(S, [[9.4, 9.6], [9.4, 7.4], [7.6, 7.4], [7.6, 6.3]], { at: 1, dur: 2.4, packets: 1 });
-      label(S, 2, 9.6, 1.4, 'Permanent capital', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Evaluate', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Acquire', '03', { i: 2 }); label(S, 7.6, 3.6, 2.1, 'Grow as a group', '04', { i: 3, dx: -40 }); },
+      label(S, 2, 9.6, 1.4, 'Acquire', '01', { i: 0 }); label(S, 5.6, 9.6, 1.9, 'Federate', '02', { i: 1 }); label(S, 9.4, 9.6, 1.6, 'Re-rate', '03', { i: 2 }); label(S, 7.6, 3.6, 2.1, 'Scale as a group', '04', { i: 3, dx: -40 }); },
     // Founders: your company stays independent and plugs into ScaleIQ's shared engineering, infrastructure and business development
     'portfolio-companies': S => { base12(S);
       disc(S, 2.6, 9.2, 1.4); company(S, 2.6, 9.2, 1.4, K.white, K.gold);
@@ -342,7 +342,7 @@
       disc(S, 10.4, 9.4, 1); antenna(S, 10.4, 9.4);
       route(S, [[4.2, 2.2], [4.2, 5.6], [7.6, 5.6]], { at: .8, dur: 3 }); route(S, [[10.4, 2.4], [7.6, 2.4], [7.6, 5.6]], { at: 1, dur: 3 }); route(S, [[10.4, 9.4], [10.4, 5.6], [7.6, 5.6]], { at: 1.2, dur: 3 });
       route(S, [[7.6, 5.6], [7.6, 9.2], [2.6, 9.2]], { at: 1.6, dur: 3.4, packets: 3 });
-      label(S, 2.6, 9.2, 2, 'Your company, your name', '', { i: 0 }); label(S, 7.6, 5.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 1 }); label(S, 4.2, 2.2, 1.9, 'Engineering', '', { i: 2 }); label(S, 10.4, 2.4, 2.2, 'Shared infrastructure', '', { i: 3 }); label(S, 10.4, 9.4, .3, 'Business development', '', { i: 4, below: 1 }); },
+      label(S, 2.6, 9.2, 2, 'Your company, your name', '', { i: 0 }); label(S, 7.6, 5.6, 2.2, 'ScaleIQ', '', { hub: 1, i: 1 }); label(S, 4.2, 2.2, 1.9, 'AI investment', '', { i: 2 }); label(S, 10.4, 2.4, 2.2, 'One sales team', '', { i: 3 }); label(S, 10.4, 9.4, .3, 'New markets', '', { i: 4, below: 1 }); },
     // Partners: advisors, technology partners and domain experts feed into ScaleIQ, which delivers to energy companies
     partners: S => { base12(S);
       disc(S, 2, 2.4, 1); docs(S, 2, 2.4); disc(S, 2, 6.2, 1); for (let i = 0; i < 2; i++) rack(S, 1.5 + i * .62, 5.9); disc(S, 2, 10, 1); [[1.6, 9.7], [2.1, 10.2], [2.5, 9.7]].forEach(([x, y], i) => prism(S, x, y, .22, .16, .55, i === 1 ? K.gold : K.navy2, { n: 6, r2: .12 }) || prism(S, x, y, .78, .12, .18, '#E2B999', { n: 6, depth: x + y + .01 })); prism(S, 2.4, 9.5, .22, .12, .8, K.steel, { n: 6 });
@@ -350,7 +350,7 @@
       disc(S, 10.6, 6.2, 1.1); derrick(S, 10.6, 6.2, .22, 2.4); tank(S, 11.2, 7, .35, .6);
       route(S, [[2, 2.4], [4.4, 2.4], [4.4, 6.2], [6.6, 6.2]], { at: .7, dur: 3 }); route(S, [[2, 6.2], [6.6, 6.2]], { at: .9, dur: 2.4 }); route(S, [[2, 10], [4.4, 10], [4.4, 6.2], [6.6, 6.2]], { at: 1.1, dur: 3 });
       route(S, [[6.6, 6.2], [10.6, 6.2]], { at: 1.6, dur: 2.2, packets: 2 });
-      label(S, 2, 2.4, 1.2, 'M&A advisors', '', { i: 0 }); label(S, 2, 6.2, 2.1, 'Technology partners', '', { i: 1 }); label(S, 2, 10, 1.3, 'Domain experts', '', { i: 2 }); label(S, 6.6, 6.2, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 10.6, 6.2, 3, 'Energy companies', '', { i: 4 }); },
+      label(S, 2, 2.4, 1.2, 'Technology platforms', '', { i: 0 }); label(S, 2, 6.2, 2.1, 'AI and models', '', { i: 1 }); label(S, 2, 10, 1.3, 'Market partners', '', { i: 2 }); label(S, 6.6, 6.2, 2.2, 'ScaleIQ', '', { hub: 1, i: 3 }); label(S, 10.6, 6.2, 3, 'Energy companies', '', { i: 4 }); },
     'join-us': S => { slab(S, 10, 10, K.grass, { zone: (i, j) => j > 4.5 && j < 6 ? K.conc : K.grass });
       office(S, 1, 1, 3.2, 2.4, 2.4); tower(S, 5.4, 1.2, 1.8, 1.8, 3.2); [[2, 5.2], [2.5, 5.5], [3, 5.2], [3.5, 5.5], [4, 5.2], [6.2, 5.4], [6.7, 5.1]].forEach(([x, y], i) => person(S, x, y, [K.navy2, K.slate, K.gold][i % 3]));
       [[1.4, 7.6], [2.8, 8.6], [5, 8], [7.6, 7.6], [8.8, 8.8], [8.6, 4]].forEach(([x, y]) => tree(S, x, y)); laptop(S, 6.2, 7.4); }
@@ -359,7 +359,7 @@
   const forPath = p => { p = (p || '').replace(/\/+$/, '');
     const m = p.match(/^\/(serve|services|products)\/([^/]+)/); if (m && SC[m[2]]) return m[2];
     if (p === '/products') return 'products'; if (p === '/about/join-us') return 'join-us';
-    const c = p.match(/^\/contact(?:\/([^/]+))?$/); if (c) return c[1] && SC[c[1]] ? c[1] : 'contact';
+    const c = p.match(/^\/contact(?:\/([^/]+))?$/); if (c) { const k = c[1] === 'founders' ? 'portfolio-companies' : c[1]; return k && SC[k] ? k : 'contact'; }
     return null; };
 
 
