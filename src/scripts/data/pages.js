@@ -59,6 +59,13 @@ window.SXPG = {
   },
   serve_why: {
     h: 'Why teams choose to work with ScaleIQ',
+    // client-trust version: one intro line and three short cards (title + one line)
+    lead: 'A technology and engineering partner that understands your industry, has the expertise to deliver, and works around what you need.',
+    cards: [
+      ['Deep energy industry understanding', 'We know energy-sector operations, workflows, challenges and compliance requirements, so you don\'t spend time explaining the fundamentals.'],
+      ['Strong technical expertise and execution', 'Experienced engineering teams, the technical capabilities and consistent delivery standards to execute complex technology projects.'],
+      ['A team that works around your requirements', 'We work closely with your teams, understand your business objectives and adapt our expertise to your technical and operational needs.']
+    ],
     p: ['Energy companies don\'t have the luxury of a vendor that\'s still learning the industry. Downtime costs money and, in some cases, safety. ScaleIQ\'s portfolio companies already understand upstream, midstream, and downstream workflows, the compliance standards you operate under, and the systems you\'re likely already running.', 'We also bring something most engineering vendors can\'t: a stake in getting it right beyond the contract. The same engineering standard we hold our own portfolio companies to is the standard applied to every engagement — there\'s no B-team held back for internal projects.'],
     close: 'Choosing to work with ScaleIQ means choosing a group that speaks your industry\'s language on day one, not by month six.',
     quote: ['ScaleIQ Oges supported us in scaling specialized teams within aggressive timelines. Their structured approach, responsiveness, and clarity on role requirements helped us build critical capabilities without impacting business continuity.', 'Senior HR Leader, Energy & Lubricants Company']

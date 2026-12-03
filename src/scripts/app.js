@@ -24,7 +24,7 @@ const MENU = [
   { l: 'About', href: '/about/overview' },
   { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Join Us', '/about/join-us']] },
   { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
-  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services']] },
+  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services', null, { h: 'Services we offer', items: SVC.map(k => [SVC_N[k], '/services', k]) }]] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
   { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']] }
 ];
@@ -318,8 +318,8 @@ const SCHEM = {
   pid: ['Engineering view', 'Piping, instruments and control loops, made digital.', 'Every tag on a P&ID is a data point. We connect instruments, control loops and equipment into software your engineers can trust.', schemPid]
 };
 const schemFor = (kind, key) => kind === 'serve' ? ({ 'oil-gas': 'well', 'oil-service': 'well', renewables: 'power', energy: 'power', gccs: 'gcc', 'energy-isvs': 'pid' })[key] || 'pid' : (key === 'staff-augmentation' ? 'gcc' : 'pid');
-const schemSec = (kind, key) => { const s = SCHEM[schemFor(kind, key)];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">Illustrative schematic · simulated readings</p></div></div><div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div></div>`, { cls: 'eng-sec', scene: 'page' }); };
+const schemSec = (kind, key) => { if (kind === 'serve' && ['energy', 'energy-isvs', 'oil-service'].includes(key)) return ''; const s = SCHEM[schemFor(kind, key)], model = kind === 'serve' && window.INDMODEL && INDMODEL.has(key);
+  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">${model ? INDMODEL.note(key) : 'Illustrative schematic · simulated readings'}</p></div></div>${model ? INDMODEL.html(key) : kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
 
 /* ---- product dashboards ---- */
 const DASH = {
@@ -363,6 +363,10 @@ function initViz() {
       $('[data-xn]', x).textContent = b.textContent.replace(/^\d+/, ''); $('[data-xt]', x).textContent = b.dataset.title; $('[data-xd]', x).textContent = b.dataset.desc; $('[data-xh]', x).setAttribute('href', b.dataset.href); };
     bs.forEach(b => { const go = () => { auto = false; act(b); }; b.addEventListener('mouseenter', go); b.addEventListener('focus', go); b.addEventListener('click', go); });
     if (!reduce) x.__t = setInterval(() => { if (!document.body.contains(x)) return clearInterval(x.__t); if (!auto) return; i = (i + 1) % bs.length; act(bs[i]); }, 4500); });
+  // Whom We Serve tabs
+  $$('[data-svt]').forEach(w => { const bs = $$('[role=tab]', w), ps = $$('[role=tabpanel]', w);
+    const act = (b, f) => bs.forEach((o, i) => { const on = o === b; o.setAttribute('aria-selected', on ? 'true' : 'false'); o.tabIndex = on ? 0 : -1; ps[i].hidden = !on; if (on && f) o.focus(); });
+    bs.forEach((b, i) => { b.addEventListener('click', () => act(b)); b.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (k) { e.preventDefault(); act(bs[(i + k + bs.length) % bs.length], 1); } }); }); });
   // 3D viewer
   const v3 = $('.v3'); if (v3) { const bs = $$('.v3-tabs button', v3), cv = $('canvas.wire', v3);
     bs.forEach(b => b.addEventListener('click', () => { const v = VIEW3D[+b.dataset.v]; bs.forEach(o => o.setAttribute('aria-selected', o === b ? 'true' : 'false')); W3.set(cv, v[0]);
@@ -404,20 +408,45 @@ function home() {
   return { title: 'ScaleIQ | Acquiring and Scaling AI Companies for Energy', html, home: true };
 }
 
+const OG_CASES = [['drilling-optimization-predictive-analytics', 'Drilling Optimization – Predictive Intelligence for Well Construction'], ['completion-string-design-optimization', 'Completion String Design Optimization'],
+  ['ai-reservoir-modelling', 'AI-Based Reservoir Modeling – From Static Studies to Real-Time Decisions'], ['upstream-command-control-center', 'Upstream Command & Control – Executive Visibility at Scale'], ['hvms-heavy-vehicle-management', 'HVMS – Transforming Fleet Operations into a Data-Driven Capability']];
+// the closest case studies for each of the other industries (all 17 are oil and gas projects)
+const IND_CASES = {
+  gccs: ['udbhav-ai-innovation-ecosystem', 'upstream-command-control-center', 'completion-tool-standardization-multi-well', 'completion-tool-analytics-engineering', 'ai-driven-safety-intelligence-platform'],
+  energy: ['upstream-command-control-center', 'ai-reservoir-modelling', 'udbhav-ai-innovation-ecosystem', 'hvms-heavy-vehicle-management', 'ai-powered-risk-detection-hseq'],
+  renewables: ['predictive-safety-risk-analytics', 'hvms-heavy-vehicle-management', 'digitizing-safety-observations-computer-vision', 'upstream-command-control-center', 'ai-driven-safety-intelligence-platform'],
+  'energy-isvs': ['completion-tool-inventory-intelligence', 'ai-reservoir-modelling', 'completion-string-design-optimization', 'ai-driven-safety-intelligence-platform', 'well-intervention-performance-analytics'],
+  'oil-service': ['hvms-heavy-vehicle-management', 'well-intervention-planning-unit-utilization', 'digitizing-well-intervention-opportunity-management', 'completion-tool-inventory-intelligence', 'safety-card-digitization-oil-gas'] };
+const indCases = key => (IND_CASES[key] || []).map(s => OG_CASES.find(c => c[0] === s) || [s, (((window.SXCS || {}).cards || []).find(c => c.slug === s) || {}).title || '']);
 function topic(kind, key) {
   const d = C[kind][key], isServe = kind === 'serve';
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
-  const ai = key === 'ai-enablement';
-  let h = phero({ crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: d.name, title: d.title, leads: d.intro,
-    viz: dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
-  h += chips(d.pills);
+  const ai = key === 'ai-enablement', og = isServe && key === 'oil-gas' && window.OGHERO, art = og ? OGHERO.html() : window.INDHERO ? INDHERO.html(key) : '';
+  // Application Development & Management: topics as opening panels, no engineering view and no case study
+  const adm = key === 'application-development-management';
+  const intro = art && !isServe ? `<div class="svt-intro rv">${d.intro.map(p => `<p class="lead">${E(p)}</p>`).join('')}</div>` : '';
+  let h = phero({ cls: art ? 'og-hero' + (isServe ? '' : ' svc-hero') : '', crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: art ? '' : d.name, title: d.title, leads: art && !isServe ? [] : d.intro,
+    viz: art || dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
+  if (og && d.tabs && window.OGPLATES) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">How we help at each stage of oil and gas</h2><p class="lead rv">From the field to the fuel station, we connect the data, systems and teams behind each stage.</p></div></div>${OGPLATES.html(d.tabs, E)}</div>`, { cls: 'ogp-sec' });
+  else if (isServe && d.tabs && window.INDSEC && INDSEC.has(key)) h += sec(`<div class="wrap">${INDSEC.html(key, d.tabs, E)}</div>`, { cls: INDSEC.cls(key) });
+  else if (adm && window.OPENPANELS) h += sec(`<div class="wrap">${intro}${OPENPANELS.html(d.tabs, E)}</div>`);
+  else if (!isServe && d.tabs && window.SVCSEC && SVCSEC.has(key)) h += sec(`<div class="wrap">${intro}${SVCSEC.html(key, d.tabs, E)}</div>`);
+  else if (d.tabs) h += sec(`<div class="wrap">${intro}<div class="svt rv" data-svt><div class="chips svt-tabs" role="tablist" aria-label="${E(d.name)} areas">${d.tabs.map((t, i) => `<button class="chip" role="tab" id="svt-${i}" aria-controls="svp-${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
+    ${d.tabs.map((t, i) => `<div class="svt-panel" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}"${i ? ' hidden' : ''}><div class="split"><div><h2>${E(t.title)}</h2><p class="lead">${E(t.d)}</p></div>
+    <div><div class="btitle">${isServe ? 'Where We Help' : 'Typical Use Cases'}</div><ul class="checks">${t.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`).join('')}</div></div>`);
+  else { h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
-    <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`);
-  h += schemSec(kind, key);
-  if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
+    <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`); }
+  if (isServe) h += schemSec(kind, key);   // service pages have no engineering view and no case study
+  if (ai && window.SVCSEC) h += sec(`<div class="wrap gr"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.gears(d.cards, E)}</div>`);
+  else if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
+  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead('', E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
+  else if (adm) h += sec(`<div class="wrap pl"><h2 class="rv">${E(d.ctitle)}</h2><ol class="pl-r rv">${d.cards.map((c, i) => `<li style="--i:${i}"><span class="pl-g" aria-hidden="true">${i + 1}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></li>`).join('')}</ol></div>`);
+  else if (!isServe && window.SVCSEC) h += sec(`<div class="wrap ls"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.last(key, d.cards, E)}</div>`);
   else h += sec(`<div class="wrap">${secHead('', E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
-  if (d.case) h += caseCallout(d.case);
-  if (d.quote) h += quote(d.quote.text, d.quote.by, true);
+  if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
+  else if (d.case && isServe) h += caseCallout(d.case);
+  if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
   h += pager(list, names, '/' + base, key);
   h += cta();
   return { title: `${d.name} | ScaleIQ`, html: h, deg: DEG[base + '/' + key] };
@@ -682,6 +711,41 @@ function cxArt(k) {
   }
   return `<div class="cx-art cu cu-${k}" aria-hidden="true">${h}</div>`;
 }
+/* Whom We Serve "Why teams choose" card visuals: icons with one-word labels.
+   One large navy tile with a gold icon in the centre, four related icons around it, joined by dotted gold lines.
+   0 industry understanding: energy site + operations, compliance, workflows, monitoring
+   1 technical expertise and execution: engineering (code) + architecture layers, settings, launch, delivered
+   2 a team that works around your requirements: your team + objectives, adapting, conversation, fit */
+const WY_IC = {
+  rig: '<path d="M12 3L8 19M12 3l4 16M9.6 12h4.8M7 19h10M5 21.5h14M10.4 8h3.2"/><circle cx="12" cy="2.5" r=".6"/>',
+  factory: '<path d="M3 21V11l5 3v-3l5 3V7l8 4v10z"/><path d="M7 17.5h2M11.5 17.5h2M16 17.5h2"/>',
+  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  flow: '<rect x="3.5" y="4" width="6.5" height="5" rx="1.2"/><rect x="14" y="15" width="6.5" height="5" rx="1.2"/><path d="M6.8 9v4.5a2 2 0 0 0 2 2H14"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/>',
+  code: '<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.2 5.5l-2.4 13"/>',
+  layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/>',
+  gear: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/>',
+  rocket: '<path d="M9.5 14.5C11 9 15 5 20.5 3.5 19 9 15 13 9.5 14.5z"/><path d="M9.5 14.5L7 12l2.5-3H6L3.5 11.5M9.5 14.5L12 17l3-2.5V18l-2.5 2.5"/><path d="M6 18c-1 .5-1.8 1.5-2 3 1.5-.2 2.5-1 3-2"/>',
+  check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2"/>',
+  team: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17 14.3c2 .7 3.5 2.6 3.5 5.2"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+  sliders: '<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  chat: '<path d="M4 5h16v10.5H10L5.5 19.5V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  puzzle: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'
+};
+const WY_SET = [[['rig', 'Energy'], ['factory', 'Operations'], ['shield', 'Compliance'], ['flow', 'Workflows'], ['gauge', 'Challenges']],
+  [['code', 'Engineering'], ['layers', 'Architecture'], ['gear', 'Technology'], ['rocket', 'Delivery'], ['check', 'Standards']],
+  [['team', 'Your teams'], ['target', 'Objectives'], ['sliders', 'Flexibility'], ['chat', 'Communication'], ['puzzle', 'Partnership']]];
+function wyArt(k) {
+  const ic = (n, c) => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${WY_IC[n]}</svg>`;
+  const [hub, ...sat] = WY_SET[k];
+  const POS = [[20, 26], [80, 26], [20, 74], [80, 74]];
+  return `<div class="wy2-art wyi" aria-hidden="true">
+    <svg class="wyi-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${POS.map(([x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('')}</svg>
+    <span class="wyi-hub">${ic(hub[0], 'wyi-ic')}<b class="wyi-lbl">${hub[1]}</b></span>
+    ${sat.map((n, i) => `<span class="wyi-chip" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--i:${i}">${ic(n[0], 'wyi-ic')}<b class="wyi-lbl">${n[1]}</b></span>`).join('')}
+  </div>`;
+}
 function culture() {
   // Split header, then three stepped cards with UI scenes, then a close that leads to Join Us.
   // The founder quote band and the "Life at ScaleIQ" photo row were removed (Dec 2026): the founder's note now lives
@@ -802,7 +866,26 @@ const baCompare = m => { if (!window.DIORAMA || !DIORAMA.compare) return '';
       <svg class="ba3-s ba3-b" viewBox="${c.vb}" role="img" aria-label="The same infrastructure after joining ScaleIQ: connected systems, a shared engineering and data hub, a continuous pipe rack, working fleet and added capacity"><g class="dz-flat">${c.after}</g><g class="dz-ov">${c.ovB}</g></svg>
       <span class="ba3-hub" aria-hidden="true"><b>ScaleIQ</b></span><button type="button" class="ba3-lab ba3-la" data-to="100">Before<span class="ba3-full"> ScaleIQ</span></button><button type="button" class="ba3-lab ba3-lb" data-to="0">After<span class="ba3-full"> ScaleIQ</span></button>
       <div class="ba3-h" role="slider" tabindex="0" aria-label="Drag to compare before and after ScaleIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><span>${AR}</span></div></div>
-    <div class="ba3-lists"><div><h4>Before ScaleIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h4>After ScaleIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`; };
+    ${m.ba ? igLedger(m.ba) : `<div class="ba3-lists"><div><h4>Before ScaleIQ</h4><ul>${m.before.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h4>After ScaleIQ</h4><ul>${m.after.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`}`; };
+/* Impact & Growth: "Before ScaleIQ. After ScaleIQ." as two short films (sections/ig-movie.js, approved prototype 2 Dec 2026).
+   Two wide screens play the same six chapters in step (Capital, Infrastructure, Market reach, Talent, Know-how, Delivery):
+   the company alone on the left, the same company inside ScaleIQ on the right. A chapter strip sits under the screens,
+   then the six points as text, then "What doesn't change". */
+const igFilm = m => { const scr = (k, t) => `<figure class="igf-scr igf-${k}"><div class="igf-frame"><div class="igf-view"><canvas aria-hidden="true"></canvas><div class="mv-fade"></div>
+      <span class="igf-badge">${t}</span><figcaption class="mv-cap" aria-live="polite"><i>01</i><b>${E(m.ba[0][0])}</b><span></span></figcaption></div></div></figure>`;
+  return `<div class="wrap"><header class="igf-head"><span class="eyebrow rv">${E(m.co_l)}</span><h2 class="rv">${E(m.co_h)}</h2><p class="lead rv">${E(m.co_p)}</p></header>
+    <div class="igf-screens">${scr('a', 'Before · building alone')}${scr('b', 'After · inside ScaleIQ')}</div>
+    <p class="igf-ill">Illustrative animation</p>
+    <div class="igf-strip"><button type="button" class="igf-pp" aria-label="Pause"></button>
+      <ol class="igf-chs">${m.ba.map(([k], i) => `<li><button type="button" data-i="${i}"><span class="igf-bar"><b></b></span><i>${String(i + 1).padStart(2, '0')}</i>${E(k)}</button></li>`).join('')}</ol></div>
+    <ol class="igf-pts" aria-label="The six points, before and after">
+      <li class="igf-pts-h" aria-hidden="true"><span></span><span>Before: building alone</span><span>After: inside ScaleIQ</span></li>
+      ${m.ba.map(([k, b, a], i) => `<li data-i="${i}"><b><i>${String(i + 1).padStart(2, '0')}</i>${E(k)}</b><span class="igf-pb">${E(b)}</span><span class="igf-pa">${E(a)}</span></li>`).join('')}</ol>
+    <div class="ig-keep rv"><h3>${E(m.keep_h)}</h3><p>${E(m.keep_p)}</p></div></div>`; };
+/* Impact & Growth v4, Before/After ledger: six named points, Before column white, After column navy */
+const igLedger = rows => `<div class="ig-ledger rv" role="table" aria-label="Before and after joining ScaleIQ">
+    <div class="ig-lg-row ig-lg-head" role="row"><span role="columnheader"><span class="ig-sr">Area</span></span><span role="columnheader">Before: building alone</span><span role="columnheader">After: inside ScaleIQ</span></div>
+    ${rows.map(([k, b, a], i) => `<div class="ig-lg-row" role="row"><b role="rowheader"><i>${String(i + 1).padStart(2, '0')}</i>${E(k)}</b><span role="cell" class="ig-lg-b">${E(b)}</span><span role="cell" class="ig-lg-a">${E(a)}</span></div>`).join('')}</div>`;
 function baInit() {
   const root = $('.ba3'); if (!root) return;
   const h = $('.ba3-h', root); let p = 50, drag = false;
@@ -831,24 +914,27 @@ function baInit() {
 }
 
 /* Impact & Growth, "For the Industry": six areas as one isometric journey (DIORAMA.mountJourney), scroll-driven */
-const jrHead = m => { const total = m.cats.reduce((a, c) => a + (parseInt(c.n, 10) || 0), 0);
-  return `<div class="jr-head"><div><span class="eyebrow rv">For the Industry</span><h2 class="rv">${E(m.ind_h)}</h2></div>
-    <div class="jr-side"><div class="jr-stats rv"><div><b>${total}</b><span>Real projects delivered</span></div><div><b>${String(m.cats.length).padStart(2, '0')}</b><span>Areas of energy operations</span></div></div><p class="lead rv">${E(m.ind_p)}</p></div></div>`; };
-const jrStage = (cats, head) => `<div class="jr" style="--n:${cats.length}"><div class="jr-pin"><div class="wrap">${head}
+const jrHead = m => `<div class="jr-head"><div><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2></div>
+    <div class="jr-side"><div class="jr-stats rv"><div><b>378+</b><span>Projects delivered across the group</span></div></div><p class="lead rv">${E(m.ind_p)}</p></div></div>`;
+const jrStage = (cats, head, foot) => `<div class="jr" style="--n:${cats.length}"><div class="jr-pin"><div class="wrap">${head}
     <div class="jr-stage" role="img" aria-label="Six isometric industrial scenes in a row, one per area: a cut-away reservoir, a drilling rig, a fleet yard, a process unit with safety systems, a well-intervention spread and an innovation centre with solar"></div>
-    <ol class="jr-line"><i class="jr-track" aria-hidden="true"><b></b></i>${cats.map((c, i) => `<li data-i="${i}"><span class="jr-dot">${String(i + 1).padStart(2, '0')}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p><span class="jr-n">${E(c.n)}</span></li>`).join('')}</ol>
+    <ol class="jr-line"><i class="jr-track" aria-hidden="true"><b></b></i>${cats.map((c, i) => `<li data-i="${i}"><span class="jr-dot">${String(i + 1).padStart(2, '0')}</span><h3>${E(c.t)}</h3>${c.outs
+      ? `<p class="jr-before"><small>Before</small>${E(c.d)}</p><small class="jr-after">After</small><dl class="jr-outs">${c.outs.map(o => `<div><dt>${E(o[0])}</dt><dd>${E(o[1])}</dd></div>`).join('')}</dl>`
+      : `<p>${E(c.d)}</p><span class="jr-n">${E(c.n)}</span>`}</li>`).join('')}</ol>${cats.some(c => c.outs) ? '<p class="jr-cap" aria-live="polite"></p>' : ''}${foot || ''}
   </div></div></div>`;
 function jrInit() {
   if (window.__jrOff) { window.__jrOff(); window.__jrOff = null; }
   const root = $('.jr'); if (!root) return;
-  const stage = $('.jr-stage', root), lis = $$('.jr-line li', root), bar = $('.jr-track b', root), N = lis.length;
+  const stage = $('.jr-stage', root), lis = $$('.jr-line li', root), bar = $('.jr-track b', root), N = lis.length, cap = $('.jr-cap', root);
   const J = window.DIORAMA && DIORAMA.mountJourney ? DIORAMA.mountJourney(stage) : null; if (!J) root.classList.add('jr-flat');
   const wide = () => matchMedia('(min-width: 1001px)').matches;
   let cur = -1, key = '';
   const apply = (pos, act) => { const rev = Array.from({ length: N }, (_, i) => Math.min(1, Math.max(0, (pos - i) * 1.4 + 1)));
     const k = rev.map(v => v.toFixed(2)).join() + act; if (k === key) return; key = k;
     if (J) J.set(rev, act, wide() ? -1 : act);
-    if (act !== cur) { cur = act; lis.forEach((li, i) => { li.classList.toggle('on', i <= act); li.classList.toggle('cur', i === act); li.classList.toggle('done', i < act); li.classList.toggle('seen', rev[i] > .5); }); bar.style.transform = `${wide() ? 'scaleX' : 'scaleY'}(${N > 1 ? act / (N - 1) : 1})`; } };
+    if (act !== cur) { cur = act; lis.forEach((li, i) => { li.classList.toggle('on', i <= act); li.classList.toggle('cur', i === act); li.classList.toggle('done', i < act); li.classList.toggle('seen', rev[i] > .5); }); bar.style.transform = `${wide() ? 'scaleX' : 'scaleY'}(${N > 1 ? act / (N - 1) : 1})`;
+      // Impact v4: on desktop the active result's Before line shows once, in the caption bar under the six cards
+      if (cap) { const b = lis[act] && lis[act].querySelector('.jr-before'); cap.innerHTML = b ? `<b>${lis[act].querySelector('h3').textContent}</b><span>${b.innerHTML}</span>` : ''; } } };
   const onScroll = () => {
     if (wide()) { const r = root.getBoundingClientRect(), len = root.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / Math.max(1, len))), pos = p * (N - .001); apply(pos, Math.min(N - 1, Math.floor(pos))); }
     else { let a = 0; const line = innerHeight * .62; lis.forEach((li, i) => { if (li.getBoundingClientRect().top < line) a = i; }); apply(a + .99, a); } };
@@ -886,14 +972,70 @@ function pnInit() {
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   window.__pnOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
 }
+/* Impact & Growth v4: one story from the portfolio's point of view. Growth (what happens to a company inside ScaleIQ),
+   then Impact (what the portfolio delivers). No "For the Company / Industry" labels. */
+const igStats = m => `<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(m.stats_l)}</span><h2 class="rv">${E(m.stats_h)}</h2></div></div>
+    <dl class="ig-stats rv">${m.stats.map(([n, sfx, l]) => `<div><dt><span class="ig-count" data-to="${n}">${n}</span>${E(sfx)}</dt><dd>${E(l)}</dd></div>`).join('')}</dl></div>`;
+const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead(m.st_l, E(m.st_h))}</div>
+    <ol class="ig-stages">${m.stages.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ig-st-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3><small>${String(i + 1).padStart(2, '0')} —</small> ${E(t)}</h3><p>${E(d)}</p></li>`).join('')}</ol></div>`;
+const igPortfolio = m => `<div class="wrap"><div class="igv-head"><span class="eyebrow rv">The portfolio today</span><h2 class="rv">${E(m.pf_h)}</h2></div>
+    <div class="ig-pf">${m.pf.map(c => { const ext = /^https?:/.test(c.href);
+      return `<article class="ig-pf-card rv${c.img ? '' : ' ig-pf-open'}">${c.img ? `<span class="ig-pf-logo"><img src="${c.img}" alt="${E(c.alt)}" loading="lazy"></span>` : `<span class="ig-pf-plus" aria-hidden="true">+</span>`}
+        <h3>${E(c.t)}</h3><p>${E(c.d)}</p><a class="pg-link" href="${c.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${E(c.l)} ${ext ? '<span aria-hidden="true">&#8599;</span>' : A}</a></article>`; }).join('')}</div></div>`;
+/* Growth that compounds: Hritika's supplied illustration (sections/ig-compound.js, from growth-compounds_2.svg), four plinths
+   joined by a gold line (Company joins → Platform → Network → Standards), text on the right, on navy */
+const igCompound = m => `<div class="wrap igv-comp"><div class="igc3 rv" role="img" aria-label="${E(`${m.comp_cycle.join(', then ')}: what each company brings in strengthens what the next one starts with`)}">
+      <div class="igc3-view">${window.IGCOMP_SVG || ''}</div><div class="igc3-ls" aria-hidden="true">${m.comp_cycle.map(c => `<span class="igc3-l">${E(c)}</span>`).join('')}</div></div>
+    <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`;
+/* Portfolio impact (design v5): heading and source, then one card per result (the six-scene journey strip was removed at Hritika's request, 2 Dec 2026) */
+/* Portfolio impact: Hritika's project cards (photo with its data card, number, title and icon, Before line, gold figures) */
+const IGV_IC = {layers:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',drill:'<path d="M12 2v6"/><path d="M8 8h8l-2 9h-4L8 8Z"/><path d="M12 17v5"/>',truck:'<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',string:'<path d="M3 12h18"/><rect x="6" y="9" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',bars:'<path d="M5 20V14"/><path d="M10 20V10"/><path d="M15 20V6"/><path d="M20 20V3"/>',sun:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/>'};
+const igvIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IGV_IC[k] || ''}</svg>`;
+const igResults = m => `<div class="wrap igv-head"><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
+  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f, img, alt, ic, fi], i) => `<article class="igv-rc rv">
+      <div class="igv-rc-m"><img src="img/impact/results/${img}.jpg" alt="${E(alt)}" loading="lazy" decoding="async"><span class="igv-rc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="igv-rc-b"><div class="igv-rc-h"><h3>${E(t)}</h3><span class="igv-rc-i">${igvIc(ic)}</span></div><p>${E(b)}</p>
+      <b class="igv-rc-f">${igvIc(fi)}<span>${E(f)}</span></b></div></article>`).join('')}</div>
+    <a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a></div>`;
+function igFilmInit() {
+  if (window.__igfOff) { window.__igfOff(); window.__igfOff = null; }
+  const root = $('.igf-sec'); if (!root) return;
+  const views = $$('.igf-view', root), btns = $$('.igf-chs button', root), rows = $$('.igf-pts li[data-i]', root), pp = $('.igf-pp', root);
+  let t0 = performance.now(), playing = !reduce, raf = 0;
+  const V = window.IGMOVIE && IGMOVIE.mount(views[0], views[1], { onChapter(i) { t0 = performance.now();
+    btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); $('.igf-bar b', b).style.width = k < i ? '100%' : '0'; });
+    rows.forEach((r, k) => r.classList.toggle('on', k === i)); } });
+  if (!V) { root.classList.add('igf-off'); return; }   // no WebGL2: the six points below still carry the content
+  const icon = () => { pp.innerHTML = playing ? '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>'; pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+  pp.addEventListener('click', () => { playing = !playing; playing ? V.play() : V.pause(); icon(); }); icon();
+  btns.forEach((b, i) => b.addEventListener('click', () => V.go(i)));
+  rows.forEach((r, i) => r.addEventListener('click', () => V.go(i)));
+  const tick = () => { const b = btns[V.chapter]; if (b && playing) $('.igf-bar b', b).style.width = Math.min(100, (performance.now() - t0) / (IGMOVIE.DUR * 10)).toFixed(1) + '%'; raf = requestAnimationFrame(tick); };
+  if (!reduce) tick();
+  window.__igfOff = () => { cancelAnimationFrame(raf); V.destroy(); };
+}
+function igInit() {
+  // stats: count up once when the band is first seen; reduced motion keeps the final figures
+  const els = $$('.ig-count'); if (!els.length || reduce || !('IntersectionObserver' in window)) return;
+  els.forEach(el => { el.textContent = '0'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, t0 = performance.now(), D = 1200;
+    const step = now => { const k = Math.min(1, (now - t0) / D), v = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * v); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); }), { threshold: .6 });
+  els.forEach(el => io.observe(el));
+  // stages: the gold line between the three stages draws once when the list comes into view
+  const st = $('.ig-stages'); if (st) { const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { st.classList.add('on'); io2.disconnect(); } }, { threshold: .4 }); io2.observe(st); }
+}
 function impact() {
-  const m = C.impact, P = PG(), mx = 5;
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: 'Portfolio', title: [m.h], leads: [m.p], viz: false, cls: 'stack-head' });
-  h += sec(`<div class="wrap"><div class="stack-head-row">${secHead('For the Company', E(m.co_h), `<p class="lead rv">${E(m.co_p)}</p>`)}</div>${baCompare(m)}</div>`);
-  h += sec(jrStage(m.cats, jrHead(m)), { cls: 'jr-sec' });
-  h += sec(pnStage(m), { cls: 'dark pn-sec', scene: 'none' });
-  h += sec(`<div class="wrap pg-compound"><div class="pg-cycle rv" aria-hidden="true"><svg viewBox="0 0 400 400"><circle class="pg-cyc-r" cx="200" cy="200" r="120"/><circle class="pg-cyc-run" cx="200" cy="200" r="120" pathLength="100"/>${P.compound_short.map((t, i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = 200 + 120 * Math.cos(a), y = 200 + 120 * Math.sin(a); return `<circle class="pg-cyc-n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>`; }).join('')}<text x="200" y="192" text-anchor="middle" class="pg-cyc-c">Compounds</text><text x="200" y="222" text-anchor="middle" class="pg-cyc-s">with every company</text></svg>${P.compound_short.map((t, i) => `<span class="pg-cyc-l l${i}">${E(t)}</span>`).join('')}</div><div><h2 class="rv">${E(m.comp_h)}</h2><div class="rv">${pgChecks(m.comp)}</div></div></div>`);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(m.cta_h)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(m.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div></div>`);
+  const m = C.impact, P = PG();
+  const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#portfolio-impact" data-jump="portfolio-impact">See portfolio impact <span aria-hidden="true">&darr;</span></a>`;
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
+  h += sec(igFilm(m), { cls: 'igf-sec' });
+  h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
+  h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
+  h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
+  h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
+    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
   return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 
@@ -946,7 +1088,9 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="sv-holo sv-holo-serve"><div class="sv-holo-in"><img src="img/serve/hero-offshore.jpg" alt="Holographic illustration of an offshore oil platform with a crane, a support vessel, a subsea ROV and pipelines running to a seabed unit, with an AI analytics panel"></div></div>` : `<div class="sv-holo"><div class="sv-holo-in"><img src="img/services-holo.jpg" alt="Holographic 3D illustration: a refinery, wind turbines, solar panels, a pumpjack and a storage tank on a glowing platform, with analytics dashboards and an engineer on a holographic screen"></div></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
+  // wrap one word or phrase of a heading in gold (the rest stays navy)
+  const goldW = (t, w) => { const i = t.indexOf(w); return i < 0 ? E(t) : E(t.slice(0, i)) + `<span class="gold-t">${E(w)}</span>` + E(t.slice(i + w.length)); };
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], title: [ix.h], titleHtml: isServe ? goldW(ix.h, "industry's language") : goldW(ix.h, 'standard'), leads: [ix.p], viz: isServe ? `<div class="wr-viz wr-viz-serve"><img src="img/serve/hero-industries.svg" alt="An animated energy landscape: power, midstream, renewables, GCCs, offshore and oil services, each linked by a gold line to the ScaleIQ hub and highlighted in turn"></div>` : `<div class="wr-viz wr-viz-svc"><img src="img/services-carousel.svg" alt="Six ScaleIQ service cards turning on a gold ring: staff augmentation, app development and management, AI enablement, product engineering, professional services and technical consulting"></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
   if (isServe) {
     // bento (ref: databahn "Smart Edge capabilities"): tall · short-over-centre · tall, then a row of three; hover opens the description
     const first = d => { const m = d.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : d; };
@@ -955,11 +1099,11 @@ function indexPage(kind) {
     const bc = (x, i) => `<a class="ib-card ib-${POS[i]} rv" id="wr-${x.k}" href="#/${kind}/${x.k}">
         <span class="ib-art" aria-hidden="true"><img src="img/serve/ind/${x.k}.svg" alt="" loading="lazy"></span>
         <span class="ib-bot"><h3>${E(x.t)}</h3><span class="ib-more"><span class="ib-more-in"><p>${E(IB_TXT[x.k] || first(x.c.d))}</p><span class="ib-go">Explore industry <span aria-hidden="true">→</span></span></span></span></span></a>`;
-    h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">Industries we serve</h2></div>
+    h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">${goldW('Industries we serve', 'Industries')}</h2></div>
       <div class="ib-grid">${items.map(bc).join('')}<div class="ib-core rv" aria-hidden="true"><span>ScaleIQ</span></div></div></div>`, { cls: 'wr-sec ib-sec' });
   } else {
     // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
-    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
+    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${goldW('Services we offer', 'Services')}</h2></div><div class="sv-layout">
       <nav class="sv-rail" aria-label="Services"><ol>${items.map((x, i) => `<li><button type="button" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button></li>`).join('')}</ol></nav>
       <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}">
         <div class="sv-top"><span class="sv-n">${pad(i + 1)}</span>${wrIcon(x.k)}</div>
@@ -971,11 +1115,11 @@ function indexPage(kind) {
     const w = P.serve_why;
     // problem-card format (ref: databahn "Your SIEM bill…"): centred heading + intro, then 3 cards whose title sits in a raised tab over the card's top edge
     const p0 = w.p[0], cut = p0.indexOf('safety.') + 7;
-    const CARDS = [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
-    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${E(w.h)}</h2><p class="lead rv">${E(p0.slice(0, cut))}</p></div>
-      <div class="wy-grid">${CARDS.map((c, i) => `<article class="wy-card rv" style="--i:${i}"><h3 class="wy-tab">${E(c[0])}</h3><p>${E(c[1])}</p></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
+    const CARDS = w.cards || [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
+    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${goldW(w.h, 'ScaleIQ')}</h2><p class="lead rv">${E(w.lead || p0.slice(0, cut))}</p></div>
+      <div class="wy2-grid">${CARDS.map((c, i) => `<article class="cx-step wy2 rv" style="--s:0;--i:${i}">${wyArt(i)}<div class="wy2-body"><span class="cx-n">${pad(i + 1)}</span><h3>${E(c[0])}</h3><p>${E(c[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
     h += pgQuote(w.quote[0], w.quote[1]);
-    h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
+    h += pgCases(goldW(ix.proof_h || 'Proof, not promises', 'Proof'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv svc-close">${E(P.services_close)}</p></div>`, { cls: 'svc-metrics', scene: 'none' });
   }
@@ -1239,10 +1383,13 @@ function ecoInit() {
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
+  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.INDMODEL) INDMODEL.mount($('#view')); if (window.OPENPANELS) OPENPANELS.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view'));
   baInit();
   ixInit();
   jrInit();
   pnInit();
+  igInit();
+  igFilmInit();
   // contact heroes: idle float (CSS) plus a gentle tilt toward the pointer, eased each frame
   $$('[data-hd]').forEach(h => { if (reduce || !matchMedia('(hover:hover)').matches) return; const inn = h.firstElementChild; let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; inn.style.setProperty('--rx', cy.toFixed(3) + 'deg'); inn.style.setProperty('--ry', cx.toFixed(3) + 'deg'); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
@@ -1348,6 +1495,10 @@ let navigating = false, curPath = null;
 /* Header → Our Work → Whom We Serve → an industry: go to /serve (or stay there), scroll to "Industries we serve", open that industry's card */
 let indTarget = null;
 function showIndustry(k) {
+  // Our Services: scroll straight to that service's card (same offset as the left service list) and highlight it
+  if (curPath === '/services') { const s = document.getElementById('wr-' + k); if (!s) return;
+    window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 128, behavior: reduce ? 'auto' : 'smooth' });
+    $$('.sv-card.ib-pick').forEach(c => c.classList.remove('ib-pick')); s.classList.add('ib-pick'); clearTimeout(showIndustry.t); showIndustry.t = setTimeout(() => s.classList.remove('ib-pick'), 4000); return; }
   const sec = $('.ib-sec'), card = document.getElementById('wr-' + k); if (!sec) return;
   // wide screens: the whole grid fits, so land on the section; stacked phone/tablet layout: land on the chosen card
   (innerWidth > 1000 || !card ? sec : card).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1358,7 +1509,7 @@ document.addEventListener('click', e => { const j = e.target.closest('a[data-jum
 document.addEventListener('click', e => { const a = e.target.closest('a[data-ind]'); if (!a) return;
   const k = a.dataset.ind; $('#drawer').classList.remove('open');
   const li = a.closest('.links>li'); if (li) { li.classList.add('dd-x'); li.addEventListener('mouseleave', () => li.classList.remove('dd-x'), { once: true }); } document.activeElement && document.activeElement.blur && document.activeElement.blur();
-  if (curPath === '/serve') { e.preventDefault(); showIndustry(k); } else indTarget = k; });
+  if (curPath === a.getAttribute('href').slice(1)) { e.preventDefault(); showIndustry(k); } else indTarget = k; });
 async function navigate(first) {
   const path = (location.hash.slice(1) || '/');
   if (path === curPath && !first) return;
@@ -1382,7 +1533,7 @@ async function navigate(first) {
   markNav(path);
   window.__cases = CASES;
   initPage(page);
-  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && path === '/serve') { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
+  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && (path === '/serve' || path === '/services')) { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
   if (path === '/about/culture') setTimeout(() => { const n = document.getElementById('jx-how'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: 'auto' }); }, 450);
   if (path === '/about/founders-note') setTimeout(() => { const n = document.getElementById('ab-note'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' }); }, 450);
   navigating = false;

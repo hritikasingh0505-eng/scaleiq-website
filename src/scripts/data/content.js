@@ -319,11 +319,28 @@ window.CONTENT = {
   "application-development-management": {
    "name": "Application Development & Management",
    "title": [
-    "When Digital Needs to Perform in Real-World Conditions"
+    "When Digital Needs to Perform",
+     "in Real-World Conditions"
    ],
    "intro": [
-    "Energy companies operate in complex, mission-critical environments where digital applications support daily operations and cannot tolerate disruption. Systems must integrate seamlessly with legacy OT and IT platforms while supporting highly specialized operational workflows across field, plant, and enterprise environments. As digital demands increase, organizations must ensure that application platforms remain reliable, secure, and capable of supporting real-time operational visibility without impacting production stability.",
-    "ScaleIQ develops and modernizes enterprise applications designed for reliability, scalability, and long-term resilience. We help organizations enhance existing systems, introduce modern architectures, and ensure applications evolve alongside changing operational and regulatory demands. Our approach prioritizes seamless integration, operational stability, and continuous improvement so that critical systems remain performant, secure, and aligned with your long-term digital and operational strategy."
+    "Energy companies rely on digital applications every day and cannot afford disruption. These applications must work with legacy OT and IT platforms and give field, plant, and enterprise teams secure, real-time visibility without affecting production.",
+    "ScaleIQ builds and modernizes enterprise applications for reliability, scalability, and long-term resilience. We improve existing systems, introduce modern architectures, and keep applications in step with changing operational and regulatory demands."
+   ],
+   "tabs": [
+    { "t": "Process Automation", "title": "Process Automation & Operational Enhancement", "d": "We support targeted automation and enhancements to existing enterprise applications that reduce manual effort and operational friction. Our approach focuses on improving workflows, reporting capabilities, and user experience while maintaining the stability of business-critical systems. These improvements help organizations increase operational efficiency and reduce repetitive manual processes.",
+      "b": ["Automating manual operational or reporting workflows", "Enhancing existing applications without architectural change"] },
+    { "t": "Modernization", "title": "Enterprise Modernization", "d": "We modernize legacy utility and energy enterprise systems to support evolving grid operations, asset management, and regulatory requirements. Our modernization approach focuses on improving performance, resilience, and scalability while minimizing disruption to critical operational systems.",
+      "b": ["Modernizing legacy outage management, asset management, or billing platforms", "Reducing technical debt that slows innovation and compliance initiatives", "Upgrading legacy architectures to modern service-based platforms"] },
+    { "t": "Data-Centric Applications", "title": "Data-Centric Applications", "d": "We build applications where operational and asset data drive planning, reliability, and performance decisions. These systems integrate data from multiple sources to create actionable insights for operations teams, asset managers, and planning groups across energy environments.",
+      "b": ["Real-time dashboards for grid, plant, or network performance", "Asset health monitoring and risk scoring applications", "Planning and simulation tools using integrated network and load data", "Operational analytics platforms for infrastructure performance"] },
+    { "t": "Enterprise Mobility", "title": "Enterprise Mobility Solutions", "d": "We enable field crews, inspectors, and operational teams with secure mobile solutions that connect field activities directly to enterprise and operational systems. These applications improve field productivity, enhance visibility, and ensure real-time communication between field and central operations.",
+      "b": ["Mobile apps for field inspections, maintenance, and repair crews", "Digital work order management for substation, plant, or line teams", "Offline-capable apps for remote sites with limited connectivity"] },
+    { "t": "Integration & API", "title": "Integration & API Development", "d": "We integrate operational technology (OT) and enterprise IT systems to ensure seamless and secure data flow across grid, plant, customer, and corporate platforms. Our integration frameworks enable organizations to connect systems, streamline operations, and unlock the value of operational data.",
+      "b": ["Integrating SCADA, IoT, and telemetry systems with enterprise applications", "Connecting asset management, outage management, and workforce platforms", "API layers to expose grid, asset, or customer data securely"] },
+    { "t": "Run Engineering", "title": "Run Engineering", "d": "We ensure energy and utility applications operate reliably in 24×7 environments where downtime impacts safety, customers, and revenue. Run engineering focuses on system stability, observability, incident reduction, and continuous improvement of live production environments.",
+      "b": ["Proactive monitoring of outage, grid, and operational support systems", "Incident reduction through root-cause analysis and reliability engineering", "Enhancing system observability and performance monitoring"] },
+    { "t": "AI-Enabled Applications", "title": "AI-Enabled Applications", "d": "We embed artificial intelligence capabilities into enterprise applications to improve operational efficiency, asset reliability, and decision-making. AI-driven solutions help organizations analyze operational patterns, predict failures, and support smarter planning across grid and energy operations.",
+      "b": ["Predictive maintenance for grid, plant, and field assets", "AI assistants for control room operators and field engineers", "Load, demand, and generation forecasting using machine learning"] }
    ],
    "pills": [
     "Process Automation",
@@ -346,24 +363,24 @@ window.CONTENT = {
    "ctitle": "How We Approach Enterprise Engineering",
    "cards": [
     {
-     "t": "Domain-Aware Application Design",
-     "d": "We design and enhance applications with a deep understanding of the workflows they support – ensuring functionality, performance, and usability reflect real operational needs."
+     "t": "Domain-Aware Design",
+     "d": "We design and enhance applications around the workflows they support and real operational needs."
     },
     {
      "t": "Lifecycle Ownership",
-     "d": "From development and enhancement to maintenance and optimization, we retain accountability across the application lifecycle, reducing fragmentation between build and run teams."
+     "d": "We stay accountable from development to maintenance, so build and run teams stay connected."
     },
     {
      "t": "Integration-First",
-     "d": "Applications are designed to coexist with existing systems, data platforms, and interfaces—minimizing disruption while improving interoperability."
+     "d": "Applications work with your existing systems, data platforms, and interfaces, with less disruption."
     },
     {
      "t": "Operational Stability",
-     "d": "We manage applications in live environments, enabling upgrades, enhancements, and fixes without impacting critical operations."
+     "d": "We upgrade, enhance, and fix applications in live environments without impacting critical operations."
     },
     {
      "t": "Continuous Improvement",
-     "d": "We monitor performance and user feedback to drive improvements and keep systems aligned with evolving business needs."
+     "d": "We monitor performance and user feedback to keep systems aligned with your business needs."
     }
    ],
    "case": {
@@ -376,12 +393,27 @@ window.CONTENT = {
    "name": "AI Enablement",
    "title": [
     "Driving Measurable",
-    "Business Value",
-    "from AI"
+    "Business Value from AI"
    ],
    "intro": [
-    "Energy companies are investing heavily in AI, but value only appears when models are operationalized, trusted, and tied to clear KPIs. Despite significant investments in analytics, many organizations struggle with high maintenance and failure rates, finding that data science efforts rarely translate into sustained operational improvements. A core reason is fragmented OT/IT data infrastructure siloed systems that prevent models from achieving production readiness. Compounding this, regulatory and operational environments demand that every AI driven decision be fully traceable and auditable, making black-box models a liability rather than an asset.",
-    "ScaleIQ bridges the gap between experimental pilots and enterprise-scale production by converting models into repeatable financial and operational outcomes. We focus on engineering resilience and human-centric adoption to ensure AI becomes a core operational advantage not just a proof of concept that fades after the initial pilot. By unifying fragmented data streams, embedding auditability into every model layer, and aligning AI outputs to measurable KPIs, ScaleIQ transforms how energy companies build, deploy, and scale intelligent systems that operators trust and executives can act on with confidence."
+    "Energy companies are investing heavily in AI, but value only appears when models run in production, earn trust, and tie to clear KPIs. Siloed OT and IT data, high maintenance, and frequent failures hold many models back, and every AI-driven decision must be traceable and auditable.",
+    "ScaleIQ takes AI from pilot to enterprise scale. We unify fragmented data, build auditability into every model layer, and align outputs to measurable KPIs, so operators trust the results and executives can act on them with confidence."
+   ],
+   "tabs": [
+    { "t": "Data Foundations for AI", "title": "Data Foundations for AI", "d": "We strengthen the data environment required for AI to deliver reliable and repeatable outcomes across oil & gas operations. Our approach transforms fragmented operational data into trusted, accessible assets that power advanced analytics and machine learning initiatives across the enterprise, ensuring models are built on accurate and complete information.",
+      "b": ["Improving data quality across sensor, historian and maintenance systems", "Unifying siloed operational and enterprise data sources"] },
+    { "t": "Production Optimization", "title": "Production Optimization", "d": "We apply AI to improve production efficiency, asset performance, and operational reliability across upstream, midstream, and downstream environments. Our solutions analyze real-time sensor data and operational parameters to identify optimization opportunities, reduce unplanned downtime, and maximize throughput while integrating seamlessly with existing workflows.",
+      "b": ["Predicting equipment failures in rotating and critical production assets", "Optimizing production parameters to improve throughput and efficiency"] },
+    { "t": "Asset Intelligence", "title": "Asset Intelligence", "d": "We enable AI driven maintenance strategies that shift organizations from reactive and calendar based maintenance to condition and risk based approaches. This proactive methodology leverages sensor data and historical records to predict failures, optimize intervention timing, extend equipment life, and reduce overall maintenance costs while improving safety and reliability.",
+      "b": ["Predictive maintenance models using sensor and historian data", "Remaining useful life estimation for critical equipment"] },
+    { "t": "Operational Decision Support", "title": "Operational Decision Support", "d": "We embed AI into engineering and operational workflows to support faster, more informed technical decisions without replacing human expertise. By combining AI's pattern recognition capabilities with deep domain knowledge, we empower teams to explore more alternatives and reach conclusions more quickly than traditional methods allow.",
+      "b": ["AI-assisted analysis of well, reservoir, or production performance data", "Decision support for process optimization in refining and processing", "Scenario modeling for production planning and asset interventions"] },
+    { "t": "Workforce Productivity", "title": "Workforce Productivity", "d": "We use AI to reduce manual effort and improve knowledge access for engineers, operators, and field teams working in complex environments. Our solutions automate time-consuming tasks like data gathering and report writing, transforming unstructured information into searchable knowledge assets that free up skilled professionals for higher-value analysis and decision-making.",
+      "b": ["Automated summarization of shift logs, maintenance notes, and incident reports", "Faster retrieval of procedures, asset history, and technical documentation"] },
+    { "t": "Risk, Safety & Compliance Intelligence", "title": "Risk, Safety & Compliance Intelligence", "d": "We apply AI to help oil & gas organizations proactively identify operational, safety, and regulatory risks using data already generated across their operations. By continuously monitoring sensor readings, maintenance records, and incident logs, we detect subtle patterns that may indicate emerging risks, enabling timely interventions that protect people, assets, and environment.",
+      "b": ["Identifying high-risk assets or locations based on combined operational signals", "AI-assisted review of inspection and compliance documentation"] },
+    { "t": "AI Platform Ops", "title": "AI Platform Ops", "d": "We help organizations move from isolated AI models to scalable, governed capabilities that deliver consistent business value in production environments. By establishing the infrastructure, processes, and governance needed for MLOps, we ensure that AI applications remain reliable, monitored, and continuously improved throughout their entire lifecycle in enterprise operations.",
+      "b": ["Deploying AI models into live enterprise and operational systems", "Monitoring model performance, accuracy, and drift over time"] }
    ],
    "pills": [
     "Data Foundations for AI",
@@ -404,20 +436,20 @@ window.CONTENT = {
    "ctitle": "How We Deliver Value Through AI",
    "cards": [
     {
-     "t": "Outcomes-first scoping",
-     "d": "Quantify target KPI improvement (e.g., % reduction in unplanned downtime, % improvement in forecast accuracy) before heavy lifting."
+     "t": "Outcomes-First Scoping",
+     "d": "We set the KPI improvement to aim for, such as less unplanned downtime or better forecast accuracy, before the heavy lifting."
     },
     {
      "t": "Lighthouse Deployments",
-     "d": "Deliver a high-confidence pilot that includes full stack (data → model → integration → governance) so ROI is demonstrable."
+     "d": "We deliver a high-confidence pilot with the full stack of data, model, integration and governance, so you can see the ROI."
     },
     {
      "t": "MLOps for Operations",
-     "d": "Production-grade deployment, monitoring, retraining, and rollback procedures tailored to OT/IT constraints."
+     "d": "We deploy, monitor, retrain and roll back models with production-grade procedures tailored to OT and IT constraints."
     },
     {
      "t": "Scale with Reuse",
-     "d": "Turn successful models into reusable services, feature stores, and integration patterns across sites and assets."
+     "d": "We turn successful models into reusable services, feature stores and integration patterns across sites and assets."
     }
    ],
    "case": {
@@ -430,12 +462,19 @@ window.CONTENT = {
    "name": "Staff Augmentation",
    "title": [
     "Critical Initiatives",
-    "Need Immediate",
-    "Expertise"
+    "Need Immediate Expertise"
    ],
    "intro": [
-    "Energy companies run complex technology and digital programs where timelines are tight and teams are often stretched across multiple operational priorities. Delivering transformation initiatives while maintaining critical infrastructure can place significant pressure on internal resources. Organizations frequently face challenges when specialized technical expertise is required but difficult to hire quickly through traditional recruitment cycles.",
-    "ScaleIQ provides experienced specialists who integrate quickly into existing teams and begin contributing from day one without lengthy hiring delays. We bridge the talent gap by deploying consultants who are not only technically proficient but also familiar with the operational realities of the energy sector. Whether supporting large scale data migrations, implementing digital platforms, or filling specialized short-term roles, we deliver flexible, high-caliber expertise that keeps critical projects moving forward."
+    "Energy companies run complex digital programs on tight timelines while keeping critical infrastructure running. Internal teams are often stretched, and specialized technical expertise is difficult to hire quickly.",
+    "ScaleIQ provides experienced specialists who know the energy sector, fit into your team quickly, and contribute from day one. From large-scale data migrations and digital platforms to short-term roles, they keep critical projects moving."
+   ],
+   "tabs": [
+    { "t": "Specialized Engineering Talent", "title": "Specialized Engineering Talent", "d": "We provide skilled technical professionals who support the design, modernization, integration, and operation of enterprise and operational systems in oil & gas environments.",
+      "b": ["Application developers and architects for enterprise and operational platforms", "Integration specialists for OT/IT and industrial system connectivity", "Data engineers supporting industrial and enterprise data platforms", "Cloud and infrastructure engineers for hybrid and on-prem environments"] },
+    { "t": "Digital, Data & AI Specialists", "title": "Digital, Data & AI Specialists", "d": "We provide experts who help energy organizations advance digital, analytics, and AI initiatives while working closely with internal domain and technology teams.",
+      "b": ["Data scientists and ML engineers for operational and asset analytics", "Data analysts supporting performance, reliability, and planning use cases", "AI engineers integrating models into enterprise and operational systems", "Data governance specialists for industrial data domains"] },
+    { "t": "Domain & Process Experts", "title": "Domain & Process Experts", "d": "We provide professionals with deep oil & gas operational and business process expertise who bridge the gap between technology teams and frontline operations.",
+      "b": ["Business analysts translating operational workflows into system requirements", "Process specialists supporting work management and reliability programs", "Advisors improving planning, scheduling, and field execution processes", "Change management specialists supporting technology adoption in operations"] }
    ],
    "pills": [
     "Specialized Engineering Talent",
@@ -453,23 +492,23 @@ window.CONTENT = {
     "Data engineers supporting industrial and enterprise data platforms",
     "Cloud and infrastructure engineers for hybrid and on-prem environments"
    ],
-   "ctitle": "How We Deliver Value Through AI",
+   "ctitle": "How We Deliver Staff Augmentation",
    "cards": [
     {
      "t": "Domain-Aligned Talent",
-     "d": "Our professionals understand the technical and operational context of oil & gas environments, reducing ramp-up time."
+     "d": "People who know oil and gas, so they ramp up faster."
     },
     {
      "t": "Flexible Engagement Models",
-     "d": "We support short-term needs, long-term program augmentation, and hybrid team structures."
+     "d": "Short-term, long-term or hybrid teams."
     },
     {
      "t": "Seamless Team Integration",
-     "d": "Resources work as an extension of client teams, aligned with existing processes and tools."
+     "d": "Part of your team, using your processes and tools."
     },
     {
      "t": "Continuity and Knowledge Retention",
-     "d": "We ensure structured handover and documentation to avoid knowledge gaps at transition points."
+     "d": "Structured handover and documents, so no knowledge is lost."
     }
    ],
    "case": {
@@ -482,12 +521,21 @@ window.CONTENT = {
    "name": "Product Engineering",
    "title": [
     "Accelerating",
-    "Product",
-    "Evolution"
+    "Product Evolution"
    ],
    "intro": [
-    "Energy tech products must continuously evolve to enhance their platforms while maintaining reliability, scalability, and compatibility across diverse deployment environments. As digital solutions become more deeply embedded in operational workflows, product teams must balance rapid innovation with the stability required for mission critical operations. Achieving this balance requires strong engineering discipline, domain understanding, and architectures that can adapt to changing operational and technological demands.",
-    "ScaleIQ provides product engineering services that accelerate innovation while ensuring robust performance and long-term platform stability. We bridge the gap between product roadmap vision and technical execution by combining modern engineering practices with deep industry expertise. Our teams help ISVs modernize architectures, integrate with complex enterprise environments, and deploy seamlessly across cloud and operational infrastructures, ensuring your product remains a reliable and high-value operational platform for your clients."
+    "Energy technology products must keep evolving while staying reliable, scalable, and compatible across diverse environments. Product teams have to balance rapid innovation with the stability that mission-critical operations need.",
+    "ScaleIQ connects your product roadmap with technical execution, combining modern engineering practices with deep industry expertise. We help ISVs modernize architectures, integrate with complex enterprise environments, and deploy across cloud and operational infrastructure."
+   ],
+   "tabs": [
+    { "t": "Core Product Engineering", "title": "Core Product Engineering", "d": "We build robust, scalable foundations with your team, so your product can grow, adapt to the market, and carry less technical debt.",
+      "b": ["Scalable platform architecture for multi-tenant deployments", "Legacy components refactored into modular services", "New product modules and functional capabilities", "Prototypes that validate new product concepts"] },
+    { "t": "Data & AI Capabilities", "title": "Data & AI Capabilities", "d": "We embed data and AI features into your product's workflows, giving users insights that improve operational decisions.",
+      "b": ["Data pipelines and processing frameworks", "Embedded analytics and operational dashboards", "Predictive models and AI-driven insights in workflows"] },
+    { "t": "Product Modernization", "title": "Product Modernization", "d": "We update aging components step by step without disrupting customers, enabling cloud migration, better UX, and faster feature delivery.",
+      "b": ["Modern frameworks, libraries, and infrastructure", "High-risk or hard-to-maintain areas re-architected", "Backward compatibility as the platform evolves", "Long-term maintainability and extensibility"] },
+    { "t": "Product Testing", "title": "Product Testing", "d": "We test products for performance, security, and resilience before deployment, so they stay reliable under changing loads and conditions.",
+      "b": ["Functional, regression, and automated test suites", "Performance and scalability testing for data-intensive workloads", "Integration testing across OT, enterprise, and third-party systems"] }
    ],
    "pills": [
     "Core Product Engineering",
@@ -510,19 +558,19 @@ window.CONTENT = {
    "cards": [
     {
      "t": "Product-Centric Thinking",
-     "d": "We work as an extension of the product engineering organization, aligned with roadmap priorities and architectural principles."
+     "d": "Part of your team, in line with your roadmap and architecture."
     },
     {
      "t": "Energy-Domain Context",
-     "d": "Our teams understand the operational and technical environments where energy software is deployed, shaping more practical product decisions."
+     "d": "Practical decisions, based on where energy software runs."
     },
     {
      "t": "Scalable Engineering Capacity",
-     "d": "We provide flexible engineering teams that help ISVs accelerate delivery without long hiring cycles."
+     "d": "Flexible teams, so ISVs deliver faster without long hiring."
     },
     {
      "t": "Quality and Reliability Focus",
-     "d": "We prioritize robust, maintainable solutions suitable for mission-critical energy environments."
+     "d": "Robust, maintainable solutions for mission-critical sites."
     }
    ],
    "case": {
@@ -534,13 +582,24 @@ window.CONTENT = {
   "professional-services": {
    "name": "Professional Services",
    "title": [
-    "Supporting Energy",
-    "ISVs Inside",
-    "Complex Environments"
+    "Supporting Energy ISVs",
+    "Inside Complex Environments"
    ],
    "intro": [
-    "Energy technology products are often deployed in complex, non-standard IT landscapes where standard “out-of-the-box” configurations rarely suffice. Organizations must integrate new platforms with legacy operational technology (OT), enterprise IT systems, and highly specialized operational workflows. As a result, successful adoption depends not only on software capability, but also on how effectively the solution is adapted to the client’s existing infrastructure and operational realities.",
-    "ScaleIQ acts as a strategic force-multiplier for your professional services organization by providing the domain-specific technical expertise required to navigate these complex environments. Our specialists support configuration, customization, and integration efforts that align product capabilities with real operational needs. This ensures faster deployment, smoother implementations, and quicker realization of business value for energy clients."
+    "Energy technology products are often deployed in complex IT landscapes where out-of-the-box configurations rarely suffice. They must work with legacy operational technology (OT), enterprise IT systems, and specialized workflows, so adoption depends on how well the product is adapted to each client.",
+    "ScaleIQ extends your professional services team with specialists who know the energy domain. We configure, customize, and integrate your product around real operational needs, for faster deployment, smoother implementation, and quicker business value."
+   ],
+   "tabs": [
+    { "t": "Product Implementation", "title": "Product Implementation", "d": "We deploy and configure energy tech products within customer environments, ensuring the platform is correctly set up to support operational and business needs. Our structured implementation approach minimizes disruption while ensuring the system is fully aligned with customer workflows and ready for daily use.",
+      "b": ["Installing and configuring energy software platforms in customer environments", "Setting up workflows, roles, and system parameters aligned to customer processes", "Environment setup across development, testing, and production landscapes", "Supporting phased rollouts across multiple sites or assets", "Validating system readiness before go-live"] },
+    { "t": "Solution Extension", "title": "Solution Extension", "d": "We adapt and extend products to meet customer-specific operational requirements while preserving the integrity of the core platform. This ensures customers get tailored functionality without compromising future upgrade paths or introducing maintenance complexity.",
+      "b": ["Configuring product workflows to match customer operational processes", "Building custom dashboards, reports and user interfaces", "Tailoring alerting, notifications and business rules", "Supporting controlled customization that remains upgrade-compatible", "Creating reusable extension patterns that accelerate future deployments"] },
+    { "t": "Integration", "title": "Integration", "d": "We integrate products with the diverse operational and enterprise systems used by energy companies, enabling seamless data flow and process alignment. Our integration expertise bridges OT and IT environments to create unified, reliable information exchanges across your technology landscape.",
+      "b": ["Integrating with SCADA, historians, and industrial data platforms", "Connecting to EAM, ERP, and work management systems", "Replacing manual data transfers with automated integrations", "Enabling data exchange with maintenance, inspection, and planning tools", "Implementing middleware and API gateways for scalable system connectivity"] },
+    { "t": "Data Onboarding & Migration", "title": "Data Onboarding & Migration", "d": "We prepare, cleanse, and align customer data so it can be effectively used within the product. Our systematic approach ensures data quality, consistency, and completeness before migration, enabling customers to derive value from their information from day one.",
+      "b": ["Mapping operational and historical data into the product data model", "Establishing automated data ingestion pipelines", "Standardizing and normalizing data sets across multiple source systems", "Supporting initial and ongoing data loads", "Implementing data validation and quality assurance workflows"] },
+    { "t": "Solution Engineering", "title": "Solution Engineering", "d": "We build complementary components that enhance the value of the product in specific customer contexts. These purpose-built extensions address unique operational requirements while maintaining seamless integration with the core product and preserving long-term maintainability.",
+      "b": ["Developing lightweight applications, customer-specific utilities, connectors or adapters that extend product functionality", "Enabling site- or asset-specific workflows", "Enhancing usability for different operational teams", "Assisting with performance tuning and environment optimization", "Building proof-of-concept solutions to validate new use cases"] }
    ],
    "pills": [
     "Product Implementation",
@@ -565,19 +624,19 @@ window.CONTENT = {
    "cards": [
     {
      "t": "Product-Aligned Delivery",
-     "d": "We work as an extension of the ISV team, aligned with product architecture, standards, and roadmaps."
+     "d": "In line with the ISV's architecture, standards and roadmap."
     },
     {
      "t": "Domain-Aware Implementation",
-     "d": "Our teams understand energy operations, enabling smoother engagement with customer technical and business stakeholders."
+     "d": "Knowledge of energy operations, for smoother customer work."
     },
     {
      "t": "Integration-Led Thinking",
-     "d": "We prioritize interoperability with existing customer systems to accelerate adoption and reduce friction."
+     "d": "Connects with existing customer systems, for faster adoption."
     },
     {
      "t": "Scalable Services Model",
-     "d": "We help ISVs expand delivery capacity without building large internal services organizations."
+     "d": "More delivery capacity without a large in-house team."
     }
    ],
    "case": {
@@ -589,13 +648,26 @@ window.CONTENT = {
   "technical-consulting": {
    "name": "Technical Consulting",
    "title": [
-    "Modernizing Technical",
-    "Environments",
+    "Modernizing Technical Environments",
     "Without Disruption"
    ],
    "intro": [
-    "Oil & gas companies operate specialized, tightly integrated technical environments where even small system changes can impact production, safety, and operational continuity. Any modernization initiative must improve performance, reliability, and safety without interrupting critical production flows. At the same time, organizations must adapt to increasing digital demands, regulatory pressures, and the need for real-time operational visibility across complex field operations.",
-    "Many companies struggle to modernize because legacy platforms, fragmented OT and IT environments, and aging infrastructure create operational silos and visibility gaps. ScaleIQ bridges the gap between ambitious digital transformation initiatives and stable field operations by aligning technology modernization with real operational needs. Our approach ensures modernization programs translate into measurable field performance improvements while maintaining operational uptime and protecting mission-critical production systems."
+    "Oil and gas companies run tightly integrated technical environments where even small system changes can affect production, safety, and continuity. Legacy platforms, fragmented OT and IT, and aging infrastructure make it harder to meet digital demands, regulatory pressures, and the need for real-time visibility.",
+    "ScaleIQ aligns technology modernization with real operational needs. We help you achieve measurable improvements in field performance while maintaining uptime and protecting mission-critical production systems."
+   ],
+   "tabs": [
+    { "t": "Operational Systems Architecture", "title": "Operational Systems Architecture", "d": "We assess and improve the architecture of systems that support production, processing, and asset operations, ensuring they are resilient, scalable, and aligned with evolving business needs.",
+      "b": ["Assessing and optimizing architectures supporting production and processing systems", "Improving performance and scalability of operational data and control platforms", "Evaluating system dependencies and identifying single points of failure", "Defining target architecture roadmaps aligned with operational growth strategies"] },
+    { "t": "Integration Strategy", "title": "Integration Strategy", "d": "We help organizations bridge operational technology and enterprise IT environments to enable secure data flow, interoperability, and coordinated operations.",
+      "b": ["Designing integration patterns between SCADA, historians, and enterprise systems", "Improving data flow between field, plant, and corporate platforms", "Standardizing interfaces across diverse operational assets and sites", "Enabling real-time data exchange across OT and IT boundaries", "Defining integration governance and standards for multi-site environments"] },
+    { "t": "Technical Modernization", "title": "Technical Modernization", "d": "We guide the modernization of aging technical platforms to improve maintainability, security, and long-term viability without disrupting critical operations.",
+      "b": ["Modernizing unsupported or high-risk technology stacks", "Defining phased modernization roadmaps for critical technical systems", "Migrating selected workloads to cloud or hybrid environments", "Reducing technical debt that limits performance or change agility", "Replacing end-of-life systems with maintainable, future-ready alternatives"] },
+    { "t": "Industrial Platform Advisory", "title": "Industrial Platform Advisory", "d": "We provide technical guidance on building and evolving the data and industrial platforms that support analytics, reporting, and digital initiatives.",
+      "b": ["Assessing and improving industrial data platform architecture", "Improving data quality and consistency across technical environments", "Establishing scalable foundations for advanced analytics and AI initiatives", "Defining data governance frameworks for operational and industrial data", "Evaluating platform vendor options and build-vs-buy decisions"] },
+    { "t": "Resilience Engineering", "title": "Resilience Engineering", "d": "We help energy organizations strengthen the reliability and resilience of the systems that support critical operations and production.",
+      "b": ["Identifying performance bottlenecks in operational and enterprise systems", "Improving system availability and disaster recovery readiness", "Conducting resilience assessments for mission-critical platforms", "Designing high-availability and failover strategies", "Simulating failure scenarios to validate system recovery capabilities"] },
+    { "t": "Technical Risk Advisory", "title": "Technical Risk Advisory", "d": "We support the identification and mitigation of technical risks across OT and IT landscapes, aligned with industry security and regulatory expectations.",
+      "b": ["Assessing cybersecurity posture of operational and industrial systems", "Identifying vulnerabilities in legacy platforms and integrations", "Supporting secure architecture design for new digital initiatives", "Aligning technical environments with industry cybersecurity frameworks", "Developing risk remediation roadmaps prioritized by operational impact"] }
    ],
    "pills": [
     "Operational Systems Architecture",
@@ -620,23 +692,23 @@ window.CONTENT = {
    "cards": [
     {
      "t": "Operations-Aware Consulting",
-     "d": "We design recommendations with a clear understanding of how systems support production, safety, and operational continuity."
+     "d": "Advice based on production, safety and continuity needs."
     },
     {
      "t": "Architecture-Led Thinking",
-     "d": "We focus on structural improvements that simplify environments, reduce risk, and support long-term evolution."
+     "d": "Simpler systems, less risk and room for long-term change."
     },
     {
      "t": "Integration-First Approach",
-     "d": "We prioritize interoperability with existing systems to accelerate adoption and reduce friction."
+     "d": "Works with existing systems, for faster adoption."
     },
     {
      "t": "Practical Modernization",
-     "d": "We prioritize phased, low-disruption approaches that balance improvement with operational realities."
+     "d": "Phased improvements with low disruption to operations."
     },
     {
      "t": "Integration by Design",
-     "d": "We ensure new and existing systems can interoperate effectively across complex technical landscapes."
+     "d": "New and existing systems work together across complex sites."
     }
    ],
    "case": {
@@ -2319,3 +2391,78 @@ window.CONTENT = {
  ]
 };
 
+
+/* Whom We Serve: every tab on each industry page, as published on scaleiqglobal.com.
+   t = tab label, title = panel heading, d = intro line, b = "Where We Help" bullets. */
+(function (S) {
+  const T = (t, title, d, b) => ({ t, title, d, b });
+  S['oil-gas'].tabs = [
+    T('Upstream', 'Upstream: Exploration, Drilling & Production', 'Upstream operations combine subsurface uncertainty, complex engineering workflows, and safety-critical execution. Exploration and drilling teams must interpret large geological datasets, coordinate multidisciplinary decisions, and manage real-time operational risks in challenging environments.',
+      ['Subsurface data integration and geological interpretation workflows', 'Drilling and production optimization for complex asset environments', 'AI-enabled decision support with robust human-in-the-loop controls']),
+    T('Midstream', 'Midstream: Transportation, Storage & Terminals', 'Midstream operations span vast pipeline networks, storage facilities, and terminal infrastructure where safety, reliability, and regulatory compliance are paramount. Operators must monitor geographically distributed assets while ensuring uninterrupted transportation and storage of hydrocarbons.',
+      ['Integration of SCADA, IoT, historian, and enterprise data platforms', 'Standardized data models, advanced analytics and industrial AI systems', 'Data architecture for real-time and historical pipeline operations']),
+    T('Downstream', 'Downstream: Refining, Processing & Distribution', 'Downstream operations involve complex refining and processing units operating in continuous production environments. Maintaining high reliability, safety, and energy efficiency requires deep integration of process data, operational systems, and performance monitoring across the entire plant.',
+      ['Process data integration across control systems and enterprise platforms', 'Refinery and process plant performance and throughput optimization', 'Predictive maintenance and reliability engineering for critical assets']),
+    T('Distribution & Retail', 'Distribution & Retail: Fuel, LPG & Last-Mile Networks', 'Distribution and retail operations depend on highly distributed infrastructure including depots, fleets, and retail outlets operating at national scale. Efficient coordination across logistics, supply chains, and retail systems is essential to ensure product availability, operational efficiency, and consistent customer service.',
+      ['Integration of enterprise ERP, logistics, POS, and management systems', 'Unified data platforms for real-time visibility across all retail sites', 'Standardized integration architectures for large scale, multi-site setups'])];
+  // short points shown on the Oil & Gas page
+  [['Bring subsurface data together', 'Improve drilling and production', 'Support decisions with AI'],
+   ['Connect SCADA and sensor data', 'Analyze operations with industrial AI', 'Track pipelines in real time'],
+   ['Connect plant and business data', 'Improve refinery performance', 'Predict equipment problems early'],
+   ['Connect ERP, logistics and POS', 'See every retail site in real time', 'Use one standard setup for all sites']].forEach((b, i) => { S['oil-gas'].tabs[i].short = b; });
+  // short text for the linked circles on the Oil & Gas page
+  ['We build digital and AI capabilities into your core operations, not as standalone solutions.',
+   'We connect old and new systems, improve data quality and align governance with industry or company standards.',
+   'We build AI into complex work from exploration to retail, with human judgment and safety constraints.'].forEach((b, i) => { S['oil-gas'].cards[i].short = b; });
+  // short text for the linked circles on the other industry pages
+  Object.entries({
+    gccs: ['With leading GCC consultants and global delivery partners, we set up and scale India GCCs.', 'Hands-on experience in oil & gas, power, renewables and energy infrastructure.', 'Digital, data, AI and enterprise systems specialists, ready from day one.'],
+    energy: ['Digital and AI tools that work across business units, assets and changing portfolios.', 'We connect older oil and gas systems with new energy platforms, under shared governance.', 'Compliant, supervised AI for operations, planning, trading and sustainability.', 'We deliver in stages that fit your operations, investment cycles and portfolio.'],
+    renewables: ['Digital and AI tools that fit your operational, grid and customer systems.', 'We connect old and new systems across generation, network and enterprise, and improve data quality.', 'AI in maintenance, forecasting and network operations, within safety and regulatory limits.', 'We deliver in stages that respect reliability and long infrastructure lifecycles.'],
+    'energy-isvs': ['We adapt and deploy your product with deep energy knowledge.', 'We make platforms work in complex, multi-system sites.', 'We support rollout, localization and lifecycle at scale.', 'We create industry-ready energy solutions with you.', 'Guidance on standards, certifications and regulations.'],
+    'oil-service': ['Tools that strengthen service delivery and fit your systems and your clients\' systems.', 'We connect field, engineering and enterprise systems with client platforms and standards.', 'Analytics and AI in maintenance and field service, for efficiency, safety and performance.', 'Reliable across projects and regions, without disrupting ongoing services.']
+  }).forEach(([k, a]) => a.forEach((b, i) => { S[k].cards[i].short = b; }));
+  S.gccs.tabs = [
+    T('GCC Design', 'GCC Setup & Operating Model Design', 'Energy GCCs benefit from clear definitions of purpose and integration. ScaleIQ architects operating models structurally embedded into global delivery and governance.',
+      ['GCC charter, purpose, and strategic capability definition', 'Global delivery and engagement model design foundations', 'Governance structures, KPIs, and global enterprise integration', 'Phased scale-up and multi-year organic growth strategies']),
+    T('Capability Build-out', 'Capability Build-out', "Building specialized energy capabilities requires more than staffing. We institutionalize expertise so the India knowledge base matches headquarters' depth. By building structured capability layers, we enable teams to deliver complex engineering and digital solutions with the same technical rigor and decision ownership as their global counterparts.",
+      ['GCC charter and strategic capability definition workflows', 'Global delivery and engagement model design and execution', 'Governance, KPIs, and deep enterprise process integration']),
+    T('Staffing & Talent Sourcing', 'Staffing & Talent Sourcing', 'Onboarding niche energy domain experts requires precision and market insight. We focus on high-retention hiring that aligns technical depth with global cultural fit. Our frameworks ensure specialists contribute to complex workflows from day one, building your GCC on a foundation of domain excellence and technical expertise.',
+      ['Niche energy skill sourcing and technical headhunting', 'Structured onboarding and energy domain specific workflows', 'High-impact talent retention and career growth plans']),
+    T('Tooling & Security', 'Tooling & Security', 'Establishing secure, enterprise-grade infrastructure requires strict alignment with global standards. We help build tooling environments that mirror your protocols, ensuring data integrity across all distributed sites.',
+      ['Secure network and hybrid cloud infrastructure setup', 'DevOps tooling and enterprise automation environments', 'IT asset management and lifecycle security controls', 'Cybersecurity and global security protocol alignment', 'Identity and access management for distributed teams']),
+    T('Compliance', 'Compliance', 'Managing end-to-end legal, tax, and regulatory compliance is essential for establishing and operating global delivery centers in India. We support organizations in ensuring zero-risk market entry and ongoing operations by structuring compliance frameworks that align local regulatory requirements with global governance, reporting, and audit expectations.',
+      ['Legal entity setup and market entry support', 'Tax compliance and corporate filing structures', 'HR policy and local governance frameworks', 'Continuous audit, reporting, and board support'])];
+  S.energy.tabs = [
+    T('Multi-Energy Portfolio Integration', 'Multi-Energy Portfolio Integration', 'Integrated energy companies must balance legacy asset performance with rapid expansion into low-carbon business models and transition technologies.',
+      ['Enterprise digital strategy and architecture for multi-energy transition', 'Unified data governance spanning traditional, low-carbon, and new assets', 'Digital foundations for portfolio optimization and strategic investment', 'Integration across engineering, finance, and operational business units']),
+    T('Enterprise-Wide Operational Visibility', 'Enterprise-Wide Operational Visibility', 'Diversified portfolios require unified visibility across assets, geographies, and business units without forcing operational standardization where it does not fit.',
+      ['Federated data architectures across multi-energy business units', 'Enterprise integration of complex operations, finance, and ESG systems', 'Standardized integration patterns across diverse and distributed assets', 'Executive dashboards powered by unified data for business optimization']),
+    T('Sustainability, Reporting & Compliance', 'Sustainability, Reporting & Compliance', 'Integrated energy companies face increasing pressure to measure emissions and deliver transparent, auditable sustainability reporting across diverse asset portfolios.',
+      ['Enterprise ESG and emissions data integration across the value chain', 'Data platforms for sustainability reporting and continuous audit readiness', 'Digital foundations supporting enterprise-level carbon management tasks', 'Regulatory compliance frameworks for global sustainability standards'])];
+  S.renewables.tabs = [
+    T('Renewable Generation', 'Renewable Generation: Solar, Wind & Hybrid Fleets', 'Renewable portfolios consist of geographically distributed assets, variable output, and evolving grid models.',
+      ['Standardized integration across multi-site portfolios for scalable management', 'Platforms enabling hybrid generation and storage-integrated fleet operations', 'Performance optimization and predictive analytics for renewable assets', 'Grid integration and forecasting for variable renewable energy sources']),
+    T('Grid Operations', 'Grid Operations: Transmission & Distribution', 'Utility grid operators manage complex, real-time networks with strict reliability and regulatory requirements.',
+      ['Integration of SCADA, DMS, OMS, and enterprise platforms for grid visibility', 'Unified data models and governance across complex transmission systems', 'Real-time data platforms for network oversight and predictive management', 'Distributed energy resource management and grid-edge intelligence']),
+    T('Utility Enterprise & Customer Systems', 'Utility Enterprise & Customer Systems', 'Utilities manage large customer bases, regulated billing systems, and evolving service models.',
+      ['Integration of billing, CRM, and operational platforms for seamless data flow', 'Data platforms for deep customer analytics and proactive program management', 'API ecosystems enabling distributed energy resources and partner models', 'Standardized integration architectures for evolving utility service models']),
+    T('Asset Performance & Reliability', 'Asset Performance & Reliability', 'Utilities operate capital-intensive infrastructure that must perform reliably under changing load patterns and environmental conditions.',
+      ['Integration of asset management systems with real-time operational platforms', 'Data platforms supporting predictive maintenance and reliability engineering', 'Reliability analytics for long-life generation, transmission, and grid assets', 'Condition-based monitoring and remaining useful life estimation'])];
+  S['energy-isvs'].tabs = [
+    T('Quality Assurance', 'Quality Assurance', 'Energy environments demand higher levels of reliability, traceability, and compliance than typical enterprise software settings.',
+      ['QA processes matched to operational risk', 'Validation for safety-critical systems', 'Test environments that mirror real sites', 'Testing ready for energy compliance', 'Automated regression tests after updates']),
+    T('Performance Engineering', 'Performance Engineering', 'Energy applications must operate predictably under high data volumes and real-time demands across distributed asset networks.',
+      ['Benchmarks for large industrial sites', 'Tuning for real-time, high-volume use', 'Scaling across large asset networks', 'Testing under peak load and stress', 'Faster response for urgent decisions']),
+    T('Enterprise Integration & Deployment', 'Enterprise Integration & Deployment', 'Successful software deployment in energy requires seamless integration with specialized industrial assets and complex enterprise software landscapes.',
+      ['Standard links to industrial and enterprise systems', 'APIs and microservices for critical energy data', 'Tested with common OT and IT platforms', 'Cloud and hybrid integration']),
+    T('Product Co-Innovation', 'Product Co-Innovation', 'Emerging energy use cases require close collaboration between product innovators and domain experts to translate ideas into industry-ready solutions.',
+      ['Solutions designed around industry workflows', 'Pilots built to scale', 'Product extensions with operational context', 'Product teams working with energy experts', 'Fast prototypes tested with real energy data'])];
+  S['oil-service'].tabs = [
+    T('Field Operations & Service Execution', 'Field Operations & Service Execution', 'Service providers operate across remote sites and diverse client environments where coordination and data flow are critical.',
+      ['Integration of field data with engineering, logistics, and enterprise systems', 'Digital workflows for field service planning, scheduling, and execution', 'Unified data platforms supporting remote monitoring and client reporting', 'Standardized integration across distributed and complex field operations']),
+    T('Engineering & Project Workflows', 'Engineering & Project Workflows', 'Managing complex engineering and design workflows requires strict alignment with client standards and existing asset systems.',
+      ['Integration of specialized engineering tools with project and document systems', 'Data platforms supporting cross-discipline engineering and technical collaboration', 'Digital foundations for project lifecycle visibility and performance tracking', 'Technical interoperability with client engineering, design, and asset systems']),
+    T('Bespoke Data Platforms', 'Bespoke Data Platforms', 'Leveraging digital capabilities improves efficiency, reduces risk, and allows providers to offer higher-value, tech-enabled services to customers.',
+      ['Data platforms enabling performance benchmarking and operational optimization', 'AI-enabled insights embedded into specialized service-delivery workflows', 'Digital foundations supporting new, tech-enabled service business offerings', 'Standardized data architectures supporting scalable service delivery models', 'Custom analytics dashboards delivering actionable insights to clients and internal teams'])];
+})(window.CONTENT.serve);
