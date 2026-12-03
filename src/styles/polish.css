@@ -54,3 +54,28 @@ html body #view#view#view#view .sx-ask-go, html body #view#view#view#view :is(.s
 @media (hover: hover) { html body #view#view#view#view .sx-ask-go:hover, html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next):hover { background: #16304B !important; } }
 @media (max-width: 420px) { html body #view#view#view#view#view .btn { padding: 0 20px !important; gap: 10px; } }
 @media (max-width: 980px) { html body #nav#nav#nav .nav-cta { display: none !important; } }
+
+/* ---------- Headings: every h1 and h2 looks the same, and so does every h3 ---------- */
+html body #view#view#view#view#view#view#view#view :is(h1, h2):not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-l) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+html body #view#view#view#view#view#view#view#view h3:not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-m) !important; line-height: 1.3 !important; letter-spacing: -.01em !important; font-weight: 600 !important; }
+#view :is(button, input, select, textarea) { font-family: var(--f-body); }
+/* the gold phrase (scripts/data/highlights.js) */
+html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html body #view#view#view#view#view#view#view#view #sx-how-h .sx-w3 { background: none !important; color: #D8B25A !important; -webkit-text-fill-color: #D8B25A !important; font-style: normal !important; font-weight: inherit !important; opacity: 1; }
+
+/* ---------- Breadcrumb: one style, one position on every page ---------- */
+#crumbs { position: absolute; z-index: 20; top: 100px; left: 0; right: 0; width: 100%; max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); pointer-events: none; }
+#crumbs:empty { display: none; }
+#crumbs .crumb { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; font: 500 14px/24px var(--f-body); letter-spacing: 0; text-transform: none; color: #46586E; white-space: nowrap; }
+#crumbs a { color: #46586E; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
+#crumbs a:hover { color: #0A1726; text-decoration: underline; text-underline-offset: 4px; }
+#crumbs i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #D8B25A; }
+#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #0A1726; }
+
+/* ---------- Small label above a section heading: one style, one distance ---------- */
+html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #46586E !important; }
+html body #view#view#view#view#view#view .eyebrow + :is(h2, blockquote, p) { margin-top: 0 !important; }
+html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
+/* case study pages open on a dark photo banner */
+body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: rgba(255, 255, 255, .78); }
+body[data-route^="/resources/case-studies/"] #crumbs b { color: #fff; }
+@media (hover: hover) { body[data-route^="/resources/case-studies/"] #crumbs a:hover { color: #fff; } }

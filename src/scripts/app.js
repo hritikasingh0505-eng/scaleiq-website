@@ -44,7 +44,9 @@ const ICON = {
 const sec = (inner, o = {}) => `<section class="${o.cls || ''}" data-scene="${o.scene || 'page'}"${o.id ? ` id="${o.id}"` : ''}>${inner}</section>`;
 let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
-const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? (x[1] ? `<a href="#${x[1]}">${E(x[0])}</a>` : `<span>${E(x[0])}</span>`) + '<i></i>' : `<b>${E(x[0])}</b>`).join('')}</div>`;
+// breadcrumb: [name, link]; the last part is the page itself. navigate() moves it into #crumbs, so it sits in the same place on every page
+const PARENT = { About: '/about/overview', 'People & Culture': '/about/leadership', Portfolio: '/about/companies', 'Our Work': '/serve', Resources: '/resources/case-studies' };
+const crumb = window.SXCRUMB = items => `<div class="crumb">${items.map(([n, to], i) => i < items.length - 1 ? `<a href="#${to || PARENT[n]}">${E(n)}</a><i aria-hidden="true"></i>` : `<b aria-current="page">${E(n)}</b>`).join('')}</div>`;
 // low-poly isometric diorama for this page (sections/diorama.js); every page except Home
 // Contact pages use the supplied isometric graphics; the ScaleIQ sign on the building is live text in Orbitron
 // (l/b = sign's left and baseline as % of the picture, w = sign width %, a = slope of the facade in degrees)
@@ -57,7 +59,7 @@ const heroDio = k => { const d = HDIO[k]; if (!d) return '';
   const g = d.sign ? `<span class="hd-sign${d.sign.dark ? ' dk' : ''}" style="left:${d.sign.l}%;bottom:${100 - d.sign.b}%;--w:${d.sign.w};--a:${d.sign.a}deg" aria-hidden="true">Scale<b>IQ</b></span>` : '';
   return `<div class="hd" data-hd><div class="hd-in" style="aspect-ratio:${d.ar.toFixed(4)}"><img src="img/contact/${k}.jpg" alt="${E(d.alt)}" loading="eager">${g}</div></div>`; };
 const dioOr = p => { const k = window.DIORAMA && DIORAMA.forPath(p); if (!k) return ''; return DIORAMA.svg(k, 'Low-poly isometric diorama illustrating this page'); };
-const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}${o.tag ? `<div class="tagline rv" style="margin-top:34px">${E(o.tag)}</div>` : ''}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || dioOr(VIZ_PATH) || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
+const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || dioOr(VIZ_PATH) || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
 const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div></div>`, { cls: 'band' + (dark ? ' dark' : ''), scene: dark ? 'none' : 'page' });
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
@@ -312,14 +314,14 @@ const schemPid = () => `<svg class="twin-svg" viewBox="0 0 1000 460" role="img" 
   ${[[230, 250, 'LT', '104', lv(58, 1.5, ' %', 1), [120, 230]], [340, 250, 'FT', '101', lv(1240, 18, ' m³/h'), [340, 330]], [560, 250, 'TT', '102', lv(186, 1.4, ' °C', 1), [540, 300]], [800, 300, 'PT', '103', lv(4.6, .08, ' bar', 2), [738, 300]]].map(i => `<path class="flow data" d="M${i[5][0]} ${i[5][1]} L${i[0]} ${i[1]}"/><circle class="eq" cx="${i[0]}" cy="${i[1]}" r="24" style="fill:#0F2236"/><path class="eqf" d="M${i[0] - 24} ${i[1]} H${i[0] + 24}"/><text class="lbl" x="${i[0] - 9}" y="${i[1] - 6}">${i[2]}</text><text class="lbl" x="${i[0] - 13}" y="${i[1] + 16}">${i[3]}</text><text class="lbl" x="${i[0] + 30}" y="${i[1] + 4}" style="fill:#E3C277">${i[4]}</text>`).join('')}
   <path class="flow data" d="M340 250 C360 200 410 220 410 300" style="stroke-dasharray:4 6"/><text class="lbl" x="420" y="210" style="fill:#8FB8E0">CONTROL LOOP FIC-101</text></svg>`;
 const SCHEM = {
-  well: ['Well cross-section', 'From surface to reservoir, every metre instrumented.', 'Downhole sensors stream pressure, temperature and flow along the lateral. Our analytics turn that stream into earlier warnings and better drilling decisions.', schemWell],
+  well: ['Well cross-section', 'From surface to reservoir, every meter instrumented.', 'Downhole sensors stream pressure, temperature and flow along the lateral. Our analytics turn that stream into earlier warnings and better drilling decisions.', schemWell],
   power: ['Grid in motion', 'Generation, storage and demand, balanced in real time.', 'Wind, solar and gas generation flow through substations and storage to the loads that depend on them. Digital twins and forecasting keep the system balanced.', schemPower],
-  gcc: ['Delivery network', 'One capability centre, connected to operations worldwide.', 'Engineering, data and digital teams in India working as one with field operations across time zones.', schemGcc],
+  gcc: ['Delivery network', 'One capability center, connected to operations worldwide.', 'Engineering, data and digital teams in India working as one with field operations across time zones.', schemGcc],
   pid: ['Engineering view', 'Piping, instruments and control loops, made digital.', 'Every tag on a P&ID is a data point. We connect instruments, control loops and equipment into software your engineers can trust.', schemPid]
 };
 const schemFor = (kind, key) => kind === 'serve' ? ({ 'oil-gas': 'well', 'oil-service': 'well', renewables: 'power', energy: 'power', gccs: 'gcc', 'energy-isvs': 'pid' })[key] || 'pid' : (key === 'staff-augmentation' ? 'gcc' : 'pid');
 const schemSec = (kind, key) => { if (kind === 'serve' && ['energy', 'energy-isvs', 'oil-service'].includes(key)) return ''; const s = SCHEM[schemFor(kind, key)], model = kind === 'serve' && window.INDMODEL && INDMODEL.has(key);
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">${model ? INDMODEL.note(key) : 'Illustrative schematic · simulated readings'}</p></div></div>${model ? INDMODEL.html(key) : kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">${model ? INDMODEL.note(key) : 'Illustrative schematic · simulated readings'}</p></div></div>${model ? INDMODEL.html(key) : kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
 
 /* ---- product dashboards ---- */
 const DASH = {
@@ -330,7 +332,7 @@ const DASH = {
 };
 const gaugeSvg = (g, i) => { const pct = g[1] / g[2]; return `<div class="dg"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="dg-t"/><path d="M10 64 A50 50 0 0 1 110 64" class="dg-v" pathLength="1" style="stroke-dashoffset:${(1 - pct).toFixed(3)}" data-gauge="${i}"/></svg><b data-gnum="${i}">${g[1].toLocaleString('en-US')}</b><small>${E(g[0])}${g[3] ? ' · ' + g[3] : ''}</small></div>`; };
 const dashSec = key => { const d = DASH[key]; if (!d) return ''; const mx = Math.max(...d.bars[1].map(b => b[1]));
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Product in action</span><h2 class="rv">A control room view of <em class="gold-t">${E(C.products[key].name)}.</em></h2></div><div><p class="lead rv">The kind of live picture your teams get once operations run on one connected platform.</p><p class="eng-note rv">${d.fixed ? 'Funnel figures from the Udbhav case study · other values illustrative' : 'Illustrative dashboard · simulated data'}</p></div></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">A control room view of <em class="gold-t">${E(C.products[key].name)}.</em></h2></div><div><p class="lead rv">The kind of live picture your teams get once operations run on one connected platform.</p><p class="eng-note rv">${d.fixed ? 'Funnel figures from the Udbhav case study · other values illustrative' : 'Illustrative dashboard · simulated data'}</p></div></div>
   <div class="dash rv" data-dash="${key}"><div class="twin-top"><span class="live"><i></i>${E(d.t)}</span><span class="clock" data-clock>--:--:--</span></div>
   <div class="dash-grid"><div class="dp">${d.g.map(gaugeSvg).join('')}</div>
   <div class="dp dp-wide"><small class="dp-k">${E(d.line[0])} · ${E(d.line[1])}</small><b class="dp-big" data-lnum>${d.line[2]}</b><svg class="dl" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="dl-a" data-larea d=""/><path class="dl-l" data-lline d=""/></svg></div>
@@ -399,7 +401,7 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('Our companies', 'Companies in <em class="gold-t">the ScaleIQ universe</em>', '<p class="lead rv">Each company brings deep expertise in a part of energy and stays focused on the work it knows best.</p>')}
+  ${sec(`<div class="wrap">${secHead('', 'Companies in <em class="gold-t">the ScaleIQ universe</em>', '<p class="lead rv">Each company brings deep expertise in a part of energy and stays focused on the work it knows best.</p>')}
     <article class="company-card rv"><div class="company-image"><img src="img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="#/about/companies">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}
@@ -425,7 +427,7 @@ function topic(kind, key) {
   // Application Development & Management: topics as opening panels, no engineering view and no case study
   const adm = key === 'application-development-management';
   const intro = art && !isServe ? `<h2 class="sx-vh">What this service covers</h2><div class="svt-intro rv">${d.intro.map(p => `<p class="lead">${E(p)}</p>`).join('')}</div>` : '';
-  let h = phero({ cls: art ? 'og-hero' + (isServe ? '' : ' svc-hero') : '', crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: art ? '' : d.name, title: d.title, leads: art && !isServe ? [] : d.intro,
+  let h = phero({ cls: art ? 'og-hero' + (isServe ? '' : ' svc-hero') : '', crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services', '/' + base], [d.name]], title: d.title, leads: art && !isServe ? [] : d.intro,
     viz: art || dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
   if (og && d.tabs && window.OGPLATES) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">How we help at each stage of oil and gas</h2><p class="lead rv">From the field to the fuel station, we connect the data, systems and teams behind each stage.</p></div></div>${OGPLATES.html(d.tabs, E)}</div>`, { cls: 'ogp-sec' });
   else if (isServe && d.tabs && window.INDSEC && INDSEC.has(key)) h += sec(`<div class="wrap">${INDSEC.html(key, d.tabs, E)}</div>`, { cls: INDSEC.cls(key) });
@@ -453,7 +455,7 @@ function topic(kind, key) {
 }
 
 function productIndex() {
-  let h = phero({ crumb: [['Home', '/'], ['Products']], tag: 'Products', title: ['Products for', 'oil and gas operations'], leads: ['Four products for oil and gas workflows, analytics and operational decisions.'] });
+  let h = phero({ crumb: [['Home', '/'], ['Products']], title: ['Products for', 'oil and gas operations'], leads: ['Four products for oil and gas workflows, analytics and operational decisions.'] });
   h += sec(`<div class="wrap"><h2 class="sx-vh">All products</h2><div class="idx idx4 dk" style="background:none">${PROD.map((k, i) => { const p = C.products[k]; return `<a class="rv" href="#/products/${k}" style="color:var(--navy);background:#fff;border-color:rgba(216,178,90,.4)"><div class="pimg"><img src="img/${k}.jpg" alt="${E(p.name)}"></div><span class="n" style="color:var(--gold-dk)">${E(p.tag)}</span><div><h3>${E(p.name)}</h3><p style="color:var(--muted)">${E(p.desc.split('. ')[0])}.</p></div><span class="more" style="color:var(--gold-deep)">See product details ${A}</span></a>`; }).join('')}</div></div>`);
   h += cta();
   return { title: 'Products | ScaleIQ', html: h, deg: 0 };
@@ -461,7 +463,7 @@ function productIndex() {
 
 function product(key) {
   const p = C.products[key];
-  let h = phero({ crumb: [['Home', '/'], ['Products', '/products'], [p.name]], tag: p.tag, titleHtml: `<em class="gold-t">${E(p.name)}</em>`, leads: [p.desc], btns: `<a class="btn btn-gold" href="#/contact">Request a Demo ${A}</a>` });
+  let h = phero({ crumb: [['Home', '/'], ['Products', '/products'], [p.name]], title: [p.name], leads: [p.desc], btns: `<a class="btn btn-gold" href="#/contact">Request a Demo ${A}</a>` });
   h += chips(p.feats);
   h += sec(`<div class="wrap"><div class="photo rv" style="aspect-ratio:21/9"><img src="img/${key}.jpg" alt="${E(p.name)}"></div></div>`, { cls: 'pg', scene: 'page' });
   h += dashSec(key);
@@ -477,7 +479,7 @@ function product(key) {
 /* ---------- About ---------- */
 function model() {
   const m = C.model;
-  let h = phero({ crumb: [['Home', '/'], ['About'], ['The ScaleIQ Model']], tag: 'About', title: ['The ScaleIQ', 'Model'], leads: [m.intro] });
+  let h = phero({ crumb: [['Home', '/'], ['About'], ['The ScaleIQ Model']], title: ['The ScaleIQ', 'Model'], leads: [m.intro] });
   h += chips(m.pills);
   h += sec(`<div class="wrap"><h2 class="sx-vh">What the model is built on</h2><div class="longs">${m.cards.map((c, i) => `<article class="rv"><div><span class="n">${pad(i + 1)}</span><h3>${E(c.t)}</h3></div><p>${E(c.d)}</p></article>`).join('')}</div></div>`);
   h += cta();
@@ -485,11 +487,11 @@ function model() {
 }
 function grow() {
   const g = C.grow;
-  let h = phero({ crumb: [['Home', '/'], ['About'], ['How We Grow']], tag: 'How We Grow', title: [g.h], leads: [g.gm_p] });
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Growth Model</span><h2 class="rv">${E(g.gm_h)}</h2></div><div><span class="btitle rv">What We Look For</span><h3 class="rv" style="font-size:1.9rem;margin-bottom:18px">${E(g.look_h)}</h3><ul class="checks rv">${g.look.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`);
-  h += sec(`<div class="wrap">${secHead('Our Principles', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
+  let h = phero({ crumb: [['Home', '/'], ['About'], ['How We Grow']], title: [g.h], leads: [g.gm_p] });
+  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.gm_h)}</h2></div><div><span class="btitle rv">What We Look For</span><h3 class="rv" style="font-size:1.9rem;margin-bottom:18px">${E(g.look_h)}</h3><ul class="checks rv">${g.look.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`);
+  h += sec(`<div class="wrap">${secHead('', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap">${secHead('', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
   return { title: 'How We Grow | ScaleIQ', html: h };
 }
 function founder() {
@@ -506,7 +508,7 @@ function blog(slug) {
   const b = C.blogs.find(x => x.slug === slug);
   if (!b) return notFound();
   const id = s => 's-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  let h = phero({ crumb: [['Home', '/'], ['Resources'], ['Blogs', '/resources/blogs'], [b.cat]], tag: b.cat, title: [b.title], leads: [b.sub], compact: true, cls: 'blog-hero',
+  let h = phero({ crumb: [['Home', '/'], ['Resources'], ['Blogs', '/resources/blogs'], [b.title]], title: [b.title], leads: [b.sub], compact: true, cls: 'blog-hero',
     viz: `<div class="blog-viz"><img src="img/blog/${E(b.slug)}.jpg" alt="" decoding="async"></div>` });
   h = h.replace('</div><div class="ph-viz', `<div class="byline rv"><b>${E(b.author)}</b><span>·</span><span>${E(b.date)}</span><span>·</span><span>${E(b.mins)}</span></div></div><div class="ph-viz`);
   h += sec(`<div class="wrap article"><aside class="toc" aria-label="In this blog"><p class="toc-h">In this blog</p>${b.toc.map(t => `<a href="#/resources/blogs/${b.slug}" data-to="${id(t)}">${E(t)}</a>`).join('')}</aside><div class="prose">${b.sections.map(s => `<h2 id="${id(s.h)}" class="rv">${E(s.h)}</h2>${s.p.map(p => `<p class="rv">${E(p)}</p>`).join('')}`).join('')}</div></div>`);
@@ -561,10 +563,10 @@ function overview() {
   // One story, top to bottom: who we are → why we exist → our model → the two sides we work with → how we invest → proof → people → next step.
   // Copy lives in copy.js (P.aboutStory).
   const s = PG().aboutStory;
-  const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><span class="eyebrow rv">${E(o.k)}</span><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
-  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">${E(s.hero.k)}</span>
+  const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
+  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}
     <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
-  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">${E(s.why.k)}</span><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
+  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
     <div class="vs-who-img rv"><img src="img/purpose-offshore.jpg" alt="An engineer in a hard hat looking out at a lit offshore platform, overlaid with digital lines" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
   // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
   const sd = s.sides;
@@ -577,12 +579,12 @@ function overview() {
           ${t.note ? `<p class="ab-pn-note">${E(t.note)}</p>` : ''}
           <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="#${t.cta[1]}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
     </div>`;
-  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(sd.k)}</span><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
   h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">${E(s.model.k)}</span><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
       <button type="button" class="btn btn-lt rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
     <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(s.principles.k)}</span><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
-  h += sec(`<div class="wrap">${secHead(s.proof.k, E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
+  h += sec(`<div class="wrap">${secHead('', E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
   h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-lt" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])} ${A}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
   h = goldWords(h, ['ScaleIQ universe']);
   return { title: 'About | ScaleIQ', html: h };
@@ -604,7 +606,7 @@ function leadership() {
   const row = [card(rest[0], 'l1'), card(rest[1], 'l0'), card(f, 'f'), card(rest[2], 'r0'), card(rest[3], 'r1')].join('');
   const bold = x => E(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   let h = sec(`<div class="lxs" id="lxs">
-      <div class="wrap lxs-intro">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<span class="eyebrow">${E(f[1])}</span>
+      <div class="wrap lxs-intro">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}
         <p class="lxs-name">${E(f[0])}</p><p class="lxs-quote">${E(fn.h)}</p><p class="lxs-why">${E(l.why)}</p>
         <button type="button" class="btn btn-lt" data-fn-open>Read the founder's note ${A}</button></div>
       <div class="wrap lxs-head"><h1>The Leadership</h1><p class="lead">${E(l.intro)}</p></div>
@@ -760,7 +762,7 @@ function culture() {
   // The founder quote band and the "Life at ScaleIQ" photo row were removed (Dec 2026): the founder's note now lives
   // on Leadership, and the photos were stand-ins, not ScaleIQ's own.
   const c = C.culture;
-  let h = sec(`<div class="wrap"><div class="vs-hero cx-hero">${crumb([['Home', '/'], ['People & Culture'], ['Our Culture']])}<span class="eyebrow rv">${E(c.k)}</span>
+  let h = sec(`<div class="wrap"><div class="vs-hero cx-hero">${crumb([['Home', '/'], ['People & Culture'], ['Our Culture']])}
     <div class="vs-split"><h1 class="rv">${E(c.h)}</h1><div>${c.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div></div></div>`, { cls: 'vs-hero-sec cx-hero-sec' });
   h += sec(`<div class="wrap"><h2 class="sx-vh">What we share</h2><div class="cx-steps">${c.items.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
       <div class="cx-pic">${cxArt(i)}<span class="cx-n">${E(x.n)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { cls: 'cx-steps-sec' });
@@ -782,15 +784,15 @@ function joinArt() {
 }
 function join() {
   const j = C.join;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], btns: `<button type="button" class="btn btn-gold" data-to="jx-roles">Find where you fit ${A}</button>`, viz: joinArt(), cls: 'jx-hero' });
+  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], title: [j.h], leads: [j.p], btns: `<button type="button" class="btn btn-gold" data-to="jx-roles">Find where you fit ${A}</button>`, viz: joinArt(), cls: 'jx-hero' });
   // the culture part of the page (Our Culture was merged in here, Dec 2026): three product-style card pictures
-  h += sec(`<div class="wrap">${secHead(j.how_k, E(j.how_h))}<p class="lead rv jx-find-p">${E(j.how_p)}</p><div class="cx-steps">${j.how.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
+  h += sec(`<div class="wrap">${secHead('', E(j.how_h))}<p class="lead rv jx-find-p">${E(j.how_p)}</p><div class="cx-steps">${j.how.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
       <div class="cx-pic">${cxArt(i)}<span class="cx-n">${pad(i + 1)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { id: 'jx-how', cls: 'cx-steps-sec jx-how' });
   h = goldWords(h, ['ScaleIQ universe'], 'p');
   h += sec(`<div class="wrap">${secHead(j.find_k, E(j.find_h))}<p class="lead rv jx-find-p">${E(j.find_p)}</p>${pgVTabs('area', j.areas, x => `<div class="jx-area"><h3>${E(x.h)}</h3><p>${E(x.p)}</p>${pgChecks(x.b)}
       <div class="jx-open"><div class="jx-st"><i class="jx-dot" aria-hidden="true"></i><div><b>${E(j.none_h)}</b><p>${E(j.none_p)}</p></div></div><a class="btn btn-gold" href="#/contact">${E(j.none_cta)} ${A}</a></div></div>`)}
     <div class="jx-any rv"><div><b>${E(j.any_h)}</b><p>${E(j.any_p)}</p></div><a class="btn btn-line" href="#/contact">${E(j.any_cta)} ${A}</a></div></div>`, { id: 'jx-roles', cls: 'jx-roles' });
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_k)}</span><h2 class="rv">${E(j.every_h)}</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(j.every_h)}</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Join Us | ScaleIQ', html: h };
 }
 
@@ -801,11 +803,11 @@ function companies() {
     ['hvms-heavy-vehicle-management', 'Fleet & Field Operations', 'HVMS – Transforming Fleet Operations into a Data-Driven Enterprise Capability', 'A leading energy services company was managing a large, geographically distributed heavy vehicle fleet that supported critical field operations across multiple service locations. Fleet decisions were largely reactive; utilization visibility was limited and cost control depended heavily on external rentals that inflated operating expenses significantly. The solution transformed fleet operations into a coordinated, data-driven function that scales with business demand.'],
     ['udbhav-ai-innovation-ecosystem', 'Innovation Ecosystems', 'Udbhav - Creating a Competitive AI Innovation Ecosystem', 'An oil and gas industry leader launched Udbhav, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise.'],
     ['well-intervention-planning-unit-utilization', 'Well Intervention', 'Optimizing Well Intervention Planning and Unit Utilization', 'Planning well intervention activities across multiple assets is often managed through manual coordination and fragmented spreadsheets. This solution introduces a structured digital planning workspace enabling smarter resource allocation.']];
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], tag: 'Portfolio', title: ['Companies that keep their name, and gain', 'everything else.'], leads: [o.intro], viz: false, cls: 'stack-head' });
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], title: ['Companies that keep their name, and gain', 'everything else.'], leads: [o.intro], viz: false, cls: 'stack-head' });
   h += sec(`<div class="wrap"><article class="oc-oges rv"><div class="oc-txt"><span class="oc-chip">${E(o.tag)}</span><h2>${E(o.name)}</h2><p>${E(o.d)}</p><a class="oc-visit" href="https://oges.co" target="_blank" rel="noopener">Visit oges.co <span aria-hidden="true">&#8599;</span></a></div><div class="oc-img"><img src="img/portfolio/oges-visual.jpg" alt="Oges logo over a refinery at dusk" loading="lazy"></div></article></div>`, { id: 'oges' });
   // "What Oges has built": same scroll motion as "Our Model" on About: the heading stays put on the left while
   // one card per product slides up and stacks over the one before
-  h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><span class="eyebrow rv">Oges products</span><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-lt rv" href="#/products">See all products ${A}</a></div></div>
+  h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-lt rv" href="#/products">See all products ${A}</a></div></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-lt oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
@@ -882,7 +884,7 @@ const baCompare = m => { if (!window.DIORAMA || !DIORAMA.compare) return '';
    then the six points as text, then "What doesn't change". */
 const igFilm = m => { const scr = (k, t) => `<figure class="igf-scr igf-${k}"><div class="igf-frame"><div class="igf-view"><canvas aria-hidden="true"></canvas><div class="mv-fade"></div>
       <span class="igf-badge">${t}</span><figcaption class="mv-cap" aria-live="polite"><i>01</i><b>${E(m.ba[0][0])}</b><span></span></figcaption></div></div></figure>`;
-  return `<div class="wrap"><header class="igf-head"><span class="eyebrow rv">${E(m.co_l)}</span><h2 class="rv">${E(m.co_h)}</h2><p class="lead rv">${E(m.co_p)}</p></header>
+  return `<div class="wrap"><header class="igf-head"><h2 class="rv">${E(m.co_h)}</h2><p class="lead rv">${E(m.co_p)}</p></header>
     <div class="igf-screens">${scr('a', 'Before · building alone')}${scr('b', 'After · inside ScaleIQ')}</div>
     <p class="igf-ill">Illustrative animation</p>
     <div class="igf-strip"><button type="button" class="igf-pp" aria-label="Pause"></button>
@@ -923,7 +925,7 @@ function baInit() {
 }
 
 /* Impact & Growth, "For the Industry": six areas as one isometric journey (DIORAMA.mountJourney), scroll-driven */
-const jrHead = m => `<div class="jr-head"><div><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2></div>
+const jrHead = m => `<div class="jr-head"><div><h2 class="rv">${E(m.ind_h)}</h2></div>
     <div class="jr-side"><div class="jr-stats rv"><div><b>378+</b><span>Projects delivered across the group</span></div></div><p class="lead rv">${E(m.ind_p)}</p></div></div>`;
 const jrStage = (cats, head, foot) => `<div class="jr" style="--n:${cats.length}"><div class="jr-pin"><div class="wrap">${head}
     <div class="jr-stage" role="img" aria-label="Six isometric industrial scenes in a row, one per area: a cut-away reservoir, a drilling rig, a fleet yard, a process unit with safety systems, a well-intervention spread and an innovation centre with solar"></div>
@@ -963,7 +965,7 @@ const pnStage = m => { const n = m.enablers.length, cx = 260, cy = 260, R = 188;
     ${pts.map(([x, y], i) => `<g class="pn-node" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="32"/><text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text></g>`).join('')}
   </svg>`;
   return `<div class="pn" style="--n:${n}"><div class="pn-pin"><div class="wrap">
-    <div class="stack-head-row">${secHead('For the Portfolio', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div>
+    <div class="stack-head-row">${secHead('', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div>
     <div class="pn-grid"><div class="pn-fig">${svg}</div>
       <ol class="pn-list">${m.enablers.map((a, i) => `<li data-i="${i}"><span class="pn-num">${String(i + 1).padStart(2, '0')}</span><div><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div></li>`).join('')}</ol></div>
   </div></div></div>`; };
@@ -983,11 +985,11 @@ function pnInit() {
 }
 /* Impact & Growth v4: one story from the portfolio's point of view. Growth (what happens to a company inside ScaleIQ),
    then Impact (what the portfolio delivers). No "For the Company / Industry" labels. */
-const igStats = m => `<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(m.stats_l)}</span><h2 class="rv">${E(m.stats_h)}</h2></div></div>
+const igStats = m => `<div class="wrap"><div class="sec-head"><div><h2 class="rv">${E(m.stats_h)}</h2></div></div>
     <dl class="ig-stats rv">${m.stats.map(([n, sfx, l]) => `<div><dt><span class="ig-count" data-to="${n}">${n}</span>${E(sfx)}</dt><dd>${E(l)}</dd></div>`).join('')}</dl></div>`;
-const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead(m.st_l, E(m.st_h))}</div>
+const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead('', E(m.st_h))}</div>
     <ol class="ig-stages">${m.stages.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ig-st-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3><small>${String(i + 1).padStart(2, '0')} —</small> ${E(t)}</h3><p>${E(d)}</p></li>`).join('')}</ol></div>`;
-const igPortfolio = m => `<div class="wrap"><div class="igv-head"><span class="eyebrow rv">The portfolio today</span><h2 class="rv">${E(m.pf_h)}</h2></div>
+const igPortfolio = m => `<div class="wrap"><div class="igv-head"><h2 class="rv">${E(m.pf_h)}</h2></div>
     <div class="ig-pf">${m.pf.map(c => { const ext = /^https?:/.test(c.href);
       return `<article class="ig-pf-card rv${c.img ? '' : ' ig-pf-open'}">${c.img ? `<span class="ig-pf-logo"><img src="${c.img}" alt="${E(c.alt)}" loading="lazy"></span>` : `<span class="ig-pf-plus" aria-hidden="true">+</span>`}
         <h3>${E(c.t)}</h3><p>${E(c.d)}</p><a class="pg-link" href="${c.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${E(c.l)} ${ext ? '<span aria-hidden="true">&#8599;</span>' : A}</a></article>`; }).join('')}</div></div>`;
@@ -995,12 +997,12 @@ const igPortfolio = m => `<div class="wrap"><div class="igv-head"><span class="e
    joined by a gold line (Company joins → Platform → Network → Standards), text on the right, on navy */
 const igCompound = m => `<div class="wrap igv-comp"><div class="igc3 rv" role="img" aria-label="${E(`${m.comp_cycle.join(', then ')}: what each company brings in strengthens what the next one starts with`)}">
       <div class="igc3-view">${window.IGCOMP_SVG || ''}</div><div class="igc3-ls" aria-hidden="true">${m.comp_cycle.map(c => `<span class="igc3-l">${E(c)}</span>`).join('')}</div></div>
-    <div class="igv-comp-t"><span class="eyebrow rv">${E(m.comp_l)}</span><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`;
+    <div class="igv-comp-t"><h2 class="rv">${E(m.comp_h)}</h2><p class="lead rv">${E(m.comp_p)}</p></div></div>`;
 /* Portfolio impact (design v5): heading and source, then one card per result (the six-scene journey strip was removed at Hritika's request, 2 Dec 2026) */
 /* Portfolio impact: Hritika's project cards (photo with its data card, number, title and icon, Before line, gold figures) */
 const IGV_IC = {layers:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',drill:'<path d="M12 2v6"/><path d="M8 8h8l-2 9h-4L8 8Z"/><path d="M12 17v5"/>',truck:'<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',string:'<path d="M3 12h18"/><rect x="6" y="9" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',bars:'<path d="M5 20V14"/><path d="M10 20V10"/><path d="M15 20V6"/><path d="M20 20V3"/>',sun:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/>'};
 const igvIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IGV_IC[k] || ''}</svg>`;
-const igResults = m => `<div class="wrap igv-head"><span class="eyebrow rv">${E(m.ind_l)}</span><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
+const igResults = m => `<div class="wrap igv-head"><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
   <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f, img, alt, ic, fi], i) => `<article class="igv-rc rv">
       <div class="igv-rc-m"><img src="img/impact/results/${img}.jpg" alt="${E(alt)}" loading="lazy" decoding="async"><span class="igv-rc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="igv-rc-b"><div class="igv-rc-h"><h3>${E(t)}</h3><span class="igv-rc-i">${igvIc(ic)}</span></div><p>${E(b)}</p>
@@ -1038,7 +1040,7 @@ function igInit() {
 function impact() {
   const m = C.impact, P = PG();
   const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/about/impact" data-jump="portfolio-impact">See portfolio impact ${A}</a>`;
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
   h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
@@ -1217,7 +1219,7 @@ const KS = {
     routes: [{ p: ['y1', 'mid', 'w1'] }, { p: ['y2', 'mid', 'w3'], beg: 1.2 }, { p: ['y1', 'mid', 'w2'], beg: 2, back: 1 }, { p: ['y2', 'mid', 'w2'], beg: 3, back: 1 }],
     chips: [{ at: 'y2', text: s.you, side: 'l' }, { at: 'mid', text: s.both, g: 1, side: 't' }, { at: 'w1', text: s.we, side: 'r' }] }, 'Illustration: your strengths and the ScaleIQ group joined by a bridge, with value flowing in both directions')
 };
-const kxHero = (c, key, last, to) => phero({ crumb: last === 'Contact Us' ? [['Home', '/'], [last]] : [['Home', '/'], ['Contact', '/contact'], [last]], tag: c.tag, titleHtml: ctGold(c.h, c.gold), leads: [c.p],
+const kxHero = (c, key, last, to) => phero({ crumb: last === 'Contact Us' ? [['Home', '/'], [last]] : [['Home', '/'], ['Contact', '/contact'], [last]], titleHtml: ctGold(c.h, c.gold), leads: [c.p],
   btns: `<button type="button" class="btn btn-gold" data-to="${to}">${E(c.cta)} ${A}</button>`, viz: `<div class="ks-wrap">${KS[key](c.scene)}</div>`, cls: 'kx-hero' })
   .replace('<div class="wrap ph-grid">', '<canvas class="kx-bg" aria-hidden="true"></canvas><div class="wrap ph-grid">');
 
@@ -1273,12 +1275,12 @@ function kxLetterInit(f) {
     location.href = `mailto:${L.to}?subject=${encodeURIComponent(`[${refId}] ${L.sub(v)}`)}&body=${encodeURIComponent(body)}`;
     f.classList.add('sent'); ok.textContent = `Your email app is opening with the letter addressed to ${L.to}.`; ok.hidden = false; });
 }
-const kxLetterSec = (key, c, id) => sec(`<div class="wrap kx-talk"><div class="kx-talk-copy"><span class="eyebrow rv">${E(c.lk)}</span><h2 class="rv">${E(c.lh)}</h2><p class="lead rv">${E(c.lp)}</p>
+const kxLetterSec = (key, c, id) => sec(`<div class="wrap kx-talk"><div class="kx-talk-copy"><h2 class="rv">${E(c.lh)}</h2><p class="lead rv">${E(c.lp)}</p>
     ${c.side.length ? `<dl class="kx-lines rv">${c.side.map(l => `<div><dt>${E(l[0])}</dt><dd>${Array.isArray(l[1]) ? l[1].map(E).join('<br>') : kxMail(l[1])}${l[2] ? `<span class="kx-ph">Phone <a href="tel:${CT.PHONE[1]}">${E(CT.PHONE[0])}</a></span>` : ''}</dd></div>`).join('')}</dl>` : ''}</div>
   <div class="kx-paper rv">${kxLetter(key, c)}</div></div>`, { id, cls: 'kx-sec kx-alt kx-letter-sec' });
 const kxFaq = (c, id) => sec(`<div class="wrap kx-faq"><div class="kx-faq-head"><span class="eyebrow rv">FAQ</span><h2 class="rv">${E(c.faqH)}</h2></div>
   <div class="kx-faq-list rv">${c.faq.map(f => `<div class="acc" data-open="false"><button aria-expanded="false"><span class="t">${E(f[0])}</span><i class="kx-plus" aria-hidden="true"></i></button><div class="acc-p"><div><p>${E(f[1])}</p></div></div></div>`).join('')}</div></div>`, { id: id + '-faq', cls: 'kx-sec' });
-const kxSteps = (k, h, steps) => sec(`<div class="wrap">${secHead(k, E(h))}${pgFlow(steps)}</div>`, { cls: 'kx-sec' });
+const kxSteps = (k, h, steps) => sec(`<div class="wrap">${secHead('', E(h))}${pgFlow(steps)}</div>`, { cls: 'kx-sec' });
 
 function contact() {
   const c = CT.contact;
@@ -1291,7 +1293,7 @@ function contact() {
 function investors() {
   const c = CT.investors;
   let h = kxHero(c, 'investors', 'For Investors', 'inv-talk');
-  h += sec(`<div class="wrap">${secHead(c.wk, E(c.wh))}<ol class="kx-thesis">${c.thesis.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead('', E(c.wh))}<ol class="kx-thesis">${c.thesis.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.nk, c.nh, c.next);
   h += kxLetterSec('investors', c, 'inv-talk');
   h += kxFaq(c, 'inv');
@@ -1303,7 +1305,7 @@ function founders() {
   h += sec(`<div class="wrap"><ul class="kx-pact">${c.pact.map(p => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>${E(p[0])}</b><span>${E(p[1])}</span></div></li>`).join('')}</ul></div>`, { cls: 'kx-sec kx-pact-sec' });
   const ico = { keep: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', add: '<path d="M12 5v14M5 12h14"/>' };
   const col = (k, cls, arr) => `<div class="kx-col ${cls} rv"><span class="kx-k">${E(k)}</span><ul>${arr.map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico[cls]}</svg><div><b>${E(x[0])}</b><p>${E(x[1])}</p></div></li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead(c.sk, E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead('', E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.hk, c.hh, c.how);
   h += kxLetterSec('founders', c, 'fd-talk');
   h += kxFaq(c, 'fd');
@@ -1313,11 +1315,11 @@ function partners() {
   const c = CT.partners;
   let h = kxHero(c, 'partners', 'For Partners', 'pt-talk');
   const side = (s, cls) => `<div class="kx-side ${cls}"><span class="kx-k">${E(s.k)}</span><ul>${s.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead(c.bk, E(c.bh))}<div class="kx-xchg rv">${side(c.you, 'you')}
+  h += sec(`<div class="wrap">${secHead('', E(c.bh))}<div class="kx-xchg rv">${side(c.you, 'you')}
       <div class="kx-mid"><span class="kx-flow l" aria-hidden="true"><i></i><i></i><i></i></span><span class="kx-flow r" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="kx-both"><span class="kx-k">${E(c.both.k)}</span><ul>${c.both.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>
       ${side(c.we, 'we')}</div></div>`, { cls: 'kx-sec' });
-  h += sec(`<div class="wrap">${secHead(c.tk, E(c.th))}<ol class="kx-cards">${c.types.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead('', E(c.th))}<ol class="kx-cards">${c.types.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
   h += kxLetterSec('partners', c, 'pt-talk');
   h += kxFaq(c, 'pt');
   return { title: 'For Partners | ScaleIQ', html: h };
@@ -1530,6 +1532,8 @@ async function navigate(first) {
   CASES = [];
   const page = resolve(path);
   view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
+  SXGOLD.apply(view);
+  const cr = $('.crumb', view); $('#crumbs').replaceChildren(...(cr ? [cr] : []));
   curPath = path;
   const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp; document.body.dataset.route = path.replace(/\/+$/, '') || '/';
   // gold circuit lines above headings removed at the client's request (addTraces kept for reference)
