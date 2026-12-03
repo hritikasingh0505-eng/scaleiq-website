@@ -3456,3 +3456,11 @@ html body #view#view#view > section.lxs-sec{padding:0!important}
   #view .cx-step .cx-art.cu{right:auto;width:125%;height:82.5%;transform:scale(.8);transform-origin:0 0}
 }
 .cu-2 .cu-share{top:auto;bottom:7%;left:7%;transform:none}
+/* Case-study filter: sub-categories grouped under their category heading */
+#view .rx-f-grp li.rx-f-h{margin:12px 0 2px;font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9A7520}
+#view .rx-f-grp li.rx-f-h:first-child{margin-top:0}
+#view .rx-f-grouped li:not(.rx-f-h) label{padding-left:2px}
+/* the tab bar holds the filter, which is a fixed bottom sheet on phones; a leftover reveal transform/filter on the bar
+   would anchor the sheet to the bar instead of the screen, so the bar only fades in */
+#view .rx-tabs.rv{transform:none!important;filter:none!important;will-change:opacity!important}
+#view .rx-cta .btn{white-space:nowrap;flex-shrink:0}
