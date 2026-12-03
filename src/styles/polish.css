@@ -105,7 +105,7 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
   html body #view#view#view#view#view#view > section.igf-sec { padding: 0 !important; }
   #view :is(.igf-1, .igf-2) { display: flex; flex-direction: column; justify-content: center; min-height: var(--scr); padding: var(--scr-pad) 0; box-sizing: border-box; }
   #view .igf-head { margin-bottom: 24px; }
-  #view .igf-1 .igf-view { aspect-ratio: auto; height: calc(var(--scr) - 2 * var(--scr-pad) - 330px); min-height: 220px; }
+  #view .igf-1 .igf-view { aspect-ratio: auto; height: calc(var(--scr) - 2 * var(--scr-pad) - 416px); min-height: 190px; }
   #view .igf-strip { margin-top: 20px; } #view .igf-pts { margin-top: 0; }
   #view .igf-2 .igf-pts li { padding: clamp(5px, 1.2svh, 14px) 10px; } #view .igf-sec .ig-keep { margin-top: 24px; }
   /* Industries grid: exactly one screen */
@@ -165,4 +165,29 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
   /* closing band: gold as tall as the screen; only the last part fades into the footer, as before */
   html body #view#view > section#rethink { background: linear-gradient(180deg, #D8B25A 0%, #D8B25A calc(100% - 220px), #716440 100%) !important; }
   html body #view#view section#leaders .lps-media { aspect-ratio: auto; height: clamp(170px, calc(var(--scr) - 2 * var(--scr-pad) - 400px), 380px); }
+}
+
+/* ---------- Nothing sits on top of a picture or other text ---------- */
+/* Case Studies and Blogs: the drawing stops above the tabs */
+html body #view .rx-head .rx-sch { top: auto; bottom: 42px; }
+/* Impact film: the label sits above each scene and the caption below it */
+#view .igf-frame { padding: 52px 0 56px; }
+#view .igf-view .igf-badge { top: -42px; }
+#view .igf-view .mv-cap { bottom: -48px; padding: 8px 14px; }
+/* Home, first scene: the 3D scene fades out behind the headline and buttons at every scroll step */
+@media (min-width: 981px) { #view .sxh-cv { -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); } }
+/* Home, About ScaleIQ: the closing line stands beside the scene, at heading size */
+@media (min-width: 981px) {
+  html body #view .sx-about:not(.sx-linear) .sx-conclusion { left: 76%; width: min(560px, 40vw); }
+  html body #view#view#view#view#view#view#view .sx-conclusion :is(.sx-conclusion-brand, .sx-conclusion-words, .sx-conclusion-words > span) { font-size: var(--fs-l) !important; line-height: 1.15 !important; font-weight: 600 !important; }
+}
+/* Home, Companies: the picture keeps to its own column on tablets */
+html body.sx-home #view .company-image { width: 100%; min-width: 0; height: 100%; }
+/* Join Us: the small drawings shrink on short screens */
+@media (min-width: 981px) and (max-height: 820px) { #view .jx-how .cx-art > * { zoom: .74; } }
+@media (max-width: 600px) {
+  #view .jx-how .cx-art > * { zoom: .74; }
+  /* The ScaleIQ Model, How We Grow: the globe sits between its labels */
+  #view .ph-viz .wbox .wb { letter-spacing: .06em; white-space: nowrap; } #view .ph-viz .wbox .wb.tr { left: 16px; right: auto; top: 36px; }
+  #view .ph-viz .wbox canvas { inset: 62px 0 auto; height: calc(100% - 104px); }
 }
