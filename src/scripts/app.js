@@ -63,7 +63,7 @@ const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
 // the closing section (Let's scale with intelligence: the deck's closing line) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>Two ways<br>to start.</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn rt-btn" href="#/contact/founders">Talk to us about joining</a><a class="btn rt-btn rt-btn--line" href="#/contact">Bring us a problem</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Let's scale<br>with intelligence.</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn btn-line" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-lt" href="#/contact">Bring us a problem ${A}</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -1529,8 +1529,7 @@ async function navigate(first) {
   if (!first) { view.classList.add('out'); await sleep(reduce ? 0 : 200); }
   CASES = [];
   const page = resolve(path);
-  // the closing band invites people to get in touch, so the contact pages (which end on their own form and FAQ) leave it out
-  view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 && !/^\/contact(\/|$)/.test(path) ? rethink() : '');
+  view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
   curPath = path;
   const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp; document.body.dataset.route = path.replace(/\/+$/, '') || '/';
   // gold circuit lines above headings removed at the client's request (addTraces kept for reference)
