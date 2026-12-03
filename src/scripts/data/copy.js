@@ -83,7 +83,7 @@
             ['Sell new', 'Investment in new AI products built on your domain knowledge.'],
             ['Deliver for less', 'AI in how the work gets done lowers the cost of every project.']],
           note: 'Your leaders, your clients and your IP stay yours.',
-          start: 'It starts with a confidential conversation with our corporate development team.', cta: ['Start a confidential conversation', '/contact/portfolio-companies'] },
+          start: 'It starts with a confidential conversation with our corporate development team.', cta: ['Start a confidential conversation', '/contact/founders'] },
         { id: 'e', k: 'For energy companies', sub: 'Operators, majors, utilities and GCCs',
           who: 'You run energy operations, or the technology behind them: oil and gas operators, drilling contractors, refining and downstream, renewables and utilities, energy majors and their global capability centers.',
           gap: 'The AI work that matters most is complex and needs people who know the domain. Large IT firms are slow to show value, and the specialists who know the work are small and hard to find.',
@@ -103,7 +103,7 @@
       cta: ['Meet our leadership', '/about/leadership'], cta2: ["Read the founder's note", '/about/founders-note'] },
     close: { h: 'Start with a conversation',
       p: 'Founders thinking about what comes next and energy companies with a problem to solve both start in the same place.',
-      btns: [['For founders: talk to us about joining', '/contact/portfolio-companies'], ['For energy companies: tell us what you need', '/contact']] }
+      btns: [['For founders: talk to us about joining', '/contact/founders'], ['For energy companies: tell us what you need', '/contact']] }
   };
 
   /* ---------- People & Culture (rewritten Dec 2026; rationale in docs/content/pages/people-culture.md) ----------
@@ -201,34 +201,7 @@
     udbhav: 'Udbhav is our AI innovation program for energy companies. Teams explore and test AI on real operational problems in a structured way, and build practical AI skills.' };
   Object.keys(pd).forEach(k => { if (C.products[k]) C.products[k].desc = pd[k]; });
 
-  /* ---------- Contact ---------- */
-  set(C.contact, { h: 'Contact ScaleIQ', p: 'Questions about ScaleIQ, our portfolio or our work? A real person reads every message.',
-    sp_h: 'Find the right page for your enquiry', sp_p: 'Three common conversations have their own page.',
-    form_h: 'Send us a message', form_p: 'We reply to most messages within one to two business days.' });
-  set(C.investors, { h: 'For investors: backing energy technology with permanent capital',
-    p: 'ScaleIQ is raising permanent capital to back and build energy-technology companies. This page is for investors evaluating that opportunity.',
-    form_h: 'Request the investor deck', form_p: 'The deck is confidential and shared with verified investors only. Our team reviews every request.',
-    note: 'Our team reviews each request before sending the deck.' });
-  const ib = [['An underserved market', 'Energy is huge and mission-critical, but its software has been left to legacy vendors. Generalist investors rarely know the domain well enough to invest. That gap is the opportunity: a large market with real, recurring demand.'],
-    ['Buy-and-build, focused on energy', 'We back founder-led energy-technology companies with strong products and real customers. We then grow them with permanent capital, shared infrastructure and group-wide business development.'],
-    ['Traction you can check', 'Our first portfolio company, Oges, has delivered 378+ projects for operators, drilling contractors and service companies. 17 public case studies document the results. The group has 715+ energy-technology specialists and 171+ customers.'],
-    ['Led by energy operators', 'Our founder spent three decades in global energy technology leadership. The rest of the leadership team also has real operating experience in energy.']];
-  C.investors.blocks.forEach((b, i) => set(b, { t: ib[i][0], d: ib[i][1] }));
-  set(C.partners, { h: 'For partners: advisors, technology partners and domain experts',
-    p: 'We work with M&A advisors, technology and delivery partners, and energy specialists who help us find, evaluate and grow companies.',
-    form_h: 'Tell us about the partnership', form_p: 'This goes to the team that evaluates partnerships. We will follow up personally.' });
-  const pb = [['M&A advisors and intermediaries', 'Do you work with founders ready to scale? We evaluate quickly and pay fair value for genuine deal flow. A referral starts a long-term relationship.'],
-    ['Technology and delivery partners', 'We work with integration partners, data and AI vendors and service providers who extend what we deliver to energy clients.'],
-    ['Industry specialists and domain experts', 'We work with subsurface engineers, safety specialists and former operators. Our engineering teams build on their judgment.']];
-  C.partners.blocks.forEach((b, i) => set(b, { t: pb[i][0], d: pb[i][1] }));
-  set(C.portco, { h: 'For founders: keep running your company, with ScaleIQ behind you',
-    p: 'This page is for founders who have built something real and are deciding, on their own terms, whether to take on backing.',
-    form_h: 'Talk to ScaleIQ leadership', form_p: 'Your message goes straight to ScaleIQ leadership, not a sales inbox. Tell us about your company and why you are reaching out.',
-    note: 'This starts a confidential conversation. Nothing is shared beyond it.' });
-  const fq = [['Will I still run my company day to day?', 'Yes. We back the leaders already running the business. You keep your name, your team and control of daily decisions. What changes is the support around you: shared infrastructure, peer companies and permanent capital with no fixed exit date.'],
-    ['What happens to my team?', 'Your team stays. We do not treat your people as a cost to cut after the deal. Portfolio companies keep hiring and keep their own leadership and culture. They gain engineering capacity, shared back-office systems and business development support.'],
-    ['Is this conversation confidential?', 'Yes. Your message goes directly to ScaleIQ leadership, not a shared inbox or sales pipeline. If the first conversation goes nowhere, it stays private.']];
-  C.portco.faq.forEach((f, i) => set(f, { t: fq[i][0], d: fq[i][1] }));
+  /* ---------- Contact: the four contact pages take their copy from data/contact.js (SXCT) ---------- */
 
   /* ---------- page titles and search descriptions (Google: unique, descriptive, brand at the end) ---------- */
   window.SXMETA = {
@@ -245,10 +218,10 @@
     '/products': ['Products for Oil and Gas Operations | ScaleIQ', 'OgesOne, WIPA, HVMS and Udbhav: software for upstream operations, well intervention, fleet management and AI innovation.'],
     '/resources/case-studies': ['Energy Case Studies | ScaleIQ', 'Case studies from live energy operations: drilling, reservoir modeling, safety, well intervention, fleet and innovation.'],
     '/resources/blogs': ['Energy Technology Blog | ScaleIQ', 'Articles on digital transformation, AI and engineering in the energy industry.'],
-    '/contact': ['Contact ScaleIQ', 'Email, phone and address for ScaleIQ in Gurugram, plus a form to send us a message.'],
-    '/contact/investors': ['For Investors: Request the Investor Deck | ScaleIQ', 'How ScaleIQ invests in energy technology, our traction and leadership, and how verified investors can request the deck.'],
-    '/contact/partners': ['For Partners and M&A Advisors | ScaleIQ', 'How ScaleIQ works with M&A advisors, technology and delivery partners, and energy domain experts.'],
-    '/contact/portfolio-companies': ['For Founders: Talk to ScaleIQ Leadership | ScaleIQ', 'What happens to your company and team if you join ScaleIQ, and how to start a confidential conversation.']
+    '/contact': ['Contact ScaleIQ | Bring Us an Energy Problem', 'Send ScaleIQ a brief about a problem in the reservoir, the well, the plant or the grid, or find the right person for investor, founder and partnership enquiries.'],
+    '/contact/investors': ['For Investors: Request the Investor Deck | ScaleIQ', 'Why ScaleIQ acquires and scales domain-driven AI companies for energy: the market, the model, the proof from Oges, and how to request the investor deck.'],
+    '/contact/partners': ['For Partners: Technology, AI and Market Partnerships | ScaleIQ', 'Partner with ScaleIQ once and reach every specialist energy AI company in the group and the energy clients they serve.'],
+    '/contact/founders': ['For Founders: Join the ScaleIQ Group | ScaleIQ', 'What stays yours and what ScaleIQ adds if your energy AI or software company joins the group. Check your fit and start a confidential conversation.']
   };
   Object.keys(C.serve).forEach(k => { window.SXMETA['/serve/' + k] = [C.serve[k].name + ': Digital and AI Solutions | ScaleIQ', C.serve[k].intro[0]]; });
   Object.keys(C.services).forEach(k => { window.SXMETA['/services/' + k] = [C.services[k].name + ' for Energy | ScaleIQ', C.services[k].intro[0]]; });

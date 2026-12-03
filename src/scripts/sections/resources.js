@@ -232,5 +232,7 @@ const SXRES = (() => {
     if (document.querySelector('.rx-hero')) { document.body.classList.add('sx-dark-top'); off.push(() => document.body.classList.remove('sx-dark-top')); }
     return () => off.forEach(f => f());
   }
-  return { list, detail, init };
+  // the case-study category for a slug (Contact Us brief builder shows related work by problem area)
+  const catOf = slug => (TAX[slug] || [])[0];
+  return { list, detail, init, catOf };
 })();

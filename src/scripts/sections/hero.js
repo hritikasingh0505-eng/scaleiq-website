@@ -245,7 +245,7 @@ const sxHero = () => `<section class="sx sxh sxh-chart" id="top" data-scene="non
     <h1 id="sx-h1"><span class="sxh-l1">Investing today,</span> <span class="sxh-l2 sx-g"><span class="sxh-w1">building</span> <span class="sxh-w2">for tomorrow</span></span></h1>
     <div class="sxh-stack"><p class="sxh-sub">Long-term capital for energy technology companies.</p><p class="sxh-sub">Energy customers and engineering teams to help them grow.</p><p class="sxh-sub">A portfolio built for the long term.</p>
     <div class="sxh-later"><p class="sx-lede">Many energy technology companies struggle to grow alone. ScaleIQ gives them long-term capital, energy customers and engineering teams, and keeps them independent.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/portfolio-companies">Discuss joining ScaleIQ <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div></div></div></div>
+      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Discuss joining ScaleIQ <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div></div></div></div>
   </div>
   <div class="sxh-askpos">
     <form class="sx-ask sxh-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
@@ -261,11 +261,11 @@ const sxHero = () => `<section class="sx sxh sxh-chart" id="top" data-scene="non
    The placeholder types out example questions until the visitor clicks into the box. */
 const SX_ASK_ROUTES = [
   [['how many', 'portfolio companies does', 'number of companies'], '/about/companies'],
-  [['how do i become', 'become a scaleiq', 'become a portfolio', 'join scaleiq', 'want to join', 'sell my company', 'acquire my company'], '/contact/portfolio-companies'],
+  [['how do i become', 'become a scaleiq', 'become a portfolio', 'join scaleiq', 'want to join', 'sell my company', 'acquire my company'], '/contact/founders'],
   [['receive', 'after joining', 'what happens', 'benefit', 'what do i get'], '/about/impact'],
   [['what we look for', 'look for', 'criteria', 'qualify', 'does scaleiq acquire', 'what kind of companies'], '/about/companies'],
   [['majority stake', 'how much equity', 'ownership'], '/about/companies'],
-  [['how long does', 'how long will', 'process take'], '/contact/portfolio-companies'],
+  [['how long does', 'how long will', 'process take'], '/contact/founders'],
   [['investment policy', 'how does scaleiq invest', 'investment approach', 'how we grow'], '/about/overview'],
   [['oges', 'wipa', 'hvms', 'udbhav'], '/about/companies'],
   [['founder', 'who started', 'ceo'], '/about/founders-note'],
