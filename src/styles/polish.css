@@ -191,3 +191,17 @@ html body.sx-home #view .company-image { width: 100%; min-width: 0; height: 100%
   #view .ph-viz .wbox .wb { letter-spacing: .06em; white-space: nowrap; } #view .ph-viz .wbox .wb.tr { left: 16px; right: auto; top: 36px; }
   #view .ph-viz .wbox canvas { inset: 62px 0 auto; height: calc(100% - 104px); }
 }
+
+/* ---------- Hover, press and keyboard focus ----------
+   Quiet and the same everywhere. :where() keeps these weak, so a button with its own hover keeps it. */
+:where(#nav, #view, #footer, #crumbs, #modal) :where(a, button, summary):where(:not(.rv)) { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease, scale .12s ease-out; }
+@media (hover: hover) {
+  #nav .logo:hover, #view :is(.lps-dot:not(.on), .oc-visit, .igf-pp, .igf-chs button, .igf-pts button, .isp-b, .op-b, .svx-b, .acc button, .ab-tablist button, .idk-n button, .ibk-n button, .kx-ph a, dd a, .lg-prose a, .lg-choice):hover { opacity: .72; }
+  #view .rx-blog:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  #view .cr-card:hover img { filter: brightness(1.08); }
+}
+#view :is(a, button, summary):not(.btn):active, #nav :is(a, button):not(.btn):active, #footer a:active, #crumbs a:active { opacity: .7; }
+#view button:not(.btn):active, #view :is(.ib-card, .rx-card, .rx-blog, .pg-case, .cr-card, .pager a):active { scale: .985; opacity: 1; }
+:is(#nav, #view, #footer, #crumbs, #modal, #drawer, #cookies) :is(a, button, summary, [role="tab"], [tabindex="0"]):focus-visible { outline: 2px solid #0A1726 !important; outline-offset: 3px !important; }
+:is(#footer, #drawer, #about, #ab-model, .dark) :is(a, button, summary, [tabindex="0"]):focus-visible { outline-color: #D8B25A !important; }
+@media (prefers-reduced-motion: reduce) { #view :is(a, button):active { scale: none !important; } }
