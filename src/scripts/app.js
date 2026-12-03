@@ -430,7 +430,7 @@ function topic(kind, key) {
   else h += sec(`<div class="wrap">${secHead('', E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
   if (og && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Oil and gas case studies</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(OG_CASES)}</div>`, { cls: 'cr-sec' });
   else if (d.case) h += caseCallout(d.case);
-  if (d.quote) h += quote(d.quote.text, d.quote.by, true);
+  if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
   h += pager(list, names, '/' + base, key);
   h += cta();
   return { title: `${d.name} | ScaleIQ`, html: h, deg: DEG[base + '/' + key] };
