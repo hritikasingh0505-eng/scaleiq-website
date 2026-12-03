@@ -205,7 +205,7 @@
 
   /* ---------- page titles and search descriptions (Google: unique, descriptive, brand at the end) ---------- */
   window.SXMETA = {
-    '/': ['AI Services Partner for the Energy Industry | ScaleIQ', 'ScaleIQ delivers AI services to energy operators and backs energy-technology companies with permanent capital to grow.'],
+    '/': ['ScaleIQ | Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales specialist AI companies for the energy industry, and gives energy companies one place to find them.'],
     '/about/overview': ['About ScaleIQ | Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales domain-led AI and software companies for the energy industry, helping each one sell more, sell new and deliver for less.'],
     '/about/leadership': ['Leadership Team | ScaleIQ', 'Meet the ScaleIQ leadership team, led by founder and CEO Rajeev Sonthalia, and read why he started ScaleIQ.'],
     '/about/culture': ['Join Us: Careers Across the ScaleIQ Group | ScaleIQ', 'How ScaleIQ and its specialist energy technology companies work: decisions close to the work, depth in one domain, and sharing what works.'],

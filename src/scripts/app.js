@@ -63,7 +63,7 @@ const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
 // the closing section (Let's scale with intelligence: the deck's closing line) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>Let’s scale with<br>intelligence.</h2><div class="rt-side"><p class="lead">For founders ready for their next stage, and for energy companies with a hard problem to solve.</p><div class="rt-btns"><a class="btn rt-btn" href="#/contact/founders">Talk to us about joining</a><a class="btn rt-btn rt-btn--line" href="#/contact">Bring us a problem</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Two ways<br>to start.</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn rt-btn" href="#/contact/founders">Talk to us about joining</a><a class="btn rt-btn rt-btn--line" href="#/contact">Bring us a problem</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -395,13 +395,13 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('Our Companies', 'Our portfolio companies, <em class="gold-t">starting with Oges</em>', '<p class="lead rv">ScaleIQ is a growing group of energy-technology companies, trusted by operators who can\'t afford downtime.</p>')}
-    <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running. Public sector operators, drilling contractors and service vendors use it.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">See Oges and its products ${A}</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
+  ${sec(`<div class="wrap">${secHead('Our companies', 'Companies in <em class="gold-t">the ScaleIQ universe</em>', '<p class="lead rv">Each company brings deep expertise in a part of energy and stays focused on the work it knows best.</p>')}
+    <article class="company-card rv"><div class="company-image"><img src="img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="#/about/companies">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}
   ${rethink()}
   ${cta()}`;
-  return { title: 'AI Services Partner for the Energy Industry | ScaleIQ', html, home: true };
+  return { title: 'ScaleIQ | Acquiring and Scaling AI Companies for Energy', html, home: true };
 }
 
 function topic(kind, key) {

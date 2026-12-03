@@ -35,6 +35,7 @@ function initSxHome(page) {
     [.14, .46, .97].forEach((p, i) => { G3.draw(p); figImgs[i].src = glCanvas.toDataURL('image/jpeg', .9); }); gSize(); G3.setShift(shiftOf(gC)); G3.draw(gC); };
   const rail = about ? [...about.querySelectorAll('.sx-film-rail li')] : [], railBars = rail.map(l => l.querySelector('i'));
   const chs = about ? ['intro', 'investors', 'partners'].map(n => about.querySelector(`.sx-ch[data-arm="${n}"]`)) : [];
+  const conclusion = about ? about.querySelector('.sx-conclusion') : null;
   // How we work: heading converges, then cards travel an S-path with their own 3D scenes
   const how = document.getElementById('how');
   const hCards = how ? [...how.querySelectorAll('.sx-card')] : [];
@@ -114,15 +115,29 @@ function initSxHome(page) {
       const ap = prog(about);
       if (G3) { const r = about.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) gSet(ap); } else filmUpd(ap);
       // About ScaleIQ centred first; then For Investors alone (left); then For Partners alone (right)
-      const vis = [1 - ease(seg(ap, .2, .27)), ease(seg(ap, .28, .35)) * (1 - ease(seg(ap, .55, .62))), ease(seg(ap, .66, .73))];
+      const closeIn = ease(seg(ap, .78, .86)), closeOut = ease(seg(ap, .99, 1)), closeVis = closeIn * (1 - closeOut);
+      const vis = [1 - ease(seg(ap, .2, .27)), ease(seg(ap, .28, .35)) * (1 - ease(seg(ap, .55, .62))), ease(seg(ap, .66, .73)) * (1 - ease(seg(ap, .77, .84)))];
       const tf = [v => `translateY(${(-28 * (1 - v)).toFixed(1)}px) scale(${(.97 + .03 * v).toFixed(4)})`, v => `translateX(${(-48 * (1 - v)).toFixed(1)}px)`, v => `translateX(${(48 * (1 - v)).toFixed(1)}px)`];
       chs.forEach((c, i) => { const v = vis[i]; c.style.opacity = v.toFixed(3); c.style.transform = tf[i](v); c.style.visibility = v < .01 ? 'hidden' : 'visible'; c.inert = v < .5; });
+      if (conclusion) {
+        conclusion.style.opacity = closeVis.toFixed(3);
+        conclusion.style.transform = `translate3d(-50%, calc(-50% + ${(18 * (1 - closeIn)).toFixed(1)}px), 0)`;
+        conclusion.style.visibility = closeVis < .01 ? 'hidden' : 'visible';
+        conclusion.inert = closeVis < .5; conclusion.setAttribute('aria-hidden', closeVis < .5 ? 'true' : 'false');
+        const brand = conclusion.querySelector('.sx-conclusion-brand'), brandIn = ease(seg(ap, .78, .85));
+        if (brand) { brand.style.opacity = brandIn.toFixed(3); brand.style.transform = `translateY(${(16 * (1 - brandIn)).toFixed(1)}px) scale(${(.96 + .04 * brandIn).toFixed(3)})`; }
+        conclusion.querySelectorAll('.sx-conclusion-words>span').forEach((word, i) => {
+          const wordIn = ease(seg(ap, .82 + i * .024, .86 + i * .024));
+          word.style.opacity = wordIn.toFixed(3); word.style.transform = `translateY(${(12 * (1 - wordIn)).toFixed(1)}px)`;
+        });
+        const line = conclusion.querySelector('i'); if (line) line.style.transform = `scaleX(${ease(seg(ap, .90, .97)).toFixed(3)})`;
+      }
       about.style.setProperty('--si', vis[0].toFixed(3)); about.style.setProperty('--sl', vis[1].toFixed(3)); about.style.setProperty('--sr', vis[2].toFixed(3));
-      [[0, .25], [.28, .6], [.66, .95]].forEach(([a, b], i) => railBars[i].style.transform = `scaleX(${seg(ap, a, b).toFixed(3)})`);
+      [[0, .25], [.28, .6], [.66, .84]].forEach(([a, b], i) => railBars[i].style.transform = `scaleX(${seg(ap, a, b).toFixed(3)})`);
       const act = ap < .275 ? 0 : ap < .64 ? 1 : 2; rail.forEach((l, i) => l.classList.toggle('on', i === act));
     }
     howFrame();
-    if (linear) { chs.forEach(c => { c.inert = false; c.style.opacity = ''; c.style.transform = ''; c.style.visibility = ''; }); snap(); }
+    if (linear) { chs.forEach(c => { c.inert = false; c.style.opacity = ''; c.style.transform = ''; c.style.visibility = ''; }); if (conclusion) { conclusion.inert = false; conclusion.setAttribute('aria-hidden', 'false'); conclusion.removeAttribute('style'); conclusion.querySelectorAll('.sx-conclusion-brand,.sx-conclusion-words>span,i').forEach(e => e.removeAttribute('style')); } snap(); }
   }
   const setMode = () => { linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); if (how && linear) how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); hwQ.length = 0; howSize(); hwSize(); hSize(); if (HG) hDraw(hC); frame(); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
   const onResize = () => { if (BP) BP.resize(); howSize(); hwSize(); hwQ.length = 0; gSize(); if (G3) G3.draw(gC); hSize(); if (HG) hDraw(hC); frame(); };

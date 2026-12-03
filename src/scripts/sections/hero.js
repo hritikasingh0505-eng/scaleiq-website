@@ -194,19 +194,13 @@ const SXRISE = (() => {
 function sxScapeInit() {
   const hero = document.getElementById('top'); if (!hero || !hero.classList.contains('sxh')) return () => {};
   const track = hero.querySelector('.sxh-track'), canvas = hero.querySelector('.sxh-cv');
-  const w1 = hero.querySelector('.sxh-w1'), w2 = hero.querySelector('.sxh-w2'), later = hero.querySelector('.sxh-later');
+  const w1 = hero.querySelector('.sxh-w1'), w2 = hero.querySelector('.sxh-w2');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 980px)').matches, scroll = !narrow && !reduce;
   let E = null; try { E = SXRISE.create(canvas, { small: narrow, still: reduce }); } catch (e) { E = null; }
   if (!E) { hero.classList.add('sxh-static'); return () => {}; }
   hero.classList.add('sxh-on'); hero.classList.toggle('sxh-scroll', scroll);
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const fade = (el, o, dy) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transform = `translate3d(0,${(dy * (1 - o)).toFixed(1)}px,0)`; el.style.visibility = o < .01 ? 'hidden' : 'visible'; };
-  const lede = later && later.querySelector('.sx-lede'), ctas = later && later.querySelector('.hero-ctas'), subs = [...hero.querySelectorAll('.sxh-sub')];
-  // each line gets its own moment: "building" once a few companies are growing, "for tomorrow" as the line nears the top,
-  // then the paragraph, then the buttons, then a long hold
-  // the first screen is the animation and the Ask ScaleIQ box; the headline starts with the first scroll,
-  // each part arriving with its moment in the animation: "Investing today," as the ribbon sets off,
-  // "building" as the first tower rises, "for tomorrow" as the ribbon reaches the last one; then the paragraph and the buttons
+  // The supporting copy stays visible while the chart and headline animate.
   const l1 = hero.querySelector('.sxh-l1'), askPos = hero.querySelector('.sxh-askpos'), h1 = hero.querySelector('#sx-h1');
   // Ask ScaleIQ: centred at the bottom of the first screen; once the story starts it glides into the text column (bottom left), clear of the animation
   const dock = on => { if (!askPos || askPos.classList.contains('docked') === on) return;
@@ -215,12 +209,8 @@ function sxScapeInit() {
     const r1 = askPos.getBoundingClientRect(), base = on ? '' : 'translateX(-50%) ';   // glide from where it was to its new place
     askPos.style.transform = `${base}translate(${(r0.left - r1.left).toFixed(1)}px,${(r0.top - r1.top).toFixed(1)}px)`; void askPos.offsetWidth;
     askPos.style.transition = ''; askPos.style.transform = ''; };
-  const BEATS = [[.03, .15], [.17, .66], [.71, .79]];
   const lit = (el, k) => { if (el) el.style.opacity = (.24 + .76 * k).toFixed(3); };   // pale until its moment, then full colour
-  E.onFrame(p => { if (!scroll) return; dock(p > .03); lit(l1, ss(.03, .08, p)); lit(w1, ss(.16, .22, p)); lit(w2, ss(.69, .75, p));
-    if (later) { later.style.visibility = 'visible'; later.style.opacity = 1; }
-    subs.forEach((el, i) => { const [a, b] = BEATS[i]; fade(el, ss(a, a + .04, p) * (1 - ss(b, b + .03, p)), 10); });
-    fade(lede, ss(.81, .86, p), 12); fade(ctas, ss(.86, .91, p), 12); });
+  E.onFrame(p => { if (!scroll) return; dock(p > .03); lit(l1, ss(.03, .08, p)); lit(w1, ss(.16, .22, p)); lit(w2, ss(.69, .75, p)); });
   let autoRaf = 0, t0 = 0, played = false;
   const scrollP = () => { const r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight; return span > 0 ? cl(-r.top / span) : 0; };
   const onScroll = () => { if (scroll) E.setP(scrollP()); };
@@ -243,9 +233,9 @@ const sxHero = () => `<section class="sx sxh sxh-chart" id="top" data-scene="non
   <div class="wrap sxh-copy">
     <div class="sxh-head">
     <h1 id="sx-h1"><span class="sxh-l1">Investing today,</span> <span class="sxh-l2 sx-g"><span class="sxh-w1">building</span> <span class="sxh-w2">for tomorrow</span></span></h1>
-    <div class="sxh-stack"><p class="sxh-sub">Long-term capital for energy technology companies.</p><p class="sxh-sub">Energy customers and engineering teams to help them grow.</p><p class="sxh-sub">A portfolio built for the long term.</p>
-    <div class="sxh-later"><p class="sx-lede">Many energy technology companies struggle to grow alone. ScaleIQ gives them long-term capital, energy customers and engineering teams, and keeps them independent.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Discuss joining ScaleIQ <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div></div></div></div>
+    <div class="sxh-stack"><p class="sxh-sub">We acquire AI companies that know energy.</p>
+    <div class="sxh-later">
+      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div></div></div></div>
   </div>
   <div class="sxh-askpos">
     <form class="sx-ask sxh-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>

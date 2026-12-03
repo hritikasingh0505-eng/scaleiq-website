@@ -369,7 +369,7 @@ const SXBB = (() => {
     const steelC = new THREE.Color(0xA9B6C4), goldC = new THREE.Color(GOLD);
 
     // ---------- notes: short labels pinned to 3D points (only the universe step uses words) ----------
-    const notes = [], note = (stepN, text, anchor, t0, t1, cls) => { const el = document.createElement('span'); el.className = 'sxm-tag' + (cls ? ' ' + cls : ''); el.textContent = text; if (ov) ov.appendChild(el); notes.push({ stepN, el, anchor, t0, t1 }); };
+    const notes = [], note = () => {};
     PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + .8, () => (ARC_AT[k + 1] || EC_T[0]) - .3));
     note(2, 'A new client, through ScaleIQ', () => eclients[0].top, () => EC_CORE[0] + .6, () => EC_SERVE[0] + .9);
     note(2, 'Served by our company', () => eclients[0].top, () => EC_SERVE[0] + 1.4, () => EC_T[1] - .3);
@@ -492,15 +492,15 @@ const SXBB = (() => {
 
 const sxModel = () => {
   const STEPS = [
-    ['01', 'Acquire', 'We buy energy technology companies across oil and gas, renewables, pipelines and monitoring.'],
-    ['02', 'Grow', 'We back each company with capital, people, new clients and a network of peer companies.'],
-    ['03', 'Connect', 'Our companies work together in the ScaleIQ universe. We bring them energy clients, served by one company or several together.']
+    ['01', 'Acquire', 'We buy profitable, domain-focused AI and software companies in energy.'],
+    ['02', 'Federate', 'Each company joins the group under its own name. Together they sell through one enterprise sales team, with shared governance and partners.'],
+    ['03', 'Re-rate', 'Each company moves toward complex, higher-value AI work, delivered as software, with AI built into every solution.']
   ];
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
     <div class="sxm-head"><h2 id="sxm-h">From one company to the ScaleIQ universe</h2>
-      <p class="lead">ScaleIQ is a private equity firm focused on energy technology. We acquire companies and back them for the long term.</p></div>
-    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D scene: the ScaleIQ core with seven portfolio companies around it, shown by industry: a pump jack, a solar field, a camera mast, an offshore rig, wind turbines, a control room and a pipeline. ScaleIQ acquires them, helps each grow on its own, and they connect with each other. Drag or use the arrow keys to turn it."></canvas><div class="sxm-ov" aria-hidden="true"></div></div>
+      <p class="lead">We bring specialist energy AI companies into one connected group: the ScaleIQ universe. It works in three steps.</p></div>
+    <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D scene: the ScaleIQ core with seven portfolio companies around it, shown by industry: a pump jack, a solar field, a camera mast, an offshore rig, wind turbines, a control room and a pipeline. ScaleIQ acquires them, joins them in one group, and they move toward higher-value work together. Drag or use the arrow keys to turn it."></canvas><div class="sxm-ov" aria-hidden="true"></div></div>
     <div class="sxm-rail">
       <div class="sxm-track" aria-hidden="true"><i class="sxm-fill"><b class="sxm-knob"></b></i></div>
       <div class="sxm-steps" role="tablist" aria-label="How the model works">${STEPS.map((s, i) => `<button type="button" role="tab" class="sxm-step" id="sxm-t${i}" aria-selected="false"><i class="sxm-dot" aria-hidden="true"></i><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span><span class="sxm-sp">${s[2]}</span></button>`).join('')}</div>

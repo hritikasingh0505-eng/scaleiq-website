@@ -3075,7 +3075,7 @@ html body[data-route="/"] #view#view#view#view#view :is(.ib-core span,.sx-statem
 #view #top .sxh-later .sx-lede{margin:clamp(14px,2.2vh,22px) 0 0!important;color:#3D4F64}
 #view #top .sxh-later .hero-ctas{justify-content:flex-start;margin-top:clamp(20px,3vh,30px)}
 #view #top .sxh-w1,#view #top .sxh-w2{display:inline-block}
-#view #top.sxh-scroll .sxh-w1,#view #top.sxh-scroll .sxh-w2,#view #top.sxh-scroll .sxh-later{opacity:0;visibility:hidden;will-change:opacity,transform}
+#view #top.sxh-scroll .sxh-w1,#view #top.sxh-scroll .sxh-w2{opacity:0;visibility:hidden;will-change:opacity,transform}
 #view #top .sxh-cue{position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#46586E;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
 #view #top .sxh-cue i{position:relative;width:1px;height:38px;background:rgba(22,48,75,.2);overflow:hidden}
 #view #top .sxh-cue i::after{content:"";position:absolute;left:-2px;top:-6px;width:5px;height:6px;border-radius:3px;background:#D8B25A;animation:sxhCue 2.4s cubic-bezier(.6,0,.4,1) infinite}
@@ -3115,19 +3115,14 @@ html.sx-linear #view #top .sxh-time{bottom:18px}
 html:not(.sx-linear) #view #top.sxh-chart .sxh-copy{top:clamp(150px,27vh,270px)}
 #view #top.sxh-chart .sxh-copy h1{max-width:520px}
 #view #top.sxh-chart .sxh-later{max-width:440px}
-#view #top.sxh-chart.sxh-scroll .sxh-later .sx-lede,#view #top.sxh-chart.sxh-scroll .sxh-later .hero-ctas{opacity:0;visibility:hidden}
 #view #top.sxh-chart .sxh-time{display:none}
 @media (max-width:980px){#view #top.sxh-chart .sxh-stage{background:#fff}#view #top.sxh-chart .sxh-scene{height:min(96vw,480px)}}
 /* hero V7 text: the headline in the left column, vertically centred; one supporting line per beat in a fixed slot under it
    (the slot later holds the paragraph and buttons), so nothing jumps */
 html:not(.sx-linear) #view #top.sxh-chart .sxh-copy{top:50%;transform:translateY(-58%)}
-#view #top.sxh-chart .sxh-stack{display:grid;margin-top:clamp(16px,2.4vh,24px);max-width:460px}
-#view #top.sxh-chart .sxh-stack>*{grid-area:1/1}
+#view #top.sxh-chart .sxh-stack{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);margin-top:clamp(16px,2.4vh,24px);max-width:460px}
 #view #top.sxh-chart .sxh-sub{margin:0!important;color:#3D4F64;line-height:1.55}
 #view #top.sxh-chart .sxh-later .sx-lede{margin:0!important}
-#view #top.sxh-chart.sxh-scroll .sxh-sub{opacity:0;visibility:hidden}
-#view #top.sxh-chart.sxh-scroll .sxh-sub:first-child{opacity:1;visibility:visible}
-#view #top.sxh-chart:not(.sxh-scroll) .sxh-sub{display:none}
 
 /* ================= Homepage: apple-design pass (scoped to the homepage only) =================
    1 Response: feedback on press (pointer-down), no tap flash, no tap delay, no text selection on controls.
@@ -3464,3 +3459,45 @@ html body #view#view#view > section.lxs-sec{padding:0!important}
    would anchor the sheet to the bar instead of the screen, so the bar only fades in */
 #view .rx-tabs.rv{transform:none!important;filter:none!important;will-change:opacity!important}
 #view .rx-cta .btn{white-space:nowrap;flex-shrink:0}
+
+/* Homepage company example: compact photo and copy treatment. */
+body.sx-home #view>section#oges.company-group{padding:clamp(48px,5.5vw,72px) 0!important;background:#F3F3F1}
+body.sx-home #view>section#oges.company-group .sec-head{width:100%;margin-left:0;margin-right:0;padding-inline:0;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);align-items:end;gap:clamp(24px,5vw,72px);margin-bottom:24px}
+body.sx-home #view>section#oges.company-group .sec-head h2{font-size:clamp(2rem,3.5vw,3rem)}
+body.sx-home #view .company-card{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.35fr);align-items:stretch;gap:0;width:100%;margin-left:0;margin-right:0;overflow:hidden;border:1px solid rgba(22,48,75,.12);border-radius:18px;background:#fff;box-shadow:0 18px 44px -36px rgba(10,23,38,.3)}
+body.sx-home #view .company-image{aspect-ratio:16/9;overflow:hidden;background:#D9E0E7}
+body.sx-home #view .company-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+body.sx-home #view .company-card:hover .company-image img{transform:scale(1.025)}
+body.sx-home #view .company-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(22px,3vw,36px)}
+body.sx-home #view .company-k{font:500 .72rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#657386}
+body.sx-home #view .company-copy h3{margin:5px 0 10px;font:600 clamp(1.55rem,2.2vw,2rem)/1.15 var(--f-display);color:#0A1726}
+body.sx-home #view .company-copy p{max-width:42ch;margin:0 0 18px;color:#46586E;line-height:1.5}
+body.sx-home #view .company-copy>a{display:inline-flex;align-items:center;gap:9px;color:#0A1726;font-weight:600}
+body.sx-home #view .company-copy>a:hover{color:#9A7520}
+
+/* Keep the original moving case-study carousel, at a quieter scale. */
+body.sx-home #view>section#case-studies.sx-cs{padding:clamp(52px,5.5vw,72px) 0 clamp(42px,4.5vw,60px)!important;background:#F3F3F1;overflow:hidden}
+body.sx-home #view .sx-cs-head{padding:0 clamp(16px,3.2vw,80px);margin-bottom:12px}
+body.sx-home #view .sx-cs-head h2{margin:12px 0 0;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08}
+body.sx-home #view .sx-cs .cnav button{width:44px;height:44px}
+body.sx-home #view .sx-cs-view{padding:14px 0 32px}
+body.sx-home #view .sx-cs-track{gap:clamp(16px,2vw,26px)}
+body.sx-home #view .sx-cs .cslide{width:min(500px,78vw);margin-left:calc(min(500px,78vw)/-2);border-radius:20px}
+body.sx-home #view .sx-cs .pimg{height:clamp(176px,14vw,218px)}
+body.sx-home #view .sx-cs .bd{padding:20px 24px 23px;gap:14px}
+body.sx-home #view .sx-cs .g1{grid-template-columns:58px minmax(0,1fr);gap:10px}
+body.sx-home #view .sx-cs .g1 svg{width:58px;height:58px}
+body.sx-home #view .sx-cs .g1 b{font-size:1.65rem}
+body.sx-home #view .sx-cs .cdots{gap:7px}
+body.sx-home #view .sx-cs .cdots i{width:18px}
+body.sx-home #view .sx-cs .cdots i.on{width:34px}
+@media(max-width:980px){
+  body.sx-home #view>section#oges.company-group .sec-head{width:100%;margin-left:0;grid-template-columns:1fr;gap:12px}
+  body.sx-home #view .company-card{width:100%;margin-left:0}
+}
+@media(max-width:760px){
+  body.sx-home #view .company-card{grid-template-columns:1fr}
+  body.sx-home #view .company-image{aspect-ratio:16/8}
+  body.sx-home #view .company-copy{padding:20px 22px 22px}
+  body.sx-home #view .sx-cs .cslide{width:84vw;margin-left:-42vw}
+}
