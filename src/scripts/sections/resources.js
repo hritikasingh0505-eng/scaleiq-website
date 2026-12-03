@@ -147,7 +147,7 @@ const SXRES = (() => {
       document.querySelectorAll('.rx-panel').forEach(p => { const on = p.id === 'rx-p-' + key; if (on) { p.hidden = false; p.classList.remove('rx-in'); void p.offsetWidth; p.classList.add('rx-in'); p.querySelectorAll('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; e.style.filter = 'none'; }); } else p.hidden = true; });
       const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('.rx-crumb-cur');
       if (h1) h1.innerHTML = T.h; if (lead) lead.innerHTML = T.p; if (cur) cur.innerHTML = T.h;
-      document.title = T.title;
+      SXSEO.apply(T.path, T.title);
       if (location.hash !== '#' + T.path) { history.replaceState(null, '', '#' + T.path); window.__rxPath = T.path; }
       if (window.ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
     };
