@@ -138,14 +138,15 @@
     'energy-isvs': [['Product engineering', 'and energy expertise', 'for energy ISVs'], ['We work with independent software vendors (ISVs) that build products for energy and other asset-heavy industries.', 'We add energy domain knowledge to strong product engineering. We help ISVs connect to legacy systems and live operations, so products deploy at scale.'], 'How we support energy ISVs'],
     'oil-service': [['Digital solutions for', 'oil service companies'], ['We work with oil service companies that deliver engineering, field and technical services.', 'We build digital tools that improve service delivery and efficiency. They help providers run many projects for many clients without losing reliability or safety.'], 'How we support oil service companies'] };
   Object.keys(sv).forEach(k => { const x = C.serve[k]; if (!x) return; x.title = sv[k][0]; x.intro = sv[k][1]; x.ctitle = sv[k][2]; x.btitle = 'Where we help'; });
+  // Service pages carry the full copy from scaleiqglobal.com (content.js). Only the search descriptions are shortened here.
   const sc = {
-    'application-development-management': [['Enterprise applications', 'built for critical', 'energy operations'], ['Energy applications run daily operations and cannot fail. They must work with legacy OT and IT systems and specialized field workflows.', 'We build and modernize enterprise applications that stay reliable, secure and scalable as operational and regulatory needs change.'], 'How we build enterprise applications'],
-    'ai-enablement': [['AI that delivers', 'measurable results', 'in energy'], ['AI only pays off when models run in production, are trusted, and are tied to clear KPIs. Many energy companies stall at the pilot stage because their data is scattered and every decision must be traceable.', 'We move AI from pilot to production. We connect scattered data, build auditability into each model and link outputs to measurable KPIs.'], 'How we deliver value through AI'],
-    'staff-augmentation': [['Energy technology', 'specialists, ready', 'from day one'], ['Energy technology programs run on tight timelines, and specialist skills are hard to hire quickly.', 'We provide experienced specialists who know energy operations and join your team from day one. They support data migrations, platform rollouts and short-term specialist roles.'], 'How our specialists support your team'],
-    'product-eng': [['Product engineering', 'for energy', 'technology products'], ['Energy technology products must keep improving while staying reliable across very different deployments.', 'We combine modern engineering with energy industry knowledge. We help ISVs modernize architecture, connect to enterprise systems and deploy across cloud and field infrastructure.'], 'How we deliver product engineering'],
-    'professional-services': [['Deploying energy software', 'in complex IT', 'environments'], ['Energy software rarely works out of the box. It must connect to legacy OT, enterprise IT and specialized workflows.', 'Our specialists configure, customize and integrate products to fit real operations, so deployments are faster and clients see value sooner.'], 'How we deliver professional services'],
-    'technical-consulting': [['Modernizing oil and gas', 'technology without', 'disrupting production'], ['In oil and gas, a small system change can affect production, safety and continuity.', 'We align modernization with real operational needs, so it improves field performance while keeping production systems running.'], 'How we approach technical consulting'] };
-  Object.keys(sc).forEach(k => { const x = C.services[k]; if (!x) return; x.title = sc[k][0]; x.intro = sc[k][1]; x.ctitle = sc[k][2]; x.btitle = 'Typical use cases'; });
+    'application-development-management': 'Energy applications run daily operations and cannot fail. They must work with legacy OT and IT systems and specialized field workflows.',
+    'ai-enablement': 'AI only pays off when models run in production, are trusted, and are tied to clear KPIs. Many energy companies stall at the pilot stage because their data is scattered and every decision must be traceable.',
+    'staff-augmentation': 'Energy technology programs run on tight timelines, and specialist skills are hard to hire quickly.',
+    'product-eng': 'Energy technology products must keep improving while staying reliable across very different deployments.',
+    'professional-services': 'Energy software rarely works out of the box. It must connect to legacy OT, enterprise IT and specialized workflows.',
+    'technical-consulting': 'In oil and gas, a small system change can affect production, safety and continuity.' };
+  C.services['staff-augmentation'].ctitle = 'How We Deliver Staff Augmentation';   // the live heading belongs to the AI page
   const pd = {
     ogesone: 'OgesOne is a technical ERP for upstream oil and gas. It brings Digital Oilfield operations, oilfield services and logistics into one system, so field activity and resource movement stay in sync in real time.',
     wipa: 'WIPA is a set of digital applications for well services in upstream companies. Teams plan, run and report well interventions in one place, which improves coordination, cuts errors and supports safer decisions.',
@@ -203,6 +204,6 @@
     '/contact/portfolio-companies': ['For Founders: Talk to ScaleIQ Leadership | ScaleIQ', 'What happens to your company and team if you join ScaleIQ, and how to start a confidential conversation.']
   };
   Object.keys(C.serve).forEach(k => { window.SXMETA['/serve/' + k] = [C.serve[k].name + ': Digital and AI Solutions | ScaleIQ', C.serve[k].intro[0]]; });
-  Object.keys(C.services).forEach(k => { window.SXMETA['/services/' + k] = [C.services[k].name + ' for Energy | ScaleIQ', C.services[k].intro[0]]; });
+  Object.keys(C.services).forEach(k => { window.SXMETA['/services/' + k] = [C.services[k].name + ' for Energy | ScaleIQ', sc[k]]; });
   Object.keys(C.products).forEach(k => { window.SXMETA['/products/' + k] = [C.products[k].name + ' | ScaleIQ', C.products[k].desc]; });
 })(window.CONTENT, window.SXPG);

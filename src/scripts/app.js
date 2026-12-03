@@ -318,8 +318,8 @@ const SCHEM = {
   pid: ['Engineering view', 'Piping, instruments and control loops, made digital.', 'Every tag on a P&ID is a data point. We connect instruments, control loops and equipment into software your engineers can trust.', schemPid]
 };
 const schemFor = (kind, key) => kind === 'serve' ? ({ 'oil-gas': 'well', 'oil-service': 'well', renewables: 'power', energy: 'power', gccs: 'gcc', 'energy-isvs': 'pid' })[key] || 'pid' : (key === 'staff-augmentation' ? 'gcc' : 'pid');
-const schemSec = (kind, key) => { const s = SCHEM[schemFor(kind, key)];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">Illustrative schematic · simulated readings</p></div></div>${kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
+const schemSec = (kind, key) => { if (kind === 'serve' && ['energy', 'energy-isvs', 'oil-service'].includes(key)) return ''; const s = SCHEM[schemFor(kind, key)], model = kind === 'serve' && window.INDMODEL && INDMODEL.has(key);
+  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">${model ? INDMODEL.note(key) : 'Illustrative schematic · simulated readings'}</p></div></div>${model ? INDMODEL.html(key) : kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
 
 /* ---- product dashboards ---- */
 const DASH = {
@@ -410,26 +410,42 @@ function home() {
 
 const OG_CASES = [['drilling-optimization-predictive-analytics', 'Drilling Optimization – Predictive Intelligence for Well Construction'], ['completion-string-design-optimization', 'Completion String Design Optimization'],
   ['ai-reservoir-modelling', 'AI-Based Reservoir Modeling – From Static Studies to Real-Time Decisions'], ['upstream-command-control-center', 'Upstream Command & Control – Executive Visibility at Scale'], ['hvms-heavy-vehicle-management', 'HVMS – Transforming Fleet Operations into a Data-Driven Capability']];
+// the closest case studies for each of the other industries (all 17 are oil and gas projects)
+const IND_CASES = {
+  gccs: ['udbhav-ai-innovation-ecosystem', 'upstream-command-control-center', 'completion-tool-standardization-multi-well', 'completion-tool-analytics-engineering', 'ai-driven-safety-intelligence-platform'],
+  energy: ['upstream-command-control-center', 'ai-reservoir-modelling', 'udbhav-ai-innovation-ecosystem', 'hvms-heavy-vehicle-management', 'ai-powered-risk-detection-hseq'],
+  renewables: ['predictive-safety-risk-analytics', 'hvms-heavy-vehicle-management', 'digitizing-safety-observations-computer-vision', 'upstream-command-control-center', 'ai-driven-safety-intelligence-platform'],
+  'energy-isvs': ['completion-tool-inventory-intelligence', 'ai-reservoir-modelling', 'completion-string-design-optimization', 'ai-driven-safety-intelligence-platform', 'well-intervention-performance-analytics'],
+  'oil-service': ['hvms-heavy-vehicle-management', 'well-intervention-planning-unit-utilization', 'digitizing-well-intervention-opportunity-management', 'completion-tool-inventory-intelligence', 'safety-card-digitization-oil-gas'] };
+const indCases = key => (IND_CASES[key] || []).map(s => OG_CASES.find(c => c[0] === s) || [s, (((window.SXCS || {}).cards || []).find(c => c.slug === s) || {}).title || '']);
 function topic(kind, key) {
   const d = C[kind][key], isServe = kind === 'serve';
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
-  const ai = key === 'ai-enablement', og = isServe && key === 'oil-gas' && window.OGHERO, art = og ? OGHERO.html() : isServe && window.INDHERO ? INDHERO.html(key) : '';
-  let h = phero({ cls: art ? 'og-hero' : '', crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: art ? '' : d.name, title: d.title, leads: d.intro,
+  const ai = key === 'ai-enablement', og = isServe && key === 'oil-gas' && window.OGHERO, art = og ? OGHERO.html() : window.INDHERO ? INDHERO.html(key) : '';
+  // Application Development & Management: topics as opening panels, no engineering view and no case study
+  const adm = key === 'application-development-management';
+  const intro = art && !isServe ? `<div class="svt-intro rv">${d.intro.map(p => `<p class="lead">${E(p)}</p>`).join('')}</div>` : '';
+  let h = phero({ cls: art ? 'og-hero' + (isServe ? '' : ' svc-hero') : '', crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: art ? '' : d.name, title: d.title, leads: art && !isServe ? [] : d.intro,
     viz: art || dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
   if (og && d.tabs && window.OGPLATES) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">How we help at each stage of oil and gas</h2><p class="lead rv">From the field to the fuel station, we connect the data, systems and teams behind each stage.</p></div></div>${OGPLATES.html(d.tabs, E)}</div>`, { cls: 'ogp-sec' });
   else if (isServe && d.tabs && window.INDSEC && INDSEC.has(key)) h += sec(`<div class="wrap">${INDSEC.html(key, d.tabs, E)}</div>`, { cls: INDSEC.cls(key) });
-  else if (isServe && d.tabs) h += sec(`<div class="wrap"><div class="svt rv" data-svt><div class="chips svt-tabs" role="tablist" aria-label="${E(d.name)} areas">${d.tabs.map((t, i) => `<button class="chip" role="tab" id="svt-${i}" aria-controls="svp-${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
-    ${d.tabs.map((t, i) => `<div class="svt-panel" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}"${i ? ' hidden' : ''}><div class="split"><div><span class="eyebrow">${E(d.name)}</span><h2>${E(t.title)}</h2><p class="lead">${E(t.d)}</p></div>
-    <div><div class="btitle">Where We Help</div><ul class="checks">${t.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`).join('')}</div></div>`);
+  else if (adm && window.OPENPANELS) h += sec(`<div class="wrap">${intro}${OPENPANELS.html(d.tabs, E)}</div>`);
+  else if (!isServe && d.tabs && window.SVCSEC && SVCSEC.has(key)) h += sec(`<div class="wrap">${intro}${SVCSEC.html(key, d.tabs, E)}</div>`);
+  else if (d.tabs) h += sec(`<div class="wrap">${intro}<div class="svt rv" data-svt><div class="chips svt-tabs" role="tablist" aria-label="${E(d.name)} areas">${d.tabs.map((t, i) => `<button class="chip" role="tab" id="svt-${i}" aria-controls="svp-${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
+    ${d.tabs.map((t, i) => `<div class="svt-panel" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}"${i ? ' hidden' : ''}><div class="split"><div><h2>${E(t.title)}</h2><p class="lead">${E(t.d)}</p></div>
+    <div><div class="btitle">${isServe ? 'Where We Help' : 'Typical Use Cases'}</div><ul class="checks">${t.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`).join('')}</div></div>`);
   else { h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
     <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`); }
-  h += schemSec(kind, key);
-  if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
+  if (isServe) h += schemSec(kind, key);   // service pages have no engineering view and no case study
+  if (ai && window.SVCSEC) h += sec(`<div class="wrap gr"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.gears(d.cards, E)}</div>`);
+  else if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
   else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead('', E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
+  else if (adm) h += sec(`<div class="wrap pl"><h2 class="rv">${E(d.ctitle)}</h2><ol class="pl-r rv">${d.cards.map((c, i) => `<li style="--i:${i}"><span class="pl-g" aria-hidden="true">${i + 1}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></li>`).join('')}</ol></div>`);
+  else if (!isServe && window.SVCSEC) h += sec(`<div class="wrap ls"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.last(key, d.cards, E)}</div>`);
   else h += sec(`<div class="wrap">${secHead('', E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
-  if (og && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Oil and gas case studies</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(OG_CASES)}</div>`, { cls: 'cr-sec' });
-  else if (d.case) h += caseCallout(d.case);
+  if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
+  else if (d.case && isServe) h += caseCallout(d.case);
   if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
   h += pager(list, names, '/' + base, key);
   h += cta();
@@ -1104,7 +1120,7 @@ function ecoInit() {
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
-  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view'));
+  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.INDMODEL) INDMODEL.mount($('#view')); if (window.OPENPANELS) OPENPANELS.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view'));
   baInit();
   ixInit();
   jrInit();
