@@ -22,11 +22,11 @@ const DEG = { 'serve/oil-gas': 0, 'serve/oil-service': 20, 'serve/energy': 72, '
   'products/ogesone': 0, 'products/wipa': 0, 'products/hvms': 36, 'products/udbhav': 36, 'about/model': 36, 'about/companies': 0 };
 const MENU = [
   { l: 'About', href: '/about/overview' },
-  { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us']] },
+  { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Join Us', '/about/join-us']] },
   { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
   { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services', null, { h: 'Services we offer', items: SVC.map(k => [SVC_N[k], '/services', k]) }]] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
-  { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio', '/contact/portfolio-companies']] }
+  { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']] }
 ];
 
 /* ---------- animated sector icons ---------- */
@@ -44,7 +44,7 @@ const ICON = {
 const sec = (inner, o = {}) => `<section class="${o.cls || ''}" data-scene="${o.scene || 'page'}"${o.id ? ` id="${o.id}"` : ''}>${inner}</section>`;
 let CASES = [];
 const caseBtn = (c, label, cls = 'btn btn-lt') => { CASES.push(c); return `<button class="${cls}" data-case="${CASES.length - 1}">${E(label)} ${A}</button>`; };
-const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? `<a href="#${x[1]}">${E(x[0])}</a><i></i>` : `<b>${E(x[0])}</b>`).join('')}</div>`;
+const crumb = items => `<div class="crumb rv">${items.map((x, i) => i < items.length - 1 ? (x[1] ? `<a href="#${x[1]}">${E(x[0])}</a>` : `<span>${E(x[0])}</span>`) + '<i></i>' : `<b>${E(x[0])}</b>`).join('')}</div>`;
 // low-poly isometric diorama for this page (sections/diorama.js); every page except Home
 // Contact pages use the supplied isometric graphics; the ScaleIQ sign on the building is live text in Orbitron
 // (l/b = sign's left and baseline as % of the picture, w = sign width %, a = slope of the facade in degrees)
@@ -62,8 +62,8 @@ const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
 const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
-// the closing section (Rethink Your Digital Roadmap) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>Rethink Your<br>Digital Roadmap</h2><div class="rt-side"><p class="lead">Planning your digital transformation? Talk to us in confidence about your roadmap.</p><a class="btn rt-btn" href="#/contact">Book a confidential conversation</a></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+// the closing section (Let's scale with intelligence: the deck's closing line) — the same on every page; added once per page in navigate()
+const rethink = () => sec(`<div class="wrap rt-in"><h2>Two ways<br>to start.</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn rt-btn" href="#/contact/founders">Talk to us about joining</a><a class="btn rt-btn rt-btn--line" href="#/contact">Bring us a problem</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
   return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
@@ -399,13 +399,13 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('Our Companies', 'Our portfolio companies, <em class="gold-t">starting with Oges</em>', '<p class="lead rv">ScaleIQ is a growing group of energy-technology companies, trusted by operators who can\'t afford downtime.</p>')}
-    <article class="oges rv"><div class="img"><img src="img/oges.jpg" alt="Oges logo over an industrial plant at dusk"></div><div class="panel"><span class="k">OIL &amp; GAS</span><h3>Oges</h3><p>Oges builds software that keeps oil and gas operations running. Public sector operators, drilling contractors and service vendors use it.</p><div class="chips">${PROD.map(k => `<a class="chip" href="#/products/${k}">${E(PROD_N[k])}</a>`).join('')}</div><div class="l2"><a href="#/about/companies">See Oges and its products ${A}</a></div></div></article></div>`, { scene: 'page', id: 'oges' })}
+  ${sec(`<div class="wrap">${secHead('Our companies', 'Companies in <em class="gold-t">the ScaleIQ universe</em>', '<p class="lead rv">Each company brings deep expertise in a part of energy and stays focused on the work it knows best.</p>')}
+    <article class="company-card rv"><div class="company-image"><img src="img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="#/about/companies">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}
   ${rethink()}
   ${cta()}`;
-  return { title: 'AI Services Partner for the Energy Industry | ScaleIQ', html, home: true };
+  return { title: 'ScaleIQ | Acquiring and Scaling AI Companies for Energy', html, home: true };
 }
 
 const OG_CASES = [['drilling-optimization-predictive-analytics', 'Drilling Optimization – Predictive Intelligence for Well Construction'], ['completion-string-design-optimization', 'Completion String Design Optimization'],
@@ -514,14 +514,6 @@ function blog(slug) {
   return { title: b.title + ' | ScaleIQ', html: h };
 }
 
-/* ---------- Contact ---------- */
-function portco() {
-  const v = C.portco;
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Portfolio Companies']], tag: 'For Portfolio Companies', titleHtml: goldPre(v.h, 'For founders:'), leads: [v.p], compact: true });
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company Name', 'company'), fld('Your Role / Title', 'role'), fld('Company Website or LinkedIn (optional)', 'site', { full: 1 }), fld('What does your company do? (optional)', 'does', { full: 1, area: 1 }), fld("What's prompting this conversation? (optional)", 'why', { full: 1, area: 1 }), fld('Phone (optional)', 'phone', { full: 1 })], 'Start the Conversation', 'Portfolio company conversation', v.note)}</div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap"><span class="eyebrow rv" style="margin-bottom:30px">${E(v.k)}</span><div style="border-top:1px solid var(--line)">${v.faq.map((f, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(f.t)}</span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(f.d)}</p></div></div></div>`).join('')}</div></div>`);
-  return { title: 'For Portfolio Companies | ScaleIQ', html: h };
-}
 function notFound() {
   return { title: 'Not found | ScaleIQ', html: sec(`<div class="wrap" style="padding-top:200px;text-align:center"><h1>Page not found</h1><p class="lead" style="margin:24px auto 36px">That page isn't part of this site.</p><a class="btn btn-gold" href="#/">Back to Home ${A}</a></div>`, { scene: 'phero' }) };
 }
@@ -546,30 +538,44 @@ const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><b
 const goldWords = (html, words, tags = 'h[123]') => html.replace(new RegExp('<(' + tags + ')([^>]*)>([^<]*)</\\1>', 'g'), (m, t, a, txt) => {
   let out = txt; words.forEach(w => { out = out.replace(new RegExp('(^|[^\\w-])(' + w.replace(/[-]/g, '\\-') + ')(?=[^\\w-]|$)', 'gi'), '$1<em class="gold-t">$2</em>'); });
   return `<${t}${a}>${out}</${t}>`; });
+const ABI = {   // About page line icons (24x24, stroke)
+  acquire: '<circle cx="13" cy="12" r="7"/><circle cx="13" cy="12" r="2.2"/><path d="M1.5 12h5"/><path d="M4.5 9.5L7 12l-2.5 2.5"/>',
+  grow: '<path d="M5 20v-5M11 20v-9M17 20V5"/><path d="M14 7.5l3-3 3 3"/>',
+  connect: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 8.4l2.7 7.3M15.8 8.4l-2.7 7.3M8.5 7h7"/>',
+  energy: '<path d="M13 2L4.5 13.5h6.5l-1 8.5 8.5-11.5H12l1-8.5z"/>',
+  founders: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 9.5l2 2 4-4"/>',
+  proven: '<path d="M12 2.5l2.4 1.8 3-.1.9 2.8 2.4 1.8-.9 2.9.9 2.8-2.4 1.8-.9 2.8-3-.1L12 21.5l-2.4-1.8-3 .1-.9-2.8-2.4-1.8.9-2.8-.9-2.9 2.4-1.8.9-2.8 3 .1z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+};
+const abIco = k => `<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true">${ABI[k]}</svg>`;
 function overview() {
-  // Layout follows valsoftcorp.com/about-us: split hero, purpose panel (navy card + photo), split heading + wide feature,
-  // a dark section whose left column stays put while numbered cards stack over each other on scroll, link cards, closing band.
-  const w = C.who, wd = C.whatwedo, g = C.grow, f = C.founder, ab = PG().about, pur = w.sections[0];
-  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">About ScaleIQ</span>
-    <div class="vs-split"><h1 class="rv">About ScaleIQ: permanent capital for energy technology.</h1><p class="lead rv">${E(wd.h)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
-  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">Our Purpose</span><h2>${E(pur.h)}</h2>${pur.p.map(x => `<p>${E(x)}</p>`).join('')}</div>
+  // One story, top to bottom: who we are → why we exist → our model → the two sides we work with → how we invest → proof → people → next step.
+  // Copy lives in copy.js (P.aboutStory).
+  const s = PG().aboutStory;
+  const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><span class="eyebrow rv">${E(o.k)}</span><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
+  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}<span class="eyebrow rv">${E(s.hero.k)}</span>
+    <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
+  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><span class="eyebrow">${E(s.why.k)}</span><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
     <div class="vs-who-img rv"><img src="img/purpose-offshore.jpg" alt="An engineer in a hard hat looking out at a lit offshore platform, overlaid with digital lines" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">${E(wd.k)}</span><h2 class="rv">${E(wd.h2)}</h2></div><p class="lead rv">${E(wd.std)}</p></div><div class="rv">${pgTabs('wwd', ab.what_tabs, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.k)}</span><h3>${E(x.h)}</h3></div><div><p>${E(x.p)}</p><a class="btn btn-gold" href="#${x.link[1]}">${E(x.link[0])} ${A}</a></div></div>`)}</div></div>`, { id: 'ab-what', cls: 'vs-sec vs-what' });
-  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">Our Model</span><h2 class="rv">${E(ab.model_h)}</h2><p class="lead rv">${E(ab.model_p)}</p>
-      <button type="button" class="btn btn-gold rv" data-to="ab-grow">See how we grow companies ${A}</button></div>
-    <div class="vs-stack-r">${ab.flow.map((x, i) => `<article class="vs-card" style="--i:${i}"><span class="vs-n">${pad(i + 1)}</span><h3>${E(x[0])}</h3><p>${E(x[1])}</p></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">How We Grow</span><h2 class="rv">${E(g.h)}</h2></div><div><h3 class="rv pg-h3">${E(g.gm_h)}</h3><p class="lead rv">${E(g.gm_p)}</p></div></div>
-    <div class="pg-fit rv"><h3>${E(g.look_h)}</h3><div class="pg-fit-row">${g.look.map(x => `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>${E(x)}</b></div>`).join('')}</div></div></div>`, { id: 'ab-grow' });
-  h += sec(`<div class="wrap">${secHead('Our Principles', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap">${secHead('The Numbers', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">Why Founders Choose ScaleIQ</span><h2 class="rv">${E(g.why_h)}</h2></div><div class="rv">${pgChecks(g.why)}</div></div>`, { cls: 'dark', scene: 'none' });
-  h += pgQuote(ab.proof[0], ab.proof[1]);
-  h += sec(`<div class="wrap"><div class="vs-split vs-head"><div><span class="eyebrow rv">Our Leadership</span><h2 class="rv">${E(ab.lead_h)}</h2></div><p class="lead rv">${E(ab.lead_p)}</p></div>
-    <div class="vs-links">
-      <a class="vs-link rv" href="#/about/leadership"><img src="img/lead-photo.jpg" alt="" loading="lazy"><span class="vs-link-t"><span class="eyebrow">Leadership</span><b>Meet our leadership</b></span></a>
-      <a class="vs-link rv" href="#/about/founders-note"><img src="img/rajeev.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="vs-link-t"><span class="eyebrow">Founder's Note</span><b>Why ScaleIQ, and why now</b></span></a>
-    </div></div>`, { id: 'ab-leaders', cls: 'vs-sec' });
-  h = goldWords(h, ['ScaleIQ', 'buy-and-build', 'exit']);
+  // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
+  const sd = s.sides;
+  const tabs = `<div class="ab-tabs" data-abtabs>
+      <div class="ab-tablist" role="tablist" aria-label="Who we work with">${sd.tabs.map((t, i) => `<button type="button" role="tab" id="ab-t-${t.id}" aria-controls="ab-p-${t.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.k)}</button>`).join('')}</div>
+      ${sd.tabs.map((t, i) => `<div class="ab-panel" role="tabpanel" id="ab-p-${t.id}" aria-labelledby="ab-t-${t.id}" tabindex="0"${i ? ' hidden' : ''}>
+        <div class="ab-pn-top"><span class="ab-pn-ico">${abIco(t.id === 'f' ? 'connect' : 'energy')}</span><h3 class="ab-pn-h">${E(t.sub)}</h3></div>
+        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who you are</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">What holds you back</span><p>${E(t.gap)}</p></div></div>
+        <div class="ab-pn-r"><span class="ab-pn-k">What ScaleIQ brings</span><ul class="ab-pn-list">${t.brings.map(b => `<li><b>${E(b[0])}</b><p>${E(b[1])}</p></li>`).join('')}</ul>
+          ${t.note ? `<p class="ab-pn-note">${E(t.note)}</p>` : ''}
+          <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="#${t.cta[1]}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
+    </div>`;
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(sd.k)}</span><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
+  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">${E(s.model.k)}</span><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
+      <button type="button" class="btn btn-gold rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
+    <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(s.principles.k)}</span><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
+  h += sec(`<div class="wrap">${secHead(s.proof.k, E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
+  h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-gold" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
+  h = goldWords(h, ['ScaleIQ universe']);
   return { title: 'About | ScaleIQ', html: h };
 }
 
@@ -577,45 +583,131 @@ const pgIni = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
 const pgPhoto = n => PG().leadership.photos[n];
 const pgFace = n => `<span class="pg-face" title="${E(n)}">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<i>${E(pgIni(n))}</i></span>`;
 function leadership() {
-  // Layout follows scaleiqglobal.com/about/leadership: centred title, a wide founder card, then four portrait cards.
-  // Portraits are in colour; on hover the photo zooms slightly and a LinkedIn button with an arrow slides up.
-  const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders, LI = L.linkedin || {};
-  const IN = '<svg class="lx-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>';
-  const UR = '<svg class="lx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
-  const li = (n, cls) => LI[n] ? `<a class="${cls}" href="${E(LI[n])}" target="_blank" rel="noopener noreferrer" aria-label="${E(n)} on LinkedIn (opens in a new tab)">${IN}<span>LinkedIn Profile</span>${UR}</a>` : '';
-  const ph = n => `<div class="lx-ph">${pgPhoto(n) ? `<img src="${E(pgPhoto(n))}" alt="${E(n)}" loading="lazy" onerror="this.remove()">` : ''}<i aria-hidden="true">${E(pgIni(n))}</i><span class="lx-shade" aria-hidden="true"></span>`;
-  let h = sec(`<div class="wrap lx-head">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<h1 class="rv">The Leadership</h1><p class="lead rv">${E(l.intro)}</p></div>`, { cls: 'lx-head-sec' });
-  h += sec(`<div class="wrap"><article class="lx-founder rv">${ph(f[0])}</div>
-      <div class="lx-fbody"><span class="lx-pill">${E(f[1])}</span><h2>${E(f[0])}</h2><span class="lx-rule" aria-hidden="true"></span>${li(f[0], 'lx-btn lx-btn-dark')}</div></article>
-    <div class="lx-grid">${rest.map(p => `<article class="lx-card rv">${ph(p[0])}${li(p[0], 'lx-btn lx-btn-pop')}</div><div class="lx-cap"><h3>${E(p[0])}</h3><p class="lx-role">${E(p[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'lx-sec lx-dark' });
-  h += sec(`<div class="wrap">${secHead('', 'Our <em class="gold-t">Approach</em> to Leadership', `<div class="hero-ctas rv lx-ap-btns"><a class="btn btn-gold" href="#/about/founders-note">Read the Founder's Note ${A}</a><a class="btn btn-line" href="#/about/join-us">See open roles ${A}</a></div>`)}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
+  // Scroll scene (desktop): the first screen shows the founder's portrait large, beside his name and the opening line
+  // of his note. Scrolling (pinned) shrinks the portrait into the middle of a row of five while the four other
+  // leaders slide out from behind it, left and right. Phones and reduced motion get the finished row, no pinning.
+  // The founder's note follows, collapsed to its opening; tapping "Read the full note" opens it in place.
+  const l = C.leadership, L = PG().leadership, [f, ...rest] = l.leaders, LI = L.linkedin || {}, fn = C.founder;
+  const IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>';
+  const li = n => LI[n] ? `<a class="lxs-in" href="${E(LI[n])}" target="_blank" rel="noopener noreferrer" aria-label="${E(n)} on LinkedIn (opens in a new tab)">${IN}</a>` : '';
+  const card = (p, k) => `<article class="lxs-card${k === 'f' ? ' is-f' : ''}" data-k="${k}" tabindex="0" aria-pressed="false" aria-label="${E(p[0])}, ${E(p[1])}"><div class="lxs-ph">${pgPhoto(p[0]) ? `<img src="${E(pgPhoto(p[0]))}" alt="${E(p[0])}, ${E(p[1])}" loading="${k === 'f' ? 'eager' : 'lazy'}">` : ''}${li(p[0])}</div>
+      <div class="lxs-cap"><h3>${E(p[0])}</h3><p>${E(p[1])}</p></div></article>`;
+  const row = [card(rest[0], 'l1'), card(rest[1], 'l0'), card(f, 'f'), card(rest[2], 'r0'), card(rest[3], 'r1')].join('');
+  const bold = x => E(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let h = sec(`<div class="lxs" id="lxs">
+      <div class="wrap lxs-intro">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<span class="eyebrow">${E(f[1])}</span>
+        <p class="lxs-name">${E(f[0])}</p><p class="lxs-quote">${E(fn.h)}</p><p class="lxs-why">${E(l.why)}</p>
+        <button type="button" class="btn btn-gold" data-fn-open>Read the founder's note ${A}</button></div>
+      <div class="wrap lxs-head"><h1>The Leadership</h1><p class="lead">${E(l.intro)}</p></div>
+      <div class="wrap lxs-row">${row}</div></div>`, { cls: 'lxs-sec', id: 'lx-scene' });
+  // the founder's note: opening shown, the rest opens in place (no second portrait: his photo is in the scene above)
+  h += sec(`<div class="wrap fn-wrap"><div class="fn-l"><span class="eyebrow rv">Founder's note</span><blockquote class="rv">${E(fn.h)}</blockquote>
+      <div class="fn-sig rv"><div><b>${E(fn.by)}</b><span>${E(fn.role)}</span></div>${li(f[0])}</div></div>
+    <div class="fn-r"><p class="fn-first rv">${bold(fn.p[0])}</p>
+      <div class="fn-more" id="fn-more" inert><div>${fn.p.slice(1).map(x => `<p>${bold(x)}</p>`).join('')}</div></div>
+      <button type="button" class="fn-toggle rv" aria-expanded="false" aria-controls="fn-more" data-fn-toggle><span>Read the full note</span><i aria-hidden="true"></i></button></div></div>`, { id: 'ab-note', cls: 'dark fn-sec', scene: 'none' });
+  h += sec(`<div class="wrap">${secHead('', E(L.approach_h))}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
   return { title: 'Leadership | ScaleIQ', html: h };
+}
+/* Leadership: the founder's note opens in place; the scroll scene runs on wide screens with motion allowed */
+function fnOpen(open, scroll) {
+  const m = $('#fn-more'), b = $('[data-fn-toggle]'); if (!m || !b) return;
+  m.classList.toggle('open', open); m.inert = !open; b.setAttribute('aria-expanded', open); b.querySelector('span').textContent = open ? 'Close the note' : 'Read the full note';
+  // Re-measure the page only once nothing is moving: a refresh while a scroll is running leaves the pinned
+  // scene stuck at its end offset, so the first screen shows blank when the reader scrolls back up.
+  // ScrollTrigger measures by jumping the page to the top and back; with the site's CSS smooth scrolling on, that jump
+  // animates and the pinned scene is measured in the wrong place. Measure with smooth scrolling switched off.
+  const remeasure = () => setTimeout(() => { const de = document.documentElement, sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; ScrollTrigger.refresh(); de.style.scrollBehavior = sb; }, 80);
+  if (!scroll) { setTimeout(remeasure, 560); return; }
+  const n = $('#ab-note'), to = n.getBoundingClientRect().top + scrollY - 80;
+  if (reduce) { window.scrollTo(0, to); setTimeout(remeasure, 560); return; }
+  // a tween rather than native smooth scrolling, which can stall on the long pinned scene
+  const de = document.documentElement, sb = de.style.scrollBehavior, o = { y: scrollY };
+  de.style.scrollBehavior = 'auto';
+  gsap.to(o, { y: to, duration: Math.min(1.6, Math.max(.8, Math.abs(to - scrollY) / 1800)), ease: 'power2.inOut',
+    onUpdate: () => window.scrollTo(0, o.y), onComplete: () => { de.style.scrollBehavior = sb; remeasure(); } });
+}
+function initLeaders() {
+  // every ScrollTrigger re-measure (resize included) runs with CSS smooth scrolling off, so pinned scenes are measured
+  // where they really are; registered once for the whole site
+  if (!window.__stSmooth) { window.__stSmooth = 1; const de = document.documentElement; let sb = '';
+    ScrollTrigger.addEventListener('refreshInit', () => { sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; });
+    ScrollTrigger.addEventListener('refresh', () => { de.style.scrollBehavior = sb; }); }
+  if (!$('#lxs')) return;
+  $$('[data-fn-toggle]').forEach(b => b.addEventListener('click', () => fnOpen(b.getAttribute('aria-expanded') !== 'true')));
+  $$('[data-fn-open]').forEach(b => b.addEventListener('click', () => fnOpen(true, true)));
+  // tap a leader to highlight them (the others step back); tap again, or anywhere else, to clear
+  const row = $('.lxs-row'), cards = $$('.lxs-card', row);
+  const pick = c => { const on = c && !c.classList.contains('is-active'); cards.forEach(x => { const a = on && x === c; x.classList.toggle('is-active', a); x.setAttribute('aria-pressed', a); }); row.classList.toggle('has-active', !!on); };
+  cards.forEach(c => { c.addEventListener('click', e => { if (e.target.closest('a')) return; pick(c); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); } }); });
+  document.addEventListener('click', e => { if (row.isConnected && !e.target.closest('.lxs-card')) pick(null); });
+  if (window.__lxmm) window.__lxmm.revert();
+  const mm = window.__lxmm = gsap.matchMedia();
+  mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const box = $('#lxs'), F = $('.lxs-card.is-f', box), fph = $('.lxs-ph', F);
+    const others = { l0: $('[data-k=l0]', box), r0: $('[data-k=r0]', box), l1: $('[data-k=l1]', box), r1: $('[data-k=r1]', box) };
+    box.classList.add('is-scene');
+    // where the portrait sits on the first screen: right of the intro, filling most of the height
+    // measured against the scene box (pinned at the top of the screen while it plays), never the viewport,
+    // so a re-measure while the scene is scrolled away still gives the right first-screen position
+    const row = $('.lxs-row', box), TOP = 150, BOTTOM = 150;
+    const start = () => { const r = fph.getBoundingClientRect(), b = box.getBoundingClientRect(), right = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight),
+        img = $('img', fph), nat = (img && img.naturalHeight) || 425,
+        s = Math.max(1, Math.min(nat * 1.3, innerHeight - TOP - BOTTOM) / r.height), w = r.width * s, h = r.height * s;
+      return { s, x: (right - w / 2) - (r.left + r.width / 2), y: TOP - (r.top - b.top) }; };
+    let st = start();
+    // cards scale from their top edge, so the large portrait's top lands exactly on the 150px line;
+    // each other leader starts centred behind it at 60% of its size
+    gsap.set([F, ...Object.values(others)], { transformOrigin: '50% 0%' });
+    const fromF = (k) => { const c = others[k].querySelector('.lxs-ph').getBoundingClientRect(), r = fph.getBoundingClientRect(), b = box.getBoundingClientRect(),
+        right = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight), w = r.width * st.s;
+      return { x: (right - w / 2) - (c.left + c.width / 2), y: TOP + (r.height * st.s - c.height * st.s * .6) / 2 - (c.top - b.top) }; };
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: box, start: 'top top', end: '+=220%', pin: true, scrub: 1, invalidateOnRefresh: true,
+      // once the reader starts (or reverses) the hand-off and pauses, it plays through to the end, so the move is seen
+      snap: { snapTo: [0, 1], directional: true, duration: { min: .8, max: 1.4 }, delay: .08, ease: 'power2.inOut' }, onRefreshInit: () => { gsap.set([F, ...Object.values(others)], { clearProps: 'transform' }); st = start(); } } });
+    tl.fromTo(F, { x: () => st.x, y: () => st.y, scale: () => st.s }, { x: 0, y: 0, scale: 1, ease: 'power2.inOut', duration: .7 }, 0)
+      .fromTo('.lxs-intro', { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: .2, ease: 'power1.in' }, 0)
+      .fromTo('.lxs-intro', { pointerEvents: 'auto' }, { pointerEvents: 'none', duration: .01 }, .18);
+    [['l0', .2, -4], ['r0', .2, 4], ['l1', .3, -7], ['r1', .3, 7]].forEach(([k, at, rot]) => {
+      tl.fromTo(others[k], { x: () => fromF(k).x, y: () => fromF(k).y, scale: () => st.s * .6, rotate: rot, opacity: 0 },
+        { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, ease: 'power3.out', duration: k[1] === '0' ? .54 : .58 }, at);
+    });
+    tl.fromTo('.lxs-head', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.out' }, .45)
+      .fromTo('.lxs-card .lxs-cap', { opacity: 0 }, { opacity: 1, duration: .25 }, .6)
+      // the founder's LinkedIn icon would scale up with his large portrait, so it appears once his card is in the row
+      .fromTo('.lxs-card.is-f .lxs-in', { autoAlpha: 0 }, { autoAlpha: 1, duration: .2 }, .62)
+      .to({}, { duration: .15 });
+    return () => box.classList.remove('is-scene');
+  });
+  if (location.hash.indexOf('founders-note') > -1) setTimeout(() => fnOpen(true, false), 300);
 }
 /* line-art for the three "how we work" cards (drawn here, so no image files): fan, ring of rays, twisted loop */
 /* Our Culture card visuals: small product-style UI scenes (layered panels, like a software site's illustrations),
    one per idea. Labels describe the idea only; there are no figures or claims in them.
-   0 small accountable teams: a team board with three people, one owned task and its progress
-   1 depth over breadth: one problem taken down through layers to the root cause
-   2 investing and engineering together: a capital panel and an engineering panel joined by one link */
+   0 decisions close to the work: a team board with three people, one owned task and its progress
+   1 depth in one domain: one problem taken down through layers to the root cause
+   2 sharing what works: two companies in the group joined by one link */
 function cxArt(k) {
   const av = (t, c = '') => `<i class="cu-av ${c}">${t}</i>`;
   const chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   let h = '';
   if (k === 0) {
-    h = `<div class="cu-panel cu-main"><div class="cu-bar"><b>Team board</b><span class="cu-pill">On track</span></div>
-        <div class="cu-row cu-own">${av('A', 'g')}<div><b>Field data pipeline</b><small>Owner · one team</small></div></div>
-        <div class="cu-prog"><span style="--w:72%"></span></div>
-        <ul class="cu-list"><li>${chk}Scope agreed with operations</li><li>${chk}Built with the site team</li><li class="o"><i></i>Rolled out to the field</li></ul></div>
-      <div class="cu-panel cu-float cu-f1"><div class="cu-avs">${av('R')}${av('S', 'n')}${av('K', 'g')}</div><small>Small team, one owner</small></div>`;
+    // Each company keeps its own way: a company profile where leaders, team, clients and IP all stay its own
+    h = `<div class="cu-panel cu-main"><div class="cu-bar"><b>Company in the group</b><span class="cu-pill">Independent</span></div>
+        <ul class="cu-list"><li>${chk}Its own leaders</li><li>${chk}Its own team</li><li>${chk}Its own clients and IP</li></ul></div>
+      <div class="cu-panel cu-float cu-f1 cu-back"><i class="cu-mark" aria-hidden="true"></i><small>Backed by ScaleIQ</small></div>`;
   } else if (k === 1) {
-    h = `<div class="cu-depth">${['Symptom', 'Operations data', 'Engineering systems', 'Root cause'].map((t, i) => `<div class="cu-layer${i === 3 ? ' g' : ''}" style="--i:${i}"><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b>${i === 3 ? '<em>Solved</em>' : ''}</div>`).join('')}</div>
+    // Specialists in one part of energy: energy, narrowed step by step to one specialism
+    h = `<div class="cu-depth">${['Energy', 'Upstream', 'Drilling', 'Completion design'].map((t, i) => `<div class="cu-layer${i === 3 ? ' g' : ''}" style="--i:${i}"><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b>${i === 3 ? '<em>Specialism</em>' : ''}</div>`).join('')}</div>
       <div class="cu-probe" aria-hidden="true"><i></i></div>`;
   } else {
-    h = `<div class="cu-panel cu-cap"><div class="cu-bar"><b>Capital</b><span class="cu-dot"></span></div>
-        <svg class="cu-chart" viewBox="0 0 120 50" aria-hidden="true"><path class="a" d="M0 44C20 40 30 36 46 30S78 14 120 6V50H0Z"/><path class="ln" d="M0 44C20 40 30 36 46 30S78 14 120 6"/></svg><small>Long-term backing</small></div>
-      <div class="cu-link" aria-hidden="true"><i></i></div>
-      <div class="cu-panel cu-eng"><div class="cu-bar"><b>Engineering</b><span class="cu-dot g"></span></div>
-        <div class="cu-code"><i style="--w:70%"></i><i class="g" style="--w:46%"></i><i style="--w:84%"></i><i style="--w:58%"></i></div><small>Systems energy runs on</small></div>`;
+    // Companies work together: two specialists brought onto one project for one energy company
+    h = `<div class="cu-panel cu-cap"><div class="cu-bar"><b>Drilling company</b><span class="cu-dot"></span></div>
+        <svg class="cu-chart" viewBox="0 0 120 50" aria-hidden="true"><path class="a" d="M0 44C20 40 30 36 46 30S78 14 120 6V50H0Z"/><path class="ln" d="M0 44C20 40 30 36 46 30S78 14 120 6"/></svg><small>Brings the domain</small></div>
+      <div class="cu-link" aria-hidden="true"><i></i></div><span class="cu-share">Joint project</span>
+      <div class="cu-panel cu-eng"><div class="cu-bar"><b>Data &amp; AI company</b><span class="cu-dot g"></span></div>
+        <div class="cu-code"><i style="--w:70%"></i><i class="g" style="--w:46%"></i><i style="--w:84%"></i><i style="--w:58%"></i></div><small>Brings the models</small></div>`;
   }
   return `<div class="cx-art cu cu-${k}" aria-hidden="true">${h}</div>`;
 }
@@ -655,29 +747,41 @@ function wyArt(k) {
   </div>`;
 }
 function culture() {
-  // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
-  // a large statement band, then "Life at ScaleIQ" as a slowly moving row of photos (photos from the ScaleIQ culture page).
-  const c = C.culture, j = C.join;
-  const LIFE = ['life-1', 'life-2', 'life-3', 'life-4', 'life-5', 'life-6'];
-  const cards = c.life.map((t, i) => `<figure class="cx-life-item"><img src="img/life/${LIFE[i % LIFE.length]}.jpg" alt="" loading="lazy" width="788" height="570"><figcaption>${E(t)}</figcaption></figure>`).join('');
-  let h = sec(`<div class="wrap"><div class="vs-hero cx-hero">${crumb([['Home', '/'], ['People & Culture'], ['Our Culture']])}<span class="eyebrow rv">Our Culture</span>
+  // Split header, then three stepped cards with UI scenes, then a close that leads to Join Us.
+  // The founder quote band and the "Life at ScaleIQ" photo row were removed (Dec 2026): the founder's note now lives
+  // on Leadership, and the photos were stand-ins, not ScaleIQ's own.
+  const c = C.culture;
+  let h = sec(`<div class="wrap"><div class="vs-hero cx-hero">${crumb([['Home', '/'], ['People & Culture'], ['Our Culture']])}<span class="eyebrow rv">${E(c.k)}</span>
     <div class="vs-split"><h1 class="rv">${E(c.h)}</h1><div>${c.p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div></div></div></div>`, { cls: 'vs-hero-sec cx-hero-sec' });
-  h += sec(`<div class="wrap"><h2 class="sx-vh">How we work</h2><div class="cx-steps">${c.items.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
+  h += sec(`<div class="wrap"><h2 class="sx-vh">What we share</h2><div class="cx-steps">${c.items.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
       <div class="cx-pic">${cxArt(i)}<span class="cx-n">${E(x.n)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { cls: 'cx-steps-sec' });
-  h += sec(`<div class="wrap cx-state"><div class="cx-state-txt"><span class="eyebrow rv">${E(c.by)}</span><blockquote class="rv">${E(c.quote)}</blockquote><p class="cx-state-by rv"><b>Rajeev Sonthalia</b><span>Founder &amp; CEO</span></p></div>
-      <figure class="cx-state-ph rv"><img src="img/rajeev.jpg" alt="Rajeev Sonthalia, Founder and CEO of ScaleIQ" loading="lazy"></figure></div>`, { cls: 'dark cx-state-sec', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="cx-life-head"><h2 class="rv">${E(c.life_h)}</h2></div></div>
-    <div class="cx-life" aria-label="${E(c.life_h)}"><div class="cx-life-track">${cards}<div class="cx-life-dup" aria-hidden="true">${cards}</div></div></div>`, { cls: 'cx-life-sec' });
-  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(j.h)}</h2><p class="lead rv">${E(j.p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'vs-close-sec cx-close' });
-  h = goldWords(h, ['small teams', 'ScaleIQ'], 'h[123]|blockquote');
+  h += sec(`<div class="wrap vs-close"><h2 class="rv">${E(c.close_h)}</h2><p class="lead rv">${E(c.close_p)}</p><a class="btn btn-gold rv" href="#/about/join-us">See open roles ${A}</a></div>`, { cls: 'vs-close-sec cx-close' });
+  h = goldWords(h, ['ScaleIQ universe'], 'h[123]|p');
   return { title: 'Our Culture | ScaleIQ', html: h };
+}
+/* Join Us hero picture: product-style panels in the Culture-card style. A person's profile is matched to teams
+   across the group; a small panel shows the group's size. Labels describe the idea; no job is claimed as open. */
+function joinArt() {
+  const av = (t, c = '') => `<i class="cu-av ${c}">${t}</i>`;
+  const team = (t, sub, m) => `<div class="cu-panel jx-team${m ? ' m' : ''}"><div class="cu-bar"><b>${t}</b>${m ? '<span class="cu-pill">Good fit</span>' : '<span class="cu-dot"></span>'}</div><small>${sub}</small></div>`;
+  return `<div class="cu jx-art" aria-hidden="true">
+    <svg class="jx-lines" viewBox="0 0 400 400" preserveAspectRatio="none"><path d="M188 160C206 160 204 84 220 84"/><path d="M188 176C206 176 204 200 220 200"/><path d="M188 192C206 192 204 314 220 314"/></svg>
+    <div class="cu-panel jx-me"><div class="cu-row">${av('Y', 'g')}<div><b>Your profile</b><small>Production engineer · 9 yrs</small></div></div>
+      <div class="jx-chips"><span>Production</span><span>Data &amp; AI</span><span>Field ops</span></div></div>
+    <div class="jx-teams">${team('Production analytics', 'A company in the group', true)}${team('Drilling software', 'A company in the group')}${team('Corporate development', 'ScaleIQ')}</div>
+    <div class="cu-panel jx-stat"><b>715+</b><small>energy technology experts across the group</small></div></div>`;
 }
 function join() {
   const j = C.join;
-  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], viz: dioOr('/about/join-us') || scene3d('digital', '3D animation of a server hall with rows of racks, linked by gold data lines to an engineering floor and to field operations', 'hall') });
-  h += sec(`<div class="wrap"><div class="rv">${pgTabs('job', PG().join, x => `<div class="pg-tabcard"><div><span class="pg-k">${E(x.t)}</span><h3>${E(x.h)}</h3></div><div>${pgChecks(x.b)}</div></div>
-    <div class="pg-none"><div><b>No specific openings posted right now.</b><p>We're a small team and roles open infrequently — reach out directly and we'll keep you in mind for ${E(x.none)}.</p></div><a class="btn btn-gold" href="#/contact">Contact us about a role ${A}</a></div>`)}</div></div>`);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_h)}</span><h2 class="rv">What every role at ScaleIQ offers</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
+  let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], tag: 'People & Culture', title: [j.h], leads: [j.p], btns: `<button type="button" class="btn btn-gold" data-to="jx-roles">Find where you fit ${A}</button>`, viz: joinArt(), cls: 'jx-hero' });
+  // the culture part of the page (Our Culture was merged in here, Dec 2026): three product-style card pictures
+  h += sec(`<div class="wrap">${secHead(j.how_k, E(j.how_h))}<p class="lead rv jx-find-p">${E(j.how_p)}</p><div class="cx-steps">${j.how.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
+      <div class="cx-pic">${cxArt(i)}<span class="cx-n">${pad(i + 1)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { id: 'jx-how', cls: 'cx-steps-sec jx-how' });
+  h = goldWords(h, ['ScaleIQ universe'], 'p');
+  h += sec(`<div class="wrap">${secHead(j.find_k, E(j.find_h))}<p class="lead rv jx-find-p">${E(j.find_p)}</p>${pgVTabs('area', j.areas, x => `<div class="jx-area"><h3>${E(x.h)}</h3><p>${E(x.p)}</p>${pgChecks(x.b)}
+      <div class="jx-open"><div class="jx-st"><i class="jx-dot" aria-hidden="true"></i><div><b>${E(j.none_h)}</b><p>${E(j.none_p)}</p></div></div><a class="btn btn-gold" href="#/contact">${E(j.none_cta)} ${A}</a></div></div>`)}
+    <div class="jx-any rv"><div><b>${E(j.any_h)}</b><p>${E(j.any_p)}</p></div><a class="btn btn-line" href="#/contact">${E(j.any_cta)} ${A}</a></div></div>`, { id: 'jx-roles', cls: 'jx-roles' });
+  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(j.every_k)}</span><h2 class="rv">${E(j.every_h)}</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Join Us | ScaleIQ', html: h };
 }
 
@@ -696,7 +800,7 @@ function companies() {
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-gold oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
-    <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/portfolio-companies">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
+    <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/founders">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
 
@@ -924,14 +1028,14 @@ function igInit() {
 }
 function impact() {
   const m = C.impact, P = PG();
-  const btns = `<a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#portfolio-impact" data-jump="portfolio-impact">See portfolio impact <span aria-hidden="true">&darr;</span></a>`;
+  const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#portfolio-impact" data-jump="portfolio-impact">See portfolio impact <span aria-hidden="true">&darr;</span></a>`;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
   h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
   h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
   h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
-    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/portfolio-companies">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
+    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
   return { title: 'Impact & Growth | ScaleIQ', html: h };
 }
 
@@ -1022,65 +1126,224 @@ function indexPage(kind) {
   return { title: (isServe ? 'Whom We Serve' : 'Our Services') + ' | ScaleIQ', html: h };
 }
 
-/* Contact */
-const fld = (label, name, o = {}) => `<div class="field${o.full ? ' full' : ''}"><label for="f-${name}">${E(label)}</label>${o.select ? `<select id="f-${name}" name="${name}"><option value="">Select one</option>${o.select.map(x => `<option>${E(x)}</option>`).join('')}</select>` : o.area ? `<textarea id="f-${name}" name="${name}"></textarea>` : `<input id="f-${name}" name="${name}" type="${o.type || 'text'}"${o.req ? ' required' : ''}>`}</div>`;
-const form = (fields, btn, subject, note) => `<form class="form rv" data-subject="${E(subject)}" novalidate>${fields.join('')}${note ? `<p class="note">${E(note)}</p>` : ''}<div class="full"><button class="btn btn-gold" type="submit">${E(btn)} ${A}</button></div><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your email app is opening with your message ready to send to contact@scaleiqglobal.com.</span></div></form>`;
-const goldPre = (t, pre) => t.startsWith(pre) ? `<span class="gold-t">${E(pre)}</span>${E(t.slice(pre.length))}` : E(t);
+/* ---------- Contact pages (Dec 2026): Contact Us, For Investors, For Founders, For Partners ----------
+   Story per page: the hero scene shows the page's message (no interaction) → sections that answer the reader's next questions →
+   a letter to the right inbox instead of a form → the FAQ.
+   The scenes use the homepage's language: a light grid floor, white tiles with gold tops, navy line-work and gold signals.
+   Copy: data/contact.js (SXCT). Reasons and sources: docs/content/pages/contact.md. */
+const CT = window.SXCT;
+const ctGold = (t, g) => { const i = g ? t.indexOf(g) : -1; return i < 0 ? E(t) : `${E(t.slice(0, i))}<span class="gold-t">${E(g)}</span>${E(t.slice(i + g.length))}`; };
+const kxMail = m => `<a href="mailto:${m}">${E(m).replace('@', '<wbr>@')}</a>`;
+
+/* ---- hero scenes: an isometric board of tiles joined by gold signal routes ---- */
+const KS_U = 17, KS_C = .866;
+const ksP = (x, y, z = 0) => [(x - y) * KS_C * KS_U, (x + y) * .5 * KS_U - z * KS_U];
+const ksPts = a => a.map(p => ksP(...p).map(n => n.toFixed(1)).join(',')).join(' ');
+// line icons drawn on top of a tile, in screen space around (0, 0)
+const KS_ICON = {
+  rig: '<path d="M-7 0L0-26L7 0M-4.6-9h9.2M-3-16h6M0-26v-5"/><path d="M-10 0h20"/>',
+  tank: '<ellipse cx="0" cy="-15" rx="8" ry="3"/><path d="M-8-15v12a8 3 0 0 0 16 0v-12"/><path d="M10-6h5v-14"/>',
+  turbine: '<path d="M0 0v-26"/><g class="ks-spin"><path d="M0-26l-1-13M0-26l11 6.5M0-26l-10 6.5"/></g>',
+  grid: '<path d="M-6 0l6-28 6 28M-8-18h16M-10-10h20"/>',
+  people: '<circle cx="-5" cy="-14" r="3"/><circle cx="5" cy="-14" r="3"/><path d="M-11-3a6 6 0 0 1 12 0M-1-3a6 6 0 0 1 12 0"/>',
+  chip: '<rect x="-8" y="-20" width="16" height="16" rx="2"/><rect x="-3.5" y="-15.5" width="7" height="7" class="ks-g"/><path d="M-4-23v3M4-23v3M-4-4v3M4-4v3M-11-15h3M-11-9h3M8-15h3M8-9h3"/>',
+  globe: '<circle cx="0" cy="-13" r="9"/><path d="M-9-13h18M0-22c-5 5-5 13 0 18M0-22c5 5 5 13 0 18"/>',
+  chart: '<path d="M-10-2v-8M-4-2v-13M2-2v-11M8-2v-20"/><path d="M-11-14l6-5 6 3 8-9" class="ks-gl"/>',
+  link: '<path d="M-9-12a5 5 0 0 1 0-8h6M9-12a5 5 0 0 0 0-8h-6M-4-16h8"/>'
+};
+function ksScene(sp, label) {
+  const T = {}; sp.tiles.forEach(t => { T[t.id] = t; });
+  const top = t => { const [x, y] = ksP(t.x + t.w / 2, t.y + t.d / 2, t.h); return [x, y]; };
+  const base = t => ksP(t.x + t.w / 2, t.y + t.d / 2, 0);
+  let xs = [], ys = [];
+  sp.tiles.forEach(t => [[t.x, t.y, 0], [t.x + t.w, t.y, 0], [t.x, t.y + t.d, 0], [t.x + t.w, t.y + t.d, 0], [t.x, t.y, t.h + 2.6]].forEach(p => { const q = ksP(...p); xs.push(q[0]); ys.push(q[1]); }));
+  const box = c => { const t = T[c.at], w = c.text.length * 6.4 + 22, sd = c.side || 'b'; let x, y;
+    if (sd === 'l') { const v = ksP(t.x, t.y + t.d, t.h * .5); x = v[0] - 12 - w; y = v[1] - 11; }
+    else if (sd === 'r') { const v = ksP(t.x + t.w, t.y, t.h * .5); x = v[0] + 12; y = v[1] - 11; }
+    else if (sd === 't') { const v = top(t); x = v[0] - w / 2; y = v[1] - (t.icon ? 56 : 34) - 22; }
+    else { const v = ksP(t.x + t.w, t.y + t.d, 0); x = v[0] - w / 2; y = v[1] + 12; }
+    return [x + (c.dx || 0), y + (c.dy || 0), w]; };
+  (sp.chips || []).forEach(c => { const [x, y, w] = box(c); xs.push(x, x + w); ys.push(y, y + 22); });
+  const pad = 26, minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad, minY = Math.min(...ys) - pad - 10, maxY = Math.max(...ys) + pad;
+  // routes run along the floor between tile bases, as smooth curves through each stop
+  const seg = (a, b) => { const p = base(a), q = base(b), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2 + 10; return `Q${mx.toFixed(1)},${my.toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`; };
+  const routeD = r => { const p0 = base(T[r[0]]); let d = `M${p0[0].toFixed(1)},${p0[1].toFixed(1)}`; for (let i = 1; i < r.length; i++) d += ' ' + seg(T[r[i - 1]], T[r[i]]); return d; };
+  const routes = sp.routes.map((r, i) => ({ d: routeD(r.p), dur: r.dur || 4, beg: (r.beg != null ? r.beg : i * .9) + .8, back: r.back }));
+  const tile = t => { const { x, y, w, d, h } = t, k = t.k || 'co';
+    const P4 = (z) => [[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]];
+    const tp = top(t), ic = t.icon ? `<g class="ks-ic" transform="translate(${tp[0].toFixed(1)} ${tp[1].toFixed(1)})">${KS_ICON[t.icon]}</g>` : '';
+    const ring = t.ring ? `<polygon class="ks-ring" points="${ksPts([[x - .5, y - .5, h], [x + w + .5, y - .5, h], [x + w + .5, y + d + .5, h], [x - .5, y + d + .5, h]])}"/>` : '';
+    // the hub's front face carries the ScaleIQ wordmark, set along the face (gold Orbitron on white, like the site logo)
+    const fl = ksP(x, y + d, h * .5), iq = k === 'hub' ? `<text class="ks-logo" transform="translate(${(fl[0] + w * KS_C * KS_U * .5).toFixed(1)} ${(fl[1] + w * .5 * KS_U * .5 + 4).toFixed(1)}) skewY(30)">SCALE<tspan>IQ</tspan></text>` : '';
+    return `<g class="ks-t ks-${k}" style="--d:${(t.delay || 0).toFixed(2)}s"><polygon class="ks-l" points="${ksPts([[x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h], [x, y + d, h]])}"/>
+      <polygon class="ks-r" points="${ksPts([[x + w, y, 0], [x + w, y + d, 0], [x + w, y + d, h], [x + w, y, h]])}"/><polygon class="ks-top" points="${ksPts(P4(h))}"/>${ring}${iq}${ic}</g>`; };
+  // labels stand on the floor just below the front corner of their tile, so nothing covers the scene
+  const chip = c => { const t = T[c.at], [x, y, w] = box(c);
+    return `<g class="ks-chip${c.g ? ' g' : ''}" style="--d:${((t.delay || 0) + .5).toFixed(2)}s"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><text x="${(x + w / 2).toFixed(1)}" y="${(y + 15).toFixed(1)}">${E(c.text)}</text></g>`; };
+  const order = sp.tiles.slice().sort((a, b) => (a.x + a.y + a.w + a.d) - (b.x + b.y + b.w + b.d));
+  return `<svg class="ks" viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}" role="img" aria-label="${E(label)}">
+    <g class="ks-rt">${routes.map(r => `<path d="${r.d}"/>`).join('')}</g>
+    <g class="ks-pk">${routes.map(r => `<circle r="4.5"><animateMotion dur="${r.dur}s" begin="${r.beg.toFixed(2)}s" repeatCount="indefinite" path="${r.d}"${r.back ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}/></circle>`).join('')}</g>
+    ${order.map(tile).join('')}${(sp.chips || []).map(chip).join('')}</svg>`;
+}
+const KS = {
+  contact: s => ksScene({ tiles: [{ id: 'a1', x: 0, y: 0, w: 2, d: 2, h: .6, k: 'as', icon: 'rig' }, { id: 'a2', x: 0, y: 3.4, w: 2, d: 2, h: .6, k: 'as', icon: 'tank', delay: .1 }, { id: 'a3', x: 0, y: 6.8, w: 2, d: 2, h: .6, k: 'as', icon: 'turbine', delay: .2 },
+      { id: 'hub', x: 5, y: 3, w: 4, d: 4, h: 1.5, k: 'hub', delay: .35 },
+      { id: 'c1', x: 10.5, y: 0, w: 2, d: 2, h: .9, icon: 'chip', delay: .5 }, { id: 'c2', x: 10.5, y: 3.4, w: 2, d: 2, h: .9, icon: 'people', delay: .6 }, { id: 'c3', x: 10.5, y: 6.8, w: 2, d: 2, h: .9, icon: 'grid', delay: .7 }],
+    routes: [{ p: ['a1', 'hub', 'c1'] }, { p: ['a2', 'hub', 'c2'] }, { p: ['a3', 'hub', 'c3'] }],
+    chips: [{ at: 'a3', text: s.you, side: 'l' }, { at: 'c1', text: s.to, g: 1, side: 'r' }] }, 'Illustration: energy assets with a problem send a signal to ScaleIQ, which routes it to the right specialist company in the group'),
+  investors: s => ksScene({ tiles: [{ id: 'hub', x: 4.2, y: 4.2, w: 4, d: 4, h: 1.5, k: 'hub' },
+      { id: 'c1', x: 0, y: 1, w: 2, d: 2, h: .9, icon: 'rig', delay: .4 }, { id: 'c2', x: 1, y: 8.6, w: 2, d: 2, h: .9, icon: 'chip', delay: .8 }, { id: 'c3', x: 9, y: 0, w: 2, d: 2, h: .9, icon: 'turbine', delay: 1.2 }, { id: 'c4', x: 8.6, y: 8.6, w: 2, d: 2, h: .9, icon: 'people', delay: 1.6 },
+      { id: 'b1', x: 13.2, y: 5.2, w: 1, d: 1, h: 1, k: 'bar', delay: 2 }, { id: 'b2', x: 14.6, y: 5.2, w: 1, d: 1, h: 2.1, k: 'bar', delay: 2.2 }, { id: 'b3', x: 16, y: 5.2, w: 1, d: 1, h: 3.6, k: 'bar', delay: 2.4 }],
+    routes: [{ p: ['c1', 'hub', 'c4'] }, { p: ['c3', 'hub', 'c2'], beg: 1.4 }, { p: ['c2', 'hub', 'c3'], beg: 2.6 }, { p: ['hub', 'b2'], beg: 3.2, dur: 2.6 }],
+    chips: [{ at: 'c1', text: s.a, side: 'l' }, { at: 'c2', text: s.f, g: 1, side: 'l' }, { at: 'b3', text: s.r, side: 'r' }] }, 'Illustration: specialist companies join ScaleIQ one by one, connect with each other, and their value rises'),
+  founders: s => ksScene({ tiles: [{ id: 'hub', x: 1.4, y: 1.4, w: 4, d: 4, h: 1.5, k: 'hub' },
+      { id: 'k1', x: 7.2, y: 0, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'globe', delay: .3 }, { id: 'k2', x: 7.2, y: 3.6, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'chip', delay: .45 }, { id: 'k3', x: 0, y: 7.4, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'chart', delay: .6 },
+      { id: 'you', x: 7.6, y: 8, w: 2.8, d: 2.8, h: 1, k: 'you', ring: 1, icon: 'rig', delay: .9 }],
+    routes: [{ p: ['k1', 'hub', 'you'] }, { p: ['k2', 'hub', 'you'], beg: 1.6 }, { p: ['k3', 'hub', 'you'], beg: 2.4 }],
+    chips: [{ at: 'you', text: s.you, g: 1, side: 'b' }, { at: 'k1', text: s.caps[0], side: 'r' }, { at: 'k2', text: s.caps[1], side: 'r' }, { at: 'k3', text: s.caps[2], side: 'l' }] }, 'Illustration: your company keeps its own identity while ScaleIQ connects it to global sales, AI investment and new markets'),
+  partners: s => ksScene({ tiles: [{ id: 'y1', x: 0, y: 1.4, w: 2, d: 2, h: .9, k: 'you', icon: 'chip' }, { id: 'y2', x: 0, y: 5.2, w: 2, d: 2, h: .9, k: 'you', icon: 'globe', delay: .1 },
+      { id: 'mid', x: 5.2, y: 3.4, w: 2.6, d: 1.6, h: .5, k: 'bridge', icon: 'link', delay: .4 },
+      { id: 'w1', x: 11, y: 0, w: 2, d: 2, h: .9, icon: 'rig', delay: .6 }, { id: 'w2', x: 11, y: 3.4, w: 2, d: 2, h: .9, icon: 'people', delay: .7 }, { id: 'w3', x: 11, y: 6.8, w: 2, d: 2, h: .9, icon: 'turbine', delay: .8 }],
+    routes: [{ p: ['y1', 'mid', 'w1'] }, { p: ['y2', 'mid', 'w3'], beg: 1.2 }, { p: ['y1', 'mid', 'w2'], beg: 2, back: 1 }, { p: ['y2', 'mid', 'w2'], beg: 3, back: 1 }],
+    chips: [{ at: 'y2', text: s.you, side: 'l' }, { at: 'mid', text: s.both, g: 1, side: 't' }, { at: 'w1', text: s.we, side: 'r' }] }, 'Illustration: your strengths and the ScaleIQ group joined by a bridge, with value flowing in both directions')
+};
+const kxHero = (c, key, last, to) => phero({ crumb: last === 'Contact Us' ? [['Home', '/'], [last]] : [['Home', '/'], ['Contact', '/contact'], [last]], tag: c.tag, titleHtml: ctGold(c.h, c.gold), leads: [c.p],
+  btns: `<button type="button" class="btn btn-gold" data-to="${to}">${E(c.cta)} ${A}</button>`, viz: `<div class="ks-wrap">${KS[key](c.scene)}</div>`, cls: 'kx-hero' })
+  .replace('<div class="wrap ph-grid">', '<canvas class="kx-bg" aria-hidden="true"></canvas><div class="wrap ph-grid">');
+
+/* ---- the letter: a short letter with blanks, addressed to the right inbox ---- */
+function kxLetter(key, c) {
+  const L = c.letter;
+  const fld = t => t.s ? `<span class="kl-pick"><select class="kl-in kl-sel" data-k="${t.s}" aria-label="${E(t.s)}"><option value="" selected></option>${t.o.map(o => `<option>${E(o)}</option>`).join('')}<option value="__o">other, type your own</option></select><input class="kl-in kl-oth" data-o="${t.s}" placeholder="type your answer" aria-label="Your own answer" autocomplete="off" hidden><button type="button" class="kl-back" aria-label="Back to the list" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></span>`
+    : `<input class="kl-in${t.w ? ' w' : ''}" data-k="${t.i}" placeholder="${E(t.p)}" aria-label="${E(t.p)}" autocomplete="off">`;
+  // keep punctuation with the blank before it, so a line never starts with a comma or full stop
+  const line = toks => { let h = ''; for (let i = 0; i < toks.length; i++) { const t = toks[i];
+    if (typeof t === 'string') { h += E(t); continue; }
+    const nx = toks[i + 1], m = typeof nx === 'string' && nx.match(/^[.,:;]+/);
+    if (m) { h += `<span class="kl-nb">${fld(t)}${E(m[0])}</span>`; toks = toks.slice(); toks[i + 1] = nx.slice(m[0].length); } else h += fld(t); }
+    return `<p class="kl-l">${h}</p>`; };
+  const now = new Date(), today = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  // reference for the team's records: page code + date sent (YYMMDD); a running number can replace the date once the backend exists
+  const ref = `SIQ-${L.ref}-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+  return `<form class="kl" data-kl="${key}" novalidate><div class="kl-doc">
+    <div class="kl-lh"><span class="kl-mark">SCALE<b>IQ</b></span><address>${CT.HQ.map(E).join('<br>')}<br>scaleiqglobal.com</address></div>
+    <div class="kl-ref"><span>Ref. ${ref}</span>${L.conf ? '<span class="kl-conf">Confidential</span>' : ''}<span>${today}</span></div>
+    <div class="kl-to"><b>${E(L.toName)}</b><span>${E(L.to)}</span></div>
+    <p class="kl-subj"><span>Subject:</span> <b data-kl-sub></b></p>
+    <div class="kl-body"><p class="kl-l kl-dear">${E(L.dear)}</p>${L.lines.map(line).join('')}
+      <div class="kl-sig"><p class="kl-l">${E(L.sign)}</p><input class="kl-in kl-name" data-k="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+        <p class="kl-auto" data-kl-auto></p><input class="kl-in" data-k="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required></div></div>
+    <div class="kl-df"><em>Let’s scale with intelligence.</em><span>scaleiqglobal.com</span><i aria-hidden="true">·</i><span>contact@scaleiqglobal.com</span><i aria-hidden="true">·</i><span>Page 1 of 1</span></div></div>
+    <div class="kl-act"><div class="kl-route" aria-hidden="true"><span>Your letter</span><i><s></s></i><span>ScaleIQ</span><i><s></s></i><span class="g" data-kl-route></span></div>
+      <p class="kl-err" role="alert" hidden></p><p class="kl-ok" role="status" hidden></p><button type="submit" class="btn btn-gold">${E(L.btn)} ${A}</button></div></form>`;
+}
+function kxLetterInit(f) {
+  const L = CT[f.dataset.kl].letter, ins = $$('.kl-in', f), err = $('.kl-err', f), ok = $('.kl-ok', f);
+  // a choice set to 'other' takes the visitor's own words from the blank beside it
+  const valOf = i => i.matches('.kl-sel') && i.value === '__o' ? i.parentElement.querySelector('.kl-oth').value.trim() : i.value.trim();
+  const vals = () => { const v = {}; ins.forEach(i => { if (i.dataset.k) v[i.dataset.k] = valOf(i); }); return v; };
+  $$('.kl-pick', f).forEach(pk => { const sel = $('.kl-sel', pk), oth = $('.kl-oth', pk), back = $('.kl-back', pk);
+    sel.addEventListener('change', () => { if (sel.value !== '__o') return; sel.hidden = true; oth.hidden = false; back.hidden = false; oth.focus(); });
+    back.addEventListener('click', () => { sel.selectedIndex = 0; sel.hidden = false; oth.hidden = true; back.hidden = true; oth.value = ''; sel.focus(); upd(); }); });
+  // blanks and choices are as wide as their text; an empty choice is a short line
+  const fit = i => { if (i.tagName === 'SELECT') { const t = i.value && i.value !== '__o' ? i.options[i.selectedIndex].text : ''; i.style.width = `calc(${Math.max(t.length, 9)}ch + 30px)`; return; }
+    const n = Math.max((i.value || i.placeholder).length, 6); i.style.width = `calc(${n}ch + 14px)`; };
+  const upd = () => { const v = vals(); $('[data-kl-sub]', f).textContent = L.sub(v); $('[data-kl-route]', f).textContent = L.route(v);
+    $('[data-kl-auto]', f).textContent = [v.role, v.co].filter(Boolean).join(', ') || 'Role, organisation'; $('[data-kl-auto]', f).classList.toggle('set', !!(v.role || v.co));
+    f.classList.remove('run'); void f.offsetWidth; f.classList.add('run'); };
+  ins.forEach(i => { fit(i); i.addEventListener('input', () => { fit(i); err.hidden = true; i.classList.remove('bad'); upd(); }); i.addEventListener('change', () => { fit(i); upd(); }); });
+  upd();
+  f.addEventListener('submit', e => { e.preventDefault(); const v = vals();
+    const bad = !v.name ? ['name', 'Add your name to sign the letter.'] : !/^\S+@\S+\.\S+$/.test(v.email) ? ['email', 'Add your work email under your name.'] : null;
+    if (bad) { const i = $(`[data-k="${bad[0]}"]`, f); i.classList.add('bad'); i.focus(); err.textContent = bad[1]; err.hidden = false; return; }
+    // the letter as plain text, exactly as written
+    const txt = p => p.querySelectorAll ? [...p.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.matches('.kl-nb') ? txt(n) : n.matches('.kl-pick') ? (valOf($('.kl-sel', n)) || '…') : n.matches('.kl-in') ? (n.value.trim() || '…') : n.textContent).join('') : '';
+    const body = `Ref. ${$('.kl-ref span', f).textContent.replace('Ref. ', '')}\nTo: ${L.toName}\nSubject: ${L.sub(v)}\n\n` + [...$$('.kl-body > .kl-l', f)].map(txt).join('\n') + `\n\n${L.sign}\n${v.name}\n${[v.role, v.co].filter(Boolean).join(', ')}\n${v.email}`;
+    const refId = $('.kl-ref span', f).textContent.replace('Ref. ', '');
+    location.href = `mailto:${L.to}?subject=${encodeURIComponent(`[${refId}] ${L.sub(v)}`)}&body=${encodeURIComponent(body)}`;
+    f.classList.add('sent'); ok.textContent = `Your email app is opening with the letter addressed to ${L.to}.`; ok.hidden = false; });
+}
+const kxLetterSec = (key, c, id) => sec(`<div class="wrap kx-talk"><div class="kx-talk-copy"><span class="eyebrow rv">${E(c.lk)}</span><h2 class="rv">${E(c.lh)}</h2><p class="lead rv">${E(c.lp)}</p>
+    ${c.side.length ? `<dl class="kx-lines rv">${c.side.map(l => `<div><dt>${E(l[0])}</dt><dd>${Array.isArray(l[1]) ? l[1].map(E).join('<br>') : kxMail(l[1])}${l[2] ? `<span class="kx-ph">Phone <a href="tel:${CT.PHONE[1]}">${E(CT.PHONE[0])}</a></span>` : ''}</dd></div>`).join('')}</dl>` : ''}</div>
+  <div class="kx-paper rv">${kxLetter(key, c)}</div></div>`, { id, cls: 'kx-sec kx-alt kx-letter-sec' });
+const kxFaq = (c, id) => sec(`<div class="wrap kx-faq"><div class="kx-faq-head"><span class="eyebrow rv">FAQ</span><h2 class="rv">${E(c.faqH)}</h2></div>
+  <div class="kx-faq-list rv">${c.faq.map(f => `<div class="acc" data-open="false"><button aria-expanded="false"><span class="t">${E(f[0])}</span><i class="kx-plus" aria-hidden="true"></i></button><div class="acc-p"><div><p>${E(f[1])}</p></div></div></div>`).join('')}</div></div>`, { id: id + '-faq', cls: 'kx-sec' });
+const kxSteps = (k, h, steps) => sec(`<div class="wrap">${secHead(k, E(h))}${pgFlow(steps)}</div>`, { cls: 'kx-sec' });
+
 function contact() {
-  const c = C.contact;
-  const types = ['Digital Engineering', 'GCC Setup', 'Products', 'Consulting', 'Other'];
-  let h = phero({ crumb: [['Home', '/'], ['Contact Us']], tag: 'Contact Us', titleHtml: E(c.h).replace('ScaleIQ', '<span class="gold-t">ScaleIQ</span>'), leads: [c.p], compact: true });
-  h += sec(`<div class="wrap form-wrap"><div class="info">
-    <div class="rv"><h2>${E(c.form_h)}</h2><p class="lead" style="margin-top:16px">${E(c.form_p)}</p></div>
-    <div class="rv"><h5>Email Us</h5><a href="mailto:${E(c.email)}">${E(c.email)}</a></div>
-    <div class="rv"><h5>Call Us</h5><a href="tel:+919821106466">${E(c.phone)}</a></div>
-    <div class="rv"><h5>Global Headquarters</h5><p style="font-size:1.2rem">${c.hq.map(E).join('<br>')}</p></div></div>
-    ${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Company (optional)', 'company'), fld('Phone', 'phone', { type: 'tel' }), fld('Position (optional)', 'position'), fld('What is this about? (optional)', 'type', { select: types }), fld('Message', 'message', { full: 1, area: 1 })], 'Send message', 'Enquiry via scaleiqglobal')}</div>`, { cls: 'dark ct-msg', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', E(c.sp_h), `<p class="lead rv">${E(c.sp_p)}</p>`)}<div class="three-links">${[['Considering ScaleIQ as a backer for your company', 'For Portfolio Companies', '/contact/portfolio-companies'], ['Interested in ScaleIQ Capital as an investor', 'For Investors', '/contact/investors'], ['An M&A advisor, technology partner, or referral source', 'For Partners', '/contact/partners']].map(x => `<a class="rv" href="#${x[2]}"><span>${E(x[0])}</span><b>${E(x[1])} ${A}</b></a>`).join('')}</div></div>`);
-  return { title: 'Contact | ScaleIQ', html: h };
+  const c = CT.contact;
+  let h = kxHero(c, 'contact', 'Contact Us', 'ct-write');
+  h += kxSteps(c.hk, c.hh, c.how);
+  h += kxLetterSec('contact', c, 'ct-write');
+  h += kxFaq(c, 'ct');
+  return { title: 'Contact ScaleIQ', html: h };
 }
-/* accordion FAQ, same pattern as "Before you reach out" on For Portfolio Companies */
-function faqSec(k, items) {
-  return sec(`<div class="wrap"><span class="eyebrow rv" style="margin-bottom:30px">${E(k)}</span><div style="border-top:1px solid var(--line)">${items.map((f, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(f[0])}</span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(f[1])}</p></div></div></div>`).join('')}</div></div>`, { cls: 'faq-sec' });
-}
-// answers are taken from this site's own investor and partner copy (no new claims)
-const INV_FAQ = [['What does ScaleIQ invest in?', 'We back founder-led energy-technology companies with strong products and real customers. We then grow them with permanent capital, shared infrastructure and group-wide business development.'],
-  ['What traction can I check?', 'Our first portfolio company, Oges, has delivered 378+ projects for operators, drilling contractors and service companies. 17 public case studies document the results. The group has 715+ energy-technology specialists and 171+ customers.'],
-  ['Who leads ScaleIQ?', 'Our founder spent three decades in global energy technology leadership at SLB. The rest of the leadership team also has real operating experience in energy.'],
-  ['How do I get the investor deck?', 'Request it with the form above. The deck is confidential and shared with verified investors only. Our team reviews each request before sending the deck.']];
-const PART_FAQ = [['Who does ScaleIQ partner with?', 'We work with M&A advisors and intermediaries, technology and delivery partners, and industry specialists and domain experts who help us find, evaluate and grow companies.'],
-  ['I work with founders ready to scale. How do referrals work?', 'We evaluate quickly and pay fair value for genuine deal flow. A referral starts a long-term relationship.'],
-  ['What kind of technology partners do you work with?', 'Integration partners, data and AI vendors and service providers who extend what we deliver to energy clients.'],
-  ['What happens after I send an enquiry?', 'It goes to the team that evaluates partnerships. We will follow up personally.']];
 function investors() {
-  const v = C.investors, B = v.blocks;
-  // layout after appliedcomputing.com/research-and-insights: hero with two jump links → featured card with a stat callout →
-  // metric cards (figure above its caption) → the four reasons as a numbered series in a four-column grid. The deck form and FAQ are unchanged.
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Investors']], tag: 'For Investors', titleHtml: goldPre(v.h, 'For investors:'), leads: [v.p], compact: true,
-    btns: `<a class="btn btn-gold" href="#inv-why" data-jump>Why ScaleIQ ${A}</a><a class="btn btn-line" href="#inv-deck" data-jump>Request the investor deck ${A}</a>` });
-  const M = [['378', '+', 'Projects delivered by Oges'], ['17', '', 'Public case studies with measured outcomes'], ['715', '+', 'Energy-technology specialists in the group'], ['171', '+', 'Customers in the group']];
-  const num = m => `<b class="iv-fig"><span class="cnt" data-to="${m[0]}">${m[0]}</span>${m[1]}</b>`;
-  const feat = B[2].d.split(/(?<=\.)\s+/)[0];   // "Our first portfolio company, Oges, has delivered 378+ projects …"
-  h += sec(`<div class="wrap">
-    <article class="iv-feat rv"><div class="iv-feat-copy"><span class="iv-k">Featured · Our first portfolio company</span><h2>${E(B[2].t)}</h2><p>${E(feat)}</p>
-      <a class="iv-link" href="#/resources/case-studies">Read the case studies ${A}</a></div>
-      <div class="iv-feat-stat">${num(M[0])}<span>${E(M[0][2])}</span></div></article>
-    <div class="iv-metrics">${M.slice(1).map(m => `<div class="iv-metric rv">${num(m)}<span>${E(m[2])}</span></div>`).join('')}</div></div>`, { cls: 'iv-sec iv-top' });
-  h += sec(`<div class="wrap"><div class="iv-head" id="inv-why"><h2 class="rv">Why investors back ScaleIQ</h2><span class="iv-count rv" aria-hidden="true">${pad(B.length)} reasons</span></div>
-    <ol class="iv-series">${B.map((b, i) => `<li class="iv-card rv" style="--i:${i}"><div class="iv-thumb" aria-hidden="true"><span>${pad(i + 1)}</span></div>
-      <span class="iv-k">${pad(i + 1)} of ${pad(B.length)}</span><h3>${E(b.t)}</h3><p>${E(b.d)}</p></li>`).join('')}</ol></div>`, { cls: 'iv-sec iv-why' });
-  h += sec(`<div class="wrap form-wrap" id="inv-deck"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Full Name', 'name', { req: 1 }), fld('Work Email', 'email', { type: 'email', req: 1 }), fld('Firm / Organization', 'firm'), fld('Your Role / Title', 'role'), fld('Investor Type', 'itype', { select: v.types }), fld('Firm Website or LinkedIn', 'site'), fld("What's prompting your interest in ScaleIQ? (optional)", 'why', { full: 1, area: 1 })], 'Request the investor deck', 'Investor deck request', v.note)}</div>`, { cls: 'dark', scene: 'none' });
-  h += faqSec('Questions investors ask', INV_FAQ);
+  const c = CT.investors;
+  let h = kxHero(c, 'investors', 'For Investors', 'inv-talk');
+  h += sec(`<div class="wrap">${secHead(c.wk, E(c.wh))}<ol class="kx-thesis">${c.thesis.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += kxSteps(c.nk, c.nh, c.next);
+  h += kxLetterSec('investors', c, 'inv-talk');
+  h += kxFaq(c, 'inv');
   return { title: 'For Investors | ScaleIQ', html: h };
 }
+function founders() {
+  const c = CT.founders;
+  let h = kxHero(c, 'founders', 'For Founders', 'fd-talk');
+  h += sec(`<div class="wrap"><ul class="kx-pact">${c.pact.map(p => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>${E(p[0])}</b><span>${E(p[1])}</span></div></li>`).join('')}</ul></div>`, { cls: 'kx-sec kx-pact-sec' });
+  const ico = { keep: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', add: '<path d="M12 5v14M5 12h14"/>' };
+  const col = (k, cls, arr) => `<div class="kx-col ${cls} rv"><span class="kx-k">${E(k)}</span><ul>${arr.map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico[cls]}</svg><div><b>${E(x[0])}</b><p>${E(x[1])}</p></div></li>`).join('')}</ul></div>`;
+  h += sec(`<div class="wrap">${secHead(c.sk, E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
+  h += kxSteps(c.hk, c.hh, c.how);
+  h += kxLetterSec('founders', c, 'fd-talk');
+  h += kxFaq(c, 'fd');
+  return { title: 'For Founders | ScaleIQ', html: h };
+}
 function partners() {
-  const v = C.partners;
-  const ic = ['<path d="M4 12h6l2-3 2 6 2-3h4"/>', '<path d="M8 8h8v8H8zM4 12h4M16 12h4M12 4v4M12 16v4"/>', '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2"/>'];
-  let h = phero({ crumb: [['Home', '/'], ['Contact'], ['For Partners']], tag: 'For Partners', titleHtml: goldPre(v.h, 'For partners:'), leads: [v.p], compact: true });
-  h += sec(`<div class="wrap"><h2 class="sx-vh">Who we partner with</h2><div class="pg-three light">${v.blocks.map((b, i) => `<div class="rv"><svg class="pg-ic" viewBox="0 0 24 24" aria-hidden="true">${ic[i % 3]}</svg><h3>${E(b.t)}</h3><p>${E(b.d)}</p></div>`).join('')}</div></div>`);
-  h += sec(`<div class="wrap form-wrap"><div><h2 class="rv">${E(v.form_h)}</h2><p class="lead rv" style="margin-top:20px">${E(v.form_p)}</p></div>${form([fld('Name', 'name', { req: 1 }), fld('Organization', 'org'), fld('Email', 'email', { type: 'email', req: 1, full: 1 }), fld('Tell us about the opportunity (optional)', 'msg', { full: 1, area: 1 })], 'Send partnership enquiry', 'Partnership enquiry')}</div>`, { cls: 'dark', scene: 'none' });
-  h += faqSec('Questions partners ask', PART_FAQ);
+  const c = CT.partners;
+  let h = kxHero(c, 'partners', 'For Partners', 'pt-talk');
+  const side = (s, cls) => `<div class="kx-side ${cls}"><span class="kx-k">${E(s.k)}</span><ul>${s.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`;
+  h += sec(`<div class="wrap">${secHead(c.bk, E(c.bh))}<div class="kx-xchg rv">${side(c.you, 'you')}
+      <div class="kx-mid"><span class="kx-flow l" aria-hidden="true"><i></i><i></i><i></i></span><span class="kx-flow r" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="kx-both"><span class="kx-k">${E(c.both.k)}</span><ul>${c.both.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>
+      ${side(c.we, 'we')}</div></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(c.tk, E(c.th))}<ol class="kx-cards">${c.types.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += kxLetterSec('partners', c, 'pt-talk');
+  h += kxFaq(c, 'pt');
   return { title: 'For Partners | ScaleIQ', html: h };
+}
+
+/* ---- hero background: the homepage's light grid floor in perspective, with drifting gold dust ---- */
+function kxBg(cv) {
+  const ctx = cv.getContext('2d'), sec = cv.parentElement; let W = 0, H = 0, dpr = 1, raf = 0, on = true; const t0 = performance.now();
+  const dots = Array.from({ length: 40 }, () => ({ x: .45 + Math.random() * .55, y: Math.random(), r: .8 + Math.random() * 1.5, s: .2 + Math.random() * .8, p: Math.random() * 6.28 }));
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; };
+  const draw = now => { const t = (now - t0) / 1000; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const hz = H * .3, vx = W * .7, base = H * 1.08; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(10,23,38,.1)';
+    for (let k = 0; k < 16; k++) { const f = Math.pow(k / 15, 2.1), y = hz + (base - hz) * f; ctx.globalAlpha = .2 + .8 * f; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.globalAlpha = .7; for (let k = -22; k <= 22; k++) { ctx.beginPath(); ctx.moveTo(vx + k * 14, hz); ctx.lineTo(vx + k * 150, base); ctx.stroke(); } ctx.globalAlpha = 1;
+    const g = ctx.createLinearGradient(0, 0, W * .6, 0); g.addColorStop(0, 'rgba(249,248,246,1)'); g.addColorStop(.72, 'rgba(249,248,246,.92)'); g.addColorStop(1, 'rgba(249,248,246,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g2 = ctx.createLinearGradient(0, hz - 40, 0, hz + 120); g2.addColorStop(0, 'rgba(249,248,246,1)'); g2.addColorStop(1, 'rgba(249,248,246,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, hz + 120);
+    dots.forEach(d => { const y = ((d.y - t * d.s * .015) % 1 + 1) % 1, a = .22 + .3 * Math.sin(t * 1.3 + d.p); ctx.fillStyle = `rgba(201,162,74,${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(d.x * W, y * H, d.r, 0, 6.28); ctx.fill(); });
+    if (on && !reduce) raf = requestAnimationFrame(draw); };
+  size(); draw(performance.now());
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { size(); if (reduce || !on) draw(performance.now()); }) : null; if (ro) ro.observe(sec);
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on && !reduce) raf = requestAnimationFrame(draw); }) : null; if (io) io.observe(sec);
+  return () => { on = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); };
+}
+
+/* contact pages: letters, hero background and scene motion; stop the previous page's animation */
+let KX_STOP = [];
+function kxInit() {
+  KX_STOP.forEach(f => f()); KX_STOP = [];
+  $$('[data-kl]').forEach(kxLetterInit);
+  $$('.kx-bg').forEach(cv => KX_STOP.push(kxBg(cv)));
+  $$('svg.ks').forEach(s => { if (reduce && s.pauseAnimations) s.pauseAnimations(); });
+  const el = $$('.kx-xchg'); if (!el.length) return;
+  if (!('IntersectionObserver' in window)) { el.forEach(x => x.classList.add('on')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 });
+  el.forEach(x => io.observe(x));
 }
 
 /* a small gold circuit line that draws itself in above each section heading on the grouped pages */
@@ -1149,10 +1412,12 @@ function initPg() {
   });
   if (typeof SXSCH !== 'undefined') SXSCH.mount($('#view'));
   ecoInit();
+  kxInit();
   // Our Culture: draw each card's line art when it scrolls into view
   // Our Services: highlight the service in the left list whose card is in view
   { const rb = $$('.sv-rail button'); if (rb.length && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rb.forEach(b => b.classList.toggle('on', b.dataset.to === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); $$('.sv-card').forEach(c => io.observe(c)); } }
   { const wc = $$('.wy-card'); if (wc.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .2 }); wc.forEach(x => io.observe(x)); } else wc.forEach(x => x.classList.add('on')); } }
+  { const lr = $$('.lx-rev'); if (lr.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .25 }); lr.forEach(x => io.observe(x)); } else lr.forEach(x => x.classList.add('on')); } }
   { const st = $$('.cx-step'); if (st.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .3 }); st.forEach(x => io.observe(x)); } else st.forEach(x => x.classList.add('on')); } }
   // About: in-page navigation and scroll spy
   $$('[data-to]').forEach(b => { if (b.closest('.toc')) return; b.addEventListener('click', () => { const s = document.getElementById(b.dataset.to); if (!s) return; const y = s.getBoundingClientRect().top + scrollY - 128; window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }); });
@@ -1184,9 +1449,9 @@ function resolve(path) {
   if (p === '/about/model') return model();
   if (p === '/about/how-we-grow') return grow();
   if (p === '/about/leadership') return leadership();
-  if (p === '/about/culture') return culture();
+  if (p === '/about/culture') return join();   // Our Culture merged into Join Us (Dec 2026); old links still work
   if (p === '/about/join-us') return join();
-  if (p === '/about/founders-note') return founder();
+  if (p === '/about/founders-note') return Object.assign(leadership(), { title: "Founder's Note | ScaleIQ" });
   if (p === '/about/companies') return companies();
   if (p === '/about/impact') return impact();
   if (p === '/resources/case-studies') return caseStudies();
@@ -1196,7 +1461,7 @@ function resolve(path) {
   if (p === '/contact') return contact();
   if (p === '/contact/investors') return investors();
   if (p === '/contact/partners') return partners();
-  if (p === '/contact/portfolio-companies') return portco();
+  if (p === '/contact/founders' || p === '/contact/portfolio-companies') return founders();   // old path kept for links already shared
   return notFound();
 }
 
@@ -1209,9 +1474,9 @@ function buildChrome() {
   $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>` + (i[3] ? `<details class="dr-nest"><summary>${E(i[3].h)}</summary>${i[3].items.map(j => `<a class="dr-sub" href="#${j[1]}" data-ind="${j[2]}">${E(j[0])}</a>`).join('')}</details>` : '')).join('')}</details>`).join('')}`;
   const col = (h, items) => `<div><h5>${h}</h5>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
-    ${col('ABOUT', [['Home', '/'], ['About ScaleIQ', '/about/overview'], ['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us'], ['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']])}
+    ${col('ABOUT', [['Home', '/'], ['About ScaleIQ', '/about/overview'], ['Leadership', '/about/leadership'], ['Join Us', '/about/join-us'], ['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']])}
     ${col('WHOM WE SERVE', SERVE.map(k => [SERVE_N[k], '/serve/' + k]))}${col('SERVICES', SVC.map(k => [SVC_N[k], '/services/' + k]))}
-    ${col('PRODUCTS', PROD.map(k => [PROD_N[k], '/products/' + k]))}${col('HELPFUL LINKS', [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs'], ['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']])}</div>
+    ${col('PRODUCTS', PROD.map(k => [PROD_N[k], '/products/' + k]))}${col('HELPFUL LINKS', [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs'], ['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']])}</div>
     <div class="wordmark"><h2 id="wordmark">SCALEIQ</h2></div>
     <div class="copy"><a href="https://scaleiqglobal.com/terms" target="_blank" rel="noopener">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="https://scaleiqglobal.com/privacy" target="_blank" rel="noopener">Privacy Statement</a></div></div>`;
 }
@@ -1253,7 +1518,8 @@ async function navigate(first) {
   if (!first) { view.classList.add('out'); await sleep(reduce ? 0 : 200); }
   CASES = [];
   const page = resolve(path);
-  view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 ? rethink() : '');
+  // the closing band invites people to get in touch, so the contact pages (which end on their own form and FAQ) leave it out
+  view.innerHTML = page.html + (page.html.indexOf('id="rethink"') < 0 && !/^\/contact(\/|$)/.test(path) ? rethink() : '');
   curPath = path;
   const grp = grpOf(path.replace(/\/+$/, '') || '/'); if (grp) document.body.dataset.grp = grp; else delete document.body.dataset.grp; document.body.dataset.route = path.replace(/\/+$/, '') || '/';
   // gold circuit lines above headings removed at the client's request (addTraces kept for reference)
@@ -1268,6 +1534,8 @@ async function navigate(first) {
   window.__cases = CASES;
   initPage(page);
   requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && (path === '/serve' || path === '/services')) { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
+  if (path === '/about/culture') setTimeout(() => { const n = document.getElementById('jx-how'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: 'auto' }); }, 450);
+  if (path === '/about/founders-note') setTimeout(() => { const n = document.getElementById('ab-note'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' }); }, 450);
   navigating = false;
   // a link clicked while this page was being swapped in: open it now
   if ((location.hash.slice(1) || '/') !== curPath) navigate(false);
@@ -1283,10 +1551,16 @@ function initPage(page) {
   // reveals
   gsap.set('.rv', { y: 12 });
   ScrollTrigger.batch('.rv', { start: 'top 93%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, filter: 'blur(0px)', duration: reduce ? 0 : .9, stagger: .08, ease: 'power3.out', overwrite: true }) });
+  // About: who-we-work-with tabs (click, or arrow keys between the two tabs)
+  $$('[data-abtabs]').forEach(box => { const tabs = $$('[role=tab]', box), pick = t => tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); }); });
+  // About: diagrams and accents that start when they scroll into view
+  $$('.ab-live').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('is-in') }));
   // counters
   $$('.cnt').forEach(el => { const o = { v: 0 }, to = +el.dataset.to; ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: reduce ? 0 : 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); });
   initEng();
   initViz();
+  initLeaders();                  // Leadership scroll scene (pins; set up before later triggers)
   if ($('#aipin')) initAIPin();   // pin first so later triggers include the pin spacer
   // scene presets per section
   if (S) {
@@ -1374,9 +1648,10 @@ function bindGlobal() {
   // forms → open mail client with prefilled message (no backend in this static site)
   document.addEventListener('submit', e => {
     const f = e.target.closest('.form'); if (!f) return; e.preventDefault();
+    if (!f.checkValidity()) { f.classList.add('tried'); const bad = f.querySelector(':invalid'); if (bad) bad.focus(); return; }
     const fd = new FormData(f); const body = [...fd.entries()].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`).join('\n');
-    f.classList.add('sent');
-    location.href = `mailto:contact@scaleiqglobal.com?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
+    f.classList.remove('tried'); f.classList.add('sent');
+    location.href = `mailto:${f.dataset.to || 'contact@scaleiqglobal.com'}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
   });
   // nav hide on scroll down, solid after 40px
   let ly = 0;

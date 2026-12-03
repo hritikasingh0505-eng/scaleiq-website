@@ -5,15 +5,15 @@
    Right: the four figures in a 2×2 grid, with the same count-up + drawing gold line as the Numbers section
    (sxNumsInit in numbers.js drives both; it replays whenever you scroll back down to it). */
 const SXLEAD = [
-  { k: 'Leadership', img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people who have worked inside energy',
-    p: 'Our leaders are energy industry veterans who know how operations really work.', cta: ['Meet our leadership', '#/about/leadership'] },
-  { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'Small teams with the backing of a group',
-    p: 'Small, accountable teams with shared expertise, focused on getting things done.', cta: ['Read about our culture', '#/about/culture'] }
+  { k: 'Leadership', img: 'img/lead-photo.jpg', pos: '42% 50%', h: 'Led by people from inside energy',
+    p: 'Our senior team has spent decades in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
+  { k: 'People &amp; Culture', img: 'img/culture-photo.jpg', pos: '50% 50%', h: 'Small teams, backed by a group',
+    p: 'Each company keeps small, accountable teams, with experts across the group to call on.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
 // Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
 const sxLeadTeam = () => { const L = (window.CONTENT && CONTENT.leadership.leaders) || [], ph = (window.SXPG && SXPG.leadership.photos) || {};
   return `<ul class="lps-team" aria-label="Leadership team">${L.map(([n, r], i) => `<li class="${i ? '' : 'lead'}"><span class="lps-ph">${ph[n] ? `<img src="${ph[n]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i aria-hidden="true">${n.split(' ').map(w => w[0]).join('')}</i></span><span class="lps-cap"><b>${n}</b><small>${r.replace('&', '&amp;')}</small></span></li>`).join('')}</ul>`; };
-const SXLEAD_STATS = [['715', 'Global Energy Experts'], ['250', 'Years of cumulative energy tech and leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']];
+const SXLEAD_STATS = [['715', 'Energy technology experts across the group'], ['250', 'Years of combined leadership experience in energy'], ['378', 'Projects delivered'], ['171', 'Customers in energy and related industries']];
 const sxLeadStats = () => `<section class="sx lps" id="leaders" data-scene="none" aria-label="Leadership, people and culture, and ScaleIQ in numbers">
   <div class="lps-in">
     <div class="lps-left">

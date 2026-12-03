@@ -1414,7 +1414,7 @@ window.CONTENT = {
    },
    {
     "t": "Led by people who've run this industry.",
-    "d": "ScaleIQ is led by a founder with three decades inside global energy technology leadership at SLB, not a financial sponsor learning the industry through diligence calls. That's the same bar the rest of the leadership team is held to: real operating experience in energy, not adjacent-sector experience assumed to transfer."
+    "d": "ScaleIQ is led by a founder with three decades inside global energy technology leadership, not a financial sponsor learning the industry through diligence calls. That's the same bar the rest of the leadership team is held to: real operating experience in energy, not adjacent-sector experience assumed to transfer."
    }
   ],
   "form_h": "Request the Investor Deck",
