@@ -620,7 +620,7 @@ function createGlobe(canvas, opts = {}) {
   lattice(3, -1.8, 5.6, 7, 1.4, C.navy); lattice(3, -6.4, 6.2, 6.4, 1.3, C.navy);
   line(3, [-1.8, 5.6, 6.6], [-6.4, 6.2, 6], .05, C.navy); line(3, [-1.8, 5.6, 6.6], [3.4, 4.6, 1.7], .05, C.navy);
 
-  /* 05 Energy ISVs — data centre halls with rooftop cooling, software engineering office, comms mast, fibre */
+  /* 05 Energy ISVs — data center halls with rooftop cooling, software engineering office, comms mast, fibre */
   part(4, -3.6, -3, C.white, B => { B.box(-7.4, -5, 0, 7.6, 4, 2.6); B.box(-7.4, -.4, 0, 7.6, 3, 2.2); });
   part(4, -3.6, -3, dark, B => { for (let k = 0; k < 5; k++) B.box(-6.9 + k * 1.45, -4.3, 2.6, 1, 2.6, .5); for (let k = 0; k < 5; k++) B.box(-6.9 + k * 1.45, .2, 2.2, 1, 1.8, .4); }, .8, 1.4);
   part(4, 4, 2.4, glass, B => B.box(2, .4, 0, 4.2, 4, 6.4), .7, 2.6);

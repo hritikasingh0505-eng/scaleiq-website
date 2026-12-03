@@ -28,13 +28,13 @@ const SXRES = (() => {
   // The case data (cases.js) is untouched (the homepage reads its own categories); this layer maps each study once.
   // An option only shows when at least one case study uses it, so new case studies slot straight in.
   const TAX = {
-    'ai-reservoir-modelling': ['Reservoir & Subsurface', 'Reservoir modelling'],
+    'ai-reservoir-modelling': ['Reservoir & Subsurface', 'Reservoir modeling'],
     'drilling-optimization-predictive-analytics': ['Drilling & Completions', 'Drilling optimization'],
     'completion-string-design-optimization': ['Drilling & Completions', 'Completion design'],
     'completion-tool-standardization-multi-well': ['Drilling & Completions', 'Completion design'],
     'completion-tool-inventory-intelligence': ['Drilling & Completions', 'Completion tool management'],
     'completion-tool-analytics-engineering': ['Drilling & Completions', 'Completion tool management'],
-    'upstream-command-control-center': ['Production & Well Operations', 'Operations command centre'],
+    'upstream-command-control-center': ['Production & Well Operations', 'Operations command center'],
     'digitizing-well-intervention-opportunity-management': ['Production & Well Operations', 'Well intervention'],
     'well-intervention-planning-unit-utilization': ['Production & Well Operations', 'Well intervention'],
     'well-intervention-performance-analytics': ['Production & Well Operations', 'Well intervention'],

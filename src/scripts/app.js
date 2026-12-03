@@ -104,7 +104,7 @@ const TWIN_NODES = [
 const TWIN_MSGS = [
   ['comp', 'Compressor C-2: vibration trending above baseline. Inspection advised before failure risk rises.'],
   ['pipe', 'Pipeline segment 4: flow balance normal. No loss detected in the last 24 hours.'],
-  ['sep', 'Separator V-1: level steady. Setpoint optimisation could lift gas recovery.'],
+  ['sep', 'Separator V-1: level steady. Setpoint optimization could lift gas recovery.'],
   ['well', 'Wellhead W-7: pressure stable. Production forecast on track.'],
   ['proc', 'Processing: energy use per barrel down versus last week.']
 ];
@@ -146,7 +146,7 @@ function flowSec() {
     ['03', 'AI &amp; ML models', 'Predictive models that learn your assets and flag risk before it costs you.', '<path d="M32 8 52 20v24L32 56 12 44V20z"/><circle class="gf" cx="32" cy="32" r="6"/><path class="g" d="M32 8v18M52 44 37 35M12 44l15-9"/>'],
     ['04', 'Decisions that pay back', 'Clear actions for engineers and leaders, with results you can measure.', '<g class="bars-anim"><rect class="gf" x="16" y="30" width="8" height="20"/><rect class="gf" x="28" y="22" width="8" height="28"/><rect class="gf" x="40" y="14" width="8" height="36"/></g><path d="M12 52h40"/>']
   ];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">How AI creates value</span><h2 class="rv">From raw field data to <em class="gold-t">decisions that pay back.</em></h2></div><p class="lead rv">Most energy companies already have the data. The value comes from connecting it, modelling it and putting the answer in front of the right person at the right time.</p></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">How AI creates value</span><h2 class="rv">From raw field data to <em class="gold-t">decisions that pay back.</em></h2></div><p class="lead rv">Most energy companies already have the data. The value comes from connecting it, modeling it and putting the answer in front of the right person at the right time.</p></div>
   <div class="d2d" id="d2d"><div class="d2d-line" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path class="base" d="M0 20H1000"/><path class="draw" id="d2dline" d="M0 20H1000" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><circle class="pk" r="5" cy="20"><animate attributeName="cx" from="0" to="1000" dur="3s" repeatCount="indefinite"/></circle><circle class="pk" r="4" cy="20" opacity=".6"><animate attributeName="cx" from="0" to="1000" dur="3s" begin="1s" repeatCount="indefinite"/></circle><circle class="pk" r="3" cy="20" opacity=".4"><animate attributeName="cx" from="0" to="1000" dur="3s" begin="2s" repeatCount="indefinite"/></circle></svg></div>
   ${st.map(s => `<div class="stage rv"><div class="orb"><svg viewBox="0 0 64 64" aria-hidden="true">${s[3]}</svg></div><span class="k">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div></div>`, { cls: 'eng-sec', scene: 'page', id: 'd2d-sec' });
 }
@@ -155,7 +155,7 @@ function impactSec() {
     ['Reduction in drilling non-productive time', 35, '%', 'Drilling Optimization'],
     ['Faster executive decision-making cycle', 40, '%', 'Upstream Command &amp; Control'],
     ['Reduction in unplanned downtime', 25, '%', 'Upstream Command &amp; Control'],
-    ['Reduction in operating cost per kilometre', 30, '%', 'HVMS fleet intelligence'],
+    ['Reduction in operating cost per kilometer', 30, '%', 'HVMS fleet intelligence'],
     ['Increase in asset utilization', 35, '%', 'HVMS fleet intelligence'],
     ['Production forecast accuracy', 95, '%', 'AI-Based Reservoir Modeling'],
     ['Less completion design time (up to)', 50, '%', 'Completion String Design'],
@@ -301,7 +301,7 @@ const schemNet = (nodes, edges, label) => `<svg class="twin-svg" viewBox="0 0 10
 const schemPower = () => schemNet([[110, 110, 'WIND FARM', '', lv(186, 6, ' MW')], [110, 340, 'SOLAR PARK', '', lv(142, 5, ' MW')], [330, 60, 'GAS PLANT', '', lv(410, 4, ' MW')], [450, 220, 'SUBSTATION A', 'hub', ''], [600, 340, 'SUBSTATION B', 'hub', ''], [330, 410, 'BATTERY STORAGE', '', lv(64, 2, ' %')], [880, 90, 'CITY LOAD', '', lv(520, 8, ' MW')], [900, 250, 'INDUSTRIAL ZONE', '', lv(240, 5, ' MW')], [860, 410, 'RAIL & PORTS', '', lv(96, 3, ' MW')]],
   [[0, 3], [1, 4], [2, 3], [3, 4], [5, 4, 1], [3, 6], [4, 7], [4, 8], [3, 7]], 'Animated power grid: wind, solar and gas generation flow through substations and storage to city, industrial and port loads');
 const schemGcc = () => schemNet([[470, 250, 'GCC · INDIA', 'hub', 'DELIVERY HUB'], [130, 110, 'HOUSTON', '', lv(42, 2, ' engineers')], [150, 380, 'CALGARY', '', lv(18, 1, ' engineers')], [380, 70, 'ABERDEEN', '', lv(24, 1, ' engineers')], [820, 120, 'ABU DHABI', '', lv(36, 2, ' engineers')], [860, 380, 'PERTH', '', lv(16, 1, ' engineers')], [700, 260, 'SINGAPORE', '', lv(22, 1, ' engineers')]],
-  [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [6, 5]], 'Animated delivery network: a capability centre in India connected to energy operations around the world');
+  [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [6, 5]], 'Animated delivery network: a capability center in India connected to energy operations around the world');
 const schemPid = () => `<svg class="twin-svg" viewBox="0 0 1000 460" role="img" aria-label="Animated piping and instrumentation diagram: a tank, pump, control valve, heat exchanger and distillation column with live instrument readings">${schemGrid()}
   <rect class="eq" x="70" y="150" width="100" height="180" rx="8"/><rect x="74" y="230" width="92" height="96" rx="4" fill="rgba(216,178,90,.25)" class="lvlfill"/><text class="lbl" x="84" y="140">TANK T-101</text>
   <path class="pipe" d="M170 320 H272 M328 330 H392 M428 330 H486 M554 330 H600 V260 H662 M700 70 V40 H880 V86 M916 110 H980 M735 380 V420 H980"/>
@@ -327,8 +327,8 @@ const schemSec = (kind, key) => { if (kind === 'serve' && ['energy', 'energy-isv
 const DASH = {
   ogesone: { t: 'OgesOne · Operations overview', g: [['Asset availability', 96, 100, '%'], ['Production efficiency', 91, 100, '%']], line: ['Daily production', 'kbbl', 48, 3], bars: ['Open work orders by field', [['Field A', 34], ['Field B', 22], ['Field C', 41], ['Field D', 18], ['Field E', 27]]], ev: ['Work order WO-4821 closed · Field C', 'Maintenance plan synced for 12 assets', 'Spares below reorder level · gate valves', 'Daily production report published', 'Permit to work approved · Rig 2'] },
   wipa: { t: 'WIPA · Well intervention planning', g: [['Interventions on schedule', 88, 100, '%'], ['Rig utilization', 81, 100, '%']], line: ['Intervention backlog', 'jobs', 26, 2], bars: ['Jobs by type', [['Workover', 14], ['Wireline', 17], ['Coiled tubing', 11], ['Stimulation', 9], ['Slickline', 8]]], ev: ['Job plan approved · Well W-112', 'Wireline crew assigned · Pad 4', 'Cost estimate updated · Workover W-87', 'Equipment readiness confirmed', 'Post-job report filed · W-64'] },
-  hvms: { t: 'HVMS · Fleet command', g: [['Fleet utilization', 78, 100, '%'], ['On-time dispatch', 94, 100, '%']], line: ['Kilometres today', 'k km', 18, 1.2], bars: ['Vehicles by status', [['In transit', 62], ['Loading', 18], ['Idle', 11], ['Maintenance', 7], ['Rental', 4]]], ev: ['Trip TR-2290 departed · Yard 3', 'Driver shift handover logged', 'Service due · Tanker HV-118', 'Rental request avoided · owned asset assigned', 'Geofence arrival · Rig site 7'] },
-  udbhav: { t: 'Udbhav · Innovation programme', g: [['Employees mobilized', 918, 1000, ''], ['Cross-functional teams', 394, 450, '']], line: ['Ideas submitted per week', 'ideas', 40, 4], bars: ['Programme funnel', [['Employees', 918], ['Teams', 394], ['Problem statements', 591], ['AI prototypes', 20]]], fixed: 1, ev: ['New problem statement · Drilling', 'Team formed · Production analytics', 'Prototype demo scheduled', 'Mentor review completed', 'Idea moved to validation'] }
+  hvms: { t: 'HVMS · Fleet command', g: [['Fleet utilization', 78, 100, '%'], ['On-time dispatch', 94, 100, '%']], line: ['Kilometers today', 'k km', 18, 1.2], bars: ['Vehicles by status', [['In transit', 62], ['Loading', 18], ['Idle', 11], ['Maintenance', 7], ['Rental', 4]]], ev: ['Trip TR-2290 departed · Yard 3', 'Driver shift handover logged', 'Service due · Tanker HV-118', 'Rental request avoided · owned asset assigned', 'Geofence arrival · Rig site 7'] },
+  udbhav: { t: 'Udbhav · Innovation program', g: [['Employees mobilized', 918, 1000, ''], ['Cross-functional teams', 394, 450, '']], line: ['Ideas submitted per week', 'ideas', 40, 4], bars: ['Program funnel', [['Employees', 918], ['Teams', 394], ['Problem statements', 591], ['AI prototypes', 20]]], fixed: 1, ev: ['New problem statement · Drilling', 'Team formed · Production analytics', 'Prototype demo scheduled', 'Mentor review completed', 'Idea moved to validation'] }
 };
 const gaugeSvg = (g, i) => { const pct = g[1] / g[2]; return `<div class="dg"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="dg-t"/><path d="M10 64 A50 50 0 0 1 110 64" class="dg-v" pathLength="1" style="stroke-dashoffset:${(1 - pct).toFixed(3)}" data-gauge="${i}"/></svg><b data-gnum="${i}">${g[1].toLocaleString('en-US')}</b><small>${E(g[0])}${g[3] ? ' · ' + g[3] : ''}</small></div>`; };
 const dashSec = key => { const d = DASH[key]; if (!d) return ''; const mx = Math.max(...d.bars[1].map(b => b[1]));
@@ -351,7 +351,7 @@ const VIEW3D = [['rig', 'Drilling & well construction', 'Predictive drilling ana
   ['turbine', 'Renewables & utilities', 'Digital platforms for modern, decarbonized power systems, from generation forecasting to asset health.', '#/serve/renewables', 'Renewables & Utilities'],
   ['column', 'Refining & processing', 'Instrument data, maintenance and production brought into one technical ERP for the whole facility.', '#/products/ogesone', 'See OgesOne'],
   ['tower', 'Power transmission', 'Grid assets monitored and maintained with data, so the network stays reliable as demand grows.', '#/serve/energy', 'Energy Companies'],
-  ['truck', 'Fleet & logistics', 'Centralized fleet intelligence: 30% lower operating cost per kilometre and 35% higher asset utilization.', '#/products/hvms', 'See HVMS']];
+  ['truck', 'Fleet & logistics', 'Centralized fleet intelligence: 30% lower operating cost per kilometer and 35% higher asset utilization.', '#/products/hvms', 'See HVMS']];
 const view3dSec = () => sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Engineering in 3D</span><h2 class="rv">The assets we digitize, <em class="gold-t">down to the last bolt.</em></h2></div><p class="lead rv">Choose an asset and drag to rotate it. Each one is a place where ScaleIQ software is already at work.</p></div>
   <div class="v3 rv"><div class="v3-tabs" role="tablist" aria-label="Choose an asset">${VIEW3D.map((v, i) => `<button role="tab" aria-selected="${i ? 'false' : 'true'}" data-v="${i}">${E(v[1])}</button>`).join('')}</div>
   <div class="v3-body">${wireBox('rig', 'big')}<div class="v3-txt" aria-live="polite"><span class="eyebrow" data-vn>${E(W3.NAMES.rig)}</span><h3 data-vt>${E(VIEW3D[0][1])}</h3><p data-vd>${E(VIEW3D[0][2])}</p><a class="btn btn-lt" data-vh href="${VIEW3D[0][3]}"><span data-vl>${E(VIEW3D[0][4])}</span> ${A}</a></div></div></div></div>`, { cls: 'dark eng-sec', scene: 'none', id: 'view3d' });
@@ -928,7 +928,7 @@ function baInit() {
 const jrHead = m => `<div class="jr-head"><div><h2 class="rv">${E(m.ind_h)}</h2></div>
     <div class="jr-side"><div class="jr-stats rv"><div><b>378+</b><span>Projects delivered across the group</span></div></div><p class="lead rv">${E(m.ind_p)}</p></div></div>`;
 const jrStage = (cats, head, foot) => `<div class="jr" style="--n:${cats.length}"><div class="jr-pin"><div class="wrap">${head}
-    <div class="jr-stage" role="img" aria-label="Six isometric industrial scenes in a row, one per area: a cut-away reservoir, a drilling rig, a fleet yard, a process unit with safety systems, a well-intervention spread and an innovation centre with solar"></div>
+    <div class="jr-stage" role="img" aria-label="Six isometric industrial scenes in a row, one per area: a cut-away reservoir, a drilling rig, a fleet yard, a process unit with safety systems, a well-intervention spread and an innovation center with solar"></div>
     <ol class="jr-line"><i class="jr-track" aria-hidden="true"><b></b></i>${cats.map((c, i) => `<li data-i="${i}"><span class="jr-dot">${String(i + 1).padStart(2, '0')}</span><h3>${E(c.t)}</h3>${c.outs
       ? `<p class="jr-before"><small>Before</small>${E(c.d)}</p><small class="jr-after">After</small><dl class="jr-outs">${c.outs.map(o => `<div><dt>${E(o[0])}</dt><dd>${E(o[1])}</dd></div>`).join('')}</dl>`
       : `<p>${E(c.d)}</p><span class="jr-n">${E(c.n)}</span>`}</li>`).join('')}</ol>${cats.some(c => c.outs) ? '<p class="jr-cap" aria-live="polite"></p>' : ''}${foot || ''}
@@ -1261,7 +1261,7 @@ function kxLetterInit(f) {
   const fit = i => { if (i.tagName === 'SELECT') { const t = i.value && i.value !== '__o' ? i.options[i.selectedIndex].text : ''; i.style.width = `calc(${Math.max(t.length, 9)}ch + 30px)`; return; }
     const n = Math.max((i.value || i.placeholder).length, 6); i.style.width = `calc(${n}ch + 14px)`; };
   const upd = () => { const v = vals(); $('[data-kl-sub]', f).textContent = L.sub(v); $('[data-kl-route]', f).textContent = L.route(v);
-    $('[data-kl-auto]', f).textContent = [v.role, v.co].filter(Boolean).join(', ') || 'Role, organisation'; $('[data-kl-auto]', f).classList.toggle('set', !!(v.role || v.co));
+    $('[data-kl-auto]', f).textContent = [v.role, v.co].filter(Boolean).join(', ') || 'Role, organization'; $('[data-kl-auto]', f).classList.toggle('set', !!(v.role || v.co));
     f.classList.remove('run'); void f.offsetWidth; f.classList.add('run'); };
   ins.forEach(i => { fit(i); i.addEventListener('input', () => { fit(i); err.hidden = true; i.classList.remove('bad'); upd(); }); i.addEventListener('change', () => { fit(i); upd(); }); });
   upd();

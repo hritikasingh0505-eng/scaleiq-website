@@ -379,7 +379,7 @@
     // B · Drilling & Completions: derrick on a pad, pipe racks, mud tanks
     box(S, 2.2, 1.6, 0, 2.4, 2.4, .35, K.slate); derrick(S, 3.4, 2.8, .35, 4.2); pipes(S, 1, 4.6, 5); box(S, 5, 1.2, 0, 1.2, 2.4, .7, K.white, { win: { rows: 1 } }); tank(S, 5.6, 5.2, .45, .7);
     const [bx, by] = P(3.4, 2.8, 2.6); S.put(3.4 + 2.8 + .3, `<g class="ix-block"><rect x="${(bx - 5).toFixed(1)}" y="${(by - 4).toFixed(1)}" width="10" height="8" rx="1.5" fill="${K.navy}"/></g>`);
-    // C · Fleet & Field Operations: depot, control centre, trucks on the site road
+    // C · Fleet & Field Operations: depot, control center, trucks on the site road
     box(S, 9.2, 1, 0, 2.6, 1.8, 1.2, K.pale, { win: { rows: 1 } }); office(S, 11.8, 3.4, 1.4, 1.6, 1.6); prism(S, 9.8, 4.6, 0, .08, 2.4, K.steel, { n: 6 }); gem(S, 9.8, 4.6, 2.6, .22);
     // D · Safety & Risk Intelligence: camera mast with a scan cone, muster point, cones, crew
     prism(S, 11, 10.8, 0, .1, 2.6, K.steel, { n: 6 }); box(S, 10.8, 10.6, 2.6, .4, .4, .3, K.navy2);

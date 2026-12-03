@@ -191,7 +191,7 @@
     ind_h: 'Results from real projects delivered by ScaleIQ companies.',
     ind_p: 'This is what the platform makes possible: portfolio companies solving real problems for energy operators, with results we can measure.',
     ind_src: 'Source: ScaleIQ case studies.',
-    // ordered to match the six journey pictures: reservoir, rig, fleet, process unit, well site, innovation centre
+    // ordered to match the six journey pictures: reservoir, rig, fleet, process unit, well site, innovation center
     results: [
       ['Reservoir & Subsurface', 'Subsurface models were rebuilt in a slow, manual process, disconnected from live field data.', [['6 weeks → 3 days', 'per modeling cycle'], ['95%', 'forecast accuracy']]],
       ['Drilling Optimization', 'Drilling decisions relied on high-volume data that only a few engineers knew how to read.', [['35%', 'less non-productive time'], ['20%', 'better rate of penetration'], ['$5M', 'annual savings']]],
@@ -262,7 +262,7 @@
     '/products': ['Products for Oil and Gas Operations | ScaleIQ', 'OgesOne, WIPA, HVMS and Udbhav: software for upstream operations, well intervention, fleet management and AI innovation.'],
     '/resources/case-studies': ['Energy Case Studies | ScaleIQ', 'Case studies from live energy operations: drilling, reservoir modeling, safety, well intervention, fleet and innovation.'],
     '/resources/blogs': ['Energy Technology Blog | ScaleIQ', 'Articles on digital transformation, AI and engineering in the energy industry.'],
-    '/contact': ['Contact ScaleIQ | Bring Us an Energy Problem', 'Send ScaleIQ a brief about a problem in the reservoir, the well, the plant or the grid, or find the right person for investor, founder and partnership enquiries.'],
+    '/contact': ['Contact ScaleIQ | Bring Us an Energy Problem', 'Send ScaleIQ a brief about a problem in the reservoir, the well, the plant or the grid, or find the right person for investor, founder and partnership inquiries.'],
     '/contact/investors': ['For Investors: Request the Investor Deck | ScaleIQ', 'Why ScaleIQ acquires and scales domain-driven AI companies for energy: the market, the model, the proof from Oges, and how to request the investor deck.'],
     '/contact/partners': ['For Partners: Technology, AI and Market Partnerships | ScaleIQ', 'Partner with ScaleIQ once and reach every specialist energy AI company in the group and the energy clients they serve.'],
     '/contact/founders': ['For Founders: Join the ScaleIQ Group | ScaleIQ', 'What stays yours and what ScaleIQ adds if your energy AI or software company joins the group. Check your fit and start a confidential conversation.']
