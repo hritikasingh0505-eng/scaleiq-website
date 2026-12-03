@@ -24,7 +24,7 @@ const MENU = [
   { l: 'About', href: '/about/overview' },
   { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Our Culture', '/about/culture'], ['Join Us', '/about/join-us']] },
   { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
-  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services']] },
+  { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services', null, { h: 'Services we offer', items: SVC.map(k => [SVC_N[k], '/services', k]) }]] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
   { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners'], ['For Portfolio', '/contact/portfolio-companies']] }
 ];
@@ -319,7 +319,7 @@ const SCHEM = {
 };
 const schemFor = (kind, key) => kind === 'serve' ? ({ 'oil-gas': 'well', 'oil-service': 'well', renewables: 'power', energy: 'power', gccs: 'gcc', 'energy-isvs': 'pid' })[key] || 'pid' : (key === 'staff-augmentation' ? 'gcc' : 'pid');
 const schemSec = (kind, key) => { const s = SCHEM[schemFor(kind, key)];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">Illustrative schematic · simulated readings</p></div></div><div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div></div>`, { cls: 'eng-sec', scene: 'page' }); };
+  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">${E(s[0])}</span><h2 class="rv">${E(s[1])}</h2></div><div><p class="lead rv">${E(s[2])}</p><p class="eng-note rv">Illustrative schematic · simulated readings</p></div></div>${kind === 'serve' && key === 'oil-gas' && window.OGWELL ? OGWELL.html() : `<div class="schem rv"><div class="twin-top"><span class="live"><i></i>${E(s[0])}</span><span class="clock" data-clock>--:--:--</span></div>${s[3]()}</div>`}</div>`, { cls: 'eng-sec', scene: 'page' }); };
 
 /* ---- product dashboards ---- */
 const DASH = {
@@ -363,6 +363,10 @@ function initViz() {
       $('[data-xn]', x).textContent = b.textContent.replace(/^\d+/, ''); $('[data-xt]', x).textContent = b.dataset.title; $('[data-xd]', x).textContent = b.dataset.desc; $('[data-xh]', x).setAttribute('href', b.dataset.href); };
     bs.forEach(b => { const go = () => { auto = false; act(b); }; b.addEventListener('mouseenter', go); b.addEventListener('focus', go); b.addEventListener('click', go); });
     if (!reduce) x.__t = setInterval(() => { if (!document.body.contains(x)) return clearInterval(x.__t); if (!auto) return; i = (i + 1) % bs.length; act(bs[i]); }, 4500); });
+  // Whom We Serve tabs
+  $$('[data-svt]').forEach(w => { const bs = $$('[role=tab]', w), ps = $$('[role=tabpanel]', w);
+    const act = (b, f) => bs.forEach((o, i) => { const on = o === b; o.setAttribute('aria-selected', on ? 'true' : 'false'); o.tabIndex = on ? 0 : -1; ps[i].hidden = !on; if (on && f) o.focus(); });
+    bs.forEach((b, i) => { b.addEventListener('click', () => act(b)); b.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (k) { e.preventDefault(); act(bs[(i + k + bs.length) % bs.length], 1); } }); }); });
   // 3D viewer
   const v3 = $('.v3'); if (v3) { const bs = $$('.v3-tabs button', v3), cv = $('canvas.wire', v3);
     bs.forEach(b => b.addEventListener('click', () => { const v = VIEW3D[+b.dataset.v]; bs.forEach(o => o.setAttribute('aria-selected', o === b ? 'true' : 'false')); W3.set(cv, v[0]);
@@ -404,19 +408,28 @@ function home() {
   return { title: 'AI Services Partner for the Energy Industry | ScaleIQ', html, home: true };
 }
 
+const OG_CASES = [['drilling-optimization-predictive-analytics', 'Drilling Optimization – Predictive Intelligence for Well Construction'], ['completion-string-design-optimization', 'Completion String Design Optimization'],
+  ['ai-reservoir-modelling', 'AI-Based Reservoir Modeling – From Static Studies to Real-Time Decisions'], ['upstream-command-control-center', 'Upstream Command & Control – Executive Visibility at Scale'], ['hvms-heavy-vehicle-management', 'HVMS – Transforming Fleet Operations into a Data-Driven Capability']];
 function topic(kind, key) {
   const d = C[kind][key], isServe = kind === 'serve';
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
-  const ai = key === 'ai-enablement';
-  let h = phero({ crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: d.name, title: d.title, leads: d.intro,
-    viz: dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
-  h += chips(d.pills);
+  const ai = key === 'ai-enablement', og = isServe && key === 'oil-gas' && window.OGHERO, art = og ? OGHERO.html() : isServe && window.INDHERO ? INDHERO.html(key) : '';
+  let h = phero({ cls: art ? 'og-hero' : '', crumb: [['Home', '/'], [isServe ? 'Whom We Serve' : 'Services', '/' + base], [d.name]], tag: art ? '' : d.name, title: d.title, leads: d.intro,
+    viz: art || dioOr(VIZ_PATH) || (isServe ? scene3d('eco', 'Energy site illustration') : scene3d('digital', DIG_LABEL, 'stack')) });
+  if (og && d.tabs && window.OGPLATES) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">How we help at each stage of oil and gas</h2><p class="lead rv">From the field to the fuel station, we connect the data, systems and teams behind each stage.</p></div></div>${OGPLATES.html(d.tabs, E)}</div>`, { cls: 'ogp-sec' });
+  else if (isServe && d.tabs && window.INDSEC && INDSEC.has(key)) h += sec(`<div class="wrap">${INDSEC.html(key, d.tabs, E)}</div>`, { cls: INDSEC.cls(key) });
+  else if (isServe && d.tabs) h += sec(`<div class="wrap"><div class="svt rv" data-svt><div class="chips svt-tabs" role="tablist" aria-label="${E(d.name)} areas">${d.tabs.map((t, i) => `<button class="chip" role="tab" id="svt-${i}" aria-controls="svp-${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
+    ${d.tabs.map((t, i) => `<div class="svt-panel" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}"${i ? ' hidden' : ''}><div class="split"><div><span class="eyebrow">${E(d.name)}</span><h2>${E(t.title)}</h2><p class="lead">${E(t.d)}</p></div>
+    <div><div class="btitle">Where We Help</div><ul class="checks">${t.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`).join('')}</div></div>`);
+  else { h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
-    <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`);
+    <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`); }
   h += schemSec(kind, key);
   if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
+  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead('', E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
   else h += sec(`<div class="wrap">${secHead('', E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
-  if (d.case) h += caseCallout(d.case);
+  if (og && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Oil and gas case studies</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(OG_CASES)}</div>`, { cls: 'cr-sec' });
+  else if (d.case) h += caseCallout(d.case);
   if (d.quote) h += quote(d.quote.text, d.quote.by, true);
   h += pager(list, names, '/' + base, key);
   h += cta();
@@ -589,6 +602,41 @@ function cxArt(k) {
         <div class="cu-code"><i style="--w:70%"></i><i class="g" style="--w:46%"></i><i style="--w:84%"></i><i style="--w:58%"></i></div><small>Systems energy runs on</small></div>`;
   }
   return `<div class="cx-art cu cu-${k}" aria-hidden="true">${h}</div>`;
+}
+/* Whom We Serve "Why teams choose" card visuals: icons with one-word labels.
+   One large navy tile with a gold icon in the centre, four related icons around it, joined by dotted gold lines.
+   0 industry understanding: energy site + operations, compliance, workflows, monitoring
+   1 technical expertise and execution: engineering (code) + architecture layers, settings, launch, delivered
+   2 a team that works around your requirements: your team + objectives, adapting, conversation, fit */
+const WY_IC = {
+  rig: '<path d="M12 3L8 19M12 3l4 16M9.6 12h4.8M7 19h10M5 21.5h14M10.4 8h3.2"/><circle cx="12" cy="2.5" r=".6"/>',
+  factory: '<path d="M3 21V11l5 3v-3l5 3V7l8 4v10z"/><path d="M7 17.5h2M11.5 17.5h2M16 17.5h2"/>',
+  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  flow: '<rect x="3.5" y="4" width="6.5" height="5" rx="1.2"/><rect x="14" y="15" width="6.5" height="5" rx="1.2"/><path d="M6.8 9v4.5a2 2 0 0 0 2 2H14"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/>',
+  code: '<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.2 5.5l-2.4 13"/>',
+  layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/>',
+  gear: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/>',
+  rocket: '<path d="M9.5 14.5C11 9 15 5 20.5 3.5 19 9 15 13 9.5 14.5z"/><path d="M9.5 14.5L7 12l2.5-3H6L3.5 11.5M9.5 14.5L12 17l3-2.5V18l-2.5 2.5"/><path d="M6 18c-1 .5-1.8 1.5-2 3 1.5-.2 2.5-1 3-2"/>',
+  check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2"/>',
+  team: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17 14.3c2 .7 3.5 2.6 3.5 5.2"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+  sliders: '<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  chat: '<path d="M4 5h16v10.5H10L5.5 19.5V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  puzzle: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'
+};
+const WY_SET = [[['rig', 'Energy'], ['factory', 'Operations'], ['shield', 'Compliance'], ['flow', 'Workflows'], ['gauge', 'Challenges']],
+  [['code', 'Engineering'], ['layers', 'Architecture'], ['gear', 'Technology'], ['rocket', 'Delivery'], ['check', 'Standards']],
+  [['team', 'Your teams'], ['target', 'Objectives'], ['sliders', 'Flexibility'], ['chat', 'Communication'], ['puzzle', 'Partnership']]];
+function wyArt(k) {
+  const ic = (n, c) => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${WY_IC[n]}</svg>`;
+  const [hub, ...sat] = WY_SET[k];
+  const POS = [[20, 26], [80, 26], [20, 74], [80, 74]];
+  return `<div class="wy2-art wyi" aria-hidden="true">
+    <svg class="wyi-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${POS.map(([x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('')}</svg>
+    <span class="wyi-hub">${ic(hub[0], 'wyi-ic')}<b class="wyi-lbl">${hub[1]}</b></span>
+    ${sat.map((n, i) => `<span class="wyi-chip" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--i:${i}">${ic(n[0], 'wyi-ic')}<b class="wyi-lbl">${n[1]}</b></span>`).join('')}
+  </div>`;
 }
 function culture() {
   // Layout follows valsoftcorp.com/careers-talent/our-culture: split header, three stepped cards with line art,
@@ -908,7 +956,9 @@ function indexPage(kind) {
   const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, ix = isServe ? C.serve_index : C.services_index, P = PG(), copy = isServe ? P.serve : P.services;
   const items = list.map(k => ({ t: names[k], k, model: modelFor('/' + kind + '/' + k), c: copy[k] }));
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], tag: isServe ? 'Whom We Serve' : 'Our Services', title: [ix.h], leads: [ix.p], viz: isServe ? `<div class="sv-holo sv-holo-serve"><div class="sv-holo-in"><img src="img/serve/hero-offshore.jpg" alt="Holographic illustration of an offshore oil platform with a crane, a support vessel, a subsea ROV and pipelines running to a seabed unit, with an AI analytics panel"></div></div>` : `<div class="sv-holo"><div class="sv-holo-in"><img src="img/services-holo.jpg" alt="Holographic 3D illustration: a refinery, wind turbines, solar panels, a pumpjack and a storage tank on a glowing platform, with analytics dashboards and an engineer on a holographic screen"></div></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
+  // wrap one word or phrase of a heading in gold (the rest stays navy)
+  const goldW = (t, w) => { const i = t.indexOf(w); return i < 0 ? E(t) : E(t.slice(0, i)) + `<span class="gold-t">${E(w)}</span>` + E(t.slice(i + w.length)); };
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], title: [ix.h], titleHtml: isServe ? goldW(ix.h, "industry's language") : goldW(ix.h, 'standard'), leads: [ix.p], viz: isServe ? `<div class="wr-viz wr-viz-serve"><img src="img/serve/hero-industries.svg" alt="An animated energy landscape: power, midstream, renewables, GCCs, offshore and oil services, each linked by a gold line to the ScaleIQ hub and highlighted in turn"></div>` : `<div class="wr-viz wr-viz-svc"><img src="img/services-carousel.svg" alt="Six ScaleIQ service cards turning on a gold ring: staff augmentation, app development and management, AI enablement, product engineering, professional services and technical consulting"></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
   if (isServe) {
     // bento (ref: databahn "Smart Edge capabilities"): tall · short-over-centre · tall, then a row of three; hover opens the description
     const first = d => { const m = d.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : d; };
@@ -917,11 +967,11 @@ function indexPage(kind) {
     const bc = (x, i) => `<a class="ib-card ib-${POS[i]} rv" id="wr-${x.k}" href="#/${kind}/${x.k}">
         <span class="ib-art" aria-hidden="true"><img src="img/serve/ind/${x.k}.svg" alt="" loading="lazy"></span>
         <span class="ib-bot"><h3>${E(x.t)}</h3><span class="ib-more"><span class="ib-more-in"><p>${E(IB_TXT[x.k] || first(x.c.d))}</p><span class="ib-go">Explore industry <span aria-hidden="true">→</span></span></span></span></span></a>`;
-    h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">Industries we serve</h2></div>
+    h += sec(`<div class="wrap"><div class="ib-head"><h2 class="rv">${goldW('Industries we serve', 'Industries')}</h2></div>
       <div class="ib-grid">${items.map(bc).join('')}<div class="ib-core rv" aria-hidden="true"><span>ScaleIQ</span></div></div></div>`, { cls: 'wr-sec ib-sec' });
   } else {
     // Our Services: a vertical list of the six services on the left (stays in view), the service cards on the right
-    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">Services we offer</h2></div><div class="sv-layout">
+    h += sec(`<div class="wrap"><div class="wr-head"><h2 class="rv">${goldW('Services we offer', 'Services')}</h2></div><div class="sv-layout">
       <nav class="sv-rail" aria-label="Services"><ol>${items.map((x, i) => `<li><button type="button" data-to="wr-${x.k}">${wrIcon(x.k)}<span>${E(x.t)}</span></button></li>`).join('')}</ol></nav>
       <div class="sv-cards">${items.map((x, i) => `<article class="sv-card rv" id="wr-${x.k}">
         <div class="sv-top"><span class="sv-n">${pad(i + 1)}</span>${wrIcon(x.k)}</div>
@@ -933,11 +983,11 @@ function indexPage(kind) {
     const w = P.serve_why;
     // problem-card format (ref: databahn "Your SIEM bill…"): centred heading + intro, then 3 cards whose title sits in a raised tab over the card's top edge
     const p0 = w.p[0], cut = p0.indexOf('safety.') + 7;
-    const CARDS = [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
-    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${E(w.h)}</h2><p class="lead rv">${E(p0.slice(0, cut))}</p></div>
-      <div class="wy-grid">${CARDS.map((c, i) => `<article class="wy-card rv" style="--i:${i}"><h3 class="wy-tab">${E(c[0])}</h3><p>${E(c[1])}</p></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
+    const CARDS = w.cards || [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
+    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${goldW(w.h, 'ScaleIQ')}</h2><p class="lead rv">${E(w.lead || p0.slice(0, cut))}</p></div>
+      <div class="wy2-grid">${CARDS.map((c, i) => `<article class="cx-step wy2 rv" style="--s:0;--i:${i}">${wyArt(i)}<div class="wy2-body"><span class="cx-n">${pad(i + 1)}</span><h3>${E(c[0])}</h3><p>${E(c[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
     h += pgQuote(w.quote[0], w.quote[1]);
-    h += pgCases(E(ix.proof_h || 'Proof, not promises'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
+    h += pgCases(goldW(ix.proof_h || 'Proof, not promises', 'Proof'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
   } else {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv svc-close">${E(P.services_close)}</p></div>`, { cls: 'svc-metrics', scene: 'none' });
   }
@@ -1042,6 +1092,7 @@ function ecoInit() {
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
+  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view'));
   baInit();
   ixInit();
   jrInit();
@@ -1151,6 +1202,10 @@ let navigating = false, curPath = null;
 /* Header → Our Work → Whom We Serve → an industry: go to /serve (or stay there), scroll to "Industries we serve", open that industry's card */
 let indTarget = null;
 function showIndustry(k) {
+  // Our Services: scroll straight to that service's card (same offset as the left service list) and highlight it
+  if (curPath === '/services') { const s = document.getElementById('wr-' + k); if (!s) return;
+    window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 128, behavior: reduce ? 'auto' : 'smooth' });
+    $$('.sv-card.ib-pick').forEach(c => c.classList.remove('ib-pick')); s.classList.add('ib-pick'); clearTimeout(showIndustry.t); showIndustry.t = setTimeout(() => s.classList.remove('ib-pick'), 4000); return; }
   const sec = $('.ib-sec'), card = document.getElementById('wr-' + k); if (!sec) return;
   // wide screens: the whole grid fits, so land on the section; stacked phone/tablet layout: land on the chosen card
   (innerWidth > 1000 || !card ? sec : card).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1161,7 +1216,7 @@ document.addEventListener('click', e => { const j = e.target.closest('a[data-jum
 document.addEventListener('click', e => { const a = e.target.closest('a[data-ind]'); if (!a) return;
   const k = a.dataset.ind; $('#drawer').classList.remove('open');
   const li = a.closest('.links>li'); if (li) { li.classList.add('dd-x'); li.addEventListener('mouseleave', () => li.classList.remove('dd-x'), { once: true }); } document.activeElement && document.activeElement.blur && document.activeElement.blur();
-  if (curPath === '/serve') { e.preventDefault(); showIndustry(k); } else indTarget = k; });
+  if (curPath === a.getAttribute('href').slice(1)) { e.preventDefault(); showIndustry(k); } else indTarget = k; });
 async function navigate(first) {
   const path = (location.hash.slice(1) || '/');
   if (path === curPath && !first) return;
@@ -1184,7 +1239,7 @@ async function navigate(first) {
   markNav(path);
   window.__cases = CASES;
   initPage(page);
-  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && path === '/serve') { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
+  requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && (path === '/serve' || path === '/services')) { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
   navigating = false;
   // a link clicked while this page was being swapped in: open it now
   if ((location.hash.slice(1) || '/') !== curPath) navigate(false);
