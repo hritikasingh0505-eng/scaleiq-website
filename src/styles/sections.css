@@ -384,7 +384,7 @@ body.sx-home #nav:not(.solid) .links>li>a{color:#16304B!important}
 .sx-cs-fig .gd{fill:#D8B25A;stroke:#fff;stroke-width:1.2}
 .sx-cs .pimg span{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.94);color:#0A1726;padding:7px 12px;border-radius:999px;border:1px solid rgba(216,178,90,.5)}
 .sx-cs .bd{padding:28px 30px 30px;display:flex;flex-direction:column;gap:18px;flex:1}
-#view .sx-cs .cslide h4{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,1.9vw,2rem);line-height:1.1;color:#0A1726}
+#view .sx-cs .cslide h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,1.9vw,2rem);line-height:1.1;color:#0A1726}
 .sx-cs .gs{display:flex;flex-wrap:wrap;gap:20px}
 .sx-cs .g1{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;flex:1 1 170px}
 .sx-cs .g1 svg{width:70px;height:70px;transform:rotate(-90deg)}

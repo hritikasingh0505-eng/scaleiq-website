@@ -77,7 +77,7 @@ html:not(.sx-linear) #view .sx-hero-gl { width: 100%; height: min(calc(100vh - 1
 
 /* ---------- Footer: quieter, aligned to the content frame ---------- */
 footer { padding: clamp(56px, 6vw, 80px) 0 32px !important; border-top: 0 !important; }
-footer .foot h5 { font-family: var(--f-body) !important; font-weight: 600 !important; font-size: .75rem !important; letter-spacing: .08em !important; color: #D8B25A !important; margin-bottom: 16px !important; text-transform: uppercase; }
+footer .foot .foot-h { font-family: var(--f-body) !important; font-weight: 600 !important; font-size: .75rem !important; letter-spacing: .08em !important; color: #D8B25A !important; margin-bottom: 16px !important; text-transform: uppercase; }
 footer .foot a { font-family: var(--f-body); font-size: .9375rem !important; padding: 5px 0 !important; letter-spacing: -.006em; color: rgba(255, 255, 255, .72); }
 footer .foot a:hover { transform: none !important; color: #fff !important; }
 footer a, footer small, footer p { font-family: var(--f-body); }
@@ -388,7 +388,7 @@ html body #view #rethink .rt-btn.rt-btn--line:hover, html body #view #rethink .r
 /* footer: brand navy everywhere; on the home page it continues the gold fade */
 footer#footer { background: #0A1726 !important; }
 body:has(#rethink) footer#footer { background: linear-gradient(180deg, #716440 0%, #2B3338 34%, #0A1726 72%) !important; }
-footer .foot h5 { font-family: var(--f-display) !important; font-weight: 700 !important; font-size: 1rem !important; letter-spacing: 0 !important; color: #fff !important; }
+footer .foot .foot-h { font-family: var(--f-display) !important; font-weight: 700 !important; font-size: 1rem !important; letter-spacing: 0 !important; color: #fff !important; }
 footer .foot a { color: rgba(255, 255, 255, .88) !important; }
 footer .foot a:hover { color: #D8B25A !important; }
 #view>section#rethink::before, #view>section#rethink::after { content: none !important; display: none !important; }

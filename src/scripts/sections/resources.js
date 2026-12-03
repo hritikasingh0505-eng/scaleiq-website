@@ -105,10 +105,10 @@ const SXRES = (() => {
       <section class="rx-body" data-scene="none"><div class="wrap">
         <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}>
           <div class="rx-cwrap rx-cwrap-1"><div class="rx-cmain"><div class="rx-fbar"><p class="rx-f-res" aria-live="polite">${S.cards.length} case studies</p><div class="rx-chips"></div></div>
-          <div class="rx-grid">${S.cards.map(card).join('')}</div>
+          <h2 class="sr">All case studies</h2><div class="rx-grid">${S.cards.map(card).join('')}</div>
           <div class="rx-f-empty" hidden><p>No case study matches these filters.</p><button type="button" class="btn btn-line rx-f-clear2">Clear all filters</button></div></div>
           </div></div>
-        <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><div class="rx-blogs">${blogs}</div></div></div></section>`;
+        <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><h2 class="sr">All blogs</h2><div class="rx-blogs">${blogs}</div></div></div></section>`;
     return { title: T.title, html };
   }
   const paras = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join('');
@@ -123,7 +123,7 @@ const SXRES = (() => {
             <button type="button" class="rx-act" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6h-3"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button></div></div>
         <div class="rx-hero-img">${img(d.heroImage, i < 0 ? 0 : i, d.title)}</div></div></section>
       <section class="rx-article" data-scene="none"><div class="wrap rx-art-in">
-        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
+        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#/resources/case-studies/${slug}" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
         <div class="rx-prose">
           <div id="rx-overview" class="rx-sec"><h2>Overview</h2>${paras(d.description)}${d.secondaryText ? `<p>${esc(d.secondaryText)}</p>` : ''}</div>
           <div id="rx-problem" class="rx-sec"><h2>The Core Business Problem</h2>${paras(d.coreProblem)}<ul class="rx-ul">${[...new Set(d.problemBullets || [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul>${d.extraText ? `<p class="rx-note">${esc(d.extraText)}</p>` : ''}</div>
