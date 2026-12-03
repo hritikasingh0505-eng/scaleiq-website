@@ -7,7 +7,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => innerWidth < 980;
 const E = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const A = '<span class="arrow"></span>';
-const lines = (arr, g = true) => arr.map((l, i) => `<span class="ln">${g && i === arr.length - 1 ? `<em class="gold-t">${E(l)}</em>` : E(l)}</span>`).join('');
+const lines = (arr, g = true) => arr.map((l, i) => `<span class="ln">${g && i === arr.length - 1 ? `<em class="gold-t">${E(l)}</em>` : E(l)}</span>`).join(' ');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pad = n => String(n).padStart(2, '0');
 
@@ -514,8 +514,17 @@ function blog(slug) {
   return { title: b.title + ' | ScaleIQ', html: h };
 }
 
-function notFound() {
-  return { title: 'Not found | ScaleIQ', html: sec(`<div class="wrap" style="padding-top:200px;text-align:center"><h1>Page not found</h1><p class="lead" style="margin:24px auto 36px">That page isn't part of this site.</p><a class="btn btn-gold" href="#/">Back to Home ${A}</a></div>`, { scene: 'phero' }) };
+/* ---------- Terms of Use and Privacy Policy (data/legal.js) ---------- */
+function legal(k) {
+  const L = window.SXLEGAL[k], id = i => 'lg-' + (i + 1);
+  const block = b => typeof b === 'string' ? `<p>${E(b)}</p>` : Array.isArray(b) ? `<ul>${b.map(x => `<li>${E(x)}</li>`).join('')}</ul>`
+    : b.s ? `<h3>${E(b.s)}</h3>` : b.c ? `<p><b>${E(b.c[0])}</b><br><a href="mailto:${E(b.c[1])}">${E(b.c[1])}</a></p>` : `<p><button type="button" class="lg-choice" data-cookie-choice>Change your cookie choice</button></p>`;
+  let h = phero({ crumb: [['Home', '/'], [L.name]], title: L.h, leads: [L.lead], viz: false, compact: true, cls: 'lg-hero' }).replace('</p></div></div></section>', `</p><p class="lg-date rv">${E(L.updated)}</p></div></div></section>`);
+  h += sec(`<div class="wrap article"><aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p>${L.secs.map((s, i) => `<a href="#${L.path}" data-to="${id(i)}">${E(s.h)}</a>`).join('')}</aside><div class="prose lg-prose">${L.intro.map(block).join('')}${L.secs.map((s, i) => `<h2 id="${id(i)}">${E(s.h)}</h2>${s.b.map(block).join('')}`).join('')}</div></div>`, { cls: 'lg-body' });
+  return { title: L.name + ' | ScaleIQ', html: h };
+}
+
+function notFound() {  return { title: 'Not found | ScaleIQ', html: sec(`<div class="wrap" style="padding-top:200px;text-align:center"><h1>Page not found</h1><p class="lead" style="margin:24px auto 36px">That page isn't part of this site.</p><a class="btn btn-gold" href="#/">Back to Home ${A}</a></div>`, { scene: 'phero' }) };
 }
 
 /* ---------- V2 inner pages (content: scaleiqglobal.ogesone.com via window.SXPG) ---------- */
@@ -1458,6 +1467,8 @@ function resolve(path) {
   if (p === '/resources/blogs') return blogs();
   if ((m = p.match(/^\/resources\/blogs\/([\w-]+)$/))) return blog(m[1]);
   if ((m = p.match(/^\/resources\/case-studies\/([\w-]+)$/))) return SXRES.detail(m[1]) || notFound();
+  if (p === '/terms') return legal('terms');
+  if (p === '/privacy') return legal('privacy');
   if (p === '/contact') return contact();
   if (p === '/contact/investors') return investors();
   if (p === '/contact/partners') return partners();
@@ -1478,7 +1489,7 @@ function buildChrome() {
     ${col('WHOM WE SERVE', SERVE.map(k => [SERVE_N[k], '/serve/' + k]))}${col('SERVICES', SVC.map(k => [SVC_N[k], '/services/' + k]))}
     ${col('PRODUCTS', PROD.map(k => [PROD_N[k], '/products/' + k]))}${col('HELPFUL LINKS', [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs'], ['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']])}</div>
     <div class="wordmark"><h2 id="wordmark">SCALEIQ</h2></div>
-    <div class="copy"><a href="https://scaleiqglobal.com/terms" target="_blank" rel="noopener">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="https://scaleiqglobal.com/privacy" target="_blank" rel="noopener">Privacy Statement</a></div></div>`;
+    <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="#/privacy">Privacy Policy</a></div></div>`;
 }
 function markNav(path) {
   // the active top item is the one whose page or dropdown contains this page (sub-pages count: /serve/oil-gas → Our Work)

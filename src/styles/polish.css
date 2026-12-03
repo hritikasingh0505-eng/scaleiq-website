@@ -1,0 +1,25 @@
+/* ScaleIQ: site-wide polish (Dec 2026). Loaded last, so one rule here holds on every page. */
+
+/* ---------- Cookie choice (scripts/consent.js): small and quiet, two equal buttons ---------- */
+#cookies { position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100vw - 40px)); padding: 16px 18px; background: #fff; color: #46586E; border: 1px solid rgba(10, 23, 38, .12); border-radius: 14px; box-shadow: 0 12px 32px -16px rgba(10, 23, 38, .35); font: 400 14px/1.5 var(--f-body); }
+#cookies a { color: #0A1726; text-decoration: underline; text-underline-offset: 2px; }
+.ck-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.ck-btn { min-height: 44px; padding: 0 16px; border: 1px solid #0A1726; border-radius: 999px; background: #fff; color: #0A1726; font: 600 14px/1 var(--f-body); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease-out; }
+.ck-btn:active { transform: scale(.97); }
+@media (hover: hover) { .ck-btn:hover { background: #0A1726; color: #fff; } }
+
+/* ---------- Terms of Use and Privacy Policy: the blog article layout ---------- */
+html body #view#view section.lg-hero { min-height: 0 !important; padding-top: 148px !important; padding-bottom: 40px !important; }
+#view .lg-hero .ph-grid { display: block; }
+#view .lg-hero h1 .ln { display: inline; }
+#view .lg-date { margin-top: 16px; font-size: 16px; color: #46586E; }
+html body #view#view section.lg-body { padding-top: 24px !important; }
+.toc .toc-h { font: 600 16px/1.4 var(--f-body); color: #0A1726; margin: 0 0 12px; }
+#view .lg-prose h2 { scroll-margin-top: 110px; }
+#view .lg-prose h3 { margin: 24px 0 8px; }
+#view .lg-prose p, #view .lg-prose li { font-size: 16px; line-height: 1.7; color: #16304B; max-width: 68ch; margin: 0 0 14px; }
+#view .lg-prose ul { margin: 0 0 18px; padding-left: 20px; }
+#view .lg-prose li { margin-bottom: 6px; padding-left: 4px; }
+#view .lg-prose li::marker { color: #D8B25A; }
+#view .lg-prose a, .lg-choice { color: #0A1726; text-decoration: underline; text-underline-offset: 3px; }
+.lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
