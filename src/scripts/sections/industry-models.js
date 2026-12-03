@@ -1,6 +1,6 @@
 /* 3D models for two "Whom We Serve" pages, in the same style as the Oil & Gas well (oil-gas-well.js):
    renewables: a cutaway coast where offshore wind, solar, gas and storage feed a city through underground cables
-   gccs: a raised world map with the capability centre in India linked to energy sites; every site shows its real local time
+   gccs: a raised world map with the capability center in India linked to energy sites; every site shows its real local time
    Uses the drawing kit in oil-gas-hero.js. The frame, timing and start on scroll are shared with the well (.ogw in redesign.css). */
 (() => {
 const kit = window.OGHERO && OGHERO.kit; if (!kit) return;
@@ -148,7 +148,7 @@ function world(o, pre) { const { L, DM, tall } = o, VIEW = { ax: S, ay: 0, bx: -
   // links: an arc through the air from the centre to each site
   const arc = q => { const r = [], top = .7 + far(q.p) * (tall ? .3 : .35), hz = Z + 1.1; for (let i = 0; i <= 44; i++) { const t = i / 44; r.push([h[0] + (q.p[0] - h[0]) * t, h[1] + (q.p[1] - h[1]) * t, hz + (Z + .5 - hz) * t + top * 4 * t * (1 - t)]); } return r; };
   const site = q => seq(1.2 + far(q.p) * .05, tall ? `<circle class="ogw-halo" cx="${f(P(...q.p, Z)[0])}" cy="${f(P(...q.p, Z)[1])}" r="9" fill="none" stroke="${K.gold}" stroke-width="2"/><circle cx="${f(P(...q.p, Z)[0])}" cy="${f(P(...q.p, Z)[1])}" r="7" fill="${K.gold}" stroke="${K.navy}" stroke-width="2"/>` : shadow(q.p[0] - .7, q.p[1] - .4, 1.4, .8, .3) + MINI[q.m](...q.p, Z));
-  // the capability centre
+  // the capability center
   const hub = () => { const [x, y] = h, k = tall ? 1.15 : 1; return box(x - 1.15 * k, y - .75 * k, Z, 2.3 * k, 1.5 * k, .55, K.white, { trim: 1.4, para: 1, win: { rows: 1, cw: .34, lit: .5, glass: '#8FAAC8' } }) + box(x - .75 * k, y - .55 * k, Z + .55, .8 * k, .9 * k, 3.1, K.navy, { win: { rows: 7, cw: .28, lit: .35 }, trim: 1.4, para: 1 }) + box(x + .05 * k, y - .4 * k, Z + .55, .75 * k, .8 * k, 2, K.blue, { win: { rows: 4, cw: .28, lit: .3, glass: '#B2C8DF' }, trim: 1.2, para: 1 }) + line([[x - .35 * k, y, Z + 3.65], [x - .35 * k, y, Z + 4.4]], K.steel, 1.8); };
   // farther north is drawn first
   let peak = 0; const links = pts.map(q => { const a = arc(q); a.forEach(p => { peak = Math.min(peak, P(...p)[1]); }); const t = .7 + far(q.p) * .05; return line([[...h, Z], [...q.p, Z]], '#0A1726', 2, `opacity=".16"`) + line(a, '#8A6C28', 4, draw(2.2, t)) + line(a, '#E9C56F', 2.6, draw(2.2, t)) + line(a, '#fff', 4.4, 'class="ogw-pulse" pathLength="1" stroke-dasharray=".05 .95"'); });
@@ -161,7 +161,7 @@ function world(o, pre) { const { L, DM, tall } = o, VIEW = { ax: S, ay: 0, bx: -
   // the three teams named on the front of the model
   ['ENGINEERING', 'DATA', 'DIGITAL'].forEach((t, i) => s += on(L * (i + .5) / 3, DM, -.95, t, tall ? 19 : 16, K.gold, { a: 'middle', w: 700, sp: 2 }));
   const x0 = P(0, DM, 0)[0] - 22, x1 = P(L, 0, 0)[0] + 18, y0 = Math.min(P(0, 0, 0)[1] - 30, top[1] - 70, peak - 16), y1 = P(0, DM, -1.4)[1] + 28;
-  return finish('ogw-' + (tall ? 'tall' : 'wide'), [x0, y0, x1 - x0, y1 - y0], 'Raised 3D world map: a capability centre in India linked by gold lines to energy sites in Houston, Calgary, Aberdeen, Abu Dhabi, Singapore and Perth', s, pre); }
+  return finish('ogw-' + (tall ? 'tall' : 'wide'), [x0, y0, x1 - x0, y1 - y0], 'Raised 3D world map: a capability center in India linked by gold lines to energy sites in Houston, Calgary, Aberdeen, Abu Dhabi, Singapore and Perth', s, pre); }
 
 const list = a => `<dl class="ogw-read">${a.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const ALL = {

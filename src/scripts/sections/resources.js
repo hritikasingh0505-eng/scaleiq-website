@@ -28,13 +28,13 @@ const SXRES = (() => {
   // The case data (cases.js) is untouched (the homepage reads its own categories); this layer maps each study once.
   // An option only shows when at least one case study uses it, so new case studies slot straight in.
   const TAX = {
-    'ai-reservoir-modelling': ['Reservoir & Subsurface', 'Reservoir modelling'],
+    'ai-reservoir-modelling': ['Reservoir & Subsurface', 'Reservoir modeling'],
     'drilling-optimization-predictive-analytics': ['Drilling & Completions', 'Drilling optimization'],
     'completion-string-design-optimization': ['Drilling & Completions', 'Completion design'],
     'completion-tool-standardization-multi-well': ['Drilling & Completions', 'Completion design'],
     'completion-tool-inventory-intelligence': ['Drilling & Completions', 'Completion tool management'],
     'completion-tool-analytics-engineering': ['Drilling & Completions', 'Completion tool management'],
-    'upstream-command-control-center': ['Production & Well Operations', 'Operations command centre'],
+    'upstream-command-control-center': ['Production & Well Operations', 'Operations command center'],
     'digitizing-well-intervention-opportunity-management': ['Production & Well Operations', 'Well intervention'],
     'well-intervention-planning-unit-utilization': ['Production & Well Operations', 'Well intervention'],
     'well-intervention-performance-analytics': ['Production & Well Operations', 'Well intervention'],
@@ -84,16 +84,16 @@ const SXRES = (() => {
       <h3>${esc(c.title)}</h3>
       <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
         <div class="rx-det" aria-hidden="true">${detRow('Category', [tax(c)[0]])}${detRow('Sub-Category', [tax(c)[1]])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
-      <div class="rx-foot"><span class="rx-btn">Read Full Case Study ${ARW}</span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
+      <div class="rx-foot"><span class="btn btn-lt rx-go">Read Full Case Study <span class="arrow"></span></span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
   const blogRow = (b, x, i) => `<a class="rx-blog rv" href="#/resources/blogs/${b.slug}">
       <div class="rx-bimg">${img(x ? x.img : '', i + 2, '')}</div>
       <div class="rx-bcopy"><p class="rx-meta"><span>${esc(b.mins)}</span><i>·</i><span>${esc(b.date)}</span><i>·</i><span>${esc(b.author)}</span></p>
-        <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="rx-btn">Read Full Blog ${ARW}</span></div></a>`;
+        <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="btn btn-lt rx-go">Read Full Blog <span class="arrow"></span></span></div></a>`;
   function list(tab) {
     const T = TABS[tab], C = window.CONTENT || {}, S = D();
     const blogs = (C.blogs || []).map((b, i) => blogRow(b, S.blogs.find(x => x.slug === b.slug), i)).join('');
     const html = `<section class="rx-head" data-scene="none"><div class="wrap">
-        <div class="rx-crumb rv" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><b class="rx-crumb-cur">${T.h}</b></div>
+        ${SXCRUMB([['Home', '/'], ['Resources'], [T.h]])}
         ${typeof SXSCH !== 'undefined' ? `<div class="rx-sch" aria-hidden="false">${SXSCH.resources()}</div>` : ''}
         <h1 class="rx-h1 rv">${T.h}</h1><p class="rx-lead rv">${T.p}</p>
         <div class="rx-tabs rv"><div class="rx-tl" role="tablist" aria-label="Resources">
@@ -105,10 +105,10 @@ const SXRES = (() => {
       <section class="rx-body" data-scene="none"><div class="wrap">
         <div class="rx-panel" id="rx-p-cases" role="tabpanel"${tab === 'cases' ? '' : ' hidden'}>
           <div class="rx-cwrap rx-cwrap-1"><div class="rx-cmain"><div class="rx-fbar"><p class="rx-f-res" aria-live="polite">${S.cards.length} case studies</p><div class="rx-chips"></div></div>
-          <div class="rx-grid">${S.cards.map(card).join('')}</div>
+          <h2 class="sr">All case studies</h2><div class="rx-grid">${S.cards.map(card).join('')}</div>
           <div class="rx-f-empty" hidden><p>No case study matches these filters.</p><button type="button" class="btn btn-line rx-f-clear2">Clear all filters</button></div></div>
           </div></div>
-        <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><div class="rx-blogs">${blogs}</div></div></div></section>`;
+        <div class="rx-panel" id="rx-p-blogs" role="tabpanel"${tab === 'blogs' ? '' : ' hidden'}><h2 class="sr">All blogs</h2><div class="rx-blogs">${blogs}</div></div></div></section>`;
     return { title: T.title, html };
   }
   const paras = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join('');
@@ -117,13 +117,13 @@ const SXRES = (() => {
     const d = D().detail[slug]; if (!d) return null;
     const i = D().cards.findIndex(c => c.slug === slug);
     const html = `<section class="rx-hero" data-scene="none"><div class="wrap rx-hero-in">
-        <div class="rx-hero-copy"><div class="rx-crumb" role="navigation" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><a href="#/resources/case-studies">Case Studies</a><span aria-hidden="true">›</span><b>${esc(d.title)}</b></div>
-          <p class="rx-kicker">Case Study</p><h1>${esc(d.title)}</h1><p class="rx-t2">${esc(d.title2)}</p><p class="rx-by">${esc(d.subtitle)}</p>
+        <div class="rx-hero-copy">${SXCRUMB([['Home', '/'], ['Resources'], ['Case Studies', '/resources/case-studies'], [d.title]])}
+          <h1>${esc(d.title)}</h1><p class="rx-t2">${esc(d.title2)}</p><p class="rx-by">${esc(d.subtitle)}</p>
           <div class="rx-acts"><button type="button" class="rx-act" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Share</span></button>
             <button type="button" class="rx-act" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6h-3"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button></div></div>
         <div class="rx-hero-img">${img(d.heroImage, i < 0 ? 0 : i, d.title)}</div></div></section>
       <section class="rx-article" data-scene="none"><div class="wrap rx-art-in">
-        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
+        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#/resources/case-studies/${slug}" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
         <div class="rx-prose">
           <div id="rx-overview" class="rx-sec"><h2>Overview</h2>${paras(d.description)}${d.secondaryText ? `<p>${esc(d.secondaryText)}</p>` : ''}</div>
           <div id="rx-problem" class="rx-sec"><h2>The Core Business Problem</h2>${paras(d.coreProblem)}<ul class="rx-ul">${[...new Set(d.problemBullets || [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul>${d.extraText ? `<p class="rx-note">${esc(d.extraText)}</p>` : ''}</div>
@@ -145,9 +145,9 @@ const SXRES = (() => {
       { const f = document.querySelector('.rx-fdd'); if (f) f.hidden = key !== 'cases'; }
       tabs.forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       document.querySelectorAll('.rx-panel').forEach(p => { const on = p.id === 'rx-p-' + key; if (on) { p.hidden = false; p.classList.remove('rx-in'); void p.offsetWidth; p.classList.add('rx-in'); p.querySelectorAll('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; e.style.filter = 'none'; }); } else p.hidden = true; });
-      const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('.rx-crumb-cur');
-      if (h1) h1.innerHTML = T.h; if (lead) lead.innerHTML = T.p; if (cur) cur.innerHTML = T.h;
-      document.title = T.title;
+      const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('#crumbs b');
+      if (h1) { h1.innerHTML = T.h; SXGOLD.mark(h1); } if (lead) lead.innerHTML = T.p; if (cur) cur.innerHTML = T.h;
+      SXSEO.apply(T.path, T.title);
       if (location.hash !== '#' + T.path) { history.replaceState(null, '', '#' + T.path); window.__rxPath = T.path; }
       if (window.ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
     };

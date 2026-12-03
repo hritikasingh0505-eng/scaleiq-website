@@ -24,7 +24,7 @@
 }
 #view .sx-imp-in, #view .sx-nums-in { width: auto !important; max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); box-sizing: border-box; }
 #view .sx-cs-head { max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box; }
-#view .sx-how-head { padding-left: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; padding-right: max(var(--pad), calc((100vw - var(--frame)) / 2)) !important; }
+#view .sx-how-head { padding-left: max(var(--pad), calc((100% - var(--frame)) / 2)) !important; padding-right: max(var(--pad), calc((100% - var(--frame)) / 2)) !important; }
 #view .sx-nums-row li:first-child { padding-left: 0 !important; }
 
 /* ---------- 2. Display & headings (Inter) ---------- */
@@ -39,7 +39,7 @@
 #view .sx-nums-row strong { font-size: var(--t-stat) !important; letter-spacing: -.03em !important; line-height: 1 !important; }
 
 /* card and panel titles */
-#view .sx-card h3, #view .sx-imp-l h3, #view .sx-cs .cslide h4, #view .oges h3, #view .lead-card h3, #view section .card h3 {
+#view .sx-card h3, #view .sx-imp-l h3, #view .sx-cs .cslide h3, #view .oges h3, #view .lead-card h3, #view section .card h3 {
   font-family: var(--f-display); font-size: var(--t-h3) !important; letter-spacing: -.01em !important; line-height: 1.2 !important; font-weight: 600;
 }
 /* small headings move to Inter */

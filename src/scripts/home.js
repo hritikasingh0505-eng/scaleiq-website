@@ -64,20 +64,20 @@ function initSxHome(page) {
     P *= .84;   // the sequence completes (card 04 + buttons) just before the pin releases; normal scrolling then carries it on
     const E = .84 * innerHeight / Math.max(1, how.offsetHeight - innerHeight);   // P runs from -E (section top at the bottom of the screen) to 0 (pinned)
     const w1 = how.querySelector('.sx-w1'), w2 = how.querySelector('.sx-w2'), w3 = how.querySelector('.sx-w3'), head = how.querySelector('.sx-how-head');
-    const hin = ease(seg(P, -E * .85, .03)), hout = ease(seg(P, .1, .16));   // the headline slides in while the section scrolls into view, so the screen is never blank
+    const hin = ease(seg(P, -E * .85, .03)), hout = ease(seg(P, .055, .085));   // the headline slides in while the section scrolls into view, so the screen is never blank
     w1.style.transform = `translateX(${(-62 * (1 - hin)).toFixed(2)}vw)`; w3.style.transform = `translateX(${(62 * (1 - hin)).toFixed(2)}vw)`; w2.style.opacity = ease(seg(P, -E * .25, .04)).toFixed(3);
     head.style.opacity = (1 - hout).toFixed(3); head.style.transform = `translateY(${(-6 * hout).toFixed(2)}vh)`; head.style.visibility = hout > .99 ? 'hidden' : 'visible';
     // featured card slides in (01 L, 02 R, 03 L, 04 R) to one position; the card it replaces scales down and tucks in
     // ABOVE it, behind, leaving its numbered tab visible. Older cards sit higher and slightly smaller.
-    const H = innerHeight, X = innerWidth * .78, { TAB, Tf, hc } = HL, cyF = Tf + hc / 2;
-    const st = hCards.map((c, i) => { const u = (P - (.2 + i * .16)) / .15; return { u, enter: ease(clamp((u + 1) / .7)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
+    const H = innerHeight, X = innerWidth * .95, { TAB, Tf, hc } = HL, cyF = Tf + hc / 2;
+    const st = hCards.map((c, i) => { const u = (P - (.2 + i * .16)) / .15; return { u, enter: ease(clamp(i ? (u + 1) / .7 : (u + .92) / .8)), stack: i < 3 ? ease(clamp((u - .25) / .6)) : 0 }; });
     const out = 0;
     hCards.forEach((c, i) => {
       const s = i % 2 ? 1 : -1, e = st[i].enter, k = st[i].stack;
       const depth = st.slice(i + 1, 3).reduce((a, o) => a + o.stack, 0);   // later cards that have joined the stack in front of it
       const sc = 1 - .04 * (1 + depth) * k, top = Tf - (1 + depth) * TAB, cyS = top + hc * sc / 2;
       const y = (cyF + (cyS - cyF) * k) - H / 2 - out * H * .6, x = s * X * (1 - e);
-      const op = (e < 1 ? ease(clamp(e / .7)) : 1) * (1 - ease(clamp((out - .25) / .75))), vis = e > .002 && op > .003;
+      const op = (1 - ease(clamp((out - .25) / .75))), vis = e > .002 && op > .003;
       c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
       c.style.opacity = vis ? op.toFixed(3) : '0'; c.style.visibility = vis ? 'visible' : 'hidden';
       c.style.zIndex = String(k > .01 ? 60 - Math.round(depth * 10) : 100 + i); c.style.setProperty('--tab', k.toFixed(3));

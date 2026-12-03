@@ -14,7 +14,7 @@ const draw = () => `<svg viewBox="${VB.join(' ')}" aria-hidden="true"><defs><cli
 
 // where each plate's right corner sits, so its text can line up with it
 const level = i => ((D / 2 - i * GAP - VB[1]) / VB[3] * 100).toFixed(2) + '%';
-const html = (tabs, esc) => `<div class="ogp"><div class="ogp-pic">${draw()}</div><ol class="ogp-txt" reversed>${tabs.map((t, i) => `<li style="--y:${level(i)};--c:${COLORS[i][2]}"><div><h2>${esc(t.t)}</h2><p>${esc(t.title.split(': ')[1])}</p></div><ul>${t.short.map(b => `<li>${esc(b)}</li>`).join('')}</ul></li>`).reverse().join('')}</ol></div>`;
+const html = (tabs, esc) => `<div class="ogp"><div class="ogp-pic">${draw()}</div><ol class="ogp-txt" reversed>${tabs.map((t, i) => `<li style="--y:${level(i)};--c:${COLORS[i][2]}"><div><h3>${esc(t.t)}</h3><p>${esc(t.title.split(': ')[1])}</p></div><ul>${t.short.map(b => `<li>${esc(b)}</li>`).join('')}</ul></li>`).reverse().join('')}</ol></div>`;
 
 // the plates start close together and separate once, when they come on screen
 function mount(root) { const w = (root || document).querySelector('.ogp'); if (!w || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

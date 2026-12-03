@@ -1,4 +1,4 @@
-/* Oil & Gas page hero: the value chain as one isometric site (upstream, midstream, downstream, retail, ScaleIQ control centre).
+/* Oil & Gas page hero: the value chain as one isometric site (upstream, midstream, downstream, retail, ScaleIQ control center).
    Drawn as SVG; styles and timing are in redesign.css under .og-fig. Plays once when it comes on screen. */
 (() => {
 /* ---------- isometric drawing kit ---------- */
@@ -108,7 +108,7 @@ function retail() { let s = '';
   [.5, 1.1, 2.9, 3.5, 4.85].forEach(q => { const [a, b] = P(x + q, y + .95, .24); s += `<ellipse cx="${f(a)}" cy="${f(b)}" rx="5.4" ry="6.6" fill="#0A1628"/><ellipse cx="${f(a)}" cy="${f(b)}" rx="2.3" ry="2.9" fill="${K.steel}"/>`; });
   return s; }
 
-/* ---------- 5 the ScaleIQ control centre ---------- */
+/* ---------- 5 the ScaleIQ control center ---------- */
 function hub() { let s = ground(9.9, 9.9, 4.4, 4.4) + box(9.4, 9.4, 0, 5.2, 5.2, .3, K.white, { trim: 1.4 });
   s += box(9.9, 9.9, .3, 4.2, 4.2, 1.7, K.deep, { trim: 2, para: 1, top: '#DDE4EC' });
   seed = 91; for (let j = 0; j < 2; j++) for (let i = 0; i < 6; i++) { const a = 13.95 - i * .67, lo = .55 + j * .7; s += poly([[14.1, a, lo], [14.1, a - .5, lo], [14.1, a - .5, lo + .52], [14.1, a, lo + .52]], rnd() < .4 ? '#E9CB84' : '#6F8FB5'); }
@@ -135,7 +135,7 @@ function site(o) { seed = 7; zi = 0; Object.keys(defs).forEach(k => delete defs[
   const left = o.left(), back = o.back(), right = o.right(), front = o.front(), mid = (o.mid || hub)();
   const body = ground0 + pad(1.2, 1.2, 8.6, 7.4) + pad(14.2, 1.2, 8.8, 8.4) + pad(14.2, 14.4, 8.6, 8.4) + (o.water ? '' : pad(1, 14.4, 8.6, 8.4)) + routes + zone(2.1, back) + zone(.5, left) + zone(3.8, right) + zone(6.2, mid) + zone(5.4, front);
   return `<svg viewBox="-560 -20 1120 725" role="img" aria-label="${o.alt}"><defs><filter id="og-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><filter id="og-wide" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="20"/></filter><filter id="og-white" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix values="0 0 0 0 .98  0 0 0 0 .985  0 0 0 0 .99  0 0 0 1 0"/></filter><radialGradient id="og-ball" cx=".34" cy=".28" r=".8"><stop stop-color="#fff"/><stop offset=".5" stop-color="#D5DCE5"/><stop offset="1" stop-color="#8694A8"/></radialGradient>${Object.values(defs).join('')}</defs>${body}</svg>`; }
-const draw = () => site({ water: 1, left: upstream, back: midstream, right: downstream, front: retail, alt: 'Isometric oil and gas site: an offshore platform, storage tanks, a refinery and a fuel station, joined by a gold pipeline around a ScaleIQ control centre' });
+const draw = () => site({ water: 1, left: upstream, back: midstream, right: downstream, front: retail, alt: 'Isometric oil and gas site: an offshore platform, storage tanks, a refinery and a fuel station, joined by a gold pipeline around a ScaleIQ control center' });
 /* ---------- the four tab pictures: one stage each, with the ground running past every edge of the frame ---------- */
 const shadow = (x, y, w, d, o = .24) => `<polygon points="${pt([[x + .3, y + .3], [x + w + .8, y + .3], [x + w + .8, y + d + .6], [x + .3, y + d + .6]])}" fill="#0A1726" opacity="${o}" filter="url(#og-soft)"/>`;
 const flow = a => pipe(a, K.gold, 3.4) + line(a, '#FFF6DC', 3, 'class="og-pulse" pathLength="1" stroke-dasharray=".04 .96"');

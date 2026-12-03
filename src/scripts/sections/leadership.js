@@ -19,7 +19,7 @@ const sxLeadStats = () => `<section class="sx lps" id="leaders" data-scene="none
     <div class="lps-left">
       <div class="lps-stack" aria-live="off">${SXLEAD.map((d, i) => `<article class="lps-panel${i ? '' : ' on'}" id="lps-p${i}"${i ? ' inert aria-hidden="true"' : ''}>
         <div class="lps-media">${d.team ? sxLeadTeam() : `<img src="${d.img}" alt="" width="1672" height="941" loading="lazy" decoding="async" style="object-position:${d.pos}">`}</div>
-        <div class="lps-body"><span class="eyebrow">${d.k}</span><h2>${d.h}</h2><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></div>
+        <div class="lps-body"><h2>${d.h}</h2><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></div>
       </article>`).join('')}</div>
       <div class="lps-ind" role="group" aria-label="Choose a panel">${SXLEAD.map((d, i) => `<button type="button" class="lps-dot${i ? '' : ' on'}" aria-controls="lps-p${i}" aria-pressed="${!i}"><span class="lps-fill"></span><span class="lps-dl">${d.k}</span></button>`).join('')}</div>
     </div>

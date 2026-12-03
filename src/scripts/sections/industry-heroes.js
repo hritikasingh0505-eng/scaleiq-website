@@ -43,8 +43,8 @@ const sphere = (x, y, z, r) => { const [a, b] = P(x, y, z); return [a, b, `<circ
 const bush = (x, y) => tree(x, y, .6);
 const join = a => [a.map(t => t[0]).join(''), a.map(t => t[1]).join('')];
 
-/* ================= GCCs: a capability centre linked to global headquarters ================= */
-const gccs = { alt: 'Isometric site of a global capability centre: the GCC tower in the middle, with global headquarters, an open office floor, a data centre and a new building going up around it',
+/* ================= GCCs: a capability center linked to global headquarters ================= */
+const gccs = { alt: 'Isometric site of a global capability center: the GCC tower in the middle, with global headquarters, an open office floor, a data center and a new building going up around it',
   mid() { let s = ground(9, 9, 6, 6) + box(8.9, 8.9, 0, 6.2, 6.2, .3, K.white, { trim: 1.4 });
     s += box(9.5, 9.5, .3, 2.5, 2.6, 5.4, K.navy, { win: { rows: 9, glass: GLASS, ...TALL } }) + box(9.4, 9.4, 5.7, 2.7, 2.8, .95, K.deep, { trim: 1.8, para: 1, top: '#DDE4EC' }) + onY(9.72, 12.2, 6.46, word('GCC', 54, 14)) + line([[10.4, 10.4, 6.65], [10.4, 10.4, 7.8]], K.steel, 1.7) + dot(10.4, 10.4, 7.8, 2.8, 2.8, K.gold);
     s += box(12, 10.3, 2.9, .7, 1.2, .8, GLASS, { trim: 1.2 }) + box(12.6, 9.5, .3, 2.1, 2.6, 3.9, K.blue, { win: { rows: 6, glass: '#B2C8DF', ...TALL }, trim: 1.4, para: 1 }) + box(13.1, 10.1, 4.2, 1, 1, .3, K.steel);
@@ -59,7 +59,7 @@ const gccs = { alt: 'Isometric site of a global capability centre: the GCC tower
     s += onY(2.2, 14.97, 2.1, ui(70, 40)) + onY(5.6, 14.97, 2.1, ui(70, 40)) + [0, 1, 2].map(i => onX(1.37, 22.1 - i * 2.4, 2, R(0, 0, 44, 32, i === 1 ? '#E9CB84' : '#B9D0E6', 1) + R(21, 0, 2, 32, '#fff'))).join('');
     for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const x = 2.3 + i * 2.4, y = 16.2 + j * 2.1; s += box(x, y, .28, .1, .8, .55, K.steel) + box(x + 1.5, y, .28, .1, .8, .55, K.steel) + box(x, y, .83, 1.6, .85, .08, i + j === 2 ? K.mist : K.white) + box(x + .3, y + .18, .95, .95, .07, .58, K.navy) + onY(x + .34, y + .26, 1.49, R(0, 0, 23, 13, '#1A2F52') + `<path d="M3,10l5,-5l4,3l7,-6" stroke="${K.gold}" stroke-width="1.4" fill="none"/>`) + cyl(x + .8, y + 1.22, .28, .24, .42, j === 1 ? K.gold : K.blue) + box(x + .55, y + 1.4, .62, .5, .1, .42, j === 1 ? K.gold : K.blue); }
     return s; },
-  // data centre
+  // data center
   right() { let s = ground(14.8, 1.8, 7.6, 3.2) + box(14.7, 1.7, 0, 7.9, 3.3, 2, K.white, { trim: 1.8, para: 1 }); for (let i = 0; i < 9; i++) s += poly([[15 + i * .84, 5, .3], [15.5 + i * .84, 5, .3], [15.5 + i * .84, 5, 1.7], [15 + i * .84, 5, 1.7]], i % 4 === 2 ? '#E9CB84' : '#1A2F52');
     for (let j = 0; j < 4; j++) s += line([[22.6, 4.6, .4 + j * .36], [22.6, 2.1, .4 + j * .36]], '#8FA0B5', 1.6);
     [15.2, 17.1, 19, 20.9].forEach(x => { s += box(x, 2.3, 2, 1.4, 1.9, .5, K.steel, { trim: .8 }) + cyl(x + .7, 3.25, 2.5, .48, .14, K.navy, { top: '#27406A' }); });
@@ -76,7 +76,7 @@ const gccs = { alt: 'Isometric site of a global capability centre: the GCC tower
 
 /* ================= Energy companies: conventional fuels, power, new energy and new business ================= */
 const coolingTower = (x, y, r, h) => { const [a, b] = P(x, y), e = .5774, R0 = r * 31.8, R1 = R0 * .62, R2 = R0 * .7, t = b - h * 26, m = b - h * 26 * .72; return ground(x - r, y - r, r * 2, r * 2) + `<path d="M${f(a - R0)},${f(b)}C${f(a - R0 * .74)},${f(b - h * 9)} ${f(a - R1)},${f(m + 14)} ${f(a - R1)},${f(m)}S${f(a - R2)},${f(t + 8)} ${f(a - R2)},${f(t)}H${f(a + R2)}C${f(a + R2)},${f(t + 8)} ${f(a + R1)},${f(m - 12)} ${f(a + R1)},${f(m)}S${f(a + R0 * .74)},${f(b - h * 9)} ${f(a + R0)},${f(b)}A${f(R0)},${f(R0 * e)} 0 0 1 ${f(a - R0)},${f(b)}Z" fill="${metal(K.white)}" stroke="#8494A8" stroke-width=".7"/><ellipse cx="${f(a)}" cy="${f(t)}" rx="${f(R2)}" ry="${f(R2 * e)}" fill="#52698A" stroke="#E3E9F0" stroke-width="2.4"/><path d="M${f(a - R2)},${f(t + 5)}A${f(R2)},${f(R2 * e)} 0 0 0 ${f(a + R2)},${f(t + 5)}" fill="none" stroke="${K.gold}" stroke-width="1.6"/>`; };
-const energy = { alt: 'Isometric energy site: gas storage, a power station with cooling towers, wind turbines with solar panels, and an electric vehicle charging station, connected to a ScaleIQ control centre',
+const energy = { alt: 'Isometric energy site: gas storage, a power station with cooling towers, wind turbines with solar panels, and an electric vehicle charging station, connected to a ScaleIQ control center',
   // gas storage domes
   back() { let s = pipe([[5.3, 1.6, .3], [5.3, 8.1, .3]], K.steel, 2.6); [[3.4, 3.2, K.white], [7.2, 3.2, K.white], [3.4, 6.6, K.white]].forEach(([x, y, c]) => { s += ground(x - 1.4, y - 1.4, 2.8, 2.8) + cyl(x, y, 0, 1.52, .14, K.steel) + cyl(x, y, .14, 1.4, 1.5, c, { dome: 1, bands: [.5, 1.1], bw: 1.4 }); const st = []; for (let i = 0; i <= 12; i++) { const a = 2.1 - i * .1; st.push([x + Math.cos(a) * 1.44, y + Math.sin(a) * 1.44, .14 + i * .125]); } s += line(st, K.steel, 1.8); });
     s += pipe([[3.4, 8.3, .3], [9.3, 8.3, .3]], K.gold, 2.6); return s + ground(6.4, 5.6, 2.4, 2) + box(6.3, 5.5, 0, 2.6, 2, 1.3, K.navy, { win: { rows: 1, lit: .5 }, trim: 1.4, para: 1 }) + cyl(7, 6.2, 1.3, .16, 1, K.steel, { bands: [.8] }) + cyl(8, 6.2, 1.3, .16, 1, K.steel, { bands: [.8] }); },
@@ -97,7 +97,7 @@ const energy = { alt: 'Isometric energy site: gas storage, a power station with 
     return s + truck(16, 21.5, 5.4, (x, y, z) => vessel(x + .4, y + .28, z + .32, 3, .22, K.white) + vessel(x + .4, y + .74, z + .32, 3, .22, K.white) + vessel(x + .4, y + .52, z + .74, 3, .22, '#8FB0D2')); } };
 
 /* ================= Renewables and utilities: generation, grid and customers ================= */
-const renewables = { water: 1, alt: 'Isometric renewable energy site: offshore wind turbines, a solar field, a grid substation with pylons, and homes with rooftop solar, connected to a ScaleIQ control centre',
+const renewables = { water: 1, alt: 'Isometric renewable energy site: offshore wind turbines, a solar field, a grid substation with pylons, and homes with rooftop solar, connected to a ScaleIQ control center',
   // offshore wind
   left() { let s = poly([[0, 13.6], [10.2, 13.6], [10.2, 24], [0, 24]], face('#5F86B0', '#41678F'), 'stroke="#35587F" stroke-width=".8"'); for (let i = 0; i < 30; i++) { const x = .5 + rnd() * 8.4, y = 14.1 + rnd() * 9.4; s += line([[x, y], [Math.min(9.9, x + .5 + rnd()), y]], '#C6D8EA', .8, 'opacity=".6"'); }
     const T = [[2.3, 15.8, 5.8, 2.5], [7.4, 15.6, 5.2, 2.3], [3.4, 20.6, 5, 2.2]], live = []; T.forEach(([x, y, h, r]) => { const [a, b] = P(x, y), t = turbine(x, y, h, r, .7); s += `<ellipse cx="${f(a)}" cy="${f(b)}" rx="21" ry="11" fill="none" stroke="#DCE9F5" stroke-width="1" opacity=".8"/>` + cyl(x, y, 0, .42, .6, K.gold) + cyl(x, y, .6, .56, .12, K.navy) + t[0]; live.push(t[1]); });
@@ -143,7 +143,7 @@ const isvs = { alt: 'Isometric software site: a layered product platform in the 
     return s + ground(20.9, 21.2, .8, 1) + cyl(21.6, 21.8, 0, .46, .8, K.white, { bands: [.4], bw: 2.4, top: '#8A6C4A' }); } };
 
 /* ================= Oil service companies: rig, pipe yard, pumping spread and service base ================= */
-const service = { alt: 'Isometric oil service site: a land drilling rig, a pipe yard with a workshop, pump trucks connected to a wellhead, and a service base with a crane, connected to a ScaleIQ control centre',
+const service = { alt: 'Isometric oil service site: a land drilling rig, a pipe yard with a workshop, pump trucks connected to a wellhead, and a service base with a crane, connected to a ScaleIQ control center',
   // land drilling rig
   left() { let s = ground(1.4, 15, 7.6, 7); const z = 1.7; s += box(1.3, 14.9, 0, 2.2, 1.5, 1, K.white, { win: { rows: 1 }, trim: 1 }) + unit(4, 14.8, 2.4, 1.3, 1, K.blue) + unit(6.8, 14.8, 2.2, 1.3, 1, K.navy);
     // raised drill floor

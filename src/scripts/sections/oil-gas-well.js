@@ -1,4 +1,4 @@
-/* Oil & Gas page, "From surface to reservoir": a 3D cutaway of a horizontal well with its rig, casing, downhole sensors and analytics centre.
+/* Oil & Gas page, "From surface to reservoir": a 3D cutaway of a horizontal well with its rig, casing, downhole sensors and analytics center.
    Uses the drawing kit in oil-gas-hero.js; styles and timing are in redesign.css under .ogw. Assembles once when it comes on screen, then stays live. */
 (() => {
 const kit = window.OGHERO && OGHERO.kit; if (!kit) return;
@@ -49,7 +49,7 @@ function rig(x, y) { const F = 1.15, T = F + .3, H = 6.4; let s = shadow(x - 1.5
   s += box(x - .48, y - .48, T + H, .96, .96, .34, K.navy, { trim: 1.3 }) + line([[x, y, T + H + .34], [x, y, T + H + 1.2]], K.steel, 1.6) + `<circle class="ogw-blink" cx="${f(a)}" cy="${f(b - 31)}" r="3" fill="${K.gold}"/>`;
   return s + rail([[x - 1.6, y + 1.4, T], [x + 1.6, y + 1.4, T], [x + 1.6, y - 1.4, T]], '#E3E8EE', .36); }
 
-/* ---------- the analytics centre ---------- */
+/* ---------- the analytics center ---------- */
 function centre(x, y, w, big) { const d = 2.7, h = 1.9, Y = y + d; let s = shadow(x, y, w, d, .3) + box(x - .3, y - .3, 0, w + .6, d + .6, .14, K.white, { trim: 1 }) + box(x, y, .14, w, d, h, K.deep, { top: '#E3E9F0', trim: 2, para: 1 });
   const n = Math.floor((w - .5) / .62); for (let i = 0; i < n; i++) { const a = x + .3 + i * .62; s += poly([[a, Y, .34], [a + .5, Y, .34], [a + .5, Y, 1.02], [a, Y, 1.02]], rnd() < .45 ? '#E9CB84' : '#6F8FB5'); }
   for (let i = 0; i < 4; i++) { const a = Y - .3 - i * .6; s += poly([[x + w, a, .34], [x + w, a - .45, .34], [x + w, a - .45, 1.5], [x + w, a, 1.5]], i % 2 ? '#E9CB84' : '#6F8FB5'); }
@@ -103,7 +103,7 @@ function model(o, pre) { const { L, xw, xe, sens, tall } = o; kit.view(VIEW); ki
     // depth scale
     for (let m = 0; m <= 10; m++) { const [a, b] = P(0, D, -m); s += `<path d="M${f(a - (m % 2 ? 7 : 12))},${f(b)}H${f(a - 2)}" stroke="#7F8DA0" stroke-width="1.2"/>` + (m % 2 ? '' : `<text x="${f(a - 17)}" y="${f(b + 4.5)}" text-anchor="end" font-size="13" font-weight="500" fill="#4A5B72">${(m * 400).toLocaleString('en-US')} m</text>`); } }
 
-  // data cable from the well to the analytics centre
+  // data cable from the well to the analytics center
   const cb = [[xw + 1.6, 7.35, .04], [o.cx + 1.5, 7.35, .04], [o.cx + 1.5, 5, .04]]; s += line(cb, '#C3CCD7', 6) + line(cb, '#fff', 3.6) + line(cb, K.gold, 2.6, 'class="ogw-draw" style="--d:5.8s;--t:1s" pathLength="1"') + line(cb, '#8A6C28', 4, 'class="ogw-pulse" pathLength="1" stroke-dasharray=".05 .95"');
   // surface site, back to front
   const tank = (x, y, r, h) => shadow(x - r, y - r, r * 2, r * 2, .22) + cyl(x, y, 0, r + .1, .1, K.steel) + cyl(x, y, .1, r, h, K.white, { bands: [h * .33, h * .66], bc: '#C2CBD6', bw: 1, lid: '#C9D3DF' });
@@ -120,7 +120,7 @@ function model(o, pre) { const { L, xw, xe, sens, tall } = o; kit.view(VIEW); ki
   if (!tall) sens.forEach((x, i) => { const [a, b] = P(x, YW + .3, ZL + .1), y = b - 116, w = 136; s += seq(5.6 + i * .25, `<path d="M${f(a)},${f(b - 9)}V${f(y + 50)}" stroke="${K.gold}" stroke-width="1.6"/><rect x="${f(a - w / 2)}" y="${f(y)}" width="${w}" height="50" rx="8" fill="#fff" stroke="#D8B25A" stroke-width="1.2"/><text x="${f(a)}" y="${f(y + 19)}" text-anchor="middle" font-size="12.5" font-weight="500" fill="#4A5B72">${READ[i][0]}</text><text x="${f(a)}" y="${f(y + 39)}" text-anchor="middle" font-size="17" font-weight="700" fill="#0A1726">${val(READ[i], 'tspan')}</text>`); });
   const vx = tall ? -78 : -144, rt = P(L, 0, 0)[0] + 16, top = P(xw, YW, 9.3)[1] - 12, bt = P(L, D, BOT)[1] + 26;
   kit.view();
-  return `<svg class="ogw-${tall ? 'tall' : 'wide'}" viewBox="${[vx, top, rt - vx, bt - top].map(f).join(' ')}" font-family="Inter,system-ui,sans-serif" role="img" aria-label="3D cutaway of a horizontal well: a drilling rig on the surface, casing running down through the rock layers, and a horizontal section in the reservoir whose sensors send pressure, temperature and flow to an analytics centre"><defs><filter id="og-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><filter id="og-wide" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>${Object.values(defs).join('')}</defs>${s}</svg>`.replace(/(id="|url\(#)og-/g, `$1${pre}-`); }
+  return `<svg class="ogw-${tall ? 'tall' : 'wide'}" viewBox="${[vx, top, rt - vx, bt - top].map(f).join(' ')}" font-family="Inter,system-ui,sans-serif" role="img" aria-label="3D cutaway of a horizontal well: a drilling rig on the surface, casing running down through the rock layers, and a horizontal section in the reservoir whose sensors send pressure, temperature and flow to an analytics center"><defs><filter id="og-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><filter id="og-wide" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>${Object.values(defs).join('')}</defs>${s}</svg>`.replace(/(id="|url\(#)og-/g, `$1${pre}-`); }
 
 function mount(root) { const w = (root || document).querySelector('.ogw'); if (!w) return; const svgs = [...w.querySelectorAll('svg')], set = on => { w.classList.toggle('ogw-off', !on); svgs.forEach(s => on ? s.unpauseAnimations() : s.pauseAnimations()); };
   if (!('IntersectionObserver' in window)) { w.classList.add('ogw-play'); return; }

@@ -96,7 +96,7 @@ const SXSCH = (() => {
       b += D('M410 205H460M410 205l12 -9M410 205l12 9', { g: 1 }) + D('M410 285H460M410 285l12 -9M410 285l12 9', { g: 1 });
       const c = ['M180 160C 220 120, 300 120, 340 160', 'M220 260C 240 230, 280 230, 300 260', 'M500 120C 450 60, 260 60, 180 140'];
       return b + c.map(d => Fl(d, 1.6)).join('') + c.map((d, i) => Pu(d, 2 + i * .9, 3.6)).join(''); },
-    // Product Engineering: build → test → deploy, released into cloud, data centre and field
+    // Product Engineering: build → test → deploy, released into cloud, data center and field
     () => { let b = D(ci(190, 200, 110)) + [[190, 90], [285, 255], [95, 255]].map(([x, y], i) => node(x, y, 12, i === 2)).join('');
       b += D('M232 98l12 -6 -4 13', { g: 1 }) + D('M268 300l-4 13 -10 -9', { g: 1 }) + D('M84 196l-4 -13 12 4', { g: 1 });
       b += D('M470 108q-6 -34 30 -34q10 -26 40 -16q30 -4 34 28q24 6 18 26z') + D(rr(470, 170, 110, 60, 8)) + D('M486 190H560M486 210H540') + D(rr(500, 270, 64, 96, 10)) + D('M516 290H548M516 306H540', { g: 1 });
@@ -117,7 +117,7 @@ const SXSCH = (() => {
       const c = ['M190 180C 250 180, 260 120, 320 120S 390 180, 430 180', 'M40 340H600'];
       return b + c.map(d => Fl(d, 1.4)).join('') + Pu(c[0], 2.2, 3.4) + Pu(c[1], 1.6, 6); }
   ];
-  const SVC_LABEL = ['Diagram: an operator interface built on application services and databases', 'Diagram: field sensors feeding a data pipeline into an AI model that drives a KPI', 'Diagram: two specialists joining an existing engineering team', 'Diagram: a build, test and deploy cycle releasing to cloud, data centre and field devices', 'Diagram: one integration hub joining plant systems, ERP, products and legacy servers', 'Diagram: moving from the current system to the target design in stages while production continues uninterrupted'];
+  const SVC_LABEL = ['Diagram: an operator interface built on application services and databases', 'Diagram: field sensors feeding a data pipeline into an AI model that drives a KPI', 'Diagram: two specialists joining an existing engineering team', 'Diagram: a build, test and deploy cycle releasing to cloud, data center and field devices', 'Diagram: one integration hub joining plant systems, ERP, products and legacy servers', 'Diagram: moving from the current system to the target design in stages while production continues uninterrupted'];
   const service = i => { T = 0; return wrap('0 0 640 400', SVC[i](), SVC_LABEL[i], 'sch-panel sch-svc'); };
   const serviceSet = () => `<div class="sch-set">${SVC.map((_, i) => `<div class="sch-slot"${i ? ' hidden' : ''}>${service(i)}</div>`).join('')}</div>`;
 

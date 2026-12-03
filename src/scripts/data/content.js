@@ -404,7 +404,7 @@ window.CONTENT = {
       "b": ["Improving data quality across sensor, historian and maintenance systems", "Unifying siloed operational and enterprise data sources"] },
     { "t": "Production Optimization", "title": "Production Optimization", "d": "We apply AI to improve production efficiency, asset performance, and operational reliability across upstream, midstream, and downstream environments. Our solutions analyze real-time sensor data and operational parameters to identify optimization opportunities, reduce unplanned downtime, and maximize throughput while integrating seamlessly with existing workflows.",
       "b": ["Predicting equipment failures in rotating and critical production assets", "Optimizing production parameters to improve throughput and efficiency"] },
-    { "t": "Asset Intelligence", "title": "Asset Intelligence", "d": "We enable AI driven maintenance strategies that shift organizations from reactive and calendar based maintenance to condition and risk based approaches. This proactive methodology leverages sensor data and historical records to predict failures, optimize intervention timing, extend equipment life, and reduce overall maintenance costs while improving safety and reliability.",
+    { "t": "Asset Intelligence", "title": "Asset Intelligence", "d": "We enable AI-driven maintenance strategies that shift organizations from reactive and calendar-based maintenance to condition- and risk-based approaches. This proactive methodology leverages sensor data and historical records to predict failures, optimize intervention timing, extend equipment life, and reduce overall maintenance costs while improving safety and reliability.",
       "b": ["Predictive maintenance models using sensor and historian data", "Remaining useful life estimation for critical equipment"] },
     { "t": "Operational Decision Support", "title": "Operational Decision Support", "d": "We embed AI into engineering and operational workflows to support faster, more informed technical decisions without replacing human expertise. By combining AI's pattern recognition capabilities with deep domain knowledge, we empower teams to explore more alternatives and reach conclusions more quickly than traditional methods allow.",
       "b": ["AI-assisted analysis of well, reservoir, or production performance data", "Decision support for process optimization in refining and processing", "Scenario modeling for production planning and asset interventions"] },
@@ -937,7 +937,7 @@ window.CONTENT = {
    "Oriented, Grounded",
    "in Expertise"
   ],
-  "p1": "We work across the entire digital spectrum from legacy systems and brownfield infrastructure to modern data platforms and AI driven applications ensuring technology integrates seamlessly into live, regulated, and safety critical operations while maintaining deep domain knowledge across upstream, midstream, and downstream environments.",
+  "p1": "We work across the entire digital spectrum from legacy systems and brownfield infrastructure to modern data platforms and AI-driven applications ensuring technology integrates seamlessly into live, regulated, and safety critical operations while maintaining deep domain knowledge across upstream, midstream, and downstream environments.",
   "p2": "The result is digital engineering that delivers resilient, system level outcomes that account for operational continuity, regulatory compliance, and asset lifecycles in real world oil and gas conditions while improving operational visibility, decision support, and long-term performance across complex industrial environments.",
   "vision": "To become the trusted digital engineering partner to the world's leading energy companies in their transformation journey.",
   "mission": "To solve the real barriers to technology adoption and transformation in the energy sector – through an end-to-end approach to solving complex workflow challenges.",
@@ -964,7 +964,7 @@ window.CONTENT = {
   "by": "VP Digital, National Energy Company"
  },
  "model": {
-  "intro": "Technology investments often exist, talent is in place, and data is available - yet operational impact remains uneven because change is introduced in pieces rather than as a coherent system.The ScaleIQ Model addresses this by providing a unifying structure that connects digital initiatives to how transformation happens on the ground.",
+  "intro": "Technology investments often exist, talent is in place, and data is available, yet operational impact remains uneven because change is introduced in pieces rather than as a coherent system.The ScaleIQ Model addresses this by providing a unifying structure that connects digital initiatives to how transformation happens on the ground.",
   "pills": [
    "Domain Driven",
    "Focused High Impact AI",
@@ -987,7 +987,7 @@ window.CONTENT = {
    },
    {
     "t": "One Cohesive System",
-    "d": "We bring an extensive set of technology capabilities and domain expertise together under a unified offering, ensuring data consistency, intelligence is applied in context, and architecture can be defined organization-wide, not just at project level. This cohesion reduces complexity, improves reliability, and enables organizations to scale digital capabilities with confidence."
+    "d": "We bring an extensive set of technology capabilities and domain expertise together under a unified offering, ensuring data is consistent, intelligence is applied in context, and architecture can be defined organization-wide, not just at project level. This cohesion reduces complexity, improves reliability, and enables organizations to scale digital capabilities with confidence."
    },
    {
     "t": "Deep Data Engineering",

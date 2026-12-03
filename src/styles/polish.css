@@ -1,0 +1,207 @@
+/* ScaleIQ: site-wide polish (Dec 2026). Loaded last, so one rule here holds on every page. */
+
+/* ---------- Cookie choice (scripts/consent.js): small and quiet, two equal buttons ---------- */
+#cookies { position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100vw - 40px)); padding: 16px 18px; background: #fff; color: #46586E; border: 1px solid rgba(10, 23, 38, .12); border-radius: 14px; box-shadow: 0 12px 32px -16px rgba(10, 23, 38, .35); font: 400 14px/1.5 var(--f-body); }
+#cookies a { color: #0A1726; text-decoration: underline; text-underline-offset: 2px; }
+.ck-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.ck-btn { min-height: 44px; padding: 0 16px; border: 1px solid #0A1726; border-radius: 999px; background: #fff; color: #0A1726; font: 600 14px/1 var(--f-body); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease-out; }
+.ck-btn:active { transform: scale(.97); }
+@media (hover: hover) { .ck-btn:hover { background: #0A1726; color: #fff; } }
+
+/* ---------- Terms of Use and Privacy Policy: the blog article layout ---------- */
+html body #view#view section.lg-hero { min-height: 0 !important; padding-top: 148px !important; padding-bottom: 40px !important; }
+#view .lg-hero .ph-grid { display: block; }
+#view .lg-hero h1 .ln { display: inline; }
+#view .lg-date { margin-top: 16px; font-size: 16px; color: #46586E; }
+html body #view#view section.lg-body { padding-top: 24px !important; }
+.toc .toc-h { font: 600 16px/1.4 var(--f-body); color: #0A1726; margin: 0 0 12px; }
+#view .lg-prose h2 { scroll-margin-top: 110px; }
+#view .lg-prose h3 { margin: 24px 0 8px; }
+#view .lg-prose p, #view .lg-prose li { font-size: 16px; line-height: 1.7; color: #16304B; max-width: 68ch; margin: 0 0 14px; }
+#view .lg-prose ul { margin: 0 0 18px; padding-left: 20px; }
+#view .lg-prose li { margin-bottom: 6px; padding-left: 4px; }
+#view .lg-prose li::marker { color: #D8B25A; }
+#view .lg-prose a, .lg-choice { color: #0A1726; text-decoration: underline; text-underline-offset: 3px; }
+.lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
+
+/* ---------- Closing band ("Let's scale with intelligence."): the same on every page ---------- */
+html body #view#view#view > section#rethink { padding: clamp(96px, 8.4vw, 120px) 0 !important; }
+html body #view#view#view #rethink .rt-in { align-items: center; }
+html body #view#view#view #rethink h2 { font-size: var(--fs-l, 48px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+html body #view#view#view #rethink .lead { margin: 0 0 32px !important; max-width: 52ch !important; }
+
+/* ---------- Buttons: one shape, two ranks ----------
+   .btn-gold  primary: gold, only for the most important action, one per section
+   .btn-lt    secondary: navy (white on dark sections)
+   .btn-line  secondary: white */
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 48px !important; padding: 0 26px !important; border: 1px solid transparent !important; border-radius: 999px !important; font: 600 16px/1 var(--f-body) !important; letter-spacing: -.01em !important; text-transform: none !important; white-space: nowrap !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-gold { background: #D8B25A !important; color: #0A1726 !important; border-color: #D8B25A !important; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-line { background: #fff !important; color: #0A1726 !important; border-color: rgba(10, 23, 38, .2) !important; }
+html body #view#view#view#view#view section.dark .btn-lt { background: #fff !important; color: #0A1726 !important; border-color: #fff !important; }
+/* hover and keyboard focus: the colour fill slides up, the label keeps its contrast */
+html body .btn.btn-gold::before, html body .btn.btn-line::before { background: #0A1726; }
+html body .btn.btn-lt::before { background: #D8B25A; }
+@media (hover: hover) {
+  html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) :is(.btn-gold, .btn-line):hover { color: #fff !important; }
+  html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt:hover, html body #view#view#view#view#view a:hover > * > .btn-lt { color: #0A1726 !important; }
+  a:hover > * > .btn-lt::before { transform: none; }
+}
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) :is(.btn-gold, .btn-line):focus-visible { color: #fff !important; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt:focus-visible { color: #0A1726 !important; }
+/* small round controls are never gold: gold is for the one main action */
+html body #view#view#view#view .sx-ask-go, html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next) { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
+@media (hover: hover) { html body #view#view#view#view .sx-ask-go:hover, html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next):hover { background: #16304B !important; } }
+@media (max-width: 420px) { html body #view#view#view#view#view .btn { padding: 0 20px !important; gap: 10px; } }
+@media (max-width: 980px) { html body #nav#nav#nav .nav-cta { display: none !important; } }
+
+/* ---------- Headings: every h1 and h2 looks the same, and so does every h3 ---------- */
+html body #view#view#view#view#view#view#view#view :is(h1, h2):not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-l) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+html body #view#view#view#view#view#view#view#view h3:not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-m) !important; line-height: 1.3 !important; letter-spacing: -.01em !important; font-weight: 600 !important; }
+#view :is(button, input, select, textarea) { font-family: var(--f-body); }
+/* the gold phrase (scripts/data/highlights.js) */
+html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html body #view#view#view#view#view#view#view#view #sx-how-h .sx-w3 { background: none !important; color: #D8B25A !important; -webkit-text-fill-color: #D8B25A !important; font-style: normal !important; font-weight: inherit !important; opacity: 1; }
+
+/* ---------- Breadcrumb: one style, one position on every page ---------- */
+#crumbs { position: absolute; z-index: 20; top: 100px; left: 0; right: 0; width: 100%; max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); pointer-events: none; }
+#crumbs:empty { display: none; }
+#crumbs .crumb { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; font: 500 14px/24px var(--f-body); letter-spacing: 0; text-transform: none; color: #46586E; white-space: nowrap; }
+#crumbs a { color: #46586E; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
+#crumbs a:hover { color: #0A1726; text-decoration: underline; text-underline-offset: 4px; }
+#crumbs i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #D8B25A; }
+#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #0A1726; }
+
+/* ---------- Small label above a section heading: one style, one distance ---------- */
+html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #46586E !important; }
+html body #view#view#view#view#view#view .eyebrow + :is(h2, blockquote, p) { margin-top: 0 !important; }
+html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
+/* case study pages open on a dark photo banner */
+body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: rgba(255, 255, 255, .78); }
+body[data-route^="/resources/case-studies/"] #crumbs b { color: #fff; }
+@media (hover: hover) { body[data-route^="/resources/case-studies/"] #crumbs a:hover { color: #fff; } }
+
+/* ---------- Menu: always fixed at the top; anchors land just below it ---------- */
+:root { --nav-h: 76px; }
+html body #nav#nav#nav { position: fixed !important; top: 0 !important; left: 0; right: 0; transform: none !important; opacity: 1 !important; background: rgba(255, 255, 255, .94) !important; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 1px 0 rgba(10, 23, 38, .08) !important; }
+#view > section, #view > .pin-spacer > section, #view :where([id]) { scroll-margin-top: var(--nav-h); }
+
+/* ---------- One content width: the footer lines up with the menu and every section ---------- */
+html body #footer#footer .wrap { max-width: calc(1280px + 2 * var(--pad)) !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; margin: 0 auto !important; }
+html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, html body .sx-linear #how .sx-how-cta { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+
+/* ---------- One section = one screen (desktop) ----------
+   The first section fills the screen; every other one fills the space under the fixed menu. Content sits in the middle.
+   scripts/fit.js marks the sections and shrinks the visual part of a section only when it would not fit. */
+@media (min-width: 981px) {
+  :root { --fs-l: clamp(32px, min(3.4vw, 5.4svh), 48px); --scr: calc(100svh - var(--nav-h)); --scr-pad: clamp(24px, 5.4svh, 64px); }
+  html body #view#view#view#view#view#view#view#view > section.scr { box-sizing: border-box !important; display: flex !important; flex-direction: column; justify-content: center; min-height: calc(var(--scr) - var(--share, 0px)) !important; padding-top: var(--scr-pad) !important; padding-bottom: var(--scr-pad) !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+  html body #view#view#view#view#view#view#view#view > section.scr.scr-1 { min-height: calc(100svh - var(--share, 0px)) !important; padding-top: calc(var(--nav-h) + 60px) !important; padding-bottom: 40px !important; }
+  html body #view#view#view#view#view#view#view#view > section.scr.scr-part { min-height: 0 !important; }
+  html body #view#view#view#view#view#view > section.scr > .wrap { flex: none; }
+  #view .scr-z { zoom: var(--z, 1); }
+}
+@media (min-width: 981px) {
+  /* Impact: the film, then the comparison, one screen each */
+  html body #view#view#view#view#view#view > section.igf-sec { padding: 0 !important; }
+  #view :is(.igf-1, .igf-2) { display: flex; flex-direction: column; justify-content: center; min-height: var(--scr); padding: var(--scr-pad) 0; box-sizing: border-box; }
+  #view .igf-head { margin-bottom: 24px; }
+  #view .igf-1 .igf-view { aspect-ratio: auto; height: calc(var(--scr) - 2 * var(--scr-pad) - 416px); min-height: 190px; }
+  #view .igf-strip { margin-top: 20px; } #view .igf-pts { margin-top: 0; }
+  #view .igf-2 .igf-pts li { padding: clamp(5px, 1.2svh, 14px) 10px; } #view .igf-sec .ig-keep { margin-top: 24px; }
+  /* Industries grid: exactly one screen */
+  html body[data-route="/serve"] #view#view#view#view > section.ib-sec { height: var(--scr); min-height: 0 !important; max-height: none; padding-top: var(--scr-pad) !important; padding-bottom: var(--scr-pad) !important; }
+  html body #view#view#view .ib-sec .ib-grid { margin-top: 24px !important; }
+  /* diagrams: as tall as the screen allows */
+  #view .eng-sec .ogw svg.ogw-wide { height: calc(var(--scr) - 2 * var(--scr-pad) - 250px); }
+  #view .eng-sec .ogw { padding-top: 16px; padding-bottom: 16px; }
+  html body #view#view#view .eng-sec:has(.ogw) .eng-note { margin-top: 12px !important; }
+  /* Join Us: three cards in a level row */
+  #view .jx-how .cx-step { margin-top: 0; } #view .jx-how .sec-head > div { max-width: none; }
+  #view .jx-how .cx-pic { aspect-ratio: auto; min-height: 0; height: clamp(300px, 46svh, 471px); }
+  #view .jx-find-p { margin: -8px 0 20px; }
+  /* case study cards */
+  #view .pg-case-img { aspect-ratio: auto; height: clamp(110px, 20svh, 230px); flex: none; }
+  #view .pg-case-body { padding: 20px 22px 22px; }
+  #view .pg-case p.oc-full { margin-bottom: 16px; }
+  /* letters */
+  .kl-doc { padding-top: 32px; } .kl-lh { padding-bottom: 14px; } .kl-ref, .kl-subj { margin-top: 14px; } .kl-to { margin-top: 16px; } .kl-body { padding: 14px 0 4px; } .kl-sig { margin-top: 12px; } .kl-df { margin-top: 16px; padding: 10px 0 14px; } .kl-act { margin-top: 14px; }
+  #view .kl .kl-l, #view .kl .kl-auto { line-height: 2.05 !important; }
+}
+#view > section.igv-res-sec:not(.igv-res-2) { padding-bottom: 8px !important; } #view > section.igv-res-2 { padding-top: 8px !important; }
+@media (min-width: 981px) {
+  /* heads: one line where it fits, less space below on shorter screens */
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) { margin-bottom: clamp(14px, calc(9svh - 48px), 48px) !important; }
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) h2 { max-width: none !important; margin: 0 !important; }
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) .lead { margin-top: clamp(6px, 1.7svh, 16px) !important; }
+  #view .scr .eng-head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  /* hero pictures never push the first screen past the bottom */
+  #view .scr-1 .ph-viz :is(svg.ks, .wirebox, .wire, img) { max-height: calc(100svh - 190px - var(--share, 0px)); }
+  #view .scr-1.kx-hero h1 { margin: 0 0 20px !important; } #view .scr-1.kx-hero .phero-btns { margin-top: 24px; }
+  /* long text rows use the full width */
+  #view .longs article { padding: clamp(8px, 2.6svh, 34px) 0; grid-template-columns: .4fr 1.6fr; } #view .longs p { max-width: none; } #view .longs .n { margin-bottom: 6px; }
+  /* diagrams next to text: sized by the screen height */
+  #view .ogp { grid-template-columns: minmax(0, min(500px, calc((var(--scr) - 2 * var(--scr-pad) - 130px) * .786))) minmax(0, 1fr); }
+  #view .ise-s { width: min(100%, calc((var(--scr) - 2 * var(--scr-pad) - 150px) * 1.087)); }
+  #view .ise-t { margin-top: 0; }
+  /* About: the two sides */
+  #view .ab-tabs { margin-top: clamp(16px, 3svh, 44px); } #view .ab-panel { padding-top: clamp(20px, 3.4svh, 51px); padding-bottom: clamp(20px, 3.4svh, 51px); }
+  #view .ab-pn-top { margin-bottom: clamp(12px, 2.4svh, 36px); padding-bottom: clamp(12px, 2svh, 28px); } #view .ab-pn-b + .ab-pn-b { margin-top: clamp(14px, 2.4svh, 32px); } #view .ab-pn-note { margin-top: 10px; } #view .ab-pn-go { margin-top: 16px; }
+  #view .vs-who-card { padding-top: clamp(24px, 4svh, 51px); padding-bottom: clamp(24px, 4svh, 51px); } #view .vs-who-card h2 { margin-top: 0; }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  :root { --scr-pad: 22px; }
+  #view .cards.sm .card { padding: 22px; } #view .cards.sm .card h3 { margin: 12px 0 8px; }
+  #view .pg-case-img { height: 15svh; } #view .pg-case-body { padding: 14px 18px 16px; } #view .pg-case h3 { margin: 0; } #view .pg-case p { margin-top: 6px; line-height: 1.45 !important; }
+  #view .ibk-n { margin-top: 24px; }
+}
+@media (min-width: 981px) {
+  #view .scr .cards.sm:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } #view .scr .cards.sm:has(> :nth-child(4):last-child) .card { padding: 24px 22px; }
+  html body #view#view .jx-find-p { max-width: none; margin-bottom: 10px; } #view .jx-roles .eyebrow { margin-bottom: 8px !important; }
+  #view .scr-1 .ph-viz > .wbox { aspect-ratio: auto; height: min(560px, calc(100svh - 190px - var(--share, 0px))); max-height: calc(100svh - 190px - var(--share, 0px)); }
+}
+
+@media (min-width: 981px) {
+  html body #view#view#view#view > section.scr > * { width: 100% !important; box-sizing: border-box; }
+  /* closing band: gold as tall as the screen; only the last part fades into the footer, as before */
+  html body #view#view > section#rethink { background: linear-gradient(180deg, #D8B25A 0%, #D8B25A calc(100% - 220px), #716440 100%) !important; }
+  html body #view#view section#leaders .lps-media { aspect-ratio: auto; height: clamp(170px, calc(var(--scr) - 2 * var(--scr-pad) - 400px), 380px); }
+}
+
+/* ---------- Nothing sits on top of a picture or other text ---------- */
+/* Case Studies and Blogs: the drawing stops above the tabs */
+html body #view .rx-head .rx-sch { top: auto; bottom: 42px; }
+/* Impact film: the label sits above each scene and the caption below it */
+#view .igf-frame { padding: 52px 0 56px; }
+#view .igf-view .igf-badge { top: -42px; }
+#view .igf-view .mv-cap { bottom: -48px; padding: 8px 14px; }
+/* Home, first scene: the 3D scene fades out behind the headline and buttons at every scroll step */
+@media (min-width: 981px) { #view .sxh-cv { -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); } }
+/* Home, About ScaleIQ: the closing line stands beside the scene, at heading size */
+@media (min-width: 981px) {
+  html body #view .sx-about:not(.sx-linear) .sx-conclusion { left: 76%; width: min(560px, 40vw); }
+  html body #view#view#view#view#view#view#view .sx-conclusion :is(.sx-conclusion-brand, .sx-conclusion-words, .sx-conclusion-words > span) { font-size: var(--fs-l) !important; line-height: 1.15 !important; font-weight: 600 !important; }
+}
+/* Home, Companies: the picture keeps to its own column on tablets */
+html body.sx-home #view .company-image { width: 100%; min-width: 0; height: 100%; }
+/* Join Us: the small drawings shrink on short screens */
+@media (min-width: 981px) and (max-height: 820px) { #view .jx-how .cx-art > * { zoom: .74; } }
+@media (max-width: 600px) {
+  #view .jx-how .cx-art > * { zoom: .74; }
+  /* The ScaleIQ Model, How We Grow: the globe sits between its labels */
+  #view .ph-viz .wbox .wb { letter-spacing: .06em; white-space: nowrap; } #view .ph-viz .wbox .wb.tr { left: 16px; right: auto; top: 36px; }
+  #view .ph-viz .wbox canvas { inset: 62px 0 auto; height: calc(100% - 104px); }
+}
+
+/* ---------- Hover, press and keyboard focus ----------
+   Quiet and the same everywhere. :where() keeps these weak, so a button with its own hover keeps it. */
+:where(#nav, #view, #footer, #crumbs, #modal) :where(a, button, summary):where(:not(.rv)) { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease, scale .12s ease-out; }
+@media (hover: hover) {
+  #nav .logo:hover, #view :is(.lps-dot:not(.on), .oc-visit, .igf-pp, .igf-chs button, .igf-pts button, .isp-b, .op-b, .svx-b, .acc button, .ab-tablist button, .idk-n button, .ibk-n button, .kx-ph a, dd a, .lg-prose a, .lg-choice):hover { opacity: .72; }
+  #view .rx-blog:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  #view .cr-card:hover img { filter: brightness(1.08); }
+}
+#view :is(a, button, summary):not(.btn):active, #nav :is(a, button):not(.btn):active, #footer a:active, #crumbs a:active { opacity: .7; }
+#view button:not(.btn):active, #view :is(.ib-card, .rx-card, .rx-blog, .pg-case, .cr-card, .pager a):active { scale: .985; opacity: 1; }
+:is(#nav, #view, #footer, #crumbs, #modal, #drawer, #cookies) :is(a, button, summary, [role="tab"], [tabindex="0"]):focus-visible { outline: 2px solid #0A1726 !important; outline-offset: 3px !important; }
+:is(#footer, #drawer, #about, #ab-model, .dark) :is(a, button, summary, [tabindex="0"]):focus-visible { outline-color: #D8B25A !important; }
+@media (prefers-reduced-motion: reduce) { #view :is(a, button):active { scale: none !important; } }
