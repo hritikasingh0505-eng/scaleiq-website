@@ -1,5 +1,5 @@
 /* Second section of five industry pages: GCCs (panels that open, .isp), Energy Companies (a stage that turns, .ise),
-   Renewables (a stack of cards, .idk), Energy ISVs (a software screen, .isw) and Oil Service (a book, .ibk).
+   Renewables (a stack of cards, .idk), Energy ISVs (tabs with a picture, .ivt) and Oil Service (a book, .ibk).
    Pictures use the drawing kit of the hero visuals. Styles are in redesign.css. */
 (() => {
 const kit = window.OGHERO && OGHERO.kit, more = window.INDHERO && INDHERO.kit; if (!kit || !more) return;
@@ -115,11 +115,18 @@ const gccs = (tabs, E) => head('How we help you build and run a GCC', 'Five area
 const energy = (tabs, E) => head('How we help across the energy business', 'Three areas of support for companies that run many kinds of energy. Select one to bring it forward.') + `<div class="ise rv"><div class="ise-s"><i></i>${tabs.map((t, i) => `<div class="ise-f" data-i="${i}" data-p="${i}">${ENERGY[i] ? picture(ENERGY[i], 'ise' + i) : ''}</div>`).join('')}</div><div class="ise-t">${tabs.map((t, i) => `<div class="ise-i${i ? '' : ' on'}"><h3><button type="button" aria-expanded="${!i}" aria-controls="ise-${i}">${E(t.title)}</button></h3><div class="ise-c" id="ise-${i}"><div>${list(t, E)}</div></div></div>`).join('')}</div></div>`;
 const text = (t, E) => `<h3>${E(t.title)}</h3>${list(t, E)}`, pic = (a, i, id) => a[i] ? picture(a[i], id + i) : '';
 const renewables = (tabs, E) => head('Where we help, from generation to customer', 'Four areas of support for power, grids and customer services. Press Next to see each card.') + `<div class="idk rv"><div class="idk-d">${tabs.map((t, i) => `<div class="idk-c">${pic(RENEW, i, 'idk')}<div>${text(t, E)}</div></div>`).join('')}</div><div class="idk-n"><button type="button">Previous</button><span class="idk-a" aria-live="polite"></span><button type="button">Next</button></div></div>`;
-const isvs = (tabs, E) => head('Where we help with your energy software', 'Four areas of support for your product. Select one from the menu on the screen.') + `<div class="isw rv"><div class="isw-w"><div class="isw-t"><i></i><i></i><i></i></div><div class="isw-m">${tabs.map((t, i) => `<button type="button" aria-pressed="${!i}">${E(t.t)}</button>`).join('')}</div><div class="isw-p">${tabs.map((t, i) => `<div class="isw-i${i ? '' : ' on'}"><div>${text(t, E)}</div>${pic(ISV, i, 'isw')}</div>`).join('')}</div></div></div>`;
+// Energy ISVs: tabs on top, then a large 3D picture beside short points (pictures use the small kit from service-sections.js)
+const isvArt = () => { const { pt, box: b, plate, NAVY, BLUE, PALE, GOLD } = SVCSEC.kit, rack = (x, h) => b(x, -44, 0, 26, 30, h, NAVY) + Array.from({ length: Math.floor(h / 13) }, (_, i) => `<path class="ivt-l" style="--k:${i}" d="M${pt(x + 4, -14, 8 + i * 13)}L${pt(x + 22, -14, 8 + i * 13)}" stroke="${i % 2 ? '#7FA0C6' : '#D8B25A'}" stroke-width="3"/>`).join('');
+  return [b(-58, -16, 0, 116, 32, 8, NAVY) + b(-50, -11, 8, 22, 22, 20, PALE) + b(-8, -26, 0, 10, 10, 56, GOLD) + b(-8, -16, 46, 10, 32, 10, GOLD) + b(-8, 16, 0, 10, 10, 56, GOLD) + b(26, -11, 8, 22, 22, 20, BLUE),
+    rack(-52, 44) + rack(-14, 62) + rack(24, 80) + b(-40, 20, 0, 80, 22, 6, BLUE) + b(-40, 20, 6, 58, 22, 3, GOLD),
+    b(-5, -50, 0, 10, 40, 6, GOLD) + b(-14, -62, 0, 28, 24, 20, PALE) + b(-50, -5, 0, 40, 10, 6, GOLD) + b(-62, -14, 0, 24, 28, 20, BLUE) + b(-16, -16, 0, 32, 32, 36, NAVY) + b(16, -5, 0, 24, 10, 6, GOLD) + b(38, -14, 0, 24, 28, 20, PALE) + b(-5, 16, 0, 10, 24, 6, GOLD) + b(-14, 38, 0, 28, 24, 20, BLUE),
+    b(-40, -40, 0, 80, 80, 14, NAVY) + b(-34, -34, 14, 68, 68, 14, BLUE) + b(-26, -26, 28, 52, 52, 14, PALE) + `<g class="ls-up">${b(-16, -16, 46, 32, 32, 18, GOLD)}</g>`].map(s => `<svg viewBox="-118 -100 236 184" aria-hidden="true">${plate}${s}</svg>`); };
+const isvs = (tabs, E) => { const art = isvArt(); return `<h2 class="rv ivt-h">Where we help with your energy software</h2><div class="ivt rv"><div class="ivt-t" role="tablist" aria-label="Where we help">${tabs.map((t, i) => `<button type="button" role="tab" id="ivt-b${i}" aria-controls="ivt-p${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
+  <div class="ivt-s">${tabs.map((t, i) => `<div class="ivt-p${i ? '' : ' on'}" role="tabpanel" id="ivt-p${i}" aria-labelledby="ivt-b${i}">${art[i] || ''}<div><h3>${E(t.title)}</h3><ul>${t.b.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`).join('')}</div></div>`; };
 // each leaf has one topic's text on its front and the next topic's picture on its back
 const page = (i, s, c) => `<div class="ibk-p ${c}${i ? '' : ' on'}" data-i="${i}">${s}</div>`;
 const oilService = (tabs, E) => { const n = tabs.length, T = i => page(i, `<div>${text(tabs[i], E)}</div>`, 'ibk-x'), G = i => page(i, pic(OILSVC, i, 'ibk'), 'ibk-g'); return head('Where we help in oil service work', 'Three areas of support, from field work to data. Turn the page to read each one.') + `<div class="ibk rv"><div class="ibk-b">${G(0)}${T(n - 1)}${tabs.slice(1).map((t, i) => `<div class="ibk-l">${T(i)}${G(i + 1)}</div>`).join('')}</div><div class="ibk-n"><button type="button">Previous page</button><span aria-live="polite">1 of ${n}</span><button type="button">Next page</button></div></div>`; };
-const PAGES = { gccs: [gccs, 'isp-sec'], energy: [energy, 'ise-sec'], renewables: [renewables, 'idk-sec'], 'energy-isvs': [isvs, 'isw-sec'], 'oil-service': [oilService, 'ibk-sec'] };
+const PAGES = { gccs: [gccs, 'isp-sec'], energy: [energy, 'ise-sec'], renewables: [renewables, 'idk-sec'], 'energy-isvs': [isvs, 'ivt-sec'], 'oil-service': [oilService, 'ibk-sec'] };
 
 const press = (bs, k) => bs.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 // 3D objects need a fixed height: use the tallest page
@@ -129,13 +136,19 @@ const toTop = w => { const y = w.getBoundingClientRect().top - 84; if (innerWidt
 function mountCards(w) { const [a, b] = w.querySelectorAll('.idk-n button'), say = w.querySelector('.idk-a'), cs = [...w.querySelectorAll('.idk-c')], n = cs.length; let top = 0;
   const go = d => { top = (top + d + n) % n; cs.forEach((c, i) => { const k = (i - top + n) % n; c.style.setProperty('--k', k); k ? c.setAttribute('aria-hidden', 'true') : c.removeAttribute('aria-hidden'); }); if (d) { say.textContent = `${top + 1} of ${n}: ${cs[top].querySelector('h3').textContent}`; toTop(w); } };
   a.addEventListener('click', () => go(-1)); b.addEventListener('click', () => go(1)); go(0); }
-function mountScreen(w) { const bs = [...w.querySelectorAll('.isw-m button')], ps = [...w.querySelectorAll('.isw-i')]; bs.forEach((b, i) => b.addEventListener('click', () => { press(bs, i); ps.forEach((p, k) => p.classList.toggle('on', k === i)); })); }
+// changes every 3 seconds; still while hovered, focused, off screen, or once the reader has tapped a tab on a touch screen
+function mountTabs(w) { const bs = [...w.querySelectorAll('.ivt-t button')], ps = [...w.querySelectorAll('.ivt-p')], n = bs.length; let cur = 0, left = 3000, over = false, seen = false;
+  const open = i => { cur = i; left = 3000; bs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); ps.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  bs.forEach((b, i) => { b.addEventListener('click', () => open(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (i + d + n) % n; open(k); bs[k].focus(); }); });
+  w.addEventListener('pointerenter', () => { over = true; }); w.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { over = false; left = 3000; } });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; left = 3000; }, { threshold: .3 }).observe(w);
+  let last = performance.now(); const timer = setInterval(() => { const now = performance.now(), dt = Math.min(250, now - last); last = now; if (!w.isConnected) return clearInterval(timer); if (calm || over || !seen || document.hidden || w.querySelector(':focus-visible')) return; left -= dt; if (left <= 0) open((cur + 1) % n); }, 100); }
 function mountBook(w) { const ls = [...w.querySelectorAll('.ibk-l')], ps = [...w.querySelectorAll('.ibk-p')], [a, b] = w.querySelectorAll('.ibk-n button'), no = w.querySelector('.ibk-n span'), n = ls.length + 1; let k = 0;
   const go = q => { k = Math.max(0, Math.min(n - 1, q)); ls.forEach((l, i) => { const t = i < k; l.style.transform = `rotateY(${t ? -180 : 0}deg) translateZ(${t ? -(i + 1) : n - i}px)`; }); ps.forEach(p => { const on = +p.dataset.i === k; p.classList.toggle('on', on); on ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true'); }); a.disabled = !k; b.disabled = k === n - 1; no.textContent = `${k + 1} of ${n}`; };
   a.addEventListener('click', () => { go(k - 1); toTop(w); }); b.addEventListener('click', () => { go(k + 1); toTop(w); }); w.querySelectorAll('.ibk-x').forEach(p => p.addEventListener('click', () => matchMedia('(min-width:1101px)').matches && !String(getSelection()) && go(k + 1))); w.querySelectorAll('.ibk-g').forEach(p => p.addEventListener('click', () => matchMedia('(min-width:1101px)').matches && go(k - 1))); go(0); fit(w, '.ibk-x>div'); }
 
-function mount(root) { root = root || document; const w = root.querySelector('.isp,.ise,.idk,.isw,.ibk'); if (!w) return;
-  if (w.matches('.idk')) mountCards(w); if (w.matches('.isw')) mountScreen(w); if (w.matches('.ibk')) mountBook(w);
+function mount(root) { root = root || document; const w = root.querySelector('.isp,.ise,.idk,.ivt,.ibk'); if (!w) return;
+  if (w.matches('.idk')) mountCards(w); if (w.matches('.ivt')) mountTabs(w); if (w.matches('.ibk')) mountBook(w);
   const items = [...w.querySelectorAll('.isp-i,.ise-i')], figs = [...w.querySelectorAll('.ise-f')], n = items.length;
   const open = k => { items.forEach((e, i) => { e.classList.toggle('on', i === k); e.querySelector('button').setAttribute('aria-expanded', i === k); }); figs.forEach((e, i) => { e.dataset.p = (i - k + n) % n; }); };
   // where panels are stacked, closing the one above must not push the opened one off the screen
