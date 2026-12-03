@@ -510,7 +510,7 @@ function blog(slug) {
     viz: `<div class="blog-viz"><img src="img/blog/${E(b.slug)}.jpg" alt="" decoding="async"></div>` });
   h = h.replace('</div><div class="ph-viz', `<div class="byline rv"><b>${E(b.author)}</b><span>·</span><span>${E(b.date)}</span><span>·</span><span>${E(b.mins)}</span></div></div><div class="ph-viz`);
   h += sec(`<div class="wrap article"><aside class="toc" aria-label="In this blog"><p class="toc-h">In this blog</p>${b.toc.map(t => `<a href="#/resources/blogs/${b.slug}" data-to="${id(t)}">${E(t)}</a>`).join('')}</aside><div class="prose">${b.sections.map(s => `<h2 id="${id(s.h)}" class="rv">${E(s.h)}</h2>${s.p.map(p => `<p class="rv">${E(p)}</p>`).join('')}`).join('')}</div></div>`);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact">Talk to us ${A}</a><a class="btn btn-line" href="#/services">See our services</a></div></div></div>`);
+  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="#/contact">Talk to us ${A}</a><a class="btn btn-line" href="#/services">See our services ${A}</a></div></div></div>`);
   return { title: b.title + ' | ScaleIQ', html: h };
 }
 
@@ -579,11 +579,11 @@ function overview() {
     </div>`;
   h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(sd.k)}</span><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
   h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">${E(s.model.k)}</span><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
-      <button type="button" class="btn btn-gold rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
+      <button type="button" class="btn btn-lt rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
     <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
   h += sec(`<div class="wrap"><div class="ab-stack-head"><span class="eyebrow rv">${E(s.principles.k)}</span><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
   h += sec(`<div class="wrap">${secHead(s.proof.k, E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
-  h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-gold" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
+  h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-lt" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])} ${A}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
   h = goldWords(h, ['ScaleIQ universe']);
   return { title: 'About | ScaleIQ', html: h };
 }
@@ -606,7 +606,7 @@ function leadership() {
   let h = sec(`<div class="lxs" id="lxs">
       <div class="wrap lxs-intro">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}<span class="eyebrow">${E(f[1])}</span>
         <p class="lxs-name">${E(f[0])}</p><p class="lxs-quote">${E(fn.h)}</p><p class="lxs-why">${E(l.why)}</p>
-        <button type="button" class="btn btn-gold" data-fn-open>Read the founder's note ${A}</button></div>
+        <button type="button" class="btn btn-lt" data-fn-open>Read the founder's note ${A}</button></div>
       <div class="wrap lxs-head"><h1>The Leadership</h1><p class="lead">${E(l.intro)}</p></div>
       <h2 class="sx-vh">Leadership team</h2><div class="wrap lxs-row">${row}</div></div>`, { cls: 'lxs-sec', id: 'lx-scene' });
   // the founder's note: opening shown, the rest opens in place (no second portrait: his photo is in the scene above)
@@ -805,10 +805,10 @@ function companies() {
   h += sec(`<div class="wrap"><article class="oc-oges rv"><div class="oc-txt"><span class="oc-chip">${E(o.tag)}</span><h2>${E(o.name)}</h2><p>${E(o.d)}</p><a class="oc-visit" href="https://oges.co" target="_blank" rel="noopener">Visit oges.co <span aria-hidden="true">&#8599;</span></a></div><div class="oc-img"><img src="img/portfolio/oges-visual.jpg" alt="Oges logo over a refinery at dusk" loading="lazy"></div></article></div>`, { id: 'oges' });
   // "What Oges has built": same scroll motion as "Our Model" on About: the heading stays put on the left while
   // one card per product slides up and stacks over the one before
-  h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><span class="eyebrow rv">Oges products</span><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-gold rv" href="#/products">See all products ${A}</a></div></div>
+  h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><span class="eyebrow rv">Oges products</span><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-lt rv" href="#/products">See all products ${A}</a></div></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-gold oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
+  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-lt oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
     <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/founders">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
@@ -1037,7 +1037,7 @@ function igInit() {
 }
 function impact() {
   const m = C.impact, P = PG();
-  const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#portfolio-impact" data-jump="portfolio-impact">See portfolio impact <span aria-hidden="true">&darr;</span></a>`;
+  const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/about/impact" data-jump="portfolio-impact">See portfolio impact ${A}</a>`;
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], tag: m.tag, title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
@@ -1481,7 +1481,7 @@ function buildChrome() {
   const dd = m => m.cols ? `<div class="dd cols">${m.cols.map(c => `<div><h6>${E(c.h)}</h6>${c.items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`).join('')}</div>` : `<div class="dd">${m.items.map(i => i[3] ? `<div class="dd-has"><a href="#${i[1]}" aria-haspopup="true">${E(i[0])}<span class="dd-chev" aria-hidden="true">›</span></a><div class="dd-fly" role="menu" aria-label="${E(i[3].h)}"><h6>${E(i[3].h)}</h6>${i[3].items.map(j => `<a href="#${j[1]}" data-ind="${j[2]}" role="menuitem">${E(j[0])}</a>`).join('')}</div></div>` : `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#nav').innerHTML = `<div class="wrap nav-in"><a class="logo" href="#/" aria-label="ScaleIQ home">SCALEIQ</a>
     <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
-    <a class="btn btn-gold nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
+    <a class="btn btn-lt nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
   $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>` + (i[3] ? `<details class="dr-nest"><summary>${E(i[3].h)}</summary>${i[3].items.map(j => `<a class="dr-sub" href="#${j[1]}" data-ind="${j[2]}">${E(j[0])}</a>`).join('')}</details>` : '')).join('')}</details>`).join('')}`;
   const col = (h, items) => `<div><p class="foot-h">${h}</p>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
@@ -1516,7 +1516,7 @@ function showIndustry(k) {
   $$('.ib-card.ib-pick').forEach(c => c.classList.remove('ib-pick'));
   if (card) { card.classList.add('ib-pick'); clearTimeout(showIndustry.t); showIndustry.t = setTimeout(() => card.classList.remove('ib-pick'), 4000); }
 }
-document.addEventListener('click', e => { const j = e.target.closest('a[data-jump]'); if (j) { e.preventDefault(); const t = document.getElementById(j.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
+document.addEventListener('click', e => { const j = e.target.closest('a[data-jump]'); if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
 document.addEventListener('click', e => { const a = e.target.closest('a[data-ind]'); if (!a) return;
   const k = a.dataset.ind; $('#drawer').classList.remove('open');
   const li = a.closest('.links>li'); if (li) { li.classList.add('dd-x'); li.addEventListener('mouseleave', () => li.classList.remove('dd-x'), { once: true }); } document.activeElement && document.activeElement.blur && document.activeElement.blur();

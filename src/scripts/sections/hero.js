@@ -235,7 +235,7 @@ const sxHero = () => `<section class="sx sxh sxh-chart" id="top" data-scene="non
     <h1 id="sx-h1"><span class="sxh-l1">Investing today,</span> <span class="sxh-l2 sx-g"><span class="sxh-w1">building</span> <span class="sxh-w2">for tomorrow</span></span></h1>
     <div class="sxh-stack"><p class="sxh-sub">We acquire AI companies that know energy.</p>
     <div class="sxh-later">
-      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work</a></div></div></div></div>
+      <div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work <span class="arrow"></span></a></div></div></div></div>
   </div>
   <div class="sxh-askpos">
     <form class="sx-ask sxh-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>

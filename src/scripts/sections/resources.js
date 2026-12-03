@@ -84,11 +84,11 @@ const SXRES = (() => {
       <h3>${esc(c.title)}</h3>
       <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
         <div class="rx-det" aria-hidden="true">${detRow('Category', [tax(c)[0]])}${detRow('Sub-Category', [tax(c)[1]])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
-      <div class="rx-foot"><span class="rx-btn">Read Full Case Study ${ARW}</span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
+      <div class="rx-foot"><span class="btn btn-lt rx-go">Read Full Case Study <span class="arrow"></span></span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
   const blogRow = (b, x, i) => `<a class="rx-blog rv" href="#/resources/blogs/${b.slug}">
       <div class="rx-bimg">${img(x ? x.img : '', i + 2, '')}</div>
       <div class="rx-bcopy"><p class="rx-meta"><span>${esc(b.mins)}</span><i>·</i><span>${esc(b.date)}</span><i>·</i><span>${esc(b.author)}</span></p>
-        <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="rx-btn">Read Full Blog ${ARW}</span></div></a>`;
+        <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="btn btn-lt rx-go">Read Full Blog <span class="arrow"></span></span></div></a>`;
   function list(tab) {
     const T = TABS[tab], C = window.CONTENT || {}, S = D();
     const blogs = (C.blogs || []).map((b, i) => blogRow(b, S.blogs.find(x => x.slug === b.slug), i)).join('');
