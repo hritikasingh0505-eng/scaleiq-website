@@ -1665,9 +1665,8 @@ function bindGlobal() {
     f.classList.remove('tried'); f.classList.add('sent');
     location.href = `mailto:${f.dataset.to || 'contact@scaleiqglobal.com'}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
   });
-  // nav hide on scroll down, solid after 40px
-  let ly = 0;
-  addEventListener('scroll', () => { const y = scrollY, nav = $('#nav'); nav.classList.toggle('solid', y > 40); nav.classList.toggle('hide', y > ly && y > 500 && !nav.matches(':hover') && !nav.contains(document.activeElement)); ly = y; }, { passive: true });
+  // the menu stays fixed at the top; it turns solid after 40px
+  addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 40), { passive: true });
 }
 function openModal(c) {
   if (!c) return;

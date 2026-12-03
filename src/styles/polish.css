@@ -79,3 +79,11 @@ html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A 
 body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: rgba(255, 255, 255, .78); }
 body[data-route^="/resources/case-studies/"] #crumbs b { color: #fff; }
 @media (hover: hover) { body[data-route^="/resources/case-studies/"] #crumbs a:hover { color: #fff; } }
+
+/* ---------- Menu: always fixed at the top; anchors land just below it ---------- */
+:root { --nav-h: 76px; }
+html body #nav#nav#nav { position: fixed !important; top: 0 !important; left: 0; right: 0; transform: none !important; opacity: 1 !important; background: rgba(255, 255, 255, .94) !important; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 1px 0 rgba(10, 23, 38, .08) !important; }
+#view > section, #view > .pin-spacer > section, #view :where([id]) { scroll-margin-top: var(--nav-h); }
+
+/* ---------- One content width: the footer lines up with the menu and every section ---------- */
+html body #footer#footer .wrap { max-width: calc(1280px + 2 * var(--pad)) !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; margin: 0 auto !important; }
