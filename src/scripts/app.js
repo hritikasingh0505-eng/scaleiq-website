@@ -884,15 +884,15 @@ const baCompare = m => { if (!window.DIORAMA || !DIORAMA.compare) return '';
    then the six points as text, then "What doesn't change". */
 const igFilm = m => { const scr = (k, t) => `<figure class="igf-scr igf-${k}"><div class="igf-frame"><div class="igf-view"><canvas aria-hidden="true"></canvas><div class="mv-fade"></div>
       <span class="igf-badge">${t}</span><figcaption class="mv-cap" aria-live="polite"><i>01</i><b>${E(m.ba[0][0])}</b><span></span></figcaption></div></div></figure>`;
-  return `<div class="wrap"><header class="igf-head"><h2 class="rv">${E(m.co_h)}</h2><p class="lead rv">${E(m.co_p)}</p></header>
+  return `<div class="wrap"><div class="igf-1"><header class="igf-head"><h2 class="rv">${E(m.co_h)}</h2><p class="lead rv">${E(m.co_p)}</p></header>
     <div class="igf-screens">${scr('a', 'Before · building alone')}${scr('b', 'After · inside ScaleIQ')}</div>
     <p class="igf-ill">Illustrative animation</p>
     <div class="igf-strip"><button type="button" class="igf-pp" aria-label="Pause"></button>
       <ol class="igf-chs">${m.ba.map(([k], i) => `<li><button type="button" data-i="${i}"><span class="igf-bar"><b></b></span><i>${String(i + 1).padStart(2, '0')}</i>${E(k)}</button></li>`).join('')}</ol></div>
-    <ol class="igf-pts" aria-label="The six points, before and after">
+    </div><div class="igf-2"><ol class="igf-pts" aria-label="The six points, before and after">
       <li class="igf-pts-h" aria-hidden="true"><span></span><span>Before: building alone</span><span>After: inside ScaleIQ</span></li>
       ${m.ba.map(([k, b, a], i) => `<li data-i="${i}"><b><i>${String(i + 1).padStart(2, '0')}</i>${E(k)}</b><span class="igf-pb">${E(b)}</span><span class="igf-pa">${E(a)}</span></li>`).join('')}</ol>
-    <div class="ig-keep rv"><h3>${E(m.keep_h)}</h3><p>${E(m.keep_p)}</p></div></div>`; };
+    <div class="ig-keep rv"><h3>${E(m.keep_h)}</h3><p>${E(m.keep_p)}</p></div></div></div>`; };
 /* Impact & Growth v4, Before/After ledger: six named points, Before column white, After column navy */
 const igLedger = rows => `<div class="ig-ledger rv" role="table" aria-label="Before and after joining ScaleIQ">
     <div class="ig-lg-row ig-lg-head" role="row"><span role="columnheader"><span class="ig-sr">Area</span></span><span role="columnheader">Before: building alone</span><span role="columnheader">After: inside ScaleIQ</span></div>
@@ -1002,12 +1002,13 @@ const igCompound = m => `<div class="wrap igv-comp"><div class="igc3 rv" role="i
 /* Portfolio impact: Hritika's project cards (photo with its data card, number, title and icon, Before line, gold figures) */
 const IGV_IC = {layers:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',drill:'<path d="M12 2v6"/><path d="M8 8h8l-2 9h-4L8 8Z"/><path d="M12 17v5"/>',truck:'<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',string:'<path d="M3 12h18"/><rect x="6" y="9" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',bars:'<path d="M5 20V14"/><path d="M10 20V10"/><path d="M15 20V6"/><path d="M20 20V3"/>',sun:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/>'};
 const igvIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IGV_IC[k] || ''}</svg>`;
-const igResults = m => `<div class="wrap igv-head"><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>
-  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f, img, alt, ic, fi], i) => `<article class="igv-rc rv">
+// the six results take two screens: the heading with the first three, then the other three with the link
+const igResults = (m, half) => `${half ? '' : `<div class="wrap igv-head"><h2 class="rv">${E(m.ind_h)}</h2><p class="rv">${E(m.ind_src)}</p></div>`}
+  <div class="wrap"><div class="igv-res">${m.res_cards.map(([t, b, f, img, alt, ic, fi], i) => Math.floor(i / 3) !== half ? '' : `<article class="igv-rc rv">
       <div class="igv-rc-m"><img src="img/impact/results/${img}.jpg" alt="${E(alt)}" loading="lazy" decoding="async"><span class="igv-rc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="igv-rc-b"><div class="igv-rc-h"><h3>${E(t)}</h3><span class="igv-rc-i">${igvIc(ic)}</span></div><p>${E(b)}</p>
       <b class="igv-rc-f">${igvIc(fi)}<span>${E(f)}</span></b></div></article>`).join('')}</div>
-    <a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a></div>`;
+    ${half ? `<a class="pg-link igv-more rv" href="#/resources/case-studies">Read the case studies ${A}</a>` : ''}</div>`;
 function igFilmInit() {
   if (window.__igfOff) { window.__igfOff(); window.__igfOff = null; }
   const root = $('.igf-sec'); if (!root) return;
@@ -1043,7 +1044,7 @@ function impact() {
   let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
   h += sec(igFilm(m), { cls: 'igf-sec' });
   h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
-  h += sec(igResults(m), { cls: 'igv-res-sec', id: 'portfolio-impact' });
+  h += sec(igResults(m, 0), { cls: 'igv-res-sec', id: 'portfolio-impact' }) + sec(igResults(m, 1), { cls: 'igv-res-sec igv-res-2' });
   h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
   h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
     <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
@@ -1544,7 +1545,7 @@ async function navigate(first) {
   $('#drawer').classList.remove('open');
   markNav(path);
   window.__cases = CASES;
-  initPage(page);
+  initPage(page); SXFIT.late();
   requestAnimationFrame(() => { ScrollTrigger.refresh(); toTop(); view.classList.remove('out'); if (indTarget && (path === '/serve' || path === '/services')) { const k = indTarget; indTarget = null; setTimeout(() => showIndustry(k), 120); } else indTarget = null; });
   if (path === '/about/culture') setTimeout(() => { const n = document.getElementById('jx-how'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: 'auto' }); }, 450);
   if (path === '/about/founders-note') setTimeout(() => { const n = document.getElementById('ab-note'); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' }); }, 450);
@@ -1678,6 +1679,7 @@ function closeModal() { $('#modal').classList.remove('open'); }
 
 /* ---------- boot ---------- */
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.addEventListener('refreshInit', SXFIT.run);   // before every measure: page opened, window resized, fonts loaded
 buildChrome(); bindGlobal();
 navigate(true);
 addEventListener('load', () => ScrollTrigger.refresh());

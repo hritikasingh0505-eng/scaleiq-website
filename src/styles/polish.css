@@ -87,3 +87,82 @@ html body #nav#nav#nav { position: fixed !important; top: 0 !important; left: 0;
 
 /* ---------- One content width: the footer lines up with the menu and every section ---------- */
 html body #footer#footer .wrap { max-width: calc(1280px + 2 * var(--pad)) !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; margin: 0 auto !important; }
+html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, html body .sx-linear #how .sx-how-cta { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+
+/* ---------- One section = one screen (desktop) ----------
+   The first section fills the screen; every other one fills the space under the fixed menu. Content sits in the middle.
+   scripts/fit.js marks the sections and shrinks the visual part of a section only when it would not fit. */
+@media (min-width: 981px) {
+  :root { --fs-l: clamp(32px, min(3.4vw, 5.4svh), 48px); --scr: calc(100svh - var(--nav-h)); --scr-pad: clamp(24px, 5.4svh, 64px); }
+  html body #view#view#view#view#view#view#view#view > section.scr { box-sizing: border-box !important; display: flex !important; flex-direction: column; justify-content: center; min-height: calc(var(--scr) - var(--share, 0px)) !important; padding-top: var(--scr-pad) !important; padding-bottom: var(--scr-pad) !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+  html body #view#view#view#view#view#view#view#view > section.scr.scr-1 { min-height: calc(100svh - var(--share, 0px)) !important; padding-top: calc(var(--nav-h) + 60px) !important; padding-bottom: 40px !important; }
+  html body #view#view#view#view#view#view#view#view > section.scr.scr-part { min-height: 0 !important; }
+  html body #view#view#view#view#view#view > section.scr > .wrap { flex: none; }
+  #view .scr-z { zoom: var(--z, 1); }
+}
+@media (min-width: 981px) {
+  /* Impact: the film, then the comparison, one screen each */
+  html body #view#view#view#view#view#view > section.igf-sec { padding: 0 !important; }
+  #view :is(.igf-1, .igf-2) { display: flex; flex-direction: column; justify-content: center; min-height: var(--scr); padding: var(--scr-pad) 0; box-sizing: border-box; }
+  #view .igf-head { margin-bottom: 24px; }
+  #view .igf-1 .igf-view { aspect-ratio: auto; height: calc(var(--scr) - 2 * var(--scr-pad) - 330px); min-height: 220px; }
+  #view .igf-strip { margin-top: 20px; } #view .igf-pts { margin-top: 0; }
+  #view .igf-2 .igf-pts li { padding: clamp(5px, 1.2svh, 14px) 10px; } #view .igf-sec .ig-keep { margin-top: 24px; }
+  /* Industries grid: exactly one screen */
+  html body[data-route="/serve"] #view#view#view#view > section.ib-sec { height: var(--scr); min-height: 0 !important; max-height: none; padding-top: var(--scr-pad) !important; padding-bottom: var(--scr-pad) !important; }
+  html body #view#view#view .ib-sec .ib-grid { margin-top: 24px !important; }
+  /* diagrams: as tall as the screen allows */
+  #view .eng-sec .ogw svg.ogw-wide { height: calc(var(--scr) - 2 * var(--scr-pad) - 250px); }
+  #view .eng-sec .ogw { padding-top: 16px; padding-bottom: 16px; }
+  html body #view#view#view .eng-sec:has(.ogw) .eng-note { margin-top: 12px !important; }
+  /* Join Us: three cards in a level row */
+  #view .jx-how .cx-step { margin-top: 0; } #view .jx-how .sec-head > div { max-width: none; }
+  #view .jx-how .cx-pic { aspect-ratio: auto; min-height: 0; height: clamp(300px, 46svh, 471px); }
+  #view .jx-find-p { margin: -8px 0 20px; }
+  /* case study cards */
+  #view .pg-case-img { aspect-ratio: auto; height: clamp(110px, 20svh, 230px); flex: none; }
+  #view .pg-case-body { padding: 20px 22px 22px; }
+  #view .pg-case p.oc-full { margin-bottom: 16px; }
+  /* letters */
+  .kl-doc { padding-top: 32px; } .kl-lh { padding-bottom: 14px; } .kl-ref, .kl-subj { margin-top: 14px; } .kl-to { margin-top: 16px; } .kl-body { padding: 14px 0 4px; } .kl-sig { margin-top: 12px; } .kl-df { margin-top: 16px; padding: 10px 0 14px; } .kl-act { margin-top: 14px; }
+  #view .kl .kl-l, #view .kl .kl-auto { line-height: 2.05 !important; }
+}
+#view > section.igv-res-sec:not(.igv-res-2) { padding-bottom: 8px !important; } #view > section.igv-res-2 { padding-top: 8px !important; }
+@media (min-width: 981px) {
+  /* heads: one line where it fits, less space below on shorter screens */
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) { margin-bottom: clamp(14px, calc(9svh - 48px), 48px) !important; }
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) h2 { max-width: none !important; margin: 0 !important; }
+  html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) .lead { margin-top: clamp(6px, 1.7svh, 16px) !important; }
+  #view .scr .eng-head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  /* hero pictures never push the first screen past the bottom */
+  #view .scr-1 .ph-viz :is(svg.ks, .wirebox, .wire, img) { max-height: calc(100svh - 190px - var(--share, 0px)); }
+  #view .scr-1.kx-hero h1 { margin: 0 0 20px !important; } #view .scr-1.kx-hero .phero-btns { margin-top: 24px; }
+  /* long text rows use the full width */
+  #view .longs article { padding: clamp(8px, 2.6svh, 34px) 0; grid-template-columns: .4fr 1.6fr; } #view .longs p { max-width: none; } #view .longs .n { margin-bottom: 6px; }
+  /* diagrams next to text: sized by the screen height */
+  #view .ogp { grid-template-columns: minmax(0, min(500px, calc((var(--scr) - 2 * var(--scr-pad) - 130px) * .786))) minmax(0, 1fr); }
+  #view .ise-s { width: min(100%, calc((var(--scr) - 2 * var(--scr-pad) - 150px) * 1.087)); }
+  #view .ise-t { margin-top: 0; }
+  /* About: the two sides */
+  #view .ab-tabs { margin-top: clamp(16px, 3svh, 44px); } #view .ab-panel { padding-top: clamp(20px, 3.4svh, 51px); padding-bottom: clamp(20px, 3.4svh, 51px); }
+  #view .ab-pn-top { margin-bottom: clamp(12px, 2.4svh, 36px); padding-bottom: clamp(12px, 2svh, 28px); } #view .ab-pn-b + .ab-pn-b { margin-top: clamp(14px, 2.4svh, 32px); } #view .ab-pn-note { margin-top: 10px; } #view .ab-pn-go { margin-top: 16px; }
+  #view .vs-who-card { padding-top: clamp(24px, 4svh, 51px); padding-bottom: clamp(24px, 4svh, 51px); } #view .vs-who-card h2 { margin-top: 0; }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  :root { --scr-pad: 22px; }
+  #view .cards.sm .card { padding: 22px; } #view .cards.sm .card h3 { margin: 12px 0 8px; }
+  #view .pg-case-img { height: 15svh; } #view .pg-case-body { padding: 14px 18px 16px; } #view .pg-case h3 { margin: 0; } #view .pg-case p { margin-top: 6px; line-height: 1.45 !important; }
+  #view .ibk-n { margin-top: 24px; }
+}
+@media (min-width: 981px) {
+  #view .scr .cards.sm:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } #view .scr .cards.sm:has(> :nth-child(4):last-child) .card { padding: 24px 22px; }
+  html body #view#view .jx-find-p { max-width: none; margin-bottom: 10px; } #view .jx-roles .eyebrow { margin-bottom: 8px !important; }
+  #view .scr-1 .ph-viz > .wbox { aspect-ratio: auto; height: min(560px, calc(100svh - 190px - var(--share, 0px))); max-height: calc(100svh - 190px - var(--share, 0px)); }
+}
+
+@media (min-width: 981px) {
+  html body #view#view#view#view > section.scr > * { width: 100% !important; box-sizing: border-box; }
+  /* closing band: gold as tall as the screen; only the last part fades into the footer, as before */
+  html body #view#view > section#rethink { background: linear-gradient(180deg, #D8B25A 0%, #D8B25A calc(100% - 220px), #716440 100%) !important; }
+  html body #view#view section#leaders .lps-media { aspect-ratio: auto; height: clamp(170px, calc(var(--scr) - 2 * var(--scr-pad) - 400px), 380px); }
+}
