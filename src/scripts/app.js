@@ -567,7 +567,7 @@ function overview() {
   let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}
     <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
   h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
-    <div class="vs-who-img rv"><img src="${SXPHOTO('about', 1400, 1100)}" alt="An offshore energy platform at sunrise" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+    <div class="vs-who-img rv"><img src="img/about-gap.webp" alt="Three connected wheels: the ScaleIQ wheel joins founders and energy companies" loading="lazy"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
   // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
   const sd = s.sides;
   const tabs = `<div class="ab-tabs" data-abtabs>

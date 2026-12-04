@@ -5,9 +5,9 @@
    Right: the four figures in a 2×2 grid, with the same count-up + drawing gold line as the Numbers section
    (sxNumsInit in numbers.js drives both; it replays whenever you scroll back down to it). */
 const SXLEAD = [
-  { k: 'Leadership', img: SXPHOTO('leadership', 1672, 941), pos: '50% 35%', h: 'Led by people from inside energy',
+  { k: 'Leadership', img: 'img/home-leadership.webp', pos: '50% 50%', h: 'Led by people from inside energy',
     p: 'Our senior team has spent decades in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
-  { k: 'People &amp; Culture', img: SXPHOTO('culture', 1672, 941), pos: '50% 50%', h: 'Small teams, backed by a group',
+  { k: 'People &amp; Culture', img: 'img/home-culture.webp', pos: '50% 50%', h: 'Small teams, backed by a group',
     p: 'Each company keeps small, accountable teams, with experts across the group to call on.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
 // Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
@@ -18,7 +18,7 @@ const sxLeadStats = () => `<section class="sx lps" id="leaders" data-scene="none
   <div class="lps-in">
     <div class="lps-left">
       <div class="lps-stack" aria-live="off">${SXLEAD.map((d, i) => `<article class="lps-panel${i ? '' : ' on'}" id="lps-p${i}"${i ? ' inert aria-hidden="true"' : ''}>
-        <div class="lps-media">${d.team ? sxLeadTeam() : `<img src="${d.img}" alt="" width="1672" height="941" loading="lazy" decoding="async" style="object-position:${d.pos}">`}</div>
+        <div class="lps-media">${d.team ? sxLeadTeam() : `<img src="${d.img}" alt="" width="1600" height="1000" loading="lazy" decoding="async" style="object-position:${d.pos}">`}</div>
         <div class="lps-body"><h2>${d.h}</h2><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></div>
       </article>`).join('')}</div>
       <div class="lps-ind" role="group" aria-label="Choose a panel">${SXLEAD.map((d, i) => `<button type="button" class="lps-dot${i ? '' : ' on'}" aria-controls="lps-p${i}" aria-pressed="${!i}"><span class="lps-fill"></span><span class="lps-dl">${d.k}</span></button>`).join('')}</div>
