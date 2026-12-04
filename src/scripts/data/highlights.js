@@ -41,44 +41,44 @@ Curious what this looks like for *your company?*
 We already speak your *industry's language.*
 *Industries* we serve
 Why teams choose to work with *ScaleIQ*
-*Proof*, not promises
-Digital and AI solutions for oil and gas, across *the full value chain*
+Work we have *already delivered*
+Software and AI for oil and gas, from *reservoir to retail*
 How we help at each stage of *oil and gas*
 From surface to reservoir, *every meter instrumented.*
-How we support *oil and gas companies*
+What we bring to *oil and gas*
 Oil and gas *case studies*
-Setting up and running energy capability *centers in India*
+Build your energy capability center *in India*
 How we help you build and run *a GCC*
 One capability center, *connected to operations worldwide.*
 Why energy companies choose *ScaleIQ for GCCs*
 Related *case studies*
-Connecting the businesses of *diversified energy companies*
+Run a diversified energy business *as one*
 How we help across *the energy business*
-How we support *energy companies*
-Digital foundations for *renewables and utilities*
+What we bring to *energy companies*
+Generation, grid and customers on *one set of data*
 Where we help, *from generation to customer*
 Generation, storage and demand, *balanced in real time.*
-How we support *renewables and utilities*
-Product engineering and energy expertise *for energy ISVs*
+What we bring to *renewables and utilities*
+Get your software ready for *real energy sites*
 Where we help with *your energy software*
-How we support *energy ISVs*
-Digital solutions for *oil service companies*
+What we bring to *energy ISVs*
+Software for oil service companies that run *many jobs at once*
 Where we help in *oil service work*
-How we support *oil service companies*
-The full energy technology stack, *one standard.*
+What we bring to *oil service companies*
+From one specialist to a *full AI program.*
 *Services* we offer
-When Digital Needs to Perform *in Real-World Conditions*
-How We Approach *Enterprise Engineering*
-Driving Measurable *Business Value from AI*
-How We Deliver *Value Through AI*
-Critical Initiatives *Need Immediate Expertise*
-How We Deliver *Staff Augmentation*
-Accelerating *Product Evolution*
-How We Deliver *Product Engineering*
-Supporting Energy ISVs *Inside Complex Environments*
-How We Deliver *Professional Services* for Products
-Modernizing Technical Environments *Without Disruption*
-How We Approach *Technical Consulting* in Energy
+Applications that keep *energy operations running*
+How we work on *enterprise applications*
+Taking energy AI *from pilot to production*
+How we take AI *to production*
+Energy specialists who *join your team fast*
+How we place *specialists*
+Product engineering for *energy software*
+How we work with *product teams*
+Deploying energy software at *real customer sites*
+How we work with *ISV teams*
+Changing critical systems *without risking production*
+How we approach *technical consulting*
 Products for *oil and gas operations*
 A control room view of *OgesOne.*
 A control room view of *WIPA.*

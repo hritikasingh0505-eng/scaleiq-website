@@ -217,27 +217,154 @@
   C.impact.enablers.forEach((e, i) => set(e, { t: en[i][0], d: en[i][1] }));
   P.compound_short = ['Shared infrastructure', 'Peer network', 'Business development', 'Engineering standards'];
 
-  /* ---------- Our Work ---------- */
-  // Whom We Serve and Our Services index pages use the reference copy (scaleiqglobal.ogesone.com/our-work) unchanged.
+  /* ---------- Our Work (content pass, 4 Dec 2026) ----------
+     Reader on all 14 pages: a possible client from that industry, or someone who needs that service.
+     Each page answers, in order: is this for me, have they done it, what exactly can they do, what next.
+     Voice: "we" is the ScaleIQ group; the building and delivering is done by our companies (never "ScaleIQ builds").
+     Proof comes only from real case studies (Oges, a ScaleIQ company) and the approved group figures.
+     Reasons per section: docs/content/pages/our-work.md */
+  const tabD = (x, arr) => arr.forEach((d, i) => { if (x.tabs && x.tabs[i] && d) x.tabs[i].d = d; });
+  const cards = (x, arr) => arr.forEach((c, i) => { if (x.cards[i]) set(x.cards[i], { t: c[0], d: c[1], short: c[1] }); });
 
-  /* detail pages: shorter intros, plain headings */
+  /* index pages */
+  set(C.serve_index, {
+    h: "We already speak your industry's language.",
+    p: 'ScaleIQ companies have spent over a decade building software for energy operations, with 378+ projects delivered for 171+ customers across the group. Find your part of the industry below and see what we have done there.',
+    proof_h: 'Work we have already delivered' });
+  set(C.services_index, {
+    h: 'From one specialist to a full AI program.',
+    p: 'Hire one specialist, build an application, take an AI model into production, or plan a system change you cannot get wrong. ScaleIQ companies do all six kinds of work, for energy only, and one conversation with us reaches all of them.',
+    metrics: [['6 weeks → 3 days', 'Reservoir modeling cycle, after AI automation'], ['50+ fields', 'Brought into one real-time view for an upstream operator'], ['35%', 'Less non-productive time in drilling, from predictive analytics']] });
+  P.services_close = 'These results come from Oges, a ScaleIQ company. Tell us what you need, and we will bring in the company in our group that has done it before.';
+  const sd = {
+    'oil-gas': 'Our companies build software that drilling, production, pipeline and refinery teams use every day, from the reservoir to the retail pump.',
+    gccs: 'We help global energy companies set up capability centers in India and staff them with people who already know energy work.',
+    energy: 'For energy groups running oil, gas, power and new energy side by side, we connect the data so leaders can run the business as one.',
+    renewables: 'For renewable operators and utilities, we connect generation, grid and customer systems so every team works from the same data.',
+    'energy-isvs': 'For software companies selling into energy, we bring the field knowledge that gets a product deployed and trusted at real sites.',
+    'oil-service': 'For oil service companies, we bring crews, fleets and jobs into one system, so work is planned, tracked and reported in one place.' };
+  Object.keys(sd).forEach(k => { if (P.serve[k]) P.serve[k].d = sd[k]; });
+  const vd = {
+    'application-development-management': ['Energy operations run on applications that cannot go down. Our companies build new ones, modernize old ones and run them around the clock, connected to your OT and IT systems.', ['New applications and modernization', 'Field mobility, integration and APIs', '24×7 run engineering']],
+    'ai-enablement': ['Most AI in energy stops at the pilot. Our companies take models into production, tie each one to a KPI you already track, and keep it accurate after go-live.', ['From pilot to production', 'Each model tied to a KPI', 'Monitoring and retraining after go-live']],
+    'staff-augmentation': ['When a program cannot wait for a hiring cycle, we place specialists who already know energy systems and work inside your team from the start.', ['Engineers, data and AI specialists', 'Oil and gas domain and process experts', 'Short-term, long-term or mixed teams']],
+    'product-eng': 'For software companies building energy products: our teams add engineering capacity and field knowledge, so new features ship without breaking what customers already run.',
+    'professional-services': ['For software companies whose product must fit each client site: our teams implement, integrate and extend it, so customers go live sooner.', ['Implementation and rollout', 'Integration with SCADA, ERP and EAM', 'Data migration and product extensions']],
+    'technical-consulting': ['In oil and gas, one system change can stop production. Our consultants plan architecture, integration and modernization around that risk, so changes go in without putting production at risk.', ['Architecture and integration strategy', 'Phased modernization roadmaps', 'Resilience and cyber risk reviews']] };
+  vd['product-eng'] = [vd['product-eng'], ['Architecture, modules and prototypes', 'Data and AI features in the product', 'Modernization and testing']];
+  Object.keys(vd).forEach(k => { if (P.services[k]) set(P.services[k], { d: vd[k][0], b: vd[k][1] }); });
+  set(P.serve_why, {
+    h: 'Why teams choose to work with ScaleIQ',
+    lead: 'You get specialists who already know energy work, backed by a group that can bring in more of them when a project grows.',
+    cards: [
+      ['Energy knowledge from day one', 'Our teams have worked on drilling, production, pipelines, plants and fleets, so you spend no time teaching them the basics.'],
+      ['Proven delivery at scale', '715+ energy technology experts and 378+ projects across the group. When your project needs a new skill, we bring in another company from the group.'],
+      ['Shaped around your teams', 'We work with your people, your systems and your targets, and plan each project around them.']] });
+
+  /* industry pages: [hero title lines, intro, support heading, support cards] */
   const sv = {
-    'oil-gas': [['Digital and AI solutions for', 'oil and gas, across', 'the full value chain'], ['We work with oil and gas companies across upstream, midstream, downstream and retail.', 'We solve digital and AI problems that cross operational, engineering and organizational boundaries. Our work connects domain expertise with engineering, data and AI to deliver lasting results.'], 'How we support oil and gas companies'],
-    gccs: [['Setting up and running', 'energy capability', 'centers in India'], ['We help global energy companies design, launch and run Global Capability Centers (GCCs) in India.', 'We build strong delivery foundations, domain-led engineering and digital teams, and close links with global operations. The GCC works as part of the company, not a separate unit.'], 'Why energy companies choose ScaleIQ for GCCs'],
-    energy: [['Connecting the businesses of', 'diversified energy companies'], ['We work with large energy companies that run conventional fuels, new energy systems and new business models.', 'We put legacy and new assets on one enterprise data foundation, so digital and AI work holds together across the whole business.'], 'How we support energy companies'],
-    renewables: [['Digital foundations for', 'renewables and utilities'], ['We work with renewable operators and utilities that manage generation fleets, grid networks and customer operations.', 'We connect generation, grid and customer systems on one digital foundation. It supports scale and reliability while meeting regulatory and transition needs.'], 'How we support renewables and utilities'],
-    'energy-isvs': [['Product engineering', 'and energy expertise', 'for energy ISVs'], ['We work with independent software vendors (ISVs) that build products for energy and other asset-heavy industries.', 'We add energy domain knowledge to strong product engineering. We help ISVs connect to legacy systems and live operations, so products deploy at scale.'], 'How we support energy ISVs'],
-    'oil-service': [['Digital solutions for', 'oil service companies'], ['We work with oil service companies that deliver engineering, field and technical services.', 'We build digital tools that improve service delivery and efficiency. They help providers run many projects for many clients without losing reliability or safety.'], 'How we support oil service companies'] };
-  Object.keys(sv).forEach(k => { const x = C.serve[k]; if (!x) return; x.title = sv[k][0]; x.intro = sv[k][1]; x.ctitle = sv[k][2]; x.btitle = 'Where we help'; });
-  // Service pages carry the full copy from scaleiqglobal.com (content.js). Only the search descriptions are shortened here.
-  const sc = {
-    'application-development-management': 'Energy applications run daily operations and cannot fail. They must work with legacy OT and IT systems and specialized field workflows.',
-    'ai-enablement': 'AI only pays off when models run in production, are trusted, and are tied to clear KPIs. Many energy companies stall at the pilot stage because their data is scattered and every decision must be traceable.',
-    'staff-augmentation': 'Energy technology programs run on tight timelines, and specialist skills are hard to hire quickly.',
-    'product-eng': 'Energy technology products must keep improving while staying reliable across very different deployments.',
-    'professional-services': 'Energy software rarely works out of the box. It must connect to legacy OT, enterprise IT and specialized workflows.',
-    'technical-consulting': 'In oil and gas, a small system change can affect production, safety and continuity.' };
-  C.services['staff-augmentation'].ctitle = 'How We Deliver Staff Augmentation';   // the live heading belongs to the AI page
+    'oil-gas': [['Software and AI for', 'oil and gas, from', 'reservoir to retail'],
+      ['Our companies have built software for drilling, production, pipelines, refineries and fuel retail, and it runs in live operations today.', 'Bring us a clear problem, or only a sense that your data could do more. We will show you what we have already built for your part of the value chain.'],
+      'What we bring to oil and gas',
+      [['Built into operations', 'AI and software that run inside your existing workflows and systems, where your teams already work.'], ['Clean, connected data', 'Old and new systems connected, data quality fixed, and governance set to industry or company standards.'], ['AI with people in control', 'AI in work from exploration to retail, with engineering judgment and safety limits built in.']]],
+    gccs: [['Build your energy', 'capability center', 'in India'],
+      ['We help global energy companies design, set up and run Global Capability Centers (GCCs) in India, staffed with people who already know energy work.', 'From the legal entity to the first hires to daily delivery, one partner covers it. The center works as part of your global operations from the start.'],
+      'Why energy companies choose ScaleIQ for GCCs',
+      [['Trusted GCC partnerships', 'We work with established GCC consultants and global delivery partners to set up and scale centers in India.'], ['Energy domain knowledge', 'Hands-on experience in oil and gas, power, renewables and energy infrastructure, so the center starts with domain depth.'], ['Specialists ready to start', 'Digital, data, AI and enterprise systems specialists who can contribute from day one.']]],
+    energy: [['Run a diversified', 'energy business', 'as one'],
+      ['Large energy companies run oil and gas, power and new energy businesses side by side, each with its own systems and reports.', 'We put those assets on one data foundation, so leaders see the whole portfolio and each new business plugs in without starting again.'],
+      'What we bring to energy companies',
+      [['Built across business units', 'Software and AI that work across business units and asset types as your portfolio changes.'], ['Old and new systems, one set of rules', 'Legacy oil and gas systems connected to new energy platforms under one governance model.'], ['AI with oversight', 'Supervised AI for operations, planning, trading and sustainability, within regulatory limits.'], ['Delivered in phases', 'Work planned in stages around your operations, investment cycles and portfolio.']]],
+    renewables: [['Generation, grid and', 'customers on', 'one set of data'],
+      ['Renewable operators and utilities run generation fleets, grid networks and customer systems that were built at different times by different vendors.', 'We connect them, so you can forecast output, keep the grid stable and serve customers from the same data.'],
+      'What we bring to renewables and utilities',
+      [['Built into your systems', 'Software and AI that work with your operational, grid and customer systems.'], ['Clean, connected data', 'Old and new systems across generation, network and enterprise connected, with data quality fixed.'], ['AI for reliability', 'AI for maintenance, forecasting and network operations, within safety and regulatory limits.'], ['Delivered in phases', 'Work delivered in stages that respect reliability rules and long asset lifecycles.']]],
+    'energy-isvs': [['Get your software', 'ready for real', 'energy sites'],
+      ['Energy software has to survive legacy systems, safety rules and field conditions that a demo never shows.', 'Our companies build and run energy software of their own. We bring that knowledge to your product: testing, performance, integration and new features.'],
+      'What we bring to energy ISVs',
+      [['Field knowledge', 'We adapt and deploy your product with first-hand knowledge of how energy sites run.'], ['Integration on site', 'We make your product work alongside SCADA, historians, ERP and the other systems already on site.'], ['Rollout at scale', 'Support for rollout, localization and lifecycle across many clients and sites.'], ['Co-innovation', 'We develop new energy use cases with your product team, tested on real energy data.'], ['Standards and compliance', 'Guidance through energy standards, certifications and regulations.']]],
+    'oil-service': [['Software for oil service', 'companies that run', 'many jobs at once'],
+      ['Oil service companies run crews, fleets and equipment across many sites and many clients at the same time.', 'Our companies have built software for exactly this work, from fleet management that cut cost per kilometer by 30% to well intervention planning across multiple assets.'],
+      'What we bring to oil service companies',
+      [['Built for service delivery', 'Tools that strengthen service delivery and fit your systems and your clients\' systems.'], ['Data across boundaries', 'Field, engineering and enterprise systems connected to client platforms and standards.'], ['AI in field service', 'Analytics and AI in maintenance and field service, for efficiency and safety.'], ['Many projects, one standard', 'Software that works across projects and regions without interrupting live jobs.']]] };
+  Object.keys(sv).forEach(k => { const x = C.serve[k]; if (!x) return; x.title = sv[k][0]; x.intro = sv[k][1]; x.ctitle = sv[k][2]; x.btitle = 'Where we help'; cards(x, sv[k][3]); });
+  tabD(C.serve.gccs, [
+    'A GCC works when its purpose and its links to headquarters are clear from day one. We define what the center owns, how it reports and how it grows.',
+    'Hiring people is the start. We build the domain knowledge, methods and decision rights that let the India team handle complex engineering work with the same depth as headquarters.',
+    'Niche energy skills are hard to find and easy to lose. We source specialists with the right technical depth, onboard them into energy workflows and plan how to keep them.',
+    'We set up infrastructure, tools and security that follow your global standards, so data stays protected at every site.',
+    'We handle the legal, tax and regulatory work of operating in India and line it up with your global governance, reporting and audit needs.']);
+  C.serve.gccs.tabs[1].b = ['Capability roadmap by function and domain', 'Energy domain training and knowledge transfer from headquarters', 'Delivery methods and quality standards matched to global teams'];
+  tabD(C.serve.energy, [
+    'You have to keep legacy assets performing while new low-carbon businesses grow fast. We design the architecture and data rules that let both run on one foundation.',
+    'Leaders need one view across assets, regions and business units, without forcing every unit to work the same way.',
+    'Emissions reporting has to be complete and auditable across every asset you own. We bring ESG and emissions data into one place, ready for audit.']);
+  tabD(C.serve.renewables, [
+    'Solar, wind and hybrid sites are spread out, and their output changes by the hour. We bring them onto one platform for monitoring, forecasting and performance.',
+    'Grid operators run real-time networks under strict reliability rules. We connect SCADA, DMS and OMS data so operators see the network as one.',
+    'Billing, CRM and service systems hold regulated customer data. We connect them with operations, so new service models launch on reliable data.',
+    'Long-life generation and grid assets face changing loads and weather. We use their data to predict failures and plan maintenance before an outage.']);
+  tabD(C.serve['oil-service'], [
+    'Crews work at remote sites for different clients, and every job depends on timely data. We connect field data to planning, logistics and client reporting.',
+    'Engineering work must follow each client\'s standards and asset systems. We connect your engineering tools with project and document systems.',
+    'Data on your own performance lets you sell clients more than crews and equipment. We build platforms that benchmark jobs and support new, tech-enabled services.']);
+
+  /* service pages: [hero title lines, intro, approach heading, tab descriptions] */
+  const vs = {
+    'application-development-management': [['Applications that keep', 'energy operations running'],
+      ['Energy companies run daily operations on applications that cannot go down. They must work with legacy OT and IT systems and give field, plant and office teams the same real-time picture.', 'Our companies build new applications, modernize old ones and run them around the clock. Oges, a ScaleIQ company, built OgesOne, WIPA and HVMS for oil and gas operations.'],
+      'How we work on enterprise applications',
+      ['We automate manual workflows and reports inside the applications you already run, without changing their core architecture.',
+        'We modernize aging outage, asset and billing systems in phases, so performance improves while operations keep running.',
+        'We build applications that put operational and asset data in front of the people who plan, maintain and run the assets.',
+        'We give field crews and inspectors mobile apps that send their work straight into enterprise systems, even from sites with poor connectivity.',
+        'We connect OT and IT systems, so data moves securely between grid, plant, customer and corporate platforms.',
+        'We keep live applications running 24×7, where downtime affects safety, customers and revenue. We monitor, find root causes and reduce incidents.',
+        'We add AI to the applications your teams already use, to predict failures, forecast demand and support control room decisions.']],
+    'ai-enablement': [['Taking energy AI', 'from pilot to production'],
+      ['Most energy companies have AI pilots. Few have models in production that operators trust and leaders can measure, because OT and IT data is scattered and every decision must be traceable.', 'Our companies fix the data first, tie each model to a KPI and keep it accurate after go-live. Oges, a ScaleIQ company, cut one operator\'s reservoir modeling cycle from 6 weeks to 3 days, with 95% forecast accuracy.'],
+      'How we take AI to production',
+      ['AI is only as good as its data. We clean and connect sensor, historian and maintenance data, so models are built on complete information.',
+        'We use AI on real-time sensor data to reduce unplanned downtime and raise throughput, inside the workflows your teams already run.',
+        'We move maintenance from calendar-based to condition- and risk-based, predicting equipment failures before they stop production.',
+        'We put AI into engineering workflows, so teams compare more options and decide faster. Engineers keep the final call.',
+        'We use AI to summarize shift logs and reports and find procedures in seconds, so engineers spend their time on analysis.',
+        'We use AI to spot risk patterns across sensor readings, maintenance records and incident logs, so teams act before an incident.',
+        'We deploy, monitor and retrain models in production, so they stay accurate and governed for their whole life.']],
+    'staff-augmentation': [['Energy specialists who', 'join your team fast'],
+      ['Energy companies run digital programs on tight timelines, and specialist skills take months to hire.', 'We place engineers, data and AI specialists and domain experts who already know energy systems, so they contribute from the start. 715+ energy technology experts work across the group.'],
+      'How we place specialists',
+      ['Engineers who design, modernize, integrate and run enterprise and operational systems in oil and gas.',
+        'Data, analytics and AI specialists who work alongside your domain and technology teams.',
+        'Oil and gas operations and process experts who connect technology teams with the people on the front line.']],
+    'product-eng': [['Product engineering', 'for energy software'],
+      ['Energy software products must keep improving while staying reliable on very different customer sites.', 'Our companies build and run energy products of their own, so we engineer yours with the same field knowledge: architecture, data and AI features, modernization and testing.'],
+      'How we work with product teams',
+      [null,
+        'We add data and AI features to your product\'s workflows, so your users get insights that improve their decisions.',
+        null, null]],
+    'professional-services': [['Deploying energy software', 'at real customer sites'],
+      ['Energy software rarely works out of the box. Each customer has its own legacy OT, enterprise IT and workflows, and adoption depends on how well the product fits them.', 'We extend your professional services team with specialists who know energy. They implement, integrate, migrate data and build extensions, so customers go live sooner.'],
+      'How we work with ISV teams',
+      ['We install and configure your product in each customer\'s environment and check it is ready before go-live.',
+        'We tailor workflows, dashboards and business rules to each customer, while keeping the core product safe to upgrade.',
+        'We connect your product to SCADA, historians, ERP, EAM and work management systems, replacing manual data transfers.',
+        'We map, clean and load customer data into your product, so customers get value from their history from the first day.',
+        'We build connectors, utilities and small applications around your product for site-specific needs.']],
+    'technical-consulting': [['Changing critical systems', 'without risking production'],
+      ['In oil and gas, a small change to one system can affect production, safety and continuity. Legacy platforms and separate OT and IT make every change harder.', 'We assess your systems, find the single points of failure and plan each change in phases that keep production running.'],
+      'How we approach technical consulting',
+      ['We assess the systems behind production, processing and asset operations, and set a target architecture that can grow with you.',
+        'We design how OT and enterprise IT exchange data securely, with common standards across sites.',
+        'We plan the move off aging, high-risk platforms in phases, without disrupting critical operations.',
+        'We advise on the data and industrial platforms behind analytics and AI, including build-or-buy decisions.',
+        'We find bottlenecks and single points of failure, and design failover and recovery for critical systems.',
+        'We assess cyber risk across OT and IT and set a remediation plan ordered by operational impact.']] };
+  Object.keys(vs).forEach(k => { const x = C.services[k]; if (!x) return; x.title = vs[k][0]; x.intro = vs[k][1]; x.ctitle = vs[k][2]; tabD(x, vs[k][3]); });
+  set(C.services['technical-consulting'].cards[4], { t: 'Clear roadmaps', d: 'Recommendations you can act on, in order of operational impact.' });
+  // search descriptions: the first intro line of each service page
+  const sc = {};
+  Object.keys(vs).forEach(k => { sc[k] = vs[k][1][0]; });
   const pd = {
     ogesone: 'OgesOne is a technical ERP for upstream oil and gas. It brings Digital Oilfield operations, oilfield services and logistics into one system, so field activity and resource movement stay in sync in real time.',
     wipa: 'WIPA is a set of digital applications for well services in upstream companies. Teams plan, run and report well interventions in one place, which improves coordination, cuts errors and supports safer decisions.',
