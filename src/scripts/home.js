@@ -2,6 +2,7 @@ function initSxHome(page) {
   if (window.__sxOff) { window.__sxOff(); window.__sxOff = null; }
   document.body.classList.toggle('sx-home', !!page.home);
   const heroSvg = document.getElementById('sx-hero-svg');
+  if (!page.home && document.getElementById('case-studies')) window.__sxOff = sxCasesInit();   // the same carousel on Whom We Serve
   if (!page.home || !heroSvg) return;
   const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
@@ -39,8 +40,9 @@ function initSxHome(page) {
   // How we work: heading converges, then cards travel an S-path with their own 3D scenes
   const how = document.getElementById('how');
   const hCards = how ? [...how.querySelectorAll('.sx-card')] : [];
-  const HW = hCards.map(c => { try { return (typeof SXGL !== 'undefined') ? SXGL.createWorks(c.querySelector('canvas'), c.querySelector('canvas').dataset.kind) : null; } catch (e) { return null; } });
-  if (how) how.classList.toggle('sx-gl', HW.some(Boolean));
+  const HW = [];   // the card illustrations draw themselves (sections/company-cards.js)
+  if (how) how.classList.add('sx-gl');
+  const coOff = how && window.COSCENES ? [...how.querySelectorAll('.sx-card-vis')].map((v, i) => COSCENES.mount(v, i)) : [];   // card illustrations (sections/company-cards.js)
   const hwSize = () => HW.forEach((r, i) => { if (!r) return; const b = hCards[i].querySelector('canvas').getBoundingClientRect(); r.resize(b.width || 560, b.height || 420, Math.min(1.75, devicePixelRatio || 1)); });
   const hwQ = []; const hwDraw = i => { if (!HW[i] || hwQ[i]) return; hwQ[i] = 1; HW[i].draw(1); };   // completed, static composition
   let wT = 0, wC = 0, wRun = false;   // gently smoothed section progress for fluid card slides
@@ -147,6 +149,6 @@ function initSxHome(page) {
   if (about) about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off); });
   linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; if (BP) BP.resize(); howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
-  window.__sxOff = () => { if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
+  window.__sxOff = () => { coOff.forEach(f => f()); if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
 }
 

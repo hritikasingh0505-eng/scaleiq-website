@@ -1267,13 +1267,8 @@ window.SXCS = {
 ]
 };
 
-/* Case-study pictures: the images used on scaleiqglobal.ogesone.com/resources/case-studies (same picture on the card and the detail page). */
-(function (S) {
-  var u = 'https://scaleiqglobal.ogesone.com/images/casestudies/';
-  // the same pictures, kept in the project (img/cases/<slug>.jpg) so they load even without the internet
-  var local = S.cards.map(function (c) { return c.slug; });   // every case-study picture is kept in the project
-  S.cards.forEach(function (c) { var p = local.indexOf(c.slug) > -1 ? 'img/cases/' + c.slug + '.jpg' : u + c.slug + '.png'; c.img = p; if (S.detail[c.slug]) S.detail[c.slug].heroImage = p; });
-})(window.SXCS);
+/* Case-study pictures: the same picture on the card and the detail page (see data/photos.js) */
+(function (S) { S.cards.forEach(function (c) { c.img = SXPHOTO(c.slug); if (S.detail[c.slug]) S.detail[c.slug].heroImage = SXPHOTO(c.slug, 1600, 1000); }); })(window.SXCS);
 
 /* Blog pictures: the pictures used on scaleiqglobal.ogesone.com/resources/blogs, matched by title and kept in the project. Files: img/blog/<slug>.jpg */
 (function (S) { S.blogs.forEach(function (b) { b.img = 'img/blog/' + b.slug + '.jpg'; }); })(window.SXCS);

@@ -3323,7 +3323,7 @@ body.sx-home .pg-case:focus-visible,body.sx-home .pg-leader:focus-visible{outlin
 @media (hover:none){
   body.sx-home .pg-case:hover,body.sx-home .pg-leader:hover{transform:none;box-shadow:none}
   body.sx-home .pg-case:hover .pg-case-img img{transform:none}
-  body.sx-home #view .sx-cs .cnav button:hover{background:#D8B25A;border-color:#D8B25A;color:#fff}
+  body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cnav button:hover{background:#D8B25A;border-color:#D8B25A;color:#fff}
   body.sx-home .sx-imp-tabs button:hover{color:#46586E}
   body.sx-home .sx-ask-go:hover{background:#B8913F}
   body.sx-home #view .sx-points li[data-mod]:hover{color:inherit}
@@ -3657,21 +3657,21 @@ body.sx-home #view .company-copy>a{display:inline-flex;align-items:center;gap:9p
 body.sx-home #view .company-copy>a:hover{color:#9A7520}
 
 /* Keep the original moving case-study carousel, at a quieter scale. */
-body.sx-home #view>section#case-studies.sx-cs{padding:clamp(52px,5.5vw,72px) 0 clamp(42px,4.5vw,60px)!important;background:#F3F3F1;overflow:hidden}
-body.sx-home #view .sx-cs-head{padding:0 clamp(16px,3.2vw,80px);margin-bottom:12px}
-body.sx-home #view .sx-cs-head h2{margin:12px 0 0;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08}
-body.sx-home #view .sx-cs .cnav button{width:44px;height:44px}
-body.sx-home #view .sx-cs-view{padding:14px 0 32px}
-body.sx-home #view .sx-cs-track{gap:clamp(16px,2vw,26px)}
-body.sx-home #view .sx-cs .cslide{width:min(500px,78vw);margin-left:calc(min(500px,78vw)/-2);border-radius:20px}
-body.sx-home #view .sx-cs .pimg{height:clamp(176px,14vw,218px)}
-body.sx-home #view .sx-cs .bd{padding:20px 24px 23px;gap:14px}
-body.sx-home #view .sx-cs .g1{grid-template-columns:58px minmax(0,1fr);gap:10px}
-body.sx-home #view .sx-cs .g1 svg{width:58px;height:58px}
-body.sx-home #view .sx-cs .g1 b{font-size:1.65rem}
-body.sx-home #view .sx-cs .cdots{gap:7px}
-body.sx-home #view .sx-cs .cdots i{width:18px}
-body.sx-home #view .sx-cs .cdots i.on{width:34px}
+body:is(.sx-home,[data-route="/serve"]) #view>section#case-studies.sx-cs{padding:clamp(52px,5.5vw,72px) 0 clamp(42px,4.5vw,60px)!important;background:#F3F3F1;overflow:hidden}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs-head{padding:0 clamp(16px,3.2vw,80px);margin-bottom:12px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs-head h2{margin:12px 0 0;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.08}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cnav button{width:44px;height:44px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs-view{padding:14px 0 32px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs-track{gap:clamp(16px,2vw,26px)}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cslide{width:min(500px,78vw);margin-left:calc(min(500px,78vw)/-2);border-radius:20px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .pimg{height:clamp(176px,14vw,218px)}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .bd{padding:20px 24px 23px;gap:14px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .g1{grid-template-columns:58px minmax(0,1fr);gap:10px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .g1 svg{width:58px;height:58px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .g1 b{font-size:1.65rem}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cdots{gap:7px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cdots i{width:18px}
+body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cdots i.on{width:34px}
 @media(max-width:980px){
   body.sx-home #view>section#oges.company-group .sec-head{width:100%;margin-left:0;grid-template-columns:1fr;gap:12px}
   body.sx-home #view .company-card{width:100%;margin-left:0}
@@ -3680,7 +3680,7 @@ body.sx-home #view .sx-cs .cdots i.on{width:34px}
   body.sx-home #view .company-card{grid-template-columns:1fr}
   body.sx-home #view .company-image{aspect-ratio:16/8}
   body.sx-home #view .company-copy{padding:20px 22px 22px}
-  body.sx-home #view .sx-cs .cslide{width:84vw;margin-left:-42vw}
+  body:is(.sx-home,[data-route="/serve"]) #view .sx-cs .cslide{width:84vw;margin-left:-42vw}
 }
 
 /* Our Work heroes: animated SVG visuals (Whom We Serve: diagonal industry landscape; Our Services: service carousel). No mask, blend or float, so nothing frames them. */

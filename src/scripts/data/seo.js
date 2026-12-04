@@ -13,7 +13,7 @@ window.SXSEO = (() => {
     '/about/founders-note': ["Founder's Note", 'Founder and CEO Rajeev Sonthalia explains why ScaleIQ exists, after three decades in the energy industry.'],
     '/about/join-us': ['Join Us', 'See open roles and how people work across the ScaleIQ group of specialist energy technology companies.'],
     '/about/companies': ['Our Companies', 'Meet Oges, a ScaleIQ company, and its products for oil and gas operations: OgesOne, WIPA, HVMS and Udbhav.'],
-    '/about/impact': ['Impact & Growth', 'See what changes for a company after it joins ScaleIQ, and the results ScaleIQ companies deliver for energy operators.'],
+    '/about/impact': ['Impact & Growth', 'How specialist energy technology companies grow with ScaleIQ: market access, AI-led products and scalable delivery, under their own brand.'],
     '/serve': ['Whom We Serve', 'ScaleIQ companies work with oil and gas, GCCs, energy companies, renewables and utilities, energy ISVs and oil service companies.'],
     '/serve/oil-gas': ['Oil & Gas Companies', 'Digital and AI work for oil and gas companies, across upstream, midstream, downstream and retail.'],
     '/serve/gccs': ['GCCs', 'Support for global energy companies that design, launch and run Global Capability Centers in India.'],

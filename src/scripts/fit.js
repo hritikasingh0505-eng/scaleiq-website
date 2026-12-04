@@ -1,8 +1,8 @@
-/* One section = one screen (desktop). Styles: polish.css, "One section = one screen".
+/* A section never gets taller than one screen (desktop). Styles: polish.css, "A section never gets taller than one screen".
    Two or three short strips may share one screen (GROUP). When a section's content is taller than the screen, its body
    (everything except the heading) is scaled down until it fits, never below MIN so the text stays readable. */
 window.SXFIT = (() => {
-  const SKIP = '#top, #about, #model, #how, .lxs, #lx-scene, .rx-head, .rx-body, .rx-hero, .lg-hero, .lg-body, .blog-hero, .blog-body, .igf-sec, .sv-sec, .pr-sec, .ib-sec, .rx-article, :has(> .article), :has(> .vs-stack)';   // scroll scenes and long reading pages
+  const SKIP = '#rethink, #top, #about, #model, #how, .lxs, #lx-scene, .rx-head, .rx-body, .rx-hero, .lg-hero, .lg-body, .blog-hero, .blog-body, .igf-sec, .sv-sec, .pr-sec, .ib-sec, .rx-article, :has(> .article), :has(> .vs-stack)';   // scroll scenes and long reading pages
   const GROUP = '.band, .pg.sp-join, .kx-pact-sec';   // strips that share the screen with a neighbour
   const MIN = .78;
   const wide = () => innerWidth > 980;
@@ -11,7 +11,7 @@ window.SXFIT = (() => {
   function run() {
     const view = document.getElementById('view'); if (!view) return;
     const all = [...view.children].filter(s => s.matches('section'));
-    all.forEach(s => { s.classList.remove('scr', 'scr-1', 'scr-part'); s.style.removeProperty('--share'); s.querySelectorAll('.scr-z').forEach(e => { e.classList.remove('scr-z'); e.style.removeProperty('--z'); }); });
+    all.forEach(s => { s.classList.remove('scr', 'scr-1', 'scr-part'); s.style.removeProperty('--share'); s.style.removeProperty('--air'); s.querySelectorAll('.scr-z').forEach(e => { e.classList.remove('scr-z'); e.style.removeProperty('--z'); }); });
     if (!wide()) return;
     const on = all.filter(s => !s.matches(SKIP));
     on.forEach(s => { s.classList.add('scr'); if (s === all[0]) s.classList.add('scr-1'); if (s.matches(GROUP)) s.classList.add('scr-part'); });
@@ -19,7 +19,8 @@ window.SXFIT = (() => {
     on.filter(s => s.matches('.scr-part')).forEach(p => { const i = all.indexOf(p), n = i === 1 ? all[0] : all[i + 1]; if (!n || !n.matches('.scr')) return; n.style.setProperty('--share', (parseFloat(n.style.getPropertyValue('--share')) || 0) + p.offsetHeight + 'px'); });
     on.filter(s => !s.matches('.scr-part')).forEach(s => {
       const room = () => (s.matches('.scr-1') ? innerHeight : innerHeight - 76) - (parseFloat(s.style.getPropertyValue('--share')) || 0);
-      if (s.offsetHeight <= room() + 1) return;
+      // short sections: the same 80px above and below everywhere, as far as the screen has room
+      const h = s.offsetHeight; if (h <= room() + 1) { const pad = s.matches('.scr-1') ? 40 : parseFloat(getComputedStyle(s).paddingBottom); s.style.setProperty('--air', Math.max(0, Math.min(80 - pad, (room() - h) / 2)) + 'px'); return; }
       const parts = body(s); parts.forEach(e => e.classList.add('scr-z'));
       let lo = MIN, hi = 1; for (let i = 0; i < 6; i++) { const z = (lo + hi) / 2; parts.forEach(e => e.style.setProperty('--z', z)); if (s.offsetHeight <= room() + 1) lo = z; else hi = z; }
       parts.forEach(e => e.style.setProperty('--z', lo.toFixed(3)));

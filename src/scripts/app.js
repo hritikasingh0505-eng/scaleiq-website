@@ -23,7 +23,7 @@ const DEG = { 'serve/oil-gas': 0, 'serve/oil-service': 20, 'serve/energy': 72, '
 const MENU = [
   { l: 'About', href: '/about/overview' },
   { l: 'People & Culture', href: '/about/leadership', items: [['Leadership', '/about/leadership'], ['Join Us', '/about/join-us']] },
-  { l: 'Portfolio', href: '/about/companies', items: [['Our Company', '/about/companies'], ['Impact & Growth', '/about/impact']] },
+  { l: 'Portfolio', href: '/about/companies', items: [['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']] },
   { l: 'Our Work', href: '/serve', items: [['Whom We Serve', '/serve', null, { h: 'Industries we serve', items: SERVE.map(k => [SERVE_N[k], '/serve', k]) }], ['Our Services', '/services', null, { h: 'Services we offer', items: SVC.map(k => [SVC_N[k], '/services', k]) }]] },
   { l: 'Resources', href: '/resources/case-studies', items: [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs']] },
   { l: 'Contact', href: '/contact', items: [['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']] }
@@ -567,7 +567,7 @@ function overview() {
   let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}
     <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
   h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
-    <div class="vs-who-img rv"><img src="img/purpose-offshore.jpg" alt="An engineer in a hard hat looking out at a lit offshore platform, overlaid with digital lines" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+    <div class="vs-who-img rv"><img src="${SXPHOTO('about', 1400, 1100)}" alt="An offshore energy platform at sunrise" loading="lazy" style="object-position:50% 40%"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
   // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
   const sd = s.sides;
   const tabs = `<div class="ab-tabs" data-abtabs>
@@ -799,19 +799,16 @@ function join() {
 /* Portfolio */
 function companies() {
   const o = C.companies.oges, P = PG();
-  const CS = [
-    ['hvms-heavy-vehicle-management', 'Fleet & Field Operations', 'HVMS – Transforming Fleet Operations into a Data-Driven Enterprise Capability', 'A leading energy services company was managing a large, geographically distributed heavy vehicle fleet that supported critical field operations across multiple service locations. Fleet decisions were largely reactive; utilization visibility was limited and cost control depended heavily on external rentals that inflated operating expenses significantly. The solution transformed fleet operations into a coordinated, data-driven function that scales with business demand.'],
-    ['udbhav-ai-innovation-ecosystem', 'Innovation Ecosystems', 'Udbhav - Creating a Competitive AI Innovation Ecosystem', 'An oil and gas industry leader launched Udbhav, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise.'],
-    ['well-intervention-planning-unit-utilization', 'Well Intervention', 'Optimizing Well Intervention Planning and Unit Utilization', 'Planning well intervention activities across multiple assets is often managed through manual coordination and fragmented spreadsheets. This solution introduces a structured digital planning workspace enabling smarter resource allocation.']];
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], title: ['Companies that keep their name, and gain', 'everything else.'], leads: [o.intro], viz: false, cls: 'stack-head' });
+  const CS = ['hvms-heavy-vehicle-management', 'udbhav-ai-innovation-ecosystem', 'well-intervention-planning-unit-utilization', 'ai-reservoir-modelling', 'upstream-command-control-center'].map(s => OG_CASES.find(c => c[0] === s) || [s, (SXCS.cards.find(c => c.slug === s) || {}).title || '']);
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], title: ['Companies that keep their name, and gain', 'everything else.'], leads: [o.intro], viz: '<div class="co-viz" id="v-company" role="img" aria-label="A glass tower comes together floor by floor and turns slowly as gold light climbs it"><canvas></canvas></div>', cls: 'stack-head co-head' });
   h += sec(`<div class="wrap"><article class="oc-oges rv"><div class="oc-txt"><span class="oc-chip">${E(o.tag)}</span><h2>${E(o.name)}</h2><p>${E(o.d)}</p><a class="oc-visit" href="https://oges.co" target="_blank" rel="noopener">Visit oges.co <span aria-hidden="true">&#8599;</span></a></div><div class="oc-img"><img src="img/portfolio/oges-visual.jpg" alt="Oges logo over a refinery at dusk" loading="lazy"></div></article></div>`, { id: 'oges' });
   // "What Oges has built": same scroll motion as "Our Model" on About: the heading stays put on the left while
   // one card per product slides up and stacks over the one before
   h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-lt rv" href="#/products">See all products ${A}</a></div></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div><div class="pg-cases">${CS.map(c => `<a class="pg-case rv" href="#/resources/case-studies/${c[0]}"><div class="pg-case-img"><img src="img/portfolio/cs-${c[0]}.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg-case-body"><span class="pg-k">${E(c[1])}</span><h3>${E(c[2])}</h3><p class="oc-full">${E(c[3])}</p><span class="btn btn-lt oc-read">Read Full Case Study ${A}</span></div></a>`).join('')}</div>
-    <div class="rv" style="margin-top:48px"><a class="btn btn-gold" href="#/contact/founders">See what's next for your company ${A}</a></div></div>`, { cls: 'pg-cases-sec' });
+  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(CS)}
+     <div class="rv" style="margin-top:20px;text-align:center"><a class="btn btn-gold" href="#/contact/founders">See what's next for your company ${A}</a></div></div>`, { cls: 'cr-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
 
@@ -1038,18 +1035,7 @@ function igInit() {
   // stages: the gold line between the three stages draws once when the list comes into view
   const st = $('.ig-stages'); if (st) { const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { st.classList.add('on'); io2.disconnect(); } }, { threshold: .4 }); io2.observe(st); }
 }
-function impact() {
-  const m = C.impact, P = PG();
-  const btns = `<a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/about/impact" data-jump="portfolio-impact">See portfolio impact ${A}</a>`;
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Impact & Growth']], title: [m.h], leads: [m.p], btns, viz: false, cls: 'stack-head' });
-  h += sec(igFilm(m), { cls: 'igf-sec' });
-  h += sec(igCompound(m), { cls: 'dark igv-comp-sec', scene: 'none' });
-  h += sec(igResults(m, 0), { cls: 'igv-res-sec', id: 'portfolio-impact' }) + sec(igResults(m, 1), { cls: 'igv-res-sec igv-res-2' });
-  h += sec(igPortfolio(m), { cls: 'ig-pf-sec igv-grey' });
-  h += sec(`<div class="wrap igv-cta"><h2 class="rv">${E(m.cta_h)}</h2><p class="lead rv">${E(m.cta_p)}</p>
-    <div class="hero-ctas rv"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-line" href="#/resources/case-studies">Read our case studies ${A}</a></div></div>`, { cls: 'igv-cta-sec', scene: 'none' });
-  return { title: 'Impact & Growth | ScaleIQ', html: h };
-}
+function impact() { return { title: 'Impact & Growth | ScaleIQ', html: GROWTH.html() }; }   // the page is in sections/growth-page.js
 
 /* Our Work — Whom We Serve / Our Services */
 /* Whom We Serve: industries as pill tabs across the top; below, one panel per industry — photograph left, heading, description and points right */
@@ -1131,7 +1117,9 @@ function indexPage(kind) {
     h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${goldW(w.h, 'ScaleIQ')}</h2><p class="lead rv">${E(w.lead || p0.slice(0, cut))}</p></div>
       <div class="wy2-grid">${CARDS.map((c, i) => `<article class="cx-step wy2 rv" style="--s:0;--i:${i}">${wyArt(i)}<div class="wy2-body"><span class="cx-n">${pad(i + 1)}</span><h3>${E(c[0])}</h3><p>${E(c[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
     h += pgQuote(w.quote[0], w.quote[1]);
-    h += pgCases(goldW(ix.proof_h || 'Proof, not promises', 'Proof'), ['drilling-optimization-predictive-analytics', 'ai-powered-risk-detection-hseq', 'well-intervention-planning-unit-utilization']);
+    // the round case study carousel from Home (sections/case-studies.js)
+    h += sxCases({ h: goldW(ix.proof_h || 'Proof, not promises', 'Proof'), link: `<a class="pg-link" href="#/resources/case-studies">See all 17 case studies ${A}</a>`,
+      list: [['drilling-optimization-predictive-analytics', 'Drilling Optimization'], ['ai-powered-risk-detection-hseq', 'AI-Powered Risk Detection'], ['well-intervention-planning-unit-utilization', 'Well Intervention Planning']].map(([k, t]) => ({ key: k, img: SXPHOTO(k), h: t, text: E(PG().cases[k][1].split('. ')[0] + '.') })) });
   } else {
     h += sec(`<div class="wrap"><div class="stats4 pg-stats3">${ix.metrics.map(m => `<div class="rv"><strong>${E(m[0])}</strong><span>${E(m[1])}</span></div>`).join('')}</div><p class="lead rv svc-close">${E(P.services_close)}</p></div>`, { cls: 'svc-metrics', scene: 'none' });
   }
@@ -1395,7 +1383,7 @@ function ecoInit() {
 /* tabs, About sub-navigation, flows and the compounding cycle */
 function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
-  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.INDMODEL) INDMODEL.mount($('#view')); if (window.OPENPANELS) OPENPANELS.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view'));
+  if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.INDMODEL) INDMODEL.mount($('#view')); if (window.OPENPANELS) OPENPANELS.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view')); if (window.GROWTH) GROWTH.mount();
   baInit();
   ixInit();
   jrInit();
@@ -1486,11 +1474,10 @@ function buildChrome() {
     <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
     <a class="btn btn-lt nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
   $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>` + (i[3] ? `<details class="dr-nest"><summary>${E(i[3].h)}</summary>${i[3].items.map(j => `<a class="dr-sub" href="#${j[1]}" data-ind="${j[2]}">${E(j[0])}</a>`).join('')}</details>` : '')).join('')}</details>`).join('')}`;
+  // the footer lists are the header's menus
   const col = (h, items) => `<div><p class="foot-h">${h}</p>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
-    ${col('ABOUT', [['Home', '/'], ['About ScaleIQ', '/about/overview'], ['Leadership', '/about/leadership'], ['Join Us', '/about/join-us'], ['Our Companies', '/about/companies'], ['Impact & Growth', '/about/impact']])}
-    ${col('WHOM WE SERVE', SERVE.map(k => [SERVE_N[k], '/serve/' + k]))}${col('SERVICES', SVC.map(k => [SVC_N[k], '/services/' + k]))}
-    ${col('PRODUCTS', PROD.map(k => [PROD_N[k], '/products/' + k]))}${col('HELPFUL LINKS', [['Case Studies', '/resources/case-studies'], ['Blogs', '/resources/blogs'], ['Contact Us', '/contact'], ['For Founders', '/contact/founders'], ['For Investors', '/contact/investors'], ['For Partners', '/contact/partners']])}</div>
+    ${MENU.map(m => col(E(m.l), m.items || [['Home', '/'], ['About ScaleIQ', m.href]])).join('')}</div>
     <div class="wordmark"><p id="wordmark" aria-hidden="true">SCALEIQ</p></div>
     <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="#/privacy">Privacy Policy</a></div></div>`;
 }
@@ -1613,9 +1600,11 @@ function initStatHero() { const h = $('.stat-hero'); if (!h) return; const img =
   ScrollTrigger.create({ trigger: h, start: 'top 70%', once: true, onEnter: () => gsap.to(kids, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .9, stagger: .14, ease: 'power3.out' }) }); }
 function initFlip() { $$('.flip').forEach(f => f.addEventListener('touchstart', () => { $$('.flip').forEach(o => o.classList.toggle('is-on', o === f && !f.classList.contains('is-on'))); }, { passive: true })); }
 function initWordmark() { const w = $('#wordmark'); if (!w) return; const fit = () => { const box = w.parentElement; w.style.fontSize = '100px'; w.style.width = 'max-content'; const tw = w.getBoundingClientRect().width / (gsap.getProperty(w, 'scaleX') || 1), cw = box.clientWidth; w.style.width = ''; if (tw && cw) w.style.fontSize = Math.min(900, 100 * cw / tw * 0.985) + 'px'; }; fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); ScrollTrigger.refresh(); }); if (!window.__wmFit) { window.__wmFit = 1; addEventListener('resize', () => { const el = $('#wordmark'); if (el) { el.style.fontSize = '100px'; el.style.width = 'max-content'; const tw = el.getBoundingClientRect().width / (gsap.getProperty(el, 'scaleX') || 1), cw = el.parentElement.clientWidth; el.style.width = ''; if (tw && cw) el.style.fontSize = Math.min(900, 100 * cw / tw * 0.985) + 'px'; } }); } if (reduce) { gsap.set(w, { opacity: .9, scaleX: 1 }); return; }
-  gsap.set(w, { opacity: 0, scaleX: .8, transformOrigin: 'left center' });
-  gsap.to(w, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#footer', start: 'top 60%', end: 'bottom bottom', scrub: .6 } });
-  ScrollTrigger.create({ trigger: w, start: 'bottom bottom', onEnter: () => gsap.to(w, { opacity: .9, duration: .8, ease: 'power2.out', overwrite: 'auto' }), onLeaveBack: () => gsap.to(w, { opacity: 0, duration: .4, overwrite: 'auto' }) }); }
+  // the name stretches to full width and fades in while the end of the page arrives; read from the live scroll position, so it holds when the page height changes
+  gsap.set(w, { transformOrigin: 'left center' });
+  const play = () => { const b = w.parentElement.getBoundingClientRect(), left = document.documentElement.scrollHeight - innerHeight - scrollY, k = Math.max(0, Math.min(1, 1 - left / Math.max(1, left + innerHeight - b.top)));
+    gsap.to(w, { scaleX: .8 + .2 * k, opacity: Math.min(1, k * 1.6), duration: .5, ease: 'power2.out', overwrite: true }); };
+  if (window.__wmPlay) removeEventListener('scroll', window.__wmPlay); window.__wmPlay = play; addEventListener('scroll', play, { passive: true }); gsap.set(w, { opacity: 0, scaleX: .8 }); play(); }
 function initOrbit() { gsap.set('.orbit-r', { xPercent: -50, yPercent: -50, x: 0, y: 0 }); if (!reduce) gsap.to('.orbit-r', { scale: 1.06, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 1 }); }
 
 function initSpectrum() {

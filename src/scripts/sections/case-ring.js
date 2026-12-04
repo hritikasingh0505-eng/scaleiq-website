@@ -5,7 +5,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const EVERY = 4000, TURN = 900;
 const arrow = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 // list: [slug, name]; the picture and the full page share the slug
-const html = list => `<div class="cr" role="region" aria-label="Case studies"><div class="cr-stage"><span class="cr-floor" aria-hidden="true"></span>${list.map(([slug, name]) => `<a class="cr-card" href="#/resources/case-studies/${slug}" draggable="false"><img src="img/cases/${slug}.jpg" alt="" draggable="false" decoding="async"><span>${esc(name)}</span></a>`).join('')}</div>
+const html = list => `<div class="cr" role="region" aria-label="Case studies"><div class="cr-stage"><span class="cr-floor" aria-hidden="true"></span>${list.map(([slug, name]) => `<a class="cr-card" href="#/resources/case-studies/${slug}" draggable="false"><img src="${SXPHOTO(slug)}" alt="" draggable="false" decoding="async"><span>${esc(name)}</span></a>`).join('')}</div>
   <div class="cr-nav"><button type="button" data-cr="-1" aria-label="Previous case study">${arrow('M15 5l-7 7 7 7')}</button><button type="button" data-cr="1" aria-label="Next case study">${arrow('M9 5l7 7-7 7')}</button></div></div>`;
 
 function mount(root) { const w = (root || document).querySelector('.cr'); if (!w) return;
