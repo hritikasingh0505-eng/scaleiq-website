@@ -208,7 +208,8 @@
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;
     const co = document.getElementById('v-company'); if (co && window.COTOWER) { stops.push(COTOWER(co)); return; }
     const host = document.getElementById('growth'); if (!host) return;
-    ROOT = host.attachShadow({ mode: 'open' }); ROOT.innerHTML = `<link rel="stylesheet" href="styles/growth-page.css"><div class="igp" style="visibility:hidden">${html}</div>`;
+    const css = document.querySelector('link[href*="growth-page.css"]').getAttribute('href');   // the link in index.html carries the build's ?v= version, so visitors always get the latest file
+    ROOT = host.attachShadow({ mode: 'open' }); ROOT.innerHTML = `<link rel="stylesheet" href="${css}"><div class="igp" style="visibility:hidden">${html}</div>`;
     ROOT.querySelector('a[href="#oges"]').addEventListener('click', e => { e.preventDefault(); ROOT.getElementById('oges').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
     growth(); }
   window.GROWTH = { html: () => crumb() + '<div id="growth"></div>', mount };
