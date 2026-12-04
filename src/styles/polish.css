@@ -175,7 +175,6 @@ html body #view .rx-head .rx-sch { top: auto; bottom: 42px; }
 #view .igf-view .igf-badge { top: -42px; }
 #view .igf-view .mv-cap { bottom: -48px; padding: 8px 14px; }
 /* Home, first scene: the 3D scene fades out behind the headline and buttons at every scroll step */
-@media (min-width: 981px) { #view .sxh-cv { -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); mask-image: linear-gradient(90deg, transparent 40%, #000 50%), linear-gradient(180deg, transparent 70%, #000 82%); } }
 /* Home, About ScaleIQ: the closing line stands beside the scene, at heading size */
 @media (min-width: 981px) {
   html body #view .sx-about:not(.sx-linear) .sx-conclusion { left: 76%; width: min(560px, 40vw); }

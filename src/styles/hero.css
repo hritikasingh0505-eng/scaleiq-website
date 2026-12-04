@@ -1,0 +1,70 @@
+/* Homepage hero (scripts/sections/hero.js): a pinned 3D scene; headline bottom left, Ask ScaleIQ bottom right on the headline's line */
+#view > section#top.hv { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; background: #ECF1F7; overflow: visible; }
+#view#view #top .hv-track { position: relative; height: 680vh; }
+#view#view #top.hv-still .hv-track { height: auto; }
+#view#view #top .hv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(180deg, #C9D6E4, #ECF1F7); color: #0A1726; }
+#view .hv-scene, #view .hv-hud, #view .hv-vig { position: absolute; inset: 0; pointer-events: none; }
+#view .hv-cv { display: block; width: 100%; height: 100%; }
+#view .hv-vig { background: radial-gradient(120% 90% at 60% 40%, rgba(255, 255, 255, 0) 55%, rgba(150, 168, 192, .3) 100%); }
+#view .hv-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 44%; background: linear-gradient(180deg, rgba(236, 241, 247, 0) 0%, rgba(236, 241, 247, .85) 58%, #ECF1F7 100%); }
+
+/* text */
+#view#view #top .hv-copy { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4.4vh, 44px); z-index: 3; pointer-events: none; }
+#view#view #top .hv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 388px; gap: 20px 32px; align-items: end; }
+#view#view #top :is(.hv-ask, .hero-ctas) { pointer-events: auto; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { max-width: none; margin: 0 !important; font-weight: 600; font-size: min(4.6vw, 66px) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; text-transform: uppercase; color: #0A1726; white-space: nowrap; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 span { display: block; font: inherit !important; letter-spacing: inherit !important; }
+#view .hv-l2 { color: #A8842F; }
+#view .hv-still .hv-l2 { opacity: 1 !important; }
+#view#view #top .hv-ask { position: relative; width: 100%; max-width: none; margin: 0; }
+#view#view #top .hv-ask .sx-ask-k { margin-bottom: 8px; }
+#view#view #top .hv-ask .sx-ask-box { padding-left: 18px; gap: 8px; }
+#view .hv-ask .sx-ask-ic { display: none; }   /* room for the whole question */
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top .hv-ask input { font-size: 15px !important; letter-spacing: -.01em !important; }
+#view .hv-ask input { transition: opacity .45s; text-overflow: ellipsis; }
+#view .hv-ask input.hv-swap { opacity: 0; }
+#view#view #top .hv-more { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 28px; }
+#view#view #top .hv-more .hero-ctas { margin: 0; flex: none; }
+#view#view #top .hv-sub { margin: 0 !important; color: #33475E; }
+@media (min-width: 981px) { #view#view #top .hv-ask .sx-ask-miss { position: absolute; left: 0; right: 0; top: 100%; } }
+
+/* the microscope and the brackets around chosen companies */
+#view .hv-br { position: absolute; }
+#view .hv-br::before, #view .hv-br::after, #view .hv-br b, #view .hv-br s { content: ""; position: absolute; width: 10px; height: 10px; border: 1.5px solid #A8842F; }
+#view .hv-br::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+#view .hv-br::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+#view .hv-br b { right: -1px; top: -1px; border-left: 0; border-bottom: 0; }
+#view .hv-br s { left: -1px; bottom: -1px; border-right: 0; border-top: 0; }
+#view .hv-lens { position: absolute; left: 0; top: 0; width: 132px; height: 132px; outline: 1px solid rgba(10, 23, 38, .35); box-shadow: 0 18px 40px rgba(10, 23, 38, .18); will-change: transform; opacity: 0; }
+#view .hv-lens .hv-br { inset: -7px; }
+#view .hv-lens .hv-br::before, #view .hv-lens .hv-br::after, #view .hv-lens .hv-br b, #view .hv-lens .hv-br s { width: 14px; height: 14px; border-color: #0A1726; border-width: 2px; }
+#view .hv-lens .hv-br::before, #view .hv-lens .hv-br s { border-right-width: 0; }
+#view .hv-lens .hv-br::after, #view .hv-lens .hv-br b { border-left-width: 0; }
+#view .hv-lens .hv-br::before, #view .hv-lens .hv-br b { border-bottom-width: 0; }
+#view .hv-lens .hv-br::after, #view .hv-lens .hv-br s { border-top-width: 0; }
+#view .hv-x { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; box-sizing: border-box; border: 2px solid #D8B25A; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9); }
+#view .hv-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #D8B25A; }
+#view .hv-tag { position: absolute; left: calc(100% + 16px); top: 50%; display: grid; justify-items: start; gap: 3px; translate: 0 -50%; white-space: nowrap; opacity: 0; }
+#view .hv-tag.lft { left: auto; right: calc(100% + 16px); justify-items: end; }
+#view .hv-tag.in { animation: hvTag .35s ease-out forwards; }
+@keyframes hvTag { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-tag span { padding: 6px 9px; background: rgba(255, 255, 255, .95); box-shadow: 0 4px 14px rgba(10, 23, 38, .08); color: #0A1726; font: 500 11.5px/1.3 "JetBrains Mono", monospace !important; letter-spacing: .07em !important; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-tag .g { color: #fff; background: #A8842F; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-tag .o { color: #5E708A; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-tag .c { color: #A8842F; }
+
+@media (max-width: 1400px) { html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { font-size: 4.4vw !important; } #view#view #top .hv-grid { grid-template-columns: minmax(0, 1fr) 372px; column-gap: 24px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top .hv-ask input { font-size: 14px !important; } }
+@media (max-width: 1240px) { html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { font-size: 4vw !important; } #view#view #top .hv-grid { grid-template-columns: minmax(0, 1fr) 364px; column-gap: 20px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top .hv-ask input { font-size: 14px !important; } }
+
+/* phones and small tablets: the city above, the text below */
+@media (max-width: 980px) {
+  #view#view #top .hv-track { height: 440vh; }
+  #view .hv-fade { height: 62%; background: linear-gradient(180deg, rgba(236, 241, 247, 0) 0%, rgba(236, 241, 247, .9) 34%, #ECF1F7 60%); }
+  #view .hv-lens { display: none; }
+  #view#view #top .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { font-size: clamp(30px, 8.6vw, 52px) !important; white-space: normal; }
+  html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top .hv-ask input::placeholder { font-size: 13px !important; }
+  #view#view #top .hv-more { flex-direction: column-reverse; align-items: stretch; order: 1; }
+  #view#view #top .hv-ask { order: 2; }
+  #view#view #top .hv-more .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+}
