@@ -3353,6 +3353,9 @@ body.sx-home #view .lps-lbl{margin-top:18px;color:#16304B;font-weight:500}
 .jx-any p{margin:4px 0 0;color:#5B6B7F}
 .jx-art .cu-panel{opacity:1;transform:none}
 #view .jx-hero .btn-gold{background:#D8B25A!important;color:#0A1726!important;border-color:#D8B25A}#view .jx-hero .btn-gold:hover{background:#E9C977!important}
+/* dark hero: light heading and breadcrumb */
+#view .jx-hero h1{color:#fff}
+body:has(.jx-hero) #crumbs :is(.crumb,a){color:#C9D3DF}body:has(.jx-hero) #crumbs b{color:#fff}
 /* Join Us hero picture: wider panels so labels sit on one or two lines */
 .jx-me{width:47%;top:31%}
 .jx-teams{width:45%}

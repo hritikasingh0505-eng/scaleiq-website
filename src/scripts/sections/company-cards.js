@@ -2,7 +2,7 @@
    Same ideas as before: a site that stays and grows, doors to larger clients, a building on a deep foundation, a network of peers.
    COSCENES.mount(box, index) draws scene 0-3 into box and returns the function that stops it. One renderer serves all four cards. */
 window.COSCENES = (() => {
-  const T = window.THREE, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = window.THREE, still = true;   // the pictures show the finished scene and never move
   const clamp = k => Math.max(0, Math.min(1, k)), out = k => 1 - Math.pow(1 - clamp(k), 3);
   let R = null, env = null, M = null;
 

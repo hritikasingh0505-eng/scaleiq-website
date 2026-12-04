@@ -180,7 +180,7 @@ const SXSEARCH = (() => {
 
     /* ---------- sizing and drawing ---------- */
     let pT = still ? 1 : 0, p = pT, raf = 0, visible = false, last = 0, onFrame = null;
-    const draw = now => { const dt = Math.min(.1, last ? (now - last) / 1000 : .016); last = now; p += (pT - p) * (still ? 1 : 1 - Math.exp(-dt * 5.7)); update(p, now);
+    const draw = now => { const dt = Math.min(.1, last ? (now - last) / 1000 : .016); last = now; p += (pT - p) * (still ? 1 : 1 - Math.exp(-dt * (SXSTEPS.moving ? 22 : 5.7))); update(p, now);
       R.setScissorTest(false); R.setViewport(0, 0, W, H); R.render(scene, cam);
       if (lensOn > 0) { lensAt(now, 1 - Math.exp(-dt * 10.5)); const x = cur[0] - LS / 2, y = H - cur[1] - LS / 2; R.setScissorTest(true); R.setScissor(x, y, LS, LS); R.setViewport(x, y, LS, LS); R.render(scene, lensCam); R.setScissorTest(false); }
       if (onFrame) onFrame(p); };
@@ -196,25 +196,22 @@ const SXSEARCH = (() => {
   return { create };
 })();
 
-/* Hero wiring: the scene follows the scroll while the hero is pinned, "building for tomorrow" goes from 35% to full colour,
-   and the question in the Ask ScaleIQ box changes with each part of the story. */
-const SX_ASK_Q = ['Which companies does ScaleIQ look at?', 'What makes a company strong?', 'What does ScaleIQ look for in a company?', 'What happens after a company joins?'];
+/* Hero wiring: the scene follows the scroll while the hero is pinned, "building for tomorrow" goes from 35% to full colour. */
 function sxSearchInit() {
   const hero = document.getElementById('top'), $ = s => hero.querySelector(s); if (!hero || !$('.hv-cv')) return () => {};
-  const track = $('.hv-track'), canvas = $('.hv-cv'), copy = $('.hv-copy'), l2 = $('.hv-l2'), inp = $('#sx-ask-in');
+  const track = $('.hv-track'), canvas = $('.hv-cv'), copy = $('.hv-copy'), l2 = $('.hv-l2');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 980px)').matches; hero.classList.toggle('hv-still', still);
   let E = null; try { E = SXSEARCH.create(canvas, { small, still, lens: $('.hv-lens'), tag: $('.hv-tag'), hud: $('.hv-hud'), copyTop: () => copy.offsetTop }); } catch (e) { E = null; }
   if (!E) { hero.classList.add('hv-still'); return () => hero.classList.remove('hv-still'); }
-  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => (t = cl(t), t * t * (3 - 2 * t)); let step = 0, timer = 0;
-  E.onFrame(p => { l2.style.opacity = (.35 + .65 * ease(p / .9)).toFixed(3); const on = still || p < .06 ? 0 : p < .22 ? 1 : p < .64 ? 2 : 3;
-    if (on !== step) { step = on; clearTimeout(timer); inp.classList.add('hv-swap'); timer = setTimeout(() => { inp.placeholder = SX_ASK_Q[step]; inp.classList.remove('hv-swap'); }, 450); } });
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => (t = cl(t), t * t * (3 - 2 * t));
+  E.onFrame(p => { l2.style.opacity = (.35 + .65 * ease(p / .9)).toFixed(3); });
   const scrollP = () => { const span = track.offsetHeight - canvas.clientHeight; return span > 0 ? cl(-track.getBoundingClientRect().top / span) : 0; };
   const onScroll = () => { if (!still) E.setP(scrollP()); }, onResize = () => { E.resize(); onScroll(); };
   const io = new IntersectionObserver(es => E.show(es[es.length - 1].isIntersecting)); io.observe(canvas);
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize); if (document.fonts) document.fonts.ready.then(() => { if (E) E.resize(); });
   if (!still) E.setP(scrollP(), true);
-  return () => { io.disconnect(); clearTimeout(timer); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); E.dispose(); E = null;
-    inp.placeholder = SX_ASK_Q[0]; inp.classList.remove('hv-swap'); l2.removeAttribute('style'); canvas.replaceWith(canvas.cloneNode(false)); };   // a fresh canvas (the old one's WebGL context is gone)
+  return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); E.dispose(); E = null;
+    l2.removeAttribute('style'); canvas.replaceWith(canvas.cloneNode(false)); };   // a fresh canvas (the old one's WebGL context is gone)
 }
 
 const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="hv-track"><div class="hv-stage">
@@ -222,16 +219,16 @@ const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria
   <div class="hv-copy"><div class="wrap hv-grid">
     <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <span class="hv-l2">building for tomorrow</span></h1>
     <form class="sx-ask hv-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
-      <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="Which companies does ScaleIQ look at?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
+      <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="How many portfolio companies does ScaleIQ have?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
       <p class="sx-ask-miss" hidden>We couldn't find a page for that. <a href="#/contact">Ask us directly</a> and a real person will reply.</p></form>
-    <div class="hv-more"><div class="hero-ctas"><a class="btn btn-gold" href="#/contact/founders">Talk to us about joining <span class="arrow"></span></a><a class="btn btn-line" href="#/resources/case-studies">See our work <span class="arrow"></span></a></div><p class="hv-sub">We acquire AI companies that know energy.</p></div>
   </div></div>
   <p class="sx-vh">An aerial view over the energy industry: rigs, wind turbines, tanks, solar arrays, pylons, refineries and engineering offices, with glass towers among them for energy technology companies. As you scroll, three gold scans pass over the city and narrow it down to a few companies, which turn gold and link up as one group.</p>
   <svg id="sx-hero-svg" aria-hidden="true" style="display:none"></svg>
 </div></div>
 </section>`;
 
-/* Ask ScaleIQ: same questions and page routing as the Ask box on scaleiqglobal.ogesone.com, pointed at this site's pages. The placeholder questions change with the scroll. */
+/* Ask ScaleIQ: same questions and page routing as the Ask box on scaleiqglobal.ogesone.com, pointed at this site's pages. The questions type themselves in the box. */
+const SX_ASK_Q = ['How many portfolio companies does ScaleIQ have?', 'How do I become a ScaleIQ portfolio company?', 'What do portfolio companies receive after joining?', 'What does ScaleIQ look for in a portfolio company?', 'Does ScaleIQ take a majority stake?', 'Tell me about Oges', "What's ScaleIQ's investment approach?", "Tell me about ScaleIQ's founder", "Who's on ScaleIQ's leadership team?", 'Can ScaleIQ build software for my energy company?', 'Is ScaleIQ hiring?'];
 const SX_ASK_ROUTES = [
   [['how many', 'portfolio companies does', 'number of companies'], '/about/companies'],
   [['how do i become', 'become a scaleiq', 'become a portfolio', 'join scaleiq', 'want to join', 'sell my company', 'acquire my company'], '/contact/founders'],
@@ -259,9 +256,19 @@ function sxHeroInit() {
   // the hero animation; set up again when the screen crosses between phone and desktop layouts
   let off = sxSearchInit(); const mq = matchMedia('(max-width: 980px)'), remode = () => { off(); off = sxSearchInit(); }; mq.addEventListener('change', remode);
   const f = document.querySelector('.sx-ask'), inp = f.querySelector('input'), miss = f.querySelector('.sx-ask-miss');
-  const go = e => { e.preventDefault(); const t = (inp.value.trim() || inp.placeholder).toLowerCase(); if (!t) return;
+  // the questions type themselves; hovering holds the current one, clicking into the box stops them
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pen = document.createElement('canvas').getContext('2d'); let q = 0, n = 0, back = false, timer = 0, off2 = still;
+  const put = s => { const c = getComputedStyle(inp), p = getComputedStyle(inp, '::placeholder'); pen.font = `${p.fontWeight} ${p.fontSize} ${p.fontFamily}`; inp.placeholder = s;
+    const room = inp.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 4; inp.style.textIndent = Math.min(0, room - pen.measureText(s).width) + 'px'; };   // narrow phones: the line slides along as it types
+  const tick = () => { if (off2) return; const s = SX_ASK_Q[q];
+    if (back) { n--; if (n <= 0) { back = false; q = (q + 1) % SX_ASK_Q.length; } } else if (++n >= s.length) { back = true; put(s); timer = setTimeout(tick, 1400); return; }
+    put(s.slice(0, Math.max(n, 0))); timer = setTimeout(tick, back ? 22 : 45); };
+  const hold = () => { if (off2) return; clearTimeout(timer); n = SX_ASK_Q[q].length; back = true; put(SX_ASK_Q[q]); }, free = () => { if (off2) return; clearTimeout(timer); timer = setTimeout(tick, 600); };
+  const stop = () => { if (off2) return; off2 = true; clearTimeout(timer); inp.placeholder = SX_ASK_Q[q]; inp.style.textIndent = ''; };
+  inp.addEventListener('focus', stop); f.addEventListener('mouseenter', hold); f.addEventListener('mouseleave', free); tick();
+  const go = e => { e.preventDefault(); stop(); const t = (inp.value.trim() || inp.placeholder).toLowerCase(); if (!t) return;
     const hit = SX_ASK_ROUTES.find(r => r[0].some(k => t.includes(k)));
     if (hit) { miss.hidden = true; location.hash = '#' + hit[1]; } else miss.hidden = false; };
   f.addEventListener('submit', go);
-  return () => { mq.removeEventListener('change', remode); off(); f.removeEventListener('submit', go); };
+  return () => { mq.removeEventListener('change', remode); off(); off2 = true; clearTimeout(timer); };
 }
