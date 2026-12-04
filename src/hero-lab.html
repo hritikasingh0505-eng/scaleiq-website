@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero lab: the search (scroll) | ScaleIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A1726; --gold:#D8B25A; --gold-dk:#A8842F; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #DDE5EE; font-family: Inter, system-ui, sans-serif; color: var(--navy); }
+  .spacer { height: 680vh; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 60% 40%, rgba(255,255,255,0) 55%, rgba(150,168,192,.30) 100%); }
+  .fade { position: fixed; left: 0; right: 0; bottom: 0; height: 40vh; pointer-events: none;
+    background: linear-gradient(180deg, rgba(236,241,247,0) 0%, rgba(236,241,247,.85) 62%, #ECF1F7 100%); }
+  nav { position: fixed; top: 18px; left: 24px; right: 24px; height: 58px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px 0 26px; border-radius: 14px; background: rgba(255,255,255,.66); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 4; }
+  .logo { font-family: Orbitron, sans-serif; font-weight: 700; letter-spacing: .08em; color: var(--gold); font-size: 20px; }
+  .links { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+  .cta { background: var(--navy); color: #fff; border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 500; }
+  h1 { position: fixed; left: 56px; bottom: 60px; z-index: 3; font-weight: 600; font-size: clamp(40px, 4.6vw, 70px); line-height: 1.02; letter-spacing: -.02em; text-transform: uppercase; pointer-events: none; }
+  h1 em { font-style: normal; color: var(--gold-dk); display: block; opacity: var(--o2, .35); }
+  .ask { position: fixed; right: 56px; bottom: 60px; width: 380px; z-index: 3; }
+  .ask label { display: block; font: 500 10.5px "JetBrains Mono", monospace; letter-spacing: .12em; color: var(--gold-dk); margin-bottom: 8px; }
+  .ask form { display: flex; align-items: center; gap: 8px; height: 54px; padding: 0 6px 0 18px; border-radius: 14px; background: rgba(255,255,255,.82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 14px 34px rgba(10,23,38,.10); border: 1px solid rgba(10,23,38,.08); }
+  .ask input { flex: 1; border: 0; background: none; font: 400 15px Inter, sans-serif; color: var(--navy); outline: none; transition: opacity .5s; }
+  .ask input::placeholder { color: #7C8B9C; }
+  .ask button { width: 42px; height: 42px; border-radius: 10px; border: 0; background: var(--navy); color: #fff; font-size: 18px; cursor: pointer; }
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+  .br { position: absolute; }
+  .br::before, .br::after, .br b, .br s { content: ""; position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--gold-dk); }
+  .br::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+  .br::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+  .br b { right: -1px; top: -1px; border-left: 0; border-bottom: 0; } .br s { left: -1px; bottom: -1px; border-right: 0; border-top: 0; }
+  #lens { position: fixed; left: 0; top: 0; width: 132px; height: 132px; z-index: 2; pointer-events: none; outline: 1px solid rgba(10,23,38,.35); box-shadow: 0 18px 40px rgba(10,23,38,.18); will-change: transform; transition: opacity .3s; }
+  #lens .br { position: absolute; inset: -7px; }
+  #lens .br::before, #lens .br::after, #lens .br b, #lens .br s { border-color: var(--navy); width: 14px; height: 14px; border-width: 2px; }
+  #tag { position: absolute; left: calc(100% + 16px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 11.5px "JetBrains Mono", monospace; letter-spacing: .07em; opacity: 0; }
+  #tag.in { animation: tagIn .35s ease-out forwards; }
+  @keyframes tagIn { from { opacity: 0; transform: translate(-6px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+  #tag span { display: block; padding: 6px 9px; background: rgba(255,255,255,.95); margin-bottom: 3px; width: max-content; box-shadow: 0 4px 14px rgba(10,23,38,.08); }
+  #tag .g { color: #fff; background: var(--gold-dk); } #tag .o { color: #5E708A; } #tag .c { color: var(--gold-dk); }
+  .x { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid var(--gold); border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+  .x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: var(--gold); }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="An aerial view over the energy industry: rigs, wind turbines, tanks, solar arrays, pylons, refineries and engineering offices, with dark glass towers among them for energy technology companies. As you scroll, a gold scan sinks every company that is not a technology company, the technology companies light up softly, a second scan narrows them to a few that turn gold, and those few settle onto navy glass hexagon tiles that lock into one honeycomb, with data pulses between neighbours and ScaleIQ engraved on the centre tile."></canvas>
+<div class="vig"></div><div class="fade"></div>
+<div id="hud"></div>
+<div id="lens"><div class="br"><b></b><s></s></div><div class="x"></div><div id="tag"></div></div>
+<nav><span class="logo">SCALEIQ</span><span class="links"><span>About</span><span>People &amp; Culture</span><span>Portfolio</span><span>Our Work</span><span>Resources</span><span>Contact</span></span><span class="cta">Talk to us →</span></nav>
+<h1 id="tl">Investing today, <em>building for tomorrow</em></h1>
+<div class="ask">
+  <label for="ask-in">ASK SCALEIQ</label>
+  <form onsubmit="return false"><input id="ask-in" type="text" placeholder="Which companies does ScaleIQ look at?" autocomplete="off"><button type="submit" aria-label="Ask">→</button></form>
+</div>
+<div class="spacer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+/* "The search", scroll-driven. The market is the energy industry.
+   Installations (rigs, turbines, tanks, solar, pylons, refineries) and white offices are energy companies;
+   dark glass towers with lit data bands are energy technology companies (digital, data, AI, software, domain specialists).
+   1 The market.  2 Scan one sinks everything that is not a technology company; the technology companies light up softly (potential).
+   3 Scan two applies what ScaleIQ looks for; a few remain and turn gold.  4 The city dissolves; the few settle onto navy glass hexagon tiles
+   that lock into one honeycomb, data pulses run between neighbours, and the centre tile rises with ScaleIQ engraved on it.
+   The cursor is a microscope that snaps to the nearest company and tours by itself when the visitor is idle. */
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, lerp = (a, b, t) => a + (b - a) * t, ease = t => (t = cl(t), t * t * (3 - 2 * t));
+const cv = document.getElementById('gl');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+const PR = Math.min(2, Math.max(1.5, devicePixelRatio)); R.setPixelRatio(PR);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputEncoding = THREE.LinearEncoding;
+const FOG = new THREE.Color(0xC9D6E4), scene = new THREE.Scene(); scene.fog = new THREE.Fog(FOG, 160, 360);
+{ const sk = document.createElement('canvas'); sk.width = 4; sk.height = 256; const x = sk.getContext('2d'), gg = x.createLinearGradient(0, 0, 0, 256);
+  gg.addColorStop(0, '#A9BDD3'); gg.addColorStop(.45, '#C9D6E4'); gg.addColorStop(1, '#DDE5EE'); x.fillStyle = gg; x.fillRect(0, 0, 4, 256); scene.background = new THREE.CanvasTexture(sk); }
+const cam = new THREE.PerspectiveCamera(34, 1, 1, 700), lensCam = new THREE.PerspectiveCamera(4.6, 1, 1, 700);
+scene.add(new THREE.HemisphereLight(0xF2F6FF, 0x8FA0B6, .5));
+const sun = new THREE.DirectionalLight(0xFFEBCB, 1.2); sun.position.set(-60, 90, 40); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 320 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .02;
+scene.add(sun);
+const gc = document.createElement('canvas'); gc.width = gc.height = 512; const g = gc.getContext('2d');
+g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 512, 512); g.strokeStyle = 'rgba(22,48,75,.16)'; g.lineWidth = 2;
+for (let k = 0; k <= 512; k += 64) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 512); g.moveTo(0, k); g.lineTo(512, k); g.stroke(); }
+const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(40, 40); gt.anisotropy = R.capabilities.getMaxAnisotropy();
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ map: gt, color: 0x7A8BA2, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+/* ---------- shapes ---------- */
+const BGU = THREE.BufferGeometryUtils;
+const part = (geo, x, y, z, rx = 0, ry = 0, rz = 0) => { geo.rotateX(rx); geo.rotateY(ry); geo.rotateZ(rz); geo.translate(x, y, z); return geo.index ? geo.toNonIndexed() : geo; };
+const merge = parts => { const m = BGU.mergeBufferGeometries(parts); m.computeVertexNormals(); return m; };
+const SHAPE = {
+  office: { top: 1, geo: part(new THREE.BoxGeometry(1.7, 1, 1.7), 0, .5, 0) },
+  wind: { top: 6.4, geo: merge([part(new THREE.CylinderGeometry(.1, .2, 5, 10), 0, 2.5, 0), part(new THREE.BoxGeometry(.5, .3, .32), 0, 5.1, 0),
+    ...[0, 2.094, 4.189].map(a => { const b = new THREE.BoxGeometry(.14, 2.3, .05); b.translate(0, 1.15, 0); b.rotateZ(a); b.translate(0, 5.1, .2); return b.toNonIndexed(); })]) },
+  rig: { top: 5.4, geo: merge([part(new THREE.BoxGeometry(1.7, .35, 1.7), 0, .175, 0), part(new THREE.CylinderGeometry(.06, .75, 4.8, 4, 1, true), 0, 2.75, 0, 0, Math.PI / 4),
+    part(new THREE.BoxGeometry(.32, .3, .32), 0, 5.2, 0), part(new THREE.BoxGeometry(.6, .7, .6), .55, .7, .5)]) },
+  tanks: { top: 1.7, geo: merge([part(new THREE.CylinderGeometry(.62, .62, 1.5, 22), -.38, .75, -.3), part(new THREE.SphereGeometry(.62, 22, 8, 0, Math.PI * 2, 0, Math.PI / 2), -.38, 1.5, -.3),
+    part(new THREE.CylinderGeometry(.45, .45, 1.1, 20), .5, .55, .5), part(new THREE.CylinderGeometry(.09, .09, 1.9, 8), .05, .25, .1, 0, 0, Math.PI / 2)]) },
+  solar: { top: 1.2, geo: merge([part(new THREE.BoxGeometry(1.8, .05, .72), 0, .85, -.42, -.5), part(new THREE.BoxGeometry(1.8, .05, .72), 0, .85, .48, -.5),
+    part(new THREE.BoxGeometry(.08, .7, .08), -.7, .35, -.3), part(new THREE.BoxGeometry(.08, .7, .08), .7, .35, .6)]) },
+  pylon: { top: 5.8, geo: merge([part(new THREE.CylinderGeometry(.07, .65, 5.6, 4, 1, true), 0, 2.8, 0, 0, Math.PI / 4), part(new THREE.BoxGeometry(2, .09, .09), 0, 4.8, 0), part(new THREE.BoxGeometry(1.5, .09, .09), 0, 3.9, 0)]) },
+  refinery: { top: 4.6, geo: merge([part(new THREE.BoxGeometry(1.1, 1.3, 1.1), -.25, .65, -.25), part(new THREE.CylinderGeometry(.16, .22, 4.6, 12), .5, 2.3, .4), part(new THREE.CylinderGeometry(.28, .28, 3, 14), -.45, 1.5, .5)]) },
+  // an energy technology company: a dark glass tower with lit data bands and a rooftop mast
+  tech: { top: 3.9, geo: merge([part(new THREE.BoxGeometry(1.45, 3.4, 1.45), 0, 1.7, 0), part(new THREE.BoxGeometry(.06, .5, .06), .4, 3.65, .4)]),
+    bands: merge([.9, 1.7, 2.5, 3.15].map(y => part(new THREE.BoxGeometry(1.5, .07, 1.5), 0, y, 0))) } };
+const KIND = { wind: ['WIND ENERGY COMPANY', 'WIND FARM OPERATIONS'], rig: ['DRILLING SERVICES COMPANY', 'RIGS AND DRILLING CREWS'], tanks: ['MIDSTREAM OIL & GAS COMPANY', 'STORAGE AND TRANSPORT'],
+  solar: ['SOLAR ENERGY COMPANY', 'SOLAR PROJECT DELIVERY'], pylon: ['POWER GRID UTILITY', 'TRANSMISSION NETWORK'], refinery: ['DOWNSTREAM REFINING COMPANY', 'REFINING CAPACITY'] };
+const SERVICES = [['OILFIELD SERVICES COMPANY', 'WELL SITE SERVICES'], ['ENERGY ENGINEERING FIRM', 'PLANT DESIGN'], ['EPC CONTRACTOR', 'LARGE PROJECT BUILDS'], ['ENERGY TRADING COMPANY', 'MARKET ACCESS'], ['ENERGY EQUIPMENT MAKER', 'MANUFACTURING']];
+const TECH = [['UPSTREAM OIL & GAS TECHNOLOGY', 'AI FOR DRILLING'], ['UPSTREAM OIL & GAS TECHNOLOGY', 'RESERVOIR SOFTWARE'], ['POWER & UTILITIES TECHNOLOGY', 'GRID ANALYTICS'],
+  ['ENERGY OPERATIONS TECHNOLOGY', 'DIGITAL TWINS'], ['ENERGY ASSET TECHNOLOGY', 'RELIABILITY AI'], ['ENERGY SAFETY TECHNOLOGY', 'SAFETY VISION AI'], ['ENERGY TRANSITION TECHNOLOGY', 'EMISSIONS DATA'],
+  ['FIELD SERVICES TECHNOLOGY', 'FIELD MOBILITY APPS'], ['MIDSTREAM TECHNOLOGY', 'PIPELINE MONITORING'], ['ENERGY TRADING TECHNOLOGY', 'TRADING SOFTWARE'], ['OIL & GAS DOMAIN SPECIALISTS', 'DOMAIN CONSULTING'], ['RENEWABLES TECHNOLOGY', 'INDUSTRIAL IOT']];
+const WHY = ['NOT YET PROFITABLE', 'DOMAIN DEPTH STILL GROWING', 'DELIVERY RECORD TOO SHORT', 'NOT A STRATEGIC FIT TODAY'];
+
+// the energy industry, seeded and clustered
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const CL = [[-40, -30], [-10, 10], [20, -40], [40, 20], [-35, 35], [10, 50], [60, -20], [70, 45], [-60, 0]];
+// each cluster is one part of the industry, so the city reads as a map of energy, not a pile of turbines
+const SECTOR = [['rig', 'rig', 'tanks', 'refinery'], ['tanks', 'refinery', 'refinery', 'rig'], ['solar', 'solar', 'wind', 'pylon'], ['refinery', 'tanks', 'tanks'],
+  ['solar', 'wind', 'solar', 'pylon'], ['rig', 'tanks', 'rig'], ['pylon', 'solar', 'solar'], ['refinery', 'tanks', 'rig'], ['wind', 'solar', 'pylon', 'solar']];
+const raw = []; CL.forEach((c, ci) => { for (let i = 0; i < 64; i++) { const a = rnd() * Math.PI * 2, r = Math.pow(rnd(), .7) * 24;
+  raw.push({ ci, x: Math.round((c[0] + Math.cos(a) * r) / 3.4) * 3.4, z: Math.round((c[1] + Math.sin(a) * r) / 3.4) * 3.4 }); } });
+const seen = new Set(), field = raw.filter(c => { const k = c.x + ',' + c.z; if (seen.has(k)) return false; seen.add(k); return true; });
+const INST = Object.keys(KIND);
+field.forEach(c => { const r = rnd(); c.ry = Math.floor(rnd() * 4) * Math.PI / 2 + (rnd() - .5) * .3;
+  if (r < .24) { c.type = 'tech'; c.tech = true; c.s = 1 + rnd() * .35; [c.d, c.str] = TECH[Math.floor(rnd() * TECH.length)]; c.why = WHY[Math.floor(rnd() * WHY.length)]; }
+  else if (r < .42) { c.type = 'office'; c.s = 1; c.h0 = .8 + Math.pow(rnd(), 2.2) * 5; [c.d, c.str] = SERVICES[Math.floor(rnd() * SERVICES.length)]; }
+  else { const S = SECTOR[c.ci]; c.type = S[Math.floor(rnd() * S.length)]; c.s = 1.35 + rnd() * .35; [c.d, c.str] = KIND[c.type]; } });
+// the few that meet the bar: Oges, plus technology companies across the near side
+const locked = [];
+const END = { pos: [-14, 60, 86], look: [8, 2, -8] };
+{ const tc = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 1, 700); tc.setViewOffset(innerWidth, innerHeight, -innerWidth * .08, innerHeight * .02, innerWidth, innerHeight);
+  tc.position.set(...END.pos); tc.lookAt(new THREE.Vector3(...END.look)); tc.updateMatrixWorld(); tc.updateProjectionMatrix();
+  const rc = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+  const PTS = [...Array(10)].map((_, k) => { const a = Math.PI - k / 10 * Math.PI * 2; return { x: .08 + .8 * Math.cos(a), y: .2 + .3 * Math.sin(a) }; }).concat([{ x: -.22, y: .2 }, { x: .38, y: .2 }]);
+  for (let k = 0; k < 12; k++) { rc.setFromCamera(PTS[k], tc); rc.ray.intersectPlane(plane, hit);
+    let best = null, bd = 1e9; field.forEach(c => { if (c.lock) return; const d = (c.x - hit.x) ** 2 + (c.z - hit.z) ** 2; if (d < bd) { bd = d; best = c; } });
+    if (!best.tech) { best.type = 'tech'; best.tech = true; best.s = 1.15; delete best.h0; [best.d, best.str] = TECH[(k * 5) % TECH.length]; }
+    best.lock = 'SELECTED BY SCALEIQ'; locked.push(best); }
+  const o = locked[0]; o.d = 'OGES · UPSTREAM OIL & GAS TECHNOLOGY'; o.str = 'UPSTREAM SOFTWARE AND AI'; o.lock = 'ALREADY PART OF SCALEIQ'; }
+
+// instanced meshes, one per shape; technology towers also get their data bands
+const mat = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .05 });
+const glassMat = new THREE.MeshStandardMaterial({ roughness: .22, metalness: .35 });
+const bandMat = new THREE.MeshBasicMaterial({ toneMapped: false });
+const IM = {}; let BANDS;
+Object.keys(SHAPE).forEach(t => { const list = field.filter(c => c.type === t);
+  const m = new THREE.InstancedMesh(SHAPE[t].geo, t === 'tech' ? glassMat : mat, Math.max(1, list.length)); m.castShadow = m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  list.forEach((c, i) => { c.i = i; m.setColorAt(i, new THREE.Color(0xFFFFFF)); }); IM[t] = m; scene.add(m);
+  if (t === 'tech') { BANDS = new THREE.InstancedMesh(SHAPE.tech.bands, bandMat, list.length); BANDS.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    list.forEach((c, i) => BANDS.setColorAt(i, new THREE.Color(0xFFFFFF))); scene.add(BANDS); } });
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), C = new THREE.Color();
+const K = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, new THREE.Color(v)]));
+// colour states, all from the brand palette: porcelain, steel, slate, navy, gold
+const COL = K({ office: 0xE3EAF2, inst: 0xF4F7FA, glass: 0xEDF2F8, known: 0xB6C6DA, out: 0x94A2B6, radar: 0x4E6C94, pot: 0x1F3B5E, review: 0x8095B0,
+  band0: 0x8FA6C2, bandKnown: 0x5F7FA8, bandOut: 0xBAC4D1, bandRadar: 0xA9C1DE, bandPot: 0xD8B25A, scan: 0xF0D594 });
+const GOLD = new THREE.Color(0xD8B25A);
+
+// what ScaleIQ learns about each technology company: on its radar, good potential, or not for us; then in progress / under review
+field.forEach(c => { if (!c.tech) return; if (c.lock) { c.cat = 'pot'; return; }
+  const r = rnd(); c.cat = r < .3 ? 'out' : r < .65 ? 'radar' : 'pot'; c.status = c.cat === 'pot' && rnd() < .7 ? 'IN PROGRESS' : 'UNDER REVIEW'; });
+
+/* ---------- the group: the same crystal structure as the next section ---------- */
+const PHI = (1 + Math.sqrt(5)) / 2, V3 = a => new THREE.Vector3(...a).normalize();
+const ICO = [[0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI], [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0], [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]].map(V3);
+const DOD = []; for (const a of [-1, 1]) for (const b of [-1, 1]) { for (const c of [-1, 1]) DOD.push(V3([a, b, c])); DOD.push(V3([0, a / PHI, b * PHI]), V3([a / PHI, b * PHI, 0]), V3([a * PHI, 0, b / PHI])); }
+const OCTV = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(V3);
+const edgesOf = V => { let d = 1e9; V.forEach((a, i) => V.forEach((b, j) => { if (j > i) d = Math.min(d, a.distanceTo(b)); })); const E = []; V.forEach((a, i) => V.forEach((b, j) => { if (j > i && a.distanceTo(b) < d * 1.05) E.push([a, b]); })); return E; };
+const SC = new THREE.Vector3(4, 21, -8), OR = 6.4, orb = new THREE.Group(); orb.position.copy(SC); orb.rotation.x = .38; scene.add(orb);
+const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 8), UPV = new THREE.Vector3(0, 1, 0), DV = new THREE.Vector3(), A3 = new THREE.Vector3(), B3 = new THREE.Vector3();
+const rod = (m, a, b, r) => { DV.subVectors(b, a); const L = DV.length(); m.position.addVectors(a, b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(UPV, DV.normalize()); m.scale.set(r, L, r); };
+const lineMat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, fog: false });
+const peerMat = lineMat(0xD8B25A), frameMat = lineMat(0xB59A62), fineMat = lineMat(0x8E9DB2);
+const beams = (pairs, r, mat) => pairs.map(([a, b]) => { const m = new THREE.Mesh(rodGeo, mat); rod(m, A3.copy(a), B3.copy(b), r); orb.add(m); return m; });
+const slots = ICO.map(v => v.clone().multiplyScalar(OR)), outer = DOD.map(v => v.clone().multiplyScalar(OR * 1.34)), inner = OCTV.map(v => v.clone().multiplyScalar(OR * .58));
+const peerEdges = edgesOf(ICO).map(([a, b]) => [a.clone().multiplyScalar(OR), b.clone().multiplyScalar(OR)]);
+beams(peerEdges, .07, peerMat);                                                                          // companies linked to each other
+beams(edgesOf(DOD).map(([a, b]) => [a.clone().multiplyScalar(OR * 1.34), b.clone().multiplyScalar(OR * 1.34)]), .035, frameMat);   // the outer frame
+beams(outer.flatMap(d => slots.map(s => [s.distanceTo(d), s]).sort((x, y) => x[0] - y[0]).slice(0, 3).map(([, s]) => [d, s])), .025, fineMat);
+beams(edgesOf(OCTV).map(([a, b]) => [a.clone().multiplyScalar(OR * .58), b.clone().multiplyScalar(OR * .58)]), .03, frameMat);
+const smallNode = new THREE.MeshStandardMaterial({ color: 0xE6D3A3, metalness: .6, roughness: .3, transparent: true, opacity: 0, fog: false });
+const outerNodes = outer.map(p => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(.26), smallNode); m.position.copy(p); orb.add(m); return m; });
+// ScaleIQ: the faceted gold core everything is built around
+const coreMat = new THREE.MeshStandardMaterial({ color: 0x8A6224, metalness: .75, roughness: .3, emissive: 0x2A1806, flatShading: true, fog: false });
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(OR * .4, 0), coreMat); orb.add(core);
+// light travelling between companies
+const pulseMat = new THREE.MeshBasicMaterial({ color: 0xF3DFA8, transparent: true, opacity: 0, fog: false });
+const pulses = peerEdges.map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.14, 10, 8), pulseMat); orb.add(m); return m; });
+
+// the chosen companies: their own meshes, so each can change colour as a scan passes it
+locked.forEach((c, k) => {
+  c.bm = new THREE.MeshStandardMaterial({ color: 0xEDF2F8, metalness: .1, roughness: .45, emissive: 0xD8B25A, emissiveIntensity: 0, fog: false });
+  c.bandM = new THREE.MeshBasicMaterial({ color: 0x8FA6C2, fog: false });
+  c.g = new THREE.Group(); c.body = new THREE.Mesh(SHAPE.tech.geo, c.bm); c.body.castShadow = true; c.g.add(c.body, new THREE.Mesh(SHAPE.tech.bands, c.bandM)); c.g.rotation.y = c.ry; scene.add(c.g);
+  c.ringM = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0, depthWrite: false });
+  c.ring = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.4, 48), c.ringM); c.ring.rotation.x = -Math.PI / 2; c.ring.position.set(c.x, .06, c.z); scene.add(c.ring);
+  c.slot = slots[k]; c.f = new THREE.Vector3(); c.p = new THREE.Vector3(c.x, 0, c.z);
+  c.node = new THREE.Mesh(new THREE.OctahedronGeometry(.62), c.bm); c.node.position.copy(c.slot); orb.add(c.node); });
+
+const glMat = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0 }), glDot = new THREE.MeshBasicMaterial({ color: 0xFFF3D2 }), GL = [];
+[...[...Array(10)].map((_, k) => [k, (k + 1) % 10]), [10, 11], [10, 0], [10, 3], [10, 7], [11, 2], [11, 5], [11, 8]].forEach(([i, j]) => { const a = locked[i], b = locked[j]; { const m = new THREE.Mesh(rodGeo, glMat), dot = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), glDot); scene.add(m, dot); GL.push({ ab: [a, b], m, dot }); } });
+// three scans: strength, assessment, shortlist
+const scanSet = (alongX, rev) => { const wm = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(300, 8), wm); wall.position.y = 4; if (alongX) wall.rotation.y = Math.PI / 2; scene.add(wall);
+  const gc = document.createElement('canvas'); gc.width = alongX ? 256 : 1; gc.height = alongX ? 1 : 256; const gx = gc.getContext('2d');
+  const gr = alongX ? gx.createLinearGradient(0, 0, 256, 0) : gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(rev ? 1 : 0, 'rgba(216,178,90,0)'); gr.addColorStop(rev ? 0 : 1, 'rgba(216,178,90,.55)');
+  gx.fillStyle = gr; gx.fillRect(0, 0, gc.width, gc.height); const tm = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, opacity: 0, depthWrite: false });
+  const wake = new THREE.Mesh(alongX ? new THREE.PlaneGeometry(22, 300) : new THREE.PlaneGeometry(300, 22), tm); wake.rotation.x = -Math.PI / 2; wake.position.y = .05; scene.add(wake);
+  const em = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0 });
+  const edge = new THREE.Mesh(alongX ? new THREE.PlaneGeometry(.9, 300) : new THREE.PlaneGeometry(300, .9), em); edge.rotation.x = -Math.PI / 2; edge.position.y = .07; scene.add(edge);
+  const off = rev ? 11 : -11;
+  return { set(v, o) { if (alongX) { wall.position.x = edge.position.x = v; wake.position.x = v + off; } else { wall.position.z = edge.position.z = v; wake.position.z = v + off; } wm.opacity = .42 * o; em.opacity = o; tm.opacity = o; } }; };
+const scanA = scanSet(true, false), scanB = scanSet(false, false), scanC = scanSet(true, true);
+
+const hud = document.getElementById('hud'), v = new THREE.Vector3(), askIn = document.getElementById('ask-in');
+const brs = locked.map(() => { const d = document.createElement('div'); d.className = 'br'; d.innerHTML = '<b></b><s></s>'; hud.appendChild(d); return d; });
+const ASKQ = ['Which companies does ScaleIQ look at?', 'What makes a company strong?', 'What does ScaleIQ look for in a company?', 'What happens after a company joins?'];
+let stepOn = 0;
+
+/* ---------- the scroll story ---------- */
+const KEYS = [[0, [-30, 92, 128], [10, 0, -6]], [.06, [-28, 88, 122], [10, 0, -6]], [.3, [-16, 62, 86], [12, 0, -6]], [.52, [-10, 52, 72], [8, 1, -8]],
+  [.64, [-10, 52, 72], [8, 2, -8]], [1, END.pos, END.look]]
+  .map(k => [k[0], new THREE.Vector3(...k[1]), new THREE.Vector3(...k[2])]);
+const look = new THREE.Vector3(); let st = {};
+const camAt = p => { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++; const t = ease((p - KEYS[i][0]) / (KEYS[i + 1][0] - KEYS[i][0]));
+  cam.position.lerpVectors(KEYS[i][1], KEYS[i + 1][1], t); look.lerpVectors(KEYS[i][2], KEYS[i + 1][2], t); cam.lookAt(look); cam.updateMatrixWorld(); };
+// each scan adds one line to the tag, and only once it has passed that company
+const passA = c => st.sAx - c.x, passB = c => st.sBz - c.z, passC = c => c.x - st.sCx;
+const verdict = c => { const L = [[c.d, '']];
+  if (passA(c) < 3) return L;
+  L.push(['STRENGTH · ' + c.str, '']);
+  if (c.lock && st.build > .5) { L.push(['PART OF THE SCALEIQ GROUP', 'g']); return L; }
+  if (passB(c) < 3) return L;
+  if (!c.tech) { L.push(['NOT A TECHNOLOGY COMPANY · NOT FOR US', 'o']); return L; }
+  if (c.cat === 'out') { L.push([c.why + ' · NOT FOR US', 'o']); return L; }
+  if (passC(c) < 3) { L.push([c.cat === 'radar' ? 'ON OUR RADAR' : 'GOOD POTENTIAL', 'c']); return L; }
+  if (c.lock) L.push(st.choose < .5 ? ['SHORTLISTED', 'c'] : [c.lock, 'g']);
+  else L.push([c.status, c.status === 'UNDER REVIEW' ? 'o' : 'c']);
+  return L; };
+function update(p, now) {
+  const sA = cl((p - .06) / .14), sB = cl((p - .22) / .14), sC = cl((p - .38) / .14), choose = ease((p - .53) / .05), build = cl((p - .62) / .3);
+  const linkT = ease(build / .6);
+  st = { p, sAx: lerp(-110, 105, ease(sA)), sBz: lerp(-95, 80, ease(sB)), sCx: lerp(105, -110, ease(sC)), choose, build };
+  camAt(p);
+    const flash = (C, b, s) => { if (s > 0 && s < 1 && b > -5 && b < 5) C.lerp(COL.scan, .85 * (1 - Math.abs(b) / 5)); };
+  field.forEach(c => { const m = IM[c.type];
+    if (c.lock) { M.makeScale(0, 0, 0); m.setMatrixAt(c.i, M); BANDS.setMatrixAt(c.i, M); return; }
+    const bA = passA(c), bB = passB(c), bC = passC(c), tA = ease(bA / 8), tB = ease(bB / 8), tC = ease(bC / 8);
+    C.copy(c.type === 'office' ? COL.office : c.tech ? COL.glass : COL.inst).lerp(COL.known, tA);
+    const out = !c.tech || c.cat === 'out';
+    C.lerp(out ? COL.out : c.cat === 'radar' ? COL.radar : COL.pot, tB);
+    if (!out && c.status === 'UNDER REVIEW') C.lerp(COL.review, tC);
+    flash(C, bA, sA); flash(C, bB, sB); if (!out) flash(C, bC, sC);
+    m.setColorAt(c.i, C);
+    const hy = c.type === 'office' ? c.h0 : c.s; c.h = (c.type === 'office' ? 1 : SHAPE[c.type].top) * hy;
+    Q.setFromAxisAngle(Y, c.ry); M.compose(P3.set(c.x, 0, c.z), Q, S3.set(c.s, hy, c.s)); m.setMatrixAt(c.i, M);
+    if (c.tech) { BANDS.setMatrixAt(c.i, M); C.copy(COL.band0).lerp(COL.bandKnown, tA).lerp(out ? COL.bandOut : c.cat === 'radar' ? COL.bandRadar : COL.bandPot, tB);
+      if (!out && c.status === 'UNDER REVIEW') C.lerp(COL.bandRadar, tC); BANDS.setColorAt(c.i, C); } });
+  Object.values(IM).forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+  BANDS.instanceMatrix.needsUpdate = true; BANDS.instanceColor.needsUpdate = true;
+  document.getElementById('tl').style.setProperty('--o2', (.35 + .65 * ease(p / .9)).toFixed(3));
+  const sv = s => cl(Math.min(s * 8, (1 - s) * 8)); scanA.set(st.sAx, sv(sA)); scanB.set(st.sBz, sv(sB)); scanC.set(st.sCx, sv(sC));
+  // the group turns slowly; each chosen company flies up and becomes a gold crystal on it
+  orb.visible = false;
+  locked.forEach((c, k) => { const tA = ease(passA(c) / 8), tB = ease(passB(c) / 8), tC = ease(passC(c) / 8);
+    const col = C.copy(COL.glass).lerp(COL.known, tA).lerp(COL.pot, tB); flash(col, passA(c), sA); flash(col, passB(c), sB); flash(col, passC(c), sC);
+    c.bm.color.copy(col).lerp(GOLD, choose); c.bm.emissiveIntensity = .28 * choose;
+    c.bandM.color.copy(COL.band0).lerp(COL.bandKnown, tA).lerp(COL.bandPot, tB).lerp(COL.scan, tC);
+    c.ringM.opacity = .9 * tC;
+    c.p.set(c.x, 0, c.z); c.g.position.copy(c.p); c.g.scale.setScalar(c.s); c.h = SHAPE.tech.top * c.s; });
+  // the group: each chosen company links to its nearest peers, and light runs between them
+  GL.forEach((g, k) => { const [a, b] = g.ab, e = cl(linkT * 1.8 - k * .05); A3.set(a.x, a.h + .3, a.z); B3.set(b.x, b.h + .3, b.z); B3.lerpVectors(A3, B3, Math.max(e, .001));
+    rod(g.m, A3, B3, .09); g.m.visible = e > .01; g.dot.position.lerpVectors(A3, B3, ((now / 2200) + k * .31) % 1); g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+  // brackets on the chosen, from the moment they meet the bar until they lift off
+  locked.forEach((c, k) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const q of [[-.9, 0, -.9], [.9, 0, .9], [-.9, 1, -.9], [.9, 1, .9], [.9, 0, -.9], [-.9, 1, .9]]) { v.set(c.p.x + q[0], c.p.y + q[1] * c.h, c.p.z + q[2]).project(cam);
+      const sx = (v.x + 1) / 2 * innerWidth, sy = (1 - v.y) / 2 * innerHeight; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
+    Object.assign(brs[k].style, { left: x0 - 9 + 'px', top: y0 - 9 + 'px', width: x1 - x0 + 18 + 'px', height: y1 - y0 + 18 + 'px',
+      opacity: choose * (1 - cl(build * 3)), display: (y0 + y1) / 2 > innerHeight * .64 ? 'none' : '' }); });
+  lens.style.opacity = 1 - cl((build - .1) / .15);
+  const on = p < .06 ? 0 : p < .22 ? 1 : p < .64 ? 2 : 3;
+  if (on !== stepOn) { stepOn = on; askIn.style.opacity = 0; setTimeout(() => { askIn.placeholder = ASKQ[on]; askIn.style.opacity = 1; }, 450); }
+}
+
+/* ---------- the microscope ---------- */
+const lens = document.getElementById('lens'), tag = document.getElementById('tag'), LS = 132;
+const pos = c => c.lock ? v.set(c.p.x, c.p.y + c.h * .5, c.p.z) : v.set(c.x, (c.h || 1) * .5, c.z);
+const scr = c => { pos(c).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+let mx = null, my = null, lastMove = -1e9, cur = null, shown = '', tourI = 0, tourT = 0;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; lastMove = performance.now(); });
+document.addEventListener('pointerleave', () => { lastMove = -1e9; });
+const techs = field.filter(c => c.tech && !c.lock), others = field.filter(c => !c.tech), TOUR = [];
+for (let k = 0; k < 8; k++) TOUR.push(others[(k * 97 + 13) % others.length], locked[k % locked.length], techs[(k * 53 + 7) % techs.length]);
+const ok = c => { const [x, y] = scr(c); return x > 90 && x < innerWidth - 330 && y > 120 && y < innerHeight * .6; };
+const pick = now => {
+  if (now - lastMove < 2600 && mx !== null) { let best = null, bd = 70 * 70;
+    field.forEach(c => { const [x, y] = scr(c), d = (x - mx) ** 2 + (y - my) ** 2; if (d < bd) { bd = d; best = c; } }); return best; }
+  if (now - tourT > 2600 || !ok(TOUR[tourI])) { tourT = now; for (let k = 0; k < TOUR.length; k++) { tourI = (tourI + 1) % TOUR.length; if (ok(TOUR[tourI])) break; } }
+  return TOUR[tourI]; };
+const aim = new THREE.Vector3(), aimT = new THREE.Vector3();
+const lensAt = now => { const c = pick(now); let tgt = cur || [innerWidth / 2, innerHeight / 3];
+  if (c) { tgt = scr(c); aimT.copy(pos(c)); } else if (mx !== null) tgt = [mx, my];
+  if (!cur) { cur = tgt.slice(); aim.copy(aimT); }
+  cur[0] += (tgt[0] - cur[0]) * .16; cur[1] += (tgt[1] - cur[1]) * .16; aim.lerp(aimT, .16);
+  const vd = c ? verdict(c) : null, key = c ? vd.map(l => l[0]).join('|') : '';
+  if (key !== shown) { shown = key; tag.classList.remove('in'); void tag.offsetWidth;
+    tag.innerHTML = c ? vd.map(l => `<span class="${l[1]}">${l[0]}</span>`).join('') : ''; if (c) tag.classList.add('in'); }
+  lens.style.transform = `translate(${cur[0] - LS / 2}px, ${cur[1] - LS / 2}px)`;
+  lensCam.position.copy(cam.position); lensCam.lookAt(aim); return cur; };
+
+/* ---------- rendering ---------- */
+const rt = R.capabilities.isWebGL2 ? new THREE.WebGLMultisampleRenderTarget(innerWidth * PR, innerHeight * PR, { format: THREE.RGBAFormat }) : undefined;
+if (rt) rt.samples = 4;
+const comp = new THREE.EffectComposer(R, rt);
+comp.addPass(new THREE.RenderPass(scene, cam));
+comp.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .35, .35, 1.0));
+const size = () => { R.setSize(innerWidth, innerHeight, false); comp.setPixelRatio(PR); comp.setSize(innerWidth, innerHeight);
+  cam.aspect = innerWidth / innerHeight; setOff(0); };
+const setOff = b => { cam.setViewOffset(innerWidth, innerHeight, -innerWidth * .08 * (1 - b), innerHeight * .02, innerWidth, innerHeight); cam.updateProjectionMatrix(); };
+addEventListener('resize', size); size();
+let sp = 0; const target = () => cl(scrollY / (document.documentElement.scrollHeight - innerHeight));
+(function frame() {
+  const now = performance.now(); sp += (target() - sp) * .09; update(sp, now);
+  R.setScissorTest(false); R.setViewport(0, 0, innerWidth, innerHeight); comp.render();
+  if (+lens.style.opacity !== 0) { const [sx, sy] = lensAt(now), H = innerHeight;
+    R.setScissorTest(true); R.setScissor(sx - LS / 2, H - sy - LS / 2, LS, LS); R.setViewport(sx - LS / 2, H - sy - LS / 2, LS, LS);
+    lensCam.aspect = 1; lensCam.updateProjectionMatrix(); R.render(scene, lensCam); R.setScissorTest(false); R.setViewport(0, 0, innerWidth, innerHeight); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
