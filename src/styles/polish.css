@@ -262,3 +262,8 @@ html body #view#view #case-studies .sx-cs-txt { margin: 0; color: #46586E; }
 
 /* Footer: six lists, as in the header */
 @media (min-width: 981px) { html body #footer#footer .foot { grid-template-columns: repeat(6, auto) !important; justify-content: space-between; } }
+
+/* Case study pictures are drawn at 3:2: show them whole */
+html body #view#view#view :is(.rx-card .rx-img, .rx-hero-img, .sx-cs .pimg) { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
+html body #view#view .cr-card img { aspect-ratio: 3 / 2; }
+html body #view #case-studies .sx-cs-track { height: 568px; } html body #view #case-studies .cslide { height: 520px; }
