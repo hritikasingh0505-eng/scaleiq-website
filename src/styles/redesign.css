@@ -2080,6 +2080,7 @@ html body[data-route^="/resources/case-studies/"] #view#view#view h2,html body[d
 .sxm-tag.sxm-big{padding:10px 20px;font-size:clamp(1.25rem,1.6vw,1.375rem);font-weight:600;border-color:#D8B25A}
 .sxm-static .sxm-stage{display:none}
 @media (max-width:700px){.sxm-tag{white-space:normal;max-width:200px;text-align:center}}
+@media (max-width:700px){html body #view#view#view#view#view#view #model .sxm-tag.sxm-ind{padding:3px 9px;font-size:.75rem!important;white-space:nowrap}}   /* Re-rate industry labels: six fit on a phone */
 @media (prefers-reduced-motion:reduce){.sxm-step.on::before{animation:none;transform:none}}
 
 /* ================= Hero V3: digital hand presenting four industries (replaces the globe) ================= */
