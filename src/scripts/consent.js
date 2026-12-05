@@ -13,7 +13,7 @@ window.SXCONSENT = (() => {
   function open() {
     close();
     const b = document.createElement('section'); b.id = 'cookies'; b.setAttribute('aria-label', 'Cookie choice');
-    b.innerHTML = '<p>We use cookies to enhance your experience, analyze site traffic, and improve our services. By clicking <b>Accept</b>, you agree to our use of cookies.</p><div class="ck-btns"><button type="button" class="ck-btn" data-ck="rejected">Reject</button><button type="button" class="ck-btn ck-yes" data-ck="accepted">Accept</button></div>';
+    b.innerHTML = '<p>We use cookies to enhance your experience, analyze site traffic, and improve our services. By clicking <b>Accept</b>, you agree to our use of cookies. Read our <a href="#/privacy">Privacy Policy</a>.</p><div class="ck-btns"><button type="button" class="ck-btn" data-ck="rejected">Reject</button><button type="button" class="ck-btn ck-yes" data-ck="accepted">Accept</button></div>';
     b.addEventListener('click', e => { const t = e.target.closest('[data-ck]'); if (t) choose(t.dataset.ck); });
     document.body.appendChild(b);
   }

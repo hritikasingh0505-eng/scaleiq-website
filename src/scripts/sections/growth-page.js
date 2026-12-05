@@ -134,9 +134,9 @@
   }
 
   const html = `<section class="hero"><div class="wrap"><div class="txt">
-  <h1><em>Enterprise scale</em> for specialist energy technology companies</h1>
+  <h1><em class="gold-t">Enterprise scale</em> for specialist energy technology companies</h1>
   <p>As the parent company, ScaleIQ partners with domain-led companies to expand enterprise market access, develop AI-led products and scale delivery. Each company continues to operate under its own brand and leadership.</p>
-  <div class="btns"><a class="btn gold" href="#/contact/founders">Become a portfolio company <i>→</i></a><a class="btn line" href="#oges">View the Oges example</a></div></div>
+  <div class="btns"><a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
   <div class="viz" id="v-hero" role="img" aria-label="A specialist energy company on the coast, with gold lines reaching out to an offshore platform, a wind farm and a gas carrier"><canvas></canvas></div>
 </div></section>
 
@@ -151,7 +151,7 @@
 </div></section>
 
 <section class="keep"><div class="wrap">
-  <div class="head"><h2>Growth that <em>preserves identity</em></h2><p>Portfolio companies join ScaleIQ with established market credibility. The foundations of that credibility remain in place.</p></div>
+  <div class="head"><h2>Growth that <em class="gold-t">preserves identity</em></h2><p>Portfolio companies join ScaleIQ with established market credibility. The foundations of that credibility remain in place.</p></div>
   <div class="op"><div class="op-row">
     <div class="op-i on"><button type="button" class="op-b" id="op-b0" aria-expanded="true" aria-controls="op-p0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM8.5 8.5h.01"/></svg><span>Brand</span></button>
       <div class="op-p" id="op-p0" role="region" aria-labelledby="op-b0"><div><h3>Brand</h3><p>The company continues to serve the market under its established name.</p><b>What stays in place</b><ul><li>Company name</li><li>Market presence</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM8.5 8.5h.01"/></svg></div></div>
@@ -202,7 +202,7 @@
 <section class="end"><div class="wrap">
   <h2>Explore a strategic partnership</h2>
   <p>ScaleIQ works with founders and leadership teams of profitable, domain-focused energy technology companies. The process begins with a confidential discussion of growth priorities.</p>
-  <a class="btn gold" href="#/contact/founders">Become a portfolio company <i>→</i></a>
+  <a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
 </div></section>`;
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;

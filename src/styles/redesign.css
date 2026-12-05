@@ -3934,7 +3934,7 @@ html body #view#view#view#view#view#view .isp h3{color:#fff!important}
 
 /* ---- Renewables: a stack of cards. --k is a card's place in the stack, 0 is the front ---- */
 #view .idk-d{display:grid;isolation:isolate;max-width:1180px;margin:0 auto;padding-top:54px}
-#view .idk-c{--k:0;grid-area:1/1;box-sizing:border-box;display:grid;grid-template-columns:2fr 3fr;gap:40px;align-items:center;padding:44px;border:1px solid #DCCB9F;border-radius:16px;background:#0F2140;color:#fff;transform-origin:50% 0;transform:translateY(calc(var(--k)*-18px)) scale(calc(1 - var(--k)*.04));z-index:calc(4 - var(--k));transition:transform .6s cubic-bezier(.6,0,.2,1)}
+#view .idk-c{--k:0;grid-area:1/1;box-sizing:border-box;display:grid;grid-template-columns:2fr 3fr;gap:40px;align-items:center;padding:44px;border:1px solid #DCCB9F;border-radius:16px;background:#0F2140;color:#fff;transform-origin:50% 0;transform:translateY(calc(var(--k)*-18px)) scale(calc(1 - var(--k)*.04));z-index:calc(4 - var(--k));transition:transform .6s cubic-bezier(.6,0,.2,1);will-change:transform}
 #view .idk-c:nth-child(n+2){color:#0A1726}
 #view .idk-c:nth-child(2){background:#F1E4C4}#view .idk-c:nth-child(3){background:#D8B25A}#view .idk-c:nth-child(4){background:#FBF8F0}
 #view .idk-c :is(p,li){color:inherit}
