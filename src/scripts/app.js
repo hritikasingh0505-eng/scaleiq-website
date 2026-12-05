@@ -1088,7 +1088,7 @@ function indexPage(kind) {
   const SCH = typeof SXSCH !== 'undefined' ? SXSCH : null;
   // wrap one word or phrase of a heading in gold (the rest stays navy)
   const goldW = (t, w) => { const i = t.indexOf(w); return i < 0 ? E(t) : E(t.slice(0, i)) + `<span class="gold-t">${E(w)}</span>` + E(t.slice(i + w.length)); };
-  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], title: [ix.h], titleHtml: isServe ? goldW(ix.h, "industry's language") : goldW(ix.h, 'full AI program'), leads: [ix.p], viz: isServe ? `<div class="wr-viz wr-viz-serve"><img src="img/serve/hero-industries.svg" alt="An animated energy landscape: power, midstream, renewables, GCCs, offshore and oil services, each linked by a gold line to the ScaleIQ hub and highlighted in turn"></div>` : `<div class="wr-viz wr-viz-svc"><img src="img/services-carousel.svg" alt="Six ScaleIQ service cards turning on a gold ring: staff augmentation, app development and management, AI enablement, product engineering, professional services and technical consulting"></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
+  let h = phero({ crumb: [['Home', '/'], ['Our Work'], [isServe ? 'Whom We Serve' : 'Our Services']], title: [ix.h], titleHtml: isServe ? goldW(ix.h, "industry's language") : goldW(ix.h, 'full AI program'), leads: [ix.p], viz: isServe ? `<div class="wr-viz wr-viz-serve"><img data-live src="img/serve/hero-industries.svg" alt="An animated energy landscape: power, midstream, renewables, GCCs, offshore and oil services, each linked by a gold line to the ScaleIQ hub and highlighted in turn"></div>` : `<div class="wr-viz wr-viz-svc"><img src="img/services-carousel.svg" alt="Six ScaleIQ service cards turning on a gold ring: staff augmentation, app development and management, AI enablement, product engineering, professional services and technical consulting"></div>`, cls: isServe ? 'wr-hero wr-hero-pic wr-hero-svc2' : 'wr-hero wr-hero-pic wr-hero-svc2', btns: `<a class="btn btn-gold" href="#/contact">Talk to us ${A}</a>` });
   if (isServe) {
     // bento (ref: databahn "Smart Edge capabilities"): tall · short-over-centre · tall, then a row of three; hover opens the description
     const first = d => { const m = d.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : d; };
@@ -1579,10 +1579,32 @@ function initPage(page) {
   initFlip();
   initStatHero(); initHeroShow();
   initBand();
+  initLiveSvg();
   initPg();
   // blog toc
   $$('.toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.to); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $$('.prose h2').forEach(h2 => ScrollTrigger.create({ trigger: h2, start: 'top 40%', end: 'bottom 40%', onToggle: s => { if (s.isActive) $$('.toc a').forEach(a => a.classList.toggle('on', a.dataset.to === h2.id)); } }));
+}
+/* Animated SVG pictures marked img[data-live]: as an <img>, any small motion makes the browser redraw the whole detailed
+   picture every frame, which made scrolling stutter. Drawn inline (in a shadow root, so its styles stay inside), only the
+   moving parts redraw, and the motion pauses while the page scrolls and while the picture is off screen. */
+function initLiveSvg() {
+  $$('img[data-live]').forEach(async img => {
+    let txt; try { const r = await fetch(img.getAttribute('src')); if (!r.ok) return; txt = await r.text(); } catch (e) { return; }
+    if (!img.isConnected) return;
+    const host = document.createElement('div'); host.className = 'live-svg'; host.setAttribute('role', 'img'); host.setAttribute('aria-label', img.alt);
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>:host{display:block;width:100%;height:100%}svg{display:block;width:100%;height:100%}:host(.zz) *{animation-play-state:paused!important}</style>${txt}`;
+    const svg = root.querySelector('svg'); if (!svg) return;
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    img.replaceWith(host);
+    let seen = true, scrolling = false, t = 0;
+    const apply = () => { const off = reduce || !seen || scrolling; host.classList.toggle('zz', off); try { off ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch (e) {} };
+    const onScroll = () => { if (!host.isConnected) { removeEventListener('scroll', onScroll); return; } if (!scrolling) { scrolling = true; apply(); } clearTimeout(t); t = setTimeout(() => { scrolling = false; apply(); }, 180); };
+    addEventListener('scroll', onScroll, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; apply(); }).observe(host);
+    apply();
+  });
 }
 function initBand() { const b = $('#bandImg'); if (b && !reduce) gsap.fromTo(b, { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } }); }
 function initHeroShow() { clearInterval(window.__heroT); const sl = [...document.querySelectorAll('.hero-bg .hs')]; if (!sl.length) return; let cur = 0, z = 1;
