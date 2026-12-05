@@ -656,7 +656,8 @@ function initLeaders() {
   if (window.__lxmm) window.__lxmm.revert();
   const mm = window.__lxmm = gsap.matchMedia();
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-    const box = $('#lxs'), F = $('.lxs-card.is-f', box), fph = $('.lxs-ph', F);
+    const box = $('#lxs'); if (!box) return;   // Leadership is no longer open: a later resize must not rebuild its scene
+    const F = $('.lxs-card.is-f', box), fph = $('.lxs-ph', F);
     const others = { l0: $('[data-k=l0]', box), r0: $('[data-k=r0]', box), l1: $('[data-k=l1]', box), r1: $('[data-k=r1]', box) };
     box.classList.add('is-scene');
     // where the portrait sits on the first screen: right of the intro, filling most of the height
