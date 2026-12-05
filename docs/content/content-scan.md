@@ -1,5 +1,25 @@
 # Content scan (December 2026)
 
+## Re-check of the updated pages (2026-12-05)
+
+The pages changed after the first scan were read again: Home, Impact & Growth, Our Companies, Join Us, Leadership, Whom We Serve, Our Services, the six industry pages, the six service pages, and Case Studies. Only text that the site shows today is listed. Nothing here was changed.
+
+**Fixed since the first scan:** the Impact & Growth lines about "permanent capital", "our first portfolio company", "Built to hold more than one company" and "It isn't a promise…" are no longer on the page. Its headings are now 7 words or fewer.
+
+**Still on the site** (already in the tables below): Our Companies hero ("Oges is the first company…") and the Oges label "OIL & GAS · FIRST TO JOIN"; the Whom We Serve hero ("over a decade"); the "ScaleIQ Oges" client quote on Whom We Serve and GCCs; the For Investors FAQ ("typical roll-up", "the first company in the group").
+
+**New: headings longer than 7 words**
+
+| Page | Section | Current text | Problem | Suggested fix |
+|---|---|---|---|---|
+| Home | Scroll story | "What it means to be a ScaleIQ company" | 8 words | "Life as a ScaleIQ company" |
+| Our Services | Hero | "From one specialist to a full AI program." | 8 words | "From one specialist to full AI" |
+| Oil & Gas Companies | Hero | "Software and AI for oil and gas, from reservoir to retail" | 11 words | "Software and AI for oil and gas" |
+| Renewables & Utilities | Hero | "Generation, grid and customers on one set of data" | 9 words | "Generation, grid and customers, one dataset" |
+| Renewables & Utilities | Balancing | "Generation, storage and demand, balanced in real time." | 8 words | "Supply and demand, balanced live" |
+| Energy ISVs | Hero | "Get your software ready for real energy sites" | 8 words | "Software ready for real energy sites" |
+| Oil Service Companies | Hero | "Software for oil service companies that run many jobs at once" | 11 words | "Software for many jobs at once" |
+
 Every page was read against the [messaging guide](messaging-guide.md). This list holds only lines that break a rule. Nothing here has been changed on the site: spelling and grammar were fixed directly, everything below needs a decision on wording.
 
 Rules checked: ScaleIQ owns and connects, the companies do the work; no hint of ScaleIQ's age; no "permanent capital", "no exit" or promise about how long we hold a company; "buy-and-build", never "roll-up"; never "private equity firm" alone; no past employers; group figures read "across the group"; no invented numbers or quotes; headings of 2 to 7 words; plain, calm, professional tone.
