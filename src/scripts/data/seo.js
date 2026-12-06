@@ -2,7 +2,7 @@
    Title: "Page name | ScaleIQ". Description: one plain sentence, under 160 characters.
    SITE is the live address. Change it here, in index.html, robots.txt and sitemap.xml when the site gets its own domain. */
 window.SXSEO = (() => {
-  const SITE = 'https://scaleiq-v2.vercel.app';
+  const SITE = 'https://scaleiqglobal.ogesone.com';
   const OG = 'img/hero/refinery-dusk.jpg';
   const P = {
     '/': ['Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales specialist AI companies for the energy industry, and gives energy companies one place to find them.'],
