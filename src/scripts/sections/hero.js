@@ -271,7 +271,7 @@ const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria
   <div class="hv-copy"><div class="wrap hv-grid">
     <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <span class="hv-l2">building for tomorrow</span></h1>
     <form class="sx-ask hv-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
-      <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="How many portfolio companies does ScaleIQ have?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
+      <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="What does ScaleIQ do?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
       <p class="sx-ask-miss" hidden>We couldn't find a page for that. <a href="#/contact">Ask us directly</a> and a real person will reply.</p></form>
   </div></div>
   <p class="sx-vh">An aerial view over the energy industry: rigs, wind turbines, tanks, solar arrays, pylons, refineries and engineering offices, with glass towers among them for energy technology companies. As you scroll, three gold scans pass over the city and narrow it down to a few companies, which turn gold and link up as one group.</p>
@@ -279,48 +279,35 @@ const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria
 </div></div>
 </section>`;
 
-/* Ask ScaleIQ: same questions and page routing as the Ask box on scaleiqglobal.ogesone.com, pointed at this site's pages. The questions type themselves in the box. */
-const SX_ASK_Q = ['How many portfolio companies does ScaleIQ have?', 'How do I become a ScaleIQ portfolio company?', 'What do portfolio companies receive after joining?', 'What does ScaleIQ look for in a portfolio company?', 'Does ScaleIQ take a majority stake?', 'Tell me about Oges', "What's ScaleIQ's investment approach?", "Tell me about ScaleIQ's founder", "Who's on ScaleIQ's leadership team?", 'Can ScaleIQ build software for my energy company?', 'Is ScaleIQ hiring?'];
-const SX_ASK_ROUTES = [
-  [['how many', 'portfolio companies does', 'number of companies'], '/about/companies'],
-  [['how do i become', 'become a scaleiq', 'become a portfolio', 'join scaleiq', 'want to join', 'sell my company', 'acquire my company'], '/contact/founders'],
-  [['receive', 'after joining', 'what happens', 'benefit', 'what do i get'], '/about/impact'],
-  [['what we look for', 'look for', 'look at', 'company strong', 'criteria', 'qualify', 'does scaleiq acquire', 'what kind of companies'], '/about/companies'],
-  [['majority stake', 'how much equity', 'ownership'], '/about/companies'],
-  [['how long does', 'how long will', 'process take'], '/contact/founders'],
-  [['investment policy', 'how does scaleiq invest', 'investment approach', 'how we grow'], '/about/overview'],
-  [['oges', 'wipa', 'hvms', 'udbhav'], '/about/companies'],
-  [['founder', 'who started', 'ceo'], '/about/founders-note'],
-  [['leadership', 'management team', 'who runs'], '/about/leadership'],
-  [['build software', 'digital partner', 'engineering partner', 'ai services', 'ai partner'], '/serve'],
-  [['what services', 'operations offer'], '/services'],
-  [['serve', 'clients', 'who do you work with'], '/serve'],
-  [['who is scaleiq', 'what is scaleiq', 'tell me about scaleiq', 'what does scaleiq do', 'your business model'], '/about/overview'],
-  [['culture', 'work environment', "what's it like to work there"], '/about/join-us'],
-  [['careers', 'jobs', 'hiring', 'open roles', 'join the team'], '/about/join-us'],
-  [['case study', 'case studies', 'examples of your work', 'past projects'], '/resources/case-studies'],
-  [['blog', 'articles', 'insights'], '/resources/blogs'],
-  [['invest in scaleiq', 'investor', 'funding scaleiq'], '/contact/investors'],
-  [['partner with scaleiq', 'partnership', 'reseller', 'alliance'], '/contact/partners'],
-  [['contact', 'get in touch', 'talk to someone'], '/contact']
-];
+/* Ask ScaleIQ: its questions, the pages they open and the matching rules are in scripts/data/ask.js
+   (readable copy: docs/content/ask-scaleiq.md). The box types questions that fit what the hero is showing. */
 function sxHeroInit() {
   // the hero animation; set up again when the screen crosses between phone and desktop layouts
   let off = sxSearchInit(); const mq = matchMedia('(max-width: 980px)'), remode = () => { off(); off = sxSearchInit(); }; mq.addEventListener('change', remode);
   const f = document.querySelector('.sx-ask'), inp = f.querySelector('input'), miss = f.querySelector('.sx-ask-miss');
   // the questions type themselves; hovering holds the current one, clicking into the box stops them
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pen = document.createElement('canvas').getContext('2d'); let q = 0, n = 0, back = false, timer = 0, off2 = still;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pen = document.createElement('canvas').getContext('2d'); let n = 0, back = false, timer = 0, off2 = still;
+  // which part of the hero story is on screen (see SX_ASK_STAGES); the next question comes from that part
+  const track = document.querySelector('#top .hv-track'), cv = document.querySelector('#top .hv-cv');
+  const stageNow = () => { if (!track || !cv) return 0; const span = track.offsetHeight - cv.clientHeight, p = span > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span)) : 0;
+    let k = 0; SX_ASK_STAGES.forEach((st, i) => { if (p >= st.from) k = i; }); return k; };
+  let stage = -1, qi = 0, cur = '';
+  const nextQ = () => { const k = stageNow(), list = SX_ASK_STAGES[k].questions; if (k !== stage) { stage = k; qi = 0; } else qi = (qi + 1) % list.length; cur = list[qi]; };
+  nextQ();
   const put = s => { const c = getComputedStyle(inp), p = getComputedStyle(inp, '::placeholder'); pen.font = `${p.fontWeight} ${p.fontSize} ${p.fontFamily}`; inp.placeholder = s;
     const room = inp.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 4; inp.style.textIndent = Math.min(0, room - pen.measureText(s).width) + 'px'; };   // narrow phones: the line slides along as it types
-  const tick = () => { if (off2) return; const s = SX_ASK_Q[q];
-    if (back) { n--; if (n <= 0) { back = false; q = (q + 1) % SX_ASK_Q.length; } } else if (++n >= s.length) { back = true; put(s); timer = setTimeout(tick, 1400); return; }
+  const tick = () => { if (off2) return; const s = cur;
+    if (back) { n--; if (n <= 0) { back = false; nextQ(); } } else if (++n >= s.length) { back = true; put(s); timer = setTimeout(tick, 1400); return; }
     put(s.slice(0, Math.max(n, 0))); timer = setTimeout(tick, back ? 22 : 45); };
-  const hold = () => { if (off2) return; clearTimeout(timer); n = SX_ASK_Q[q].length; back = true; put(SX_ASK_Q[q]); }, free = () => { if (off2) return; clearTimeout(timer); timer = setTimeout(tick, 600); };
-  const stop = () => { if (off2) return; off2 = true; clearTimeout(timer); inp.placeholder = SX_ASK_Q[q]; inp.style.textIndent = ''; };
+  const hold = () => { if (off2) return; clearTimeout(timer); n = cur.length; back = true; put(cur); }, free = () => { if (off2) return; clearTimeout(timer); timer = setTimeout(tick, 600); };
+  const stop = () => { if (off2) return; off2 = true; clearTimeout(timer); inp.placeholder = cur; inp.style.textIndent = ''; };
   inp.addEventListener('focus', stop); f.addEventListener('mouseenter', hold); f.addEventListener('mouseleave', free); tick();
+  // scrolled into another part of the story: let the current question go now, so the next one fits what is on screen
+  const onStage = () => { if (off2 || f.matches(':hover') || stageNow() === stage || (back && n <= 0)) return; clearTimeout(timer); back = true; timer = setTimeout(tick, 22); };
+  addEventListener('scroll', onStage, { passive: true });
   const go = e => { e.preventDefault(); stop(); const t = (inp.value.trim() || inp.placeholder).toLowerCase(); if (!t) return;
-    const hit = SX_ASK_ROUTES.find(r => r[0].some(k => t.includes(k)));
-    if (hit) { miss.hidden = true; location.hash = '#' + hit[1]; } else miss.hidden = false; };
+    const page = sxAskRoute(t);
+    if (page) { miss.hidden = true; location.hash = '#' + page; } else miss.hidden = false; };
   f.addEventListener('submit', go);
-  return () => { mq.removeEventListener('change', remode); off(); off2 = true; clearTimeout(timer); };
+  return () => { mq.removeEventListener('change', remode); removeEventListener('scroll', onStage); off(); off2 = true; clearTimeout(timer); };
 }
