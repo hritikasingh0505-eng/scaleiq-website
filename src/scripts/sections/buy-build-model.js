@@ -496,20 +496,16 @@ const SXBB = (() => {
 })();
 
 const sxModel = () => {
-  const STEPS = [
-    ['01', 'Acquire', 'We buy energy technology companies across oil and gas, renewables, pipelines and monitoring.'],
-    ['02', 'Grow', 'We back each company with capital, people, new clients and a network of peer companies.'],
-    ['03', 'Connect', 'Our companies work together in the ScaleIQ universe. We bring them energy clients, served by one company or several together.']
-  ];
+  const STEPS = [['01', 'Acquire'], ['02', 'Federate'], ['03', 'Re-rate']];   // the model's names (docs/content/messaging-guide.md)
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
-    <div class="sxm-head"><h2 id="sxm-h">From one company to the ScaleIQ universe</h2>
-      <p class="lead">We bring specialist energy AI companies into one connected group: the ScaleIQ universe. It works in three steps.</p></div>
+    <div class="sxm-head"><span class="eyebrow">Our model</span><h2 id="sxm-h">From one company to the ScaleIQ universe</h2></div>
+    <div class="sxm-body">
     <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D scene: the ScaleIQ core with seven portfolio companies around it, shown by industry: a pump jack, a solar field, a camera mast, an offshore rig, wind turbines, a control room and a pipeline. ScaleIQ acquires them, helps each grow on its own, and they connect with each other. Drag or use the arrow keys to turn it."></canvas><div class="sxm-ov" aria-hidden="true"></div></div>
     <div class="sxm-rail">
       <div class="sxm-track" aria-hidden="true"><i class="sxm-fill"><b class="sxm-knob"></b></i></div>
-      <div class="sxm-steps" role="tablist" aria-label="How the model works">${STEPS.map((s, i) => `<button type="button" role="tab" class="sxm-step" id="sxm-t${i}" aria-selected="false"><i class="sxm-dot" aria-hidden="true"></i><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span><span class="sxm-sp">${s[2]}</span></button>`).join('')}</div>
-      <p class="sxm-desc" aria-live="polite">${STEPS[0][2]}</p>
+      <div class="sxm-steps" role="tablist" aria-label="How the model works">${STEPS.map((s, i) => `<button type="button" role="tab" class="sxm-step" id="sxm-t${i}" aria-selected="false"><i class="sxm-dot" aria-hidden="true"></i><span class="sxm-n">${s[0]}</span><span class="sxm-st">${s[1]}</span></button>`).join('')}</div>
+    </div>
     </div>
   </div>
 </section>`;
@@ -518,16 +514,16 @@ function sxModelInit() {
   const m = document.getElementById('model'); if (!m) return () => {};
   const tabs = [...m.querySelectorAll('.sxm-step')];
   // the gold bar on the active card fills over that step's length
-  const desc = m.querySelector('.sxm-desc'), fill = m.querySelector('.sxm-fill');
+  const fill = m.querySelector('.sxm-fill');
   // one gold line for the whole story: during step i it runs from i/3 to (i+1)/3 of the rail, with a dot at its tip
   const mark = (i, ms) => { tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-selected', k === i); });
     if (fill) { fill.style.setProperty('--a', (i / 3 * 100).toFixed(3) + '%'); fill.style.setProperty('--b', ((i + 1) / 3 * 100).toFixed(3) + '%'); fill.style.setProperty('--sxm-d', ms + 'ms');
       fill.classList.remove('run'); void fill.offsetWidth; fill.classList.add('run'); }
-    if (desc) { desc.classList.remove('in'); void desc.offsetWidth; desc.textContent = tabs[i].querySelector('.sxm-sp').textContent; desc.classList.add('in'); } };
+  };
   let E = null; try { E = SXBB.create(m.querySelector('.sxm-cv'), mark); } catch (e) { E = null; }
   if (!E) { m.classList.add('sxm-static'); return () => {}; }
   tabs.forEach((b, i) => { b.addEventListener('click', () => E.setStep(i));
-    b.addEventListener('keydown', e => { const k = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3 }[e.key]; if (k !== undefined) { e.preventDefault(); tabs[k].focus(); E.setStep(k); } }); });
+    b.addEventListener('keydown', e => { const k = { ArrowRight: (i + 1) % 3, ArrowDown: (i + 1) % 3, ArrowLeft: (i + 2) % 3, ArrowUp: (i + 2) % 3 }[e.key]; if (k !== undefined) { e.preventDefault(); tabs[k].focus(); E.setStep(k); } }); });
   let played = false;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { E.show(e.isIntersecting); if (e.isIntersecting && !played && e.intersectionRatio > .35) { played = true; E.play(); } }), { threshold: [0, .35] }) : null;
   if (io) io.observe(m.querySelector('.sxm-stage')); else { E.show(true); E.play(); }

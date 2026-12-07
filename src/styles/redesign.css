@@ -3236,6 +3236,29 @@ html body[data-route="/"] #view#view#view#view#view :is(.ib-core span,.sx-statem
   #view #model .sxm-tag.sxm-big{padding:8px 14px}
 }
 
+/* ================= Our model (2026-12-07): eyebrow + heading, then the 3D story with its three steps beside it =================
+   Desktop: one screen. The steps sit in a vertical list on the left (01 Acquire, 02 Federate, 03 Re-rate) with the gold
+   progress line running down them; the 3D scene takes the rest. Phones and small screens: the steps stay as a row under the scene. */
+#view #model .sxm-head .eyebrow{justify-content:center}
+#view #model .sxm-head h2{margin-top:14px!important}
+#view #model .sxm-body{display:flex;flex-direction:column}
+@media (min-width:981px) and (min-height:620px){
+  #view #model .sxm-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:clamp(170px,15vw,220px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:clamp(16px,2.4vw,40px);align-items:center;margin-top:clamp(8px,1.6vh,18px)}
+  #view #model .sxm-stage{grid-column:2;grid-row:1;height:100%;margin:0}
+  #view #model .sxm-rail{grid-column:1;grid-row:1;margin:0;align-self:center}
+  /* the line runs down the left edge of the list; each step's dot sits on it, the gold fill grows downward */
+  #view #model .sxm-track{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  #view #model .sxm-fill{left:0;top:0;width:2px;height:var(--b,0%);background:linear-gradient(180deg,rgba(216,178,90,.55),#D8B25A)}
+  #view #model .sxm-fill.run{animation-name:sxmRunV}
+  #view #model .sxm-knob{left:-6px;right:auto;top:auto;bottom:-7px}
+  #view #model .sxm-steps{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);height:clamp(230px,34vh,330px);margin:0;gap:0}
+  #view #model .sxm-step{display:flex;flex-direction:row;align-items:baseline;gap:10px;padding:0 0 0 28px;margin:0;align-self:start}
+  #view #model .sxm-dot{left:0;top:7px}
+  #view #model .sxm-step .sxm-st::after{bottom:-5px}
+}
+@keyframes sxmRunV{from{height:var(--a)}to{height:var(--b)}}
+@media (prefers-reduced-motion:reduce){#view #model .sxm-fill.run{animation:none}}
+
 /* ================= Homepage: apple-design pass (scoped to the homepage only) =================
    1 Response: feedback on press (pointer-down), no tap flash, no tap delay, no text selection on controls.
    2 Hover only where there is a real hover: touch screens never keep a card lifted or a button filled after a tap.
