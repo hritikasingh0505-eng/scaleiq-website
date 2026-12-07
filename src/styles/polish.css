@@ -76,6 +76,11 @@ html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html b
 html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #46586E !important; }
 html body #view#view#view#view#view#view .eyebrow + :is(h2, blockquote, p) { margin-top: 0 !important; }
 html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
+/* Every other small label (step numbers, card tags, side notes, pager words) tracks like the eyebrow.
+   Sizes, colours and capitals stay as each page set them; only weight and letter spacing line up. */
+html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-tab-num, .sx-num, .company-k, .cnt2, .oc-chip, .cx-n, .sv-n, .fn-toggle span, .btitle, .longs .n, .idx .n, .ab-pn-k, .kx-k, .kx-n, .toc-h, .card > .num, .pager small, .quote cite, .eng-note) { font-weight: 600 !important; letter-spacing: .06em !important; }
+/* labels inside the product pictures (dashboards, letter, layer cards) keep their weight, so they still read as software */
+html body #view#view#view#view#view#view#view#view#view#view :is(.wb, .wb b, .twin-top .live, .twin-top .clock, .dp-k, .dg small, .cu-layer span, .kl-conf) { letter-spacing: .06em !important; }
 /* case study pages open on a dark photo banner */
 body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: rgba(255, 255, 255, .78); }
 body[data-route^="/resources/case-studies/"] #crumbs b { color: #fff; }
