@@ -65,8 +65,8 @@ const SXSEARCH = (() => {
       if (r < .24) { c.type = 'tech'; c.tech = true; c.s = 1 + rnd() * .35; [c.d, c.str] = TECH[Math.floor(rnd() * TECH.length)]; c.why = WHY[Math.floor(rnd() * WHY.length)]; }
       else if (r < .42) { c.type = 'office'; c.s = 1; c.h0 = .8 + Math.pow(rnd(), 2.2) * 5; [c.d, c.str] = SERVICES[Math.floor(rnd() * SERVICES.length)]; }
       else { const S = SECTOR[c.ci]; c.type = S[Math.floor(rnd() * S.length)]; c.s = 1.35 + rnd() * .35; [c.d, c.str] = KIND[c.type]; } });
-    // the few that meet the bar: Oges, plus technology companies placed where the last view shows them
-    // (desktop: a compact group above the headline, so the gold circle round it reads as one group)
+    // the few that meet the bar: technology companies placed where the last view shows them
+    // (desktop: a compact group above the headline, so it reads as one group)
     const locked = [], ringN = small ? 6 : 10;
     { const tc = new THREE.PerspectiveCamera(34, 1, 1, 700); frameCam(tc, ...(small ? [390, 844] : [4, 3])); tc.position.set(...END[0]); tc.lookAt(V(END[1])); tc.updateMatrixWorld();
       const rc = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
@@ -79,7 +79,7 @@ const SXSEARCH = (() => {
       // the ring follows the order on screen, so its links never cross
       const P = new Map(locked.map(c => { const q = new THREE.Vector3(c.x, 2, c.z).project(tc); return [c, [q.x, q.y]]; })), ring = locked.slice(0, ringN), mid = [0, 1].map(i => ring.reduce((s, c) => s + P.get(c)[i], 0) / ringN);
       const turn = c => Math.atan2(P.get(c)[1] - mid[1], P.get(c)[0] - mid[0]), t0 = turn(ring[0]), back = c => (t0 - turn(c) + Math.PI * 4) % (Math.PI * 2); ring.sort((x, y) => back(x) - back(y)); locked.splice(0, ringN, ...ring);
-      const a = locked[0]; a.d = 'OGES · UPSTREAM OIL & GAS TECHNOLOGY'; a.str = 'UPSTREAM SOFTWARE AND AI'; a.lock = 'ALREADY PART OF SCALEIQ'; }
+    }
     // what ScaleIQ learns about each technology company: on its radar, good potential, or not for us; then in progress / under review
     field.forEach(c => { if (!c.tech) return; if (c.lock) { c.cat = 'pot'; return; }
       const r = rnd(); c.cat = r < .3 ? 'out' : r < .65 ? 'radar' : 'pot'; c.status = c.cat === 'pot' && rnd() < .7 ? 'IN PROGRESS' : 'UNDER REVIEW'; });
@@ -124,18 +124,18 @@ const SXSEARCH = (() => {
     /* ---------- decision tags: as each scan passes, three companies near it say what ScaleIQ decided about them ----------
        scan 1 finds out what each company is, scan 2 keeps the technology companies with potential, scan 3 makes the shortlist;
        then the chosen ones are selected. Plain words, sentence case, so a first-time visitor can follow the search. */
-    const sc = t => { const x = t.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bepc\b/g, 'EPC').replace(/\biot\b/g, 'IoT').replace(/\boges\b/g, 'Oges'); return x[0].toUpperCase() + x.slice(1); };
-    const nameOf = c => c.lock === 'ALREADY PART OF SCALEIQ' ? 'Oges' : c.tech ? sc(c.str) : sc(c.d);
+    const sc = t => { const x = t.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bepc\b/g, 'EPC').replace(/\biot\b/g, 'IoT'); return x[0].toUpperCase() + x.slice(1); };
+    const nameOf = c => c.tech ? sc(c.str) : sc(c.d);
     const SCANS = [{ p0: .06, p1: .22, pass: c => passA(c), pick: ['tech', 'energy', 'tech'],
         say: c => [nameOf(c), c.tech ? 'Energy technology company' : 'Energy company', c.tech ? 'k' : ''] },
       { p0: .22, p1: .38, pass: c => passB(c), pick: ['energy', 'techOut', 'techGood'],
         say: c => !c.tech ? [nameOf(c), 'Not a technology company · not for us', 'x'] : c.cat === 'out' ? [nameOf(c), sc(c.why) + ' · not for us', 'x'] : [nameOf(c), c.cat === 'radar' ? 'On our radar' : 'Good potential', 'k'] },
       { p0: .38, p1: .53, pass: c => passC(c), pick: ['chosen', 'review', 'chosen'],
         say: c => [nameOf(c), c.lock ? 'Shortlisted' : c.status === 'UNDER REVIEW' ? 'Under review' : 'In progress', c.lock ? 'c' : 'k'] },
-      { p0: .53, p1: .615, pass: () => 99, pick: ['oges', 'chosen'],
-        say: c => [nameOf(c), c.lock === 'ALREADY PART OF SCALEIQ' ? 'Already part of ScaleIQ' : 'Selected by ScaleIQ', 'g'] }];
+      { p0: .53, p1: .615, pass: () => 99, pick: ['chosen', 'chosen'],
+        say: c => [nameOf(c), 'Selected by ScaleIQ', 'g'] }];
     const KINDS = { tech: c => c.tech && !c.lock && c.cat !== 'out', techOut: c => c.tech && !c.lock && c.cat === 'out', techGood: c => c.tech && !c.lock && c.cat !== 'out',
-      energy: c => !c.tech, chosen: c => c.lock && c.lock !== 'ALREADY PART OF SCALEIQ', review: c => c.tech && !c.lock && c.cat !== 'out', oges: c => c.lock === 'ALREADY PART OF SCALEIQ' };
+      energy: c => !c.tech, chosen: c => !!c.lock, review: c => c.tech && !c.lock && c.cat !== 'out' };
     const pool = (small ? [0, 1] : [0, 1, 2]).map(() => { const e = document.createElement('div'); e.className = 'hv-note'; e.innerHTML = '<b></b><span></span>'; (o.notes || o.hud).appendChild(e); return { e, c: null, k: '' }; });
     let shown3 = -1, picks = [];
     const top3 = c => v.set(c.x, (c.h || 4) + 1.2, c.z).project(cam), onScr = q => [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H];
@@ -148,19 +148,13 @@ const SXSEARCH = (() => {
       pool.forEach(n => { if (!n.c || si < 0) { n.e.style.opacity = 0; return; } const S = SCANS[si], b = S.pass(n.c), fade = 1 - cl((p - (S.p1 - .012)) / .012), op = cl((b - 2) / 5) * fade;
         const [x0, y0] = onScr(top3(n.c)), y = Math.max(n.e.offsetHeight + 96, y0), hw = n.e.offsetWidth / 2 + 10, x = Math.min(W - hw, Math.max(hw, x0)); n.e.style.opacity = (y < copyY - 30 ? op : 0).toFixed(3); n.e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; }); };
 
-    /* ---------- the group at the end: the rest of the city pales, a gold circle draws round the chosen companies ---------- */
-    const GC = locked.reduce((a, c) => [a[0] + c.x / locked.length, a[1] + c.z / locked.length], [0, 0]), GR = Math.max(...locked.map(c => Math.hypot(c.x - GC[0], c.z - GC[1]))) + (small ? 3.2 : 5.5);
-    const circPts = []; for (let k = 0; k < 160; k++) { const a = k / 160 * Math.PI * 2; circPts.push(new THREE.Vector3(GC[0] + Math.cos(a) * GR, .08, GC[1] + Math.sin(a) * GR)); }
-    const circM = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: .95 }), circ = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(circPts, true), 480, small ? .32 : .26, 8, true), circM);
-    circ.geometry.setDrawRange(0, 0); scene.add(circ);
-    const tintT = tex(256, 256, (x, w) => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(216,178,90,.10)'); g.addColorStop(.85, 'rgba(216,178,90,.20)'); g.addColorStop(.98, 'rgba(216,178,90,.36)'); g.addColorStop(1, 'rgba(216,178,90,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
-    const tintM = new THREE.MeshBasicMaterial({ map: tintT, transparent: true, opacity: 0, depthWrite: false }), tint = new THREE.Mesh(new THREE.CircleGeometry(GR, 96), tintM); tint.rotation.x = -Math.PI / 2; tint.position.set(GC[0], .04, GC[1]); scene.add(tint);
+    /* ---------- the group at the end: the rest of the city pales and goes soft, so the chosen companies and their links stand out ---------- */
     const PALE = new THREE.Color(0xE9EEF4);
-    // focus: at the end the city goes soft (blurred and paler) while the chosen group stays sharp. The group, its links and its
-    // circle are also on layer 1 and are drawn a second time, sharp, on a transparent canvas laid over the city
+    // focus: at the end the city goes soft (blurred and paler) while the chosen group stays sharp. The group and its
+    // links are also on layer 1 and are drawn a second time, sharp, on a transparent canvas laid over the city
     let R2 = null, cv2 = null, focus = 0;
     try { cv2 = document.createElement('canvas'); cv2.className = 'hv-cv2'; canvas.after(cv2); R2 = new THREE.WebGLRenderer({ canvas: cv2, antialias: true, alpha: true }); R2.setPixelRatio(R.getPixelRatio()); R2.setClearColor(0x000000, 0); } catch (e) { R2 = null; if (cv2) cv2.remove(); cv2 = null; }
-    { const fm = new Set([...locked.flatMap(c => [c.bm, c.bandM, c.ringM]), glMat, glDot, circM]); scene.traverse(x => { if (x.isLight || (x.material && fm.has(x.material))) x.layers.enable(1); }); }
+    { const fm = new Set([...locked.flatMap(c => [c.bm, c.bandM, c.ringM]), glMat, glDot]); scene.traverse(x => { if (x.isLight || (x.material && fm.has(x.material))) x.layers.enable(1); }); }
 
     /* ---------- the scroll story ---------- */
     const KV = KEYS.map(k => [k[0], V(k[1]), V(k[2])]), look = new THREE.Vector3(), v = new THREE.Vector3(); let st = {}, lensOn = 0, copyY = H;
@@ -201,7 +195,6 @@ const SXSEARCH = (() => {
       GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); g.A.set(a.x, a.h + .3, a.z); g.B.set(b.x, b.h + .3, b.z); B3.lerpVectors(g.A, g.B, Math.max(e, .001));
         rod(g.m, g.A, B3, small ? .07 + .07 * linkT : .09 + .19 * linkT); g.m.visible = e > .01; g.dot.visible = e >= 1; g.dot.scale.setScalar(1 + .9 * linkT); }); glMat.opacity = linkT;
       focus = ease(cl((build - .08) / .4));   // how soft the city is: none until the group starts to link up (links: thinner on phones, whose camera is closer)
-      const ringT = ease(cl((build - .42) / .32)); circ.geometry.setDrawRange(0, Math.floor(ringT * 480) * 8 * 6); circ.visible = ringT > .002; tintM.opacity = .9 * cl(ringT * 1.4 - .3);
       notesAt(p);
       linksLive = GL.some(g => g.dot.visible); moveDots(now);
       lensOn = small || still ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
