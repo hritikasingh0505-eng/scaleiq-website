@@ -1480,7 +1480,20 @@ function buildChrome() {
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
     ${MENU.map(m => col(E(m.l), m.items || [['Home', '/'], ['About ScaleIQ', m.href]])).join('')}</div>
     <div class="wordmark"><p id="wordmark" aria-hidden="true">SCALEIQ</p></div>
-    <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="#/privacy">Privacy Policy</a></div></div>`;
+    <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><span class="copy-r"><a href="#/privacy">Privacy Policy</a><button type="button" class="to-top" data-to-top>Back to top <span aria-hidden="true">↑</span></button></span></div></div>`;
+  // Back to top: a short glide over the last stretch only. On long pages the jump to about 1.5 screens from the top is
+  // instant, because gliding through every 3D scene on the way drops to ~12 fps. Any wheel or touch stops the glide.
+  $('[data-to-top]').addEventListener('click', () => {
+    const de = document.documentElement, sb = de.style.scrollBehavior;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { toTop(); return; }
+    de.style.scrollBehavior = 'auto';
+    const near = innerHeight * 1.5; if (scrollY > near) window.scrollTo(0, near);
+    const o = { y: scrollY };
+    const done = () => { de.style.scrollBehavior = sb; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+    const tw = gsap.to(o, { y: 0, duration: .7, ease: 'power2.inOut', onUpdate: () => window.scrollTo(0, o.y), onComplete: done });
+    const stop = () => { tw.kill(); done(); };
+    addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true });
+  });
 }
 function markNav(path) {
   // the active top item is the one whose page or dropdown contains this page (sub-pages count: /serve/oil-gas → Our Work)
