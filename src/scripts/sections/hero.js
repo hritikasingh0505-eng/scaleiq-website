@@ -155,8 +155,12 @@ const SXSEARCH = (() => {
     circ.geometry.setDrawRange(0, 0); scene.add(circ);
     const tintT = tex(256, 256, (x, w) => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(216,178,90,.10)'); g.addColorStop(.85, 'rgba(216,178,90,.20)'); g.addColorStop(.98, 'rgba(216,178,90,.36)'); g.addColorStop(1, 'rgba(216,178,90,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
     const tintM = new THREE.MeshBasicMaterial({ map: tintT, transparent: true, opacity: 0, depthWrite: false }), tint = new THREE.Mesh(new THREE.CircleGeometry(GR, 96), tintM); tint.rotation.x = -Math.PI / 2; tint.position.set(GC[0], .04, GC[1]); scene.add(tint);
-    const uni = document.createElement('div'); uni.className = 'hv-note big'; uni.innerHTML = '<span>The ScaleIQ universe</span>'; (o.notes || o.hud).appendChild(uni);
     const PALE = new THREE.Color(0xE9EEF4);
+    // focus: at the end the city goes soft (blurred and paler) while the chosen group stays sharp. The group, its links and its
+    // circle are also on layer 1 and are drawn a second time, sharp, on a transparent canvas laid over the city
+    let R2 = null, cv2 = null, focus = 0;
+    try { cv2 = document.createElement('canvas'); cv2.className = 'hv-cv2'; canvas.after(cv2); R2 = new THREE.WebGLRenderer({ canvas: cv2, antialias: true, alpha: true }); R2.setPixelRatio(R.getPixelRatio()); R2.setClearColor(0x000000, 0); } catch (e) { R2 = null; if (cv2) cv2.remove(); cv2 = null; }
+    { const fm = new Set([...locked.flatMap(c => [c.bm, c.bandM, c.ringM]), glMat, glDot, circM]); scene.traverse(x => { if (x.isLight || (x.material && fm.has(x.material))) x.layers.enable(1); }); }
 
     /* ---------- the scroll story ---------- */
     const KV = KEYS.map(k => [k[0], V(k[1]), V(k[2])]), look = new THREE.Vector3(), v = new THREE.Vector3(); let st = {}, lensOn = 0, copyY = H;
@@ -195,9 +199,9 @@ const SXSEARCH = (() => {
           const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
         Object.assign(b, { left: x0 - 9 + 'px', top: y0 - 9 + 'px', width: x1 - x0 + 18 + 'px', height: y1 - y0 + 18 + 'px', opacity: op, display: y1 + 12 > copyY ? 'none' : 'block' }); });
       GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); g.A.set(a.x, a.h + .3, a.z); g.B.set(b.x, b.h + .3, b.z); B3.lerpVectors(g.A, g.B, Math.max(e, .001));
-        rod(g.m, g.A, B3, .09 + .11 * linkT); g.m.visible = e > .01; g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+        rod(g.m, g.A, B3, small ? .07 + .07 * linkT : .09 + .19 * linkT); g.m.visible = e > .01; g.dot.visible = e >= 1; g.dot.scale.setScalar(1 + .9 * linkT); }); glMat.opacity = linkT;
+      focus = ease(cl((build - .08) / .4));   // how soft the city is: none until the group starts to link up (links: thinner on phones, whose camera is closer)
       const ringT = ease(cl((build - .42) / .32)); circ.geometry.setDrawRange(0, Math.floor(ringT * 480) * 8 * 6); circ.visible = ringT > .002; tintM.opacity = .9 * cl(ringT * 1.4 - .3);
-      { const uo = cl((ringT - .75) / .2); uni.style.opacity = uo.toFixed(3); if (uo > 0) { v.set(GC[0], 0, GC[1] - GR).project(cam); const ux = (v.x + 1) / 2 * W, uy = Math.max(96, (1 - v.y) / 2 * H - 14); uni.style.transform = `translate(${ux.toFixed(1)}px, ${uy.toFixed(1)}px) translate(-50%, -100%)`; } }
       notesAt(p);
       linksLive = GL.some(g => g.dot.visible); moveDots(now);
       lensOn = small || still ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
@@ -236,15 +240,17 @@ const SXSEARCH = (() => {
       if (!scrolled && !glide && !linksLive) return;
       R.setScissorTest(false); R.setViewport(0, 0, W, H); R.render(scene, cam);
       if (lensOn > 0) { const x = cur[0] - LS / 2, y = H - cur[1] - LS / 2; R.setScissorTest(true); R.setScissor(x, y, LS, LS); R.setViewport(x, y, LS, LS); R.render(scene, lensCam); R.setScissorTest(false); }
+      if (R2) { const on = focus > .01; canvas.style.filter = on ? `blur(${(4.5 * focus).toFixed(2)}px) saturate(${(1 - .35 * focus).toFixed(3)})` : ''; cv2.style.opacity = on ? '1' : '0';
+        if (on) { const bg = scene.background; scene.background = null; cam.layers.set(1); R2.render(scene, cam); cam.layers.set(0); scene.background = bg; } }
       if (onFrame && scrolled) onFrame(p); };
     const loop = now => { raf = 0; if (!visible) return; draw(now); raf = requestAnimationFrame(loop); };
-    const resize = () => { W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight); copyY = o.copyTop(); R.setSize(W, H, false); frameCam(cam); draw(performance.now(), true); };
+    const resize = () => { W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight); copyY = o.copyTop(); R.setSize(W, H, false); if (R2) R2.setSize(W, H, false); frameCam(cam); draw(performance.now(), true); };
     if (!small && !still) { addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave); }
     resize();
     return { resize, setP(x, jump) { pT = cl(x); if (jump) { p = pT; dirty = true; } }, onFrame(f) { onFrame = f; f(p); },
       show(on) { visible = on; if (on && !still && !raf) { last = 0; dirty = true; raf = requestAnimationFrame(loop); } },
       dispose() { visible = false; cancelAnimationFrame(raf); removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); o.hud.textContent = ''; if (o.notes) o.notes.textContent = ''; o.tag.textContent = '';
-        scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); sky.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };
+        scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); sky.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); if (R2) { R2.dispose(); if (R2.forceContextLoss) R2.forceContextLoss(); cv2.remove(); } canvas.style.filter = ''; } };
   }
   return { create };
 })();
