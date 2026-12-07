@@ -1486,7 +1486,8 @@ function markNav(path) {
   // the active top item is the one whose page or dropdown contains this page (sub-pages count: /serve/oil-gas → Our Work)
   const hit = (m, p) => m.href === p || (m.items || []).some(it => p === it[1] || (it[1] !== '/' && p.indexOf(it[1] + '/') === 0));
   let act = MENU.findIndex(m => hit(m, path));
-  if (act < 0 && /^\/about\//.test(path)) act = 0;
+  // pages outside the dropdowns (e.g. the Founder's Note) light up their own group, not About
+  if (act < 0) { const g = { about: 'About', people: 'People & Culture', portfolio: 'Portfolio' }[grpOf(path)]; if (g) act = MENU.findIndex(m => m.l === g); }
   $$('.links>li').forEach((li, i) => li.classList.toggle('act', act === i));
   $$('.dd a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + path));
 }
