@@ -26,7 +26,7 @@ const SXSEARCH = (() => {
     let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
     const small = !!o.small, still = !!o.still, V = a => new THREE.Vector3(...a);
     let W = Math.max(1, canvas.clientWidth), H = Math.max(1, canvas.clientHeight);
-    R.setPixelRatio(small ? Math.min(1.5, devicePixelRatio || 1) : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
+    R.setPixelRatio(Math.min(small ? 1.5 : 2, devicePixelRatio || 1));   // as sharp as the screen, never sharper
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;   // nothing moves, so the shadows are drawn once
     const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xC9D6E4, 160, 360);
     const tex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); return new THREE.CanvasTexture(c); };
@@ -106,7 +106,9 @@ const SXSEARCH = (() => {
     const rod = (m, a, b, r) => { DV.subVectors(b, a); const L = DV.length(); m.position.addVectors(a, b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(UP, DV.normalize()); m.scale.set(r, L, r); };
     const glMat = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0 }), glDot = new THREE.MeshBasicMaterial({ color: 0xFFF3D2 });
     const GL = [...[...Array(ringN)].map((_, k) => [k, (k + 1) % ringN]), ...(small ? [[6, 0], [6, 2], [6, 4]] : [[10, 11], [10, 0], [10, 3], [10, 7], [11, 2], [11, 5], [11, 8]])]
-      .map(([i, j]) => { const m = new THREE.Mesh(rodGeo, glMat), dot = new THREE.Mesh(dotGeo, glDot); scene.add(m, dot); return { a: locked[i], b: locked[j], m, dot }; });
+      .map(([i, j]) => { const m = new THREE.Mesh(rodGeo, glMat), dot = new THREE.Mesh(dotGeo, glDot); scene.add(m, dot); return { a: locked[i], b: locked[j], m, dot, A: new THREE.Vector3(), B: new THREE.Vector3() }; });
+    let linksLive = false;   // true once the group has linked up: light keeps running along the links
+    const moveDots = now => GL.forEach((g, k) => { if (g.dot.visible) g.dot.position.lerpVectors(g.A, g.B, ((now / 2200) + k * .31) % 1); });
     // three scans: strength, assessment, shortlist
     const scanSet = (alongX, rev) => { const mm = p => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, ...p }), flat = w => alongX ? new THREE.PlaneGeometry(w, 300) : new THREE.PlaneGeometry(300, w);
       const wm = mm({ color: 0xD8B25A, side: THREE.DoubleSide }), wall = new THREE.Mesh(new THREE.PlaneGeometry(300, 8), wm); wall.position.y = 4; if (alongX) wall.rotation.y = Math.PI / 2;
@@ -153,8 +155,9 @@ const SXSEARCH = (() => {
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of [[-.9, 0, -.9], [.9, 0, .9], [-.9, 1, -.9], [.9, 1, .9], [.9, 0, -.9], [-.9, 1, .9]]) { v.set(c.x + q[0], q[1] * c.h, c.z + q[2]).project(cam);
           const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
         Object.assign(b, { left: x0 - 9 + 'px', top: y0 - 9 + 'px', width: x1 - x0 + 18 + 'px', height: y1 - y0 + 18 + 'px', opacity: op, display: y1 + 12 > copyY ? 'none' : 'block' }); });
-      GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); A3.set(a.x, a.h + .3, a.z); B3.set(b.x, b.h + .3, b.z); B3.lerpVectors(A3, B3, Math.max(e, .001));
-        rod(g.m, A3, B3, .09); g.m.visible = e > .01; g.dot.position.lerpVectors(A3, B3, ((now / 2200) + k * .31) % 1); g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+      GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); g.A.set(a.x, a.h + .3, a.z); g.B.set(b.x, b.h + .3, b.z); B3.lerpVectors(g.A, g.B, Math.max(e, .001));
+        rod(g.m, g.A, B3, .09); g.m.visible = e > .01; g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+      linksLive = GL.some(g => g.dot.visible); moveDots(now);
       lensOn = small || still ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
     }
 
@@ -179,17 +182,24 @@ const SXSEARCH = (() => {
       o.lens.style.transform = `translate(${cur[0] - LS / 2}px, ${cur[1] - LS / 2}px)`; lensCam.position.copy(cam.position); lensCam.lookAt(aim); };
 
     /* ---------- sizing and drawing ---------- */
-    let pT = still ? 1 : 0, p = pT, raf = 0, visible = false, last = 0, onFrame = null;
-    const draw = now => { const dt = Math.min(.1, last ? (now - last) / 1000 : .016); last = now; p += (pT - p) * (still ? 1 : 1 - Math.exp(-dt * (SXSTEPS.moving ? 22 : 5.7))); update(p, now);
+    let pT = still ? 1 : 0, p = pT, raf = 0, visible = false, last = 0, onFrame = null, dirty = true;
+    // The city is redrawn only while something on it moves: the scroll catching up, the microscope gliding, or the light running
+    // along the group's links. When everything rests, the last frame stays on screen and the computer does no work.
+    const draw = (now, force) => { const dt = Math.min(.1, last ? (now - last) / 1000 : .016); last = now;
+      const p0 = p; p += (pT - p) * (still ? 1 : 1 - Math.exp(-dt * 5.7)); if (Math.abs(pT - p) < 1e-5) p = pT;
+      const scrolled = force || dirty || p !== p0; dirty = false;
+      if (scrolled) update(p, now); else if (linksLive) moveDots(now);
+      let glide = false; if (lensOn > 0) { const x0 = cur ? cur[0] : NaN, y0 = cur ? cur[1] : NaN; lensAt(now, 1 - Math.exp(-dt * 10.5)); glide = !(Math.abs(cur[0] - x0) < .02 && Math.abs(cur[1] - y0) < .02); }
+      if (!scrolled && !glide && !linksLive) return;
       R.setScissorTest(false); R.setViewport(0, 0, W, H); R.render(scene, cam);
-      if (lensOn > 0) { lensAt(now, 1 - Math.exp(-dt * 10.5)); const x = cur[0] - LS / 2, y = H - cur[1] - LS / 2; R.setScissorTest(true); R.setScissor(x, y, LS, LS); R.setViewport(x, y, LS, LS); R.render(scene, lensCam); R.setScissorTest(false); }
-      if (onFrame) onFrame(p); };
+      if (lensOn > 0) { const x = cur[0] - LS / 2, y = H - cur[1] - LS / 2; R.setScissorTest(true); R.setScissor(x, y, LS, LS); R.setViewport(x, y, LS, LS); R.render(scene, lensCam); R.setScissorTest(false); }
+      if (onFrame && scrolled) onFrame(p); };
     const loop = now => { raf = 0; if (!visible) return; draw(now); raf = requestAnimationFrame(loop); };
-    const resize = () => { W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight); copyY = o.copyTop(); R.setSize(W, H, false); frameCam(cam); draw(performance.now()); };
+    const resize = () => { W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight); copyY = o.copyTop(); R.setSize(W, H, false); frameCam(cam); draw(performance.now(), true); };
     if (!small && !still) { addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave); }
     resize();
-    return { resize, setP(x, jump) { pT = cl(x); if (jump) p = pT; }, onFrame(f) { onFrame = f; f(p); },
-      show(on) { visible = on; if (on && !still && !raf) { last = 0; raf = requestAnimationFrame(loop); } },
+    return { resize, setP(x, jump) { pT = cl(x); if (jump) { p = pT; dirty = true; } }, onFrame(f) { onFrame = f; f(p); },
+      show(on) { visible = on; if (on && !still && !raf) { last = 0; dirty = true; raf = requestAnimationFrame(loop); } },
       dispose() { visible = false; cancelAnimationFrame(raf); removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); o.hud.textContent = ''; o.tag.textContent = '';
         scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); sky.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };
   }

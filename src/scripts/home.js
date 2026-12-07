@@ -4,7 +4,7 @@ function initSxHome(page) {
   const heroSvg = document.getElementById('sx-hero-svg');
   if (!page.home && document.getElementById('case-studies')) window.__sxOff = sxCasesInit();   // the same carousel on Whom We Serve
   if (!page.home || !heroSvg) return;
-  const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit(), stOff = SXSTEPS.init();
+  const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
   const heroUpd = () => {};   // V4: the hero runs its own live landscape (sections/hero.js)
@@ -30,7 +30,7 @@ function initSxHome(page) {
   let G3 = null; if (about) { try { G3 = (typeof SXGL !== 'undefined') ? SXGL.create(glCanvas, { thin: .5, joint: .62 }) : null; } catch (e) { G3 = null; } about.classList.toggle('sx-gl', !!G3); }
   let gT = 0, gC = 0, gRun = false, snapped = false;
   const gSize = () => { if (!G3) return; const r = glCanvas.getBoundingClientRect(); G3.resize(r.width || innerWidth, r.height || innerHeight, Math.min(1.75, devicePixelRatio || 1)); }; const shiftOf = P => SXGL.pw(P, [[0, 0], [.22, 0], [.36, .42], [.54, .42], [.76, -.45], [1, -.45]]);   // investors: right of the text; clients: left of it
-  const gTick = () => { gRun = false; if (!G3) return; gC += (gT - gC) * (SXSTEPS.moving ? .4 : .16); if (Math.abs(gT - gC) < .0005) gC = gT; G3.setShift(innerWidth > 980 ? shiftOf(gC) * Math.min(1, innerWidth / 1440 + .2) : 0); G3.draw(gC); if (gC !== gT) { gRun = true; requestAnimationFrame(gTick); } };
+  const gTick = () => { gRun = false; if (!G3) return; gC += (gT - gC) * .16; if (Math.abs(gT - gC) < .0005) gC = gT; G3.setShift(innerWidth > 980 ? shiftOf(gC) * Math.min(1, innerWidth / 1440 + .2) : 0); G3.draw(gC); if (gC !== gT) { gRun = true; requestAnimationFrame(gTick); } };
   const gSet = P => { gT = P; if (!gRun) { gRun = true; requestAnimationFrame(gTick); } };
   const snap = () => { if (!G3 || snapped) return; snapped = true; G3.resize(960, 720, 1); G3.setShift(0);
     [.14, .46, .97].forEach((p, i) => { G3.draw(p); figImgs[i].src = glCanvas.toDataURL('image/jpeg', .9); }); gSize(); G3.setShift(shiftOf(gC)); G3.draw(gC); };
@@ -40,6 +40,7 @@ function initSxHome(page) {
   // How we work: heading converges, then cards travel an S-path with their own 3D scenes
   const how = document.getElementById('how');
   const hCards = how ? [...how.querySelectorAll('.sx-card')] : [];
+  const hTabs = hCards.map(c => c.querySelector('.sx-card-tab'));   // the numbered tab on top of each card fades in as the card joins the stack
   const HW = [];   // the card illustrations draw themselves (sections/company-cards.js)
   if (how) how.classList.add('sx-gl');
   const coOff = how && window.COSCENES ? [...how.querySelectorAll('.sx-card-vis')].map((v, i) => COSCENES.mount(v, i)) : [];   // card illustrations (sections/company-cards.js)
@@ -82,7 +83,7 @@ function initSxHome(page) {
       const op = (1 - ease(clamp((out - .25) / .75))), vis = e > .002 && op > .003;
       c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
       c.style.opacity = vis ? op.toFixed(3) : '0'; c.style.visibility = vis ? 'visible' : 'hidden';
-      c.style.zIndex = String(k > .01 ? 60 - Math.round(depth * 10) : 100 + i); c.style.setProperty('--tab', k.toFixed(3));
+      c.style.zIndex = String(k > .01 ? 60 - Math.round(depth * 10) : 100 + i); if (hTabs[i]) hTabs[i].style.opacity = k.toFixed(3);   // set on the tab itself: a variable on the card would restyle everything inside it each frame
       c.inert = !vis || k > .5 || out > .5;
       if (vis) hwDraw(i);
     });
@@ -91,7 +92,7 @@ function initSxHome(page) {
     cta.style.top = (Tf + hc + 24).toFixed(0) + 'px';
     cta.style.opacity = ct.toFixed(3); cta.style.transform = `translate(-50%, ${(14 * (1 - ct) - out * H * .6).toFixed(1)}px)`; cta.style.visibility = ct < .01 ? 'hidden' : 'visible'; cta.inert = ct < .5;
   }
-  const wTick = () => { wRun = false; if (linear || !document.body.contains(how)) return; wC += (wT - wC) * (SXSTEPS.moving ? .4 : .085); if (Math.abs(wT - wC) < .0002) wC = wT; howLayout(wC); if (wC !== wT) { wRun = true; requestAnimationFrame(wTick); } };
+  const wTick = () => { wRun = false; if (linear || !document.body.contains(how)) return; wC += (wT - wC) * .085; if (Math.abs(wT - wC) < .0002) wC = wT; howLayout(wC); if (wC !== wT) { wRun = true; requestAnimationFrame(wTick); } };
   function howFrame() {
     if (!how) return;
     if (linear) { hCards.forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) hwDraw(i); }); return; }
@@ -141,7 +142,7 @@ function initSxHome(page) {
     howFrame();
     if (linear) { chs.forEach(c => { c.inert = false; c.style.opacity = ''; c.style.transform = ''; c.style.visibility = ''; }); if (conclusion) { conclusion.inert = false; conclusion.setAttribute('aria-hidden', 'false'); conclusion.removeAttribute('style'); conclusion.querySelectorAll('.sx-conclusion-brand,.sx-conclusion-words>span,i').forEach(e => e.removeAttribute('style')); } snap(); }
   }
-  const setMode = () => { linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); if (how && linear) how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); hwQ.length = 0; howSize(); hwSize(); hSize(); if (HG) hDraw(hC); frame(); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+  const setMode = () => { linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); if (how && linear) how.querySelectorAll('.sx-card,.sx-card-tab,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); hwQ.length = 0; howSize(); hwSize(); hSize(); if (HG) hDraw(hC); frame(); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
   const onResize = () => { if (BP) BP.resize(); howSize(); hwSize(); hwQ.length = 0; gSize(); if (G3) G3.draw(gC); hSize(); if (HG) hDraw(hC); frame(); };
   let tk = false; const onScroll = () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; frame(); }); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
@@ -149,6 +150,6 @@ function initSxHome(page) {
   if (about) about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off); });
   linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; if (BP) BP.resize(); howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
-  window.__sxOff = () => { coOff.forEach(f => f()); if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); stOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
+  window.__sxOff = () => { coOff.forEach(f => f()); if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-card-tab,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
 }
 
