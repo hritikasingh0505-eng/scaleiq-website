@@ -378,8 +378,8 @@ const SXBB = (() => {
     // Grow tags follow the resources in turn (one, at most two on screen), each on a different company near the camera
     note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .4, () => 1.9);
     note(1, 'People', at3(people[front[0] * 3 + 1], 1.5), () => 1.8, () => 3.5);
-    note(1, 'New clients', at3(clients[front[2]].g, 1.5), () => 3.3, () => 4.8);
-    note(1, 'Peer network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 4.1, () => 5.4);
+    note(1, 'Business development', at3(clients[front[2]].g, 1.5), () => 3.3, () => 4.8);
+    note(1, 'Network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 4.1, () => 5.4);
     note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.4, () => 99, 'sxm-big');
 
     // ---------- sizing and the camera ----------
