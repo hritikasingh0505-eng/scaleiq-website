@@ -20,7 +20,7 @@ const SXBB = (() => {
     [2, 6, 'Monitoring added to a pipeline project'],
     [1, 4, 'Solar and wind in one offer']
   ];
-  const DUR = [3300, 4600, 17500];   // ms per step; each ends as its last action settles: no dead time before the next
+  const DUR = [3300, 6200, 16400];   // ms per step; each ends as its last action settles: no dead time before the next
   const ARRIVE_GAP = [0, .1, .1, .1, .1, .1, .1];   // a light ripple: the seven arrivals read as one wave, at a natural speed
   const PULSE_GAP = [0, .3, .27, .25, .23, .21, .2];
   const cum = a => a.reduce((o, g, i) => (o.push((o[i - 1] || 0) + g), o), []);
@@ -262,15 +262,16 @@ const SXBB = (() => {
     // Grow: every company is backed at once, in one wide view. Capital leaves the core in a quick ripple (not a queue),
     // people walk out, new clients rise, peers link up; then the core steps back
     const GYAW = -1.15;                                                // the camera's side in the Grow shot
-    const CAP_AT = cos.map((c, i) => .2 + i * .06), CAPT = .8, GROW_AT = CAP_AT.map(x => x + CAPT);
-    const PPL_AT = (i, j) => .6 + i * .06 + j * .1, PPL_LEN = 1.2;
-    const CLIENT_AT = GROW_AT.map(x => x + .35), PEER_AT = 2.0, PEERS = cos.map((c, i) => [i, (i + 1) % N]), BACK_AT = 3.0;
+    // one resource at a time, so each can be seen arriving: capital, then people, then new clients, then the peer network
+    const CAP_AT = cos.map((c, i) => .2 + i * .05), CAPT = 1.1, GROW_AT = CAP_AT.map(x => x + CAPT);
+    const PPL_AT = (i, j) => 1.5 + i * .05 + j * .18, PPL_LEN = 1.8;   // people walk out along each gold link to the company
+    const CLIENT_AT = cos.map((c, i) => 3.1 + i * .05), PEER_AT = 3.9, PEERS = cos.map((c, i) => [i, (i + 1) % N]), BACK_AT = 5.0;
     const front = cos.map((c, i) => i).sort((p, q) => Math.sin(cos[q].a + GYAW) - Math.sin(cos[p].a + GYAW));   // companies nearest the camera first: the Grow tags sit on these
     // Connect: the three examples of our companies working together draw together, with their tags
     const ARC_AT = [.8, 1.1, 1.4];
     // energy clients rise one after another (no tags), ScaleIQ reaches them, then our companies serve them (their tags together)
-    const EC_T = [4.8, 5.3, 5.8], EC_SHOW = EC_T, EC_CORE = [6.5, 6.8, 7.1], EC_SERVE = [8.5, 8.8, 9.1], SERVE_LEN = 2.6;
-    const PACK_AT = 13.0;                                              // the end: one boundary around everything, the universe packs together
+    const EC_T = [4.4, 4.9, 5.4], EC_SHOW = EC_T, EC_CORE = [6.1, 6.4, 6.7], EC_SERVE = [8.1, 8.4, 8.7], SERVE_LEN = 2.6;
+    const PACK_AT = 12.6;                                              // the end: one boundary around everything, the universe packs together
     // out in the field: each company starts scattered beyond the ring, on its own
     const FAR = cos.map((c, i) => ({ r: R + 3.6 + (i % 3) * .6, a: c.a + (i % 2 ? .16 : -.14) }));
     const S = { V: Array(N).fill(0), Q: Array(N).fill(0), A: Array(N).fill(0), L: Array(N).fill(0), G: Array(N).fill(0), Rg: Array(N).fill(0), B: Array(N).fill(0), H: Array(N * 3).fill(0),
@@ -324,12 +325,12 @@ const SXBB = (() => {
     const SHOTS = [
       [ [0, .8, 1.0, -1.95, .4, 1.3, .04],                               // wide: the hub, companies out in the field around it
         [.6, 2.7, 1.0, -1.5, .38, 1.0, .03] ],                          // one slow move round as the group forms around the hub
-      [ [0, 1.4, 1.0, GYAW, .44, 1.0, .02],                           // wide: every company is backed at once
-        [BACK_AT, 1.4, .85, GYAW + .25, .42, .94, .02] ],               // a touch closer on the core as it steps back
+      [ [0, 1.4, .8, GYAW, .46, 1.1, .02],                           // wide: every company is backed at once
+        [BACK_AT, 1.4, .7, GYAW + .25, .44, 1.04, .02] ],               // a touch closer on the core as it steps back
       [ [0, 2.0, .8, -.62, .62, 1.0, -.02],                            // rise (from here the camera keeps turning one way, back to where Acquire starts)
         [1.0, 2.2, .7, -.75, .52, .9, -.02],                            // our companies link up with each other: three examples at once
-        [4.4, 2.4, .8, -1.0, .52, 1.0, -.03],                           // pull back wide: energy clients rise, ScaleIQ reaches them, our companies serve them
-        [12.6, 2.6, .6, -1.6, .66, 1.0, -.03] ]                         // high and calm: the whole ScaleIQ universe, packed together
+        [4.0, 2.4, .8, -1.0, .52, 1.0, -.03],                           // pull back wide: energy clients rise, ScaleIQ reaches them, our companies serve them
+        [12.2, 2.6, .6, -1.6, .66, 1.0, -.03] ]                         // high and calm: the whole ScaleIQ universe, packed together
     ];
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
     function shotAt(sh, t) { const [at, , f, cy, el, d, dr] = sh, y = cy + dr * Math.max(0, t - at);
@@ -352,7 +353,7 @@ const SXBB = (() => {
     // Grow: capital (a gold block), people (three small figures), a new client (a small building that links to the company)
     const capM = track(std(GOLD, .3, .7, { emissive: GOLD, emissiveIntensity: .3 })), capG = new THREE.BoxGeometry(.42, .26, .3);
     const caps = cos.map(() => { const m = mesh(capG, capM); m.visible = false; world.add(m); return m; });
-    const people = cos.flatMap(() => [0, 1, 2]).map((j) => { const g = grp(); g.add(flatSprite(shadowTex, .9), cyl(.13, .17, .5, j === 1 ? M.gold : M.navy, 0, .02, 0, 14), cyl(.17, .17, .05, j === 1 ? M.gold : M.navy, 0, .47, 0, 14), mesh(new THREE.SphereGeometry(.13, 14, 10), M.white, 0, .68, 0)); g.scale.setScalar(1.9); g.visible = false; world.add(g); return g; });
+    const people = cos.flatMap(() => [0, 1, 2]).map((j) => { const g = grp(); g.add(flatSprite(shadowTex, .9), cyl(.13, .17, .5, j === 1 ? M.gold : M.navy, 0, .02, 0, 14), cyl(.17, .17, .05, j === 1 ? M.gold : M.navy, 0, .47, 0, 14), mesh(new THREE.SphereGeometry(.13, 14, 10), M.white, 0, .68, 0)); g.scale.setScalar(1.5); g.visible = false; world.add(g); return g; });
     // new clients: a small client building rises beside each company and links to it (business development)
     const clients = cos.map((c, i) => { const a = c.a + .3, r = R + 2.9, g = grp(Math.cos(a) * r, 0, Math.sin(a) * r);
       g.add(flatSprite(shadowTex, 1.9), box(.72, .66, .56, M.white), box(.74, .07, .58, M.navy, 0, .66, 0), box(.72, .12, .57, M.navy2, 0, .38, 0), box(.16, .26, .01, M.gold, 0, 0, .285)); g.rotation.y = Math.PI / 2 - a; g.visible = false; world.add(g);
@@ -374,11 +375,11 @@ const SXBB = (() => {
     note(2, 'Served by our company', () => eclients[0].top, () => EC_SERVE[0] + 1.2, () => PACK_AT - .3);
     [1, 2].forEach(e => note(2, ECL[e].label, () => eclients[e].top, () => EC_SERVE[e] + 1.2, () => PACK_AT - .3));
     const at3 = (o, dy) => () => [o.position.x, o.position.y + dy, o.position.z];
-    // Grow tags come in two calm pairs, each on a different company near the camera: what arrives first, then what it leads to
-    note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .3, () => 2.1);
-    note(1, 'People', at3(people[front[0] * 3 + 1], 1.7), () => .7, () => 2.1);
-    note(1, 'New clients', at3(clients[front[2]].g, 1.5), () => 2.25, () => 4.0);
-    note(1, 'Peer network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 2.35, () => 4.0);
+    // Grow tags follow the resources in turn (one, at most two on screen), each on a different company near the camera
+    note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .4, () => 1.9);
+    note(1, 'People', at3(people[front[0] * 3 + 1], 1.5), () => 1.8, () => 3.5);
+    note(1, 'New clients', at3(clients[front[2]].g, 1.5), () => 3.3, () => 4.8);
+    note(1, 'Peer network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 4.1, () => 5.4);
     note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.4, () => 99, 'sxm-big');
 
     // ---------- sizing and the camera ----------
@@ -423,13 +424,12 @@ const SXBB = (() => {
       }
       // new clients beside each company, and the dotted peer paths
       clients.forEach((c2, i) => { const b = S.B[i]; c2.g.visible = b > .002; c2.g.scale.setScalar(Math.max(.001, eback(b))); c2.tube.geometry.setDrawRange(0, Math.floor(cl(b * 1.6 - .6) * 12) * 6 * 6); });
-      const peerRev = step === 1 && !still ? cl((t - PEER_AT) / .9) : 0, peerFade = step === 1 && !still ? 1 - cl((t - 3.8) / .6) : 0;
+      const peerRev = step === 1 && !still ? cl((t - PEER_AT) / .9) : 0, peerFade = step === 1 && !still ? 1 - cl((t - 5.5) / .6) : 0;
       peerM.opacity = .9 * peerFade; peerPaths.forEach(pp => pp.dots.forEach((d, k) => { d.visible = peerFade > .01 && k / 16 <= peerRev; }));
-      // Grow: three people walk out along each company's link, then round its stand to the side the camera sees, and stay
-      const faceA = Math.atan2(Math.cos(GYAW), Math.sin(GYAW));
+      // Grow: three people walk out along each company's gold link and step aside onto the edge of its stand, beside the link
       people.forEach((p, n) => { const h = S.H[n]; p.visible = h > .001; if (!p.visible) return; const i = Math.floor(n / 3), j = n % 3, e = eio(h), c = cos[i];
-        if (e < .5) p.position.copy(c.curve.getPoint(e / .5)).setY(0);
-        else { const u = eio((e - .5) / .5), a0 = c.a + Math.PI, th = a0 + wrap(faceA + (j - 1) * .3 - a0) * u, cx = Math.cos(c.a) * R, cz = Math.sin(c.a) * R; p.position.set(cx + Math.cos(th) * 2.2, 0, cz + Math.sin(th) * 2.2); }
+        if (e < .8) p.position.copy(c.curve.getPoint(e / .8)).setY(0);
+        else { const u = eio((e - .8) / .2), th = c.a + Math.PI + (j - 1) * .42 * u, rr = 1.8 + .4 * u, cx = Math.cos(c.a) * R, cz = Math.sin(c.a) * R; p.position.set(cx + Math.cos(th) * rr, 0, cz + Math.sin(th) * rr); }
         p.position.y = .02 + (still ? 0 : Math.abs(Math.sin(t * 9 + j)) * .06 * (1 - e)); });
       for (let k = 0; k < K; k++) {
         const a = arcs[k], p = S.P[k]; a.tube.geometry.setDrawRange(0, Math.floor(p * 72) * 6 * 6); a.tube.visible = p > .001;
