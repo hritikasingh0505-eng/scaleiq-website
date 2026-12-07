@@ -21,8 +21,7 @@ const SXBB = (() => {
     [1, 4, 'Solar and wind in one offer']
   ];
   const DUR = [3300, 4600, 17500];   // ms per step; each ends as its last action settles: no dead time before the next
-  const AQ = .3;   // Acquire plays its moves at 1/AQ speed (its timings below are written at the slow pace)
-  const ARRIVE_GAP = [0, .95, .9, .86, .82, .78, .75];   // shrinking gaps: the arrivals read as one wave
+  const ARRIVE_GAP = [0, .1, .1, .1, .1, .1, .1];   // a light ripple: the seven arrivals read as one wave, at a natural speed
   const PULSE_GAP = [0, .3, .27, .25, .23, .21, .2];
   const cum = a => a.reduce((o, g, i) => (o.push((o[i - 1] || 0) + g), o), []);
   const ARR = cum(ARRIVE_GAP), PUL = cum(PULSE_GAP);
@@ -277,17 +276,18 @@ const SXBB = (() => {
     const S = { V: Array(N).fill(0), Q: Array(N).fill(0), A: Array(N).fill(0), L: Array(N).fill(0), G: Array(N).fill(0), Rg: Array(N).fill(0), B: Array(N).fill(0), H: Array(N * 3).fill(0),
       P: Array(K).fill(0), Pk: 0, Cv: Array(EK).fill(0), Cl: Array(EK).fill(0), Cs: Array(EK).fill(0), D: 0, C: 0, F: 1, cy: -2.1, ce: .34, cd: .8, fx: 0, fy: 1.2, fz: 0 };
     const PER = ['V', 'Q', 'A', 'L', 'G', 'Rg', 'B'];
-    let from = JSON.parse(JSON.stringify(S)), step = -1, stepT = 0, acqOff = 1.8;
+    const ACQ0 = .35, ACQ_LOOP = .75;   // when ScaleIQ starts reaching out: at once, or after the previous loop has cleared
+    let from = JSON.parse(JSON.stringify(S)), step = -1, stepT = 0, acqOff = ACQ0;
     const reachT = (i, t) => t - (acqOff + ARR[i]);                // seconds since ScaleIQ reached out to company i
     function compute(t) {
       const f = from;
       if (step === 0) {                                   // Acquire
-        if (acqOff > 1.8 && t < 1.5) { const k = 1 - eio(t / 1.35);  // the previous loop leaves together, quickly
+        if (acqOff > ACQ0 && t < .45) { const k = 1 - eio(t / .4);  // the previous loop leaves together, quickly
           PER.forEach(n => { for (let i = 0; i < N; i++) S[n][i] = f[n][i] * k; }); for (let j = 0; j < S.H.length; j++) S.H[j] = f.H[j] * k;
           for (let k2 = 0; k2 < K; k2++) S.P[k2] = f.P[k2] * k; for (let e = 0; e < EK; e++) { S.Cv[e] = f.Cv[e] * k; S.Cl[e] = f.Cl[e] * k; S.Cs[e] = f.Cs[e] * k; } S.Pk = f.Pk * k; S.D = f.D * k; S.C = f.C * k; S.F = 1 - (1 - f.F) * k; return; }
-        const o = acqOff - 1.8;
+        const o = acqOff - ACQ0;
         for (let i = 0; i < N; i++) { const r = reachT(i, t);
-          S.V[i] = e3((t - o - .3 - i * .07) / .8); S.Q[i] = e3((r - .8) / .4); S.A[i] = cl((r - .95) / 1.25); S.L[i] = e3((r - 2.0) / .6);
+          S.V[i] = e3((t - o - i * .03) / .5); S.Q[i] = e3((r - .55) / .4); S.A[i] = cl((r - .6) / 1.05); S.L[i] = e3((r - 1.5) / .5);
           S.G[i] = 0; S.Rg[i] = 0; S.B[i] = 0; }
         S.H.fill(0); S.P.fill(0); S.Cv.fill(0); S.Cl.fill(0); S.Cs.fill(0); S.Pk = 0; S.D = 0; S.C = 0; S.F = 1;
       } else if (step === 1) {                            // Grow independently
@@ -306,7 +306,7 @@ const SXBB = (() => {
       } else if (step === 2) {                            // The ScaleIQ universe
         for (let i = 0; i < N; i++) PER.forEach(n => { S[n][i] = val(f[n][i], 1, t, 0, .6); });
         for (let j = 0; j < S.H.length; j++) S.H[j] = val(f.H[j], 1, t, 0, .6);
-        for (let k = 0; k < K; k++) S.P[k] = Math.max(f.P[k] * (1 - e3(t / .3)), e3((t - ARC_AT[k]) / .9));
+        for (let k = 0; k < K; k++) S.P[k] = Math.max(f.P[k] * (1 - e3(t / .3)), e3((t - ARC_AT[k]) / 1.3));   // each link draws at an easy pace
         for (let e = 0; e < EK; e++) { const k0 = 1 - e3(t / .3); S.Cv[e] = Math.max(f.Cv[e] * k0, e3((t - EC_SHOW[e]) / .8)); S.Cl[e] = Math.max(f.Cl[e] * k0, e3((t - EC_CORE[e]) / .9)); S.Cs[e] = Math.max(f.Cs[e] * k0, cl((t - EC_SERVE[e]) / SERVE_LEN)); }
         S.Pk = Math.max(f.Pk * (1 - e3(t / .3)), eio((t - PACK_AT) / 2.2));
         S.D = val(f.D, 1, t, 0, .6); S.C = val(f.C, 1, t, 0, 2.8, eio); S.F = val(f.F, .35, t, .5, 1);
@@ -322,9 +322,8 @@ const SXBB = (() => {
       return d(y) <= d(y + Math.PI) ? y : y + Math.PI; };
     const ecFocus = e => { const c = eclients[e].cp; return [c.x * .72, 1.4, c.z * .72]; }, ecYaw = e => Math.atan2(eclients[e].cp.x, eclients[e].cp.z);
     const SHOTS = [
-      [ [0, 2.4, [0, 1.2, 0], -2.1, .34, .8, .04],                       // a calm medium view of the hub, companies already out in the field
-        [1.6, 3.4, 1.0, -1.85, .4, 1.3, .045],                          // ease back wide as ScaleIQ reaches out to each company
-        [8.0, 3.0, 1.0, -1.45, .38, 1.0, .03] ],                        // settle in as the group forms around the hub
+      [ [0, .8, 1.0, -1.95, .4, 1.3, .04],                               // wide: the hub, companies out in the field around it
+        [.6, 2.7, 1.0, -1.5, .38, 1.0, .03] ],                          // one slow move round as the group forms around the hub
       [ [0, 1.4, 1.0, GYAW, .44, 1.0, .02],                           // wide: every company is backed at once
         [BACK_AT, 1.4, .85, GYAW + .25, .42, .94, .02] ],               // a touch closer on the core as it steps back
       [ [0, 2.0, .8, -.62, .62, 1.0, -.02],                            // rise (from here the camera keeps turning one way, back to where Acquire starts)
@@ -370,16 +369,16 @@ const SXBB = (() => {
 
     // ---------- notes: short labels pinned to 3D points (only the universe step uses words) ----------
     const notes = [], note = (stepN, text, anchor, t0, t1, cls) => { const el = document.createElement('span'); el.className = 'sxm-tag' + (cls ? ' ' + cls : ''); el.textContent = text; if (ov) ov.appendChild(el); notes.push({ stepN, el, anchor, t0, t1 }); };
-    PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + .8, () => EC_T[0] - .3));
+    PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + 1.0, () => EC_T[0] - .4));
     note(2, 'A new client, through ScaleIQ', () => eclients[0].top, () => EC_CORE[0] + .6, () => EC_SERVE[0] + .7);
     note(2, 'Served by our company', () => eclients[0].top, () => EC_SERVE[0] + 1.2, () => PACK_AT - .3);
     [1, 2].forEach(e => note(2, ECL[e].label, () => eclients[e].top, () => EC_SERVE[e] + 1.2, () => PACK_AT - .3));
     const at3 = (o, dy) => () => [o.position.x, o.position.y + dy, o.position.z];
-    // Grow tags, two or three on screen at a time, each on a different company near the camera
-    note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .3, () => 2.0);
-    note(1, 'People', at3(people[front[0] * 3 + 1], 1.7), () => PPL_AT(front[0], 0) + .3, () => 2.8);
-    note(1, 'New clients', at3(clients[front[2]].g, 1.5), () => CLIENT_AT[front[2]] + .2, () => 3.7);
-    note(1, 'Peer network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => PEER_AT + .5, () => 4.3);
+    // Grow tags come in two calm pairs, each on a different company near the camera: what arrives first, then what it leads to
+    note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .3, () => 2.1);
+    note(1, 'People', at3(people[front[0] * 3 + 1], 1.7), () => .7, () => 2.1);
+    note(1, 'New clients', at3(clients[front[2]].g, 1.5), () => 2.25, () => 4.0);
+    note(1, 'Peer network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 2.35, () => 4.0);
     note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.4, () => 99, 'sxm-big');
 
     // ---------- sizing and the camera ----------
@@ -396,7 +395,7 @@ const SXBB = (() => {
     const fadeEnds = u => Math.min(1, Math.sin(Math.PI * Math.min(1, u * 1.02)) * 3);
 
     function draw(now) {
-      const time = now / 1000, t = step < 0 ? 0 : reduce.matches ? 99 : (now - stepT) / 1000 / (step === 0 ? AQ : 1), still = reduce.matches;
+      const time = now / 1000, t = step < 0 ? 0 : reduce.matches ? 99 : (now - stepT) / 1000 , still = reduce.matches;
       if (step >= 0) compute(t); computeCam(t);
       for (let i = 0; i < N; i++) {
         const c = cos[i], v = S.V[i], k = eio(S.A[i]), sc = e3(v), fr = FAR[i], rad = fr.r + (R - fr.r) * k, ang = fr.a + (c.a - fr.a) * k;
@@ -408,10 +407,10 @@ const SXBB = (() => {
         c.tube.geometry.setDrawRange(0, Math.floor(S.L[i] * 40) * 6 * 6); linkM[i].opacity = .9 * S.F;
         // Acquire: the reach line from the core to where the company is now
         const r = step === 0 && !still ? reachT(i, t) : -1, onBeam = r >= 0 && S.L[i] < .99;
-        if (onBeam) { const cx = c.root.position.x, cz = c.root.position.z, d = Math.hypot(cx, cz), ux = cx / d, uz = cz / d, reach = e3(r / .8);
+        if (onBeam) { const cx = c.root.position.x, cz = c.root.position.z, d = Math.hypot(cx, cz), ux = cx / d, uz = cz / d, reach = e3(r / .55);
           const tipD = 3.1 + (d - 1.8 - 3.1) * reach, bm = beams[i];
           bm.position.set(ux * 3.1, .3, uz * 3.1); bm.lookAt(ux * tipD, .3, uz * tipD); bm.scale.set(1, 1, Math.max(.001, tipD - 3.1)); beamM[i].opacity = .95 * (1 - S.L[i]);
-          reachPulses[i].set(v3.set(ux * tipD, .3, uz * tipD), r < .85 ? 1 : 0); } else { beamM[i].opacity = 0; reachPulses[i].set(v3, 0); }
+          reachPulses[i].set(v3.set(ux * tipD, .3, uz * tipD), r < .6 ? 1 : 0); } else { beamM[i].opacity = 0; reachPulses[i].set(v3, 0); }
         beams[i].visible = onBeam;
         // Grow: the company's capital travels out along its link as a gold block
         const cs = CAP_AT[i], cOn = step === 1 && !still && t >= cs && t <= cs + CAPT, cu = cOn ? eio((t - cs) / CAPT) : 0;
@@ -450,7 +449,7 @@ const SXBB = (() => {
       placeCamera(); renderer.render(scene, camera);
       // notes follow their 3D points; each fades in, holds, then fades out
       const shown = [];
-      notes.forEach(n => { const t0 = n.t0(), t1 = n.t1(), o = step !== n.stepN || still ? 0 : cl((t - t0) / .3) * (1 - cl((t - t1) / .3));
+      notes.forEach(n => { const t0 = n.t0(), t1 = n.t1(), o = step !== n.stepN || still ? 0 : eio((t - t0) / .5) * (1 - eio((t - t1) / .45));   // a gentle fade in and out
         n.el.style.opacity = o.toFixed(3); if (o <= 0) return; const s = toScreen(n.anchor());
         // keep every label inside the scene's frame, so none slides under the heading or off the side
         const w = n.el.offsetWidth, h = n.el.offsetHeight, x = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, s[0])), y = Math.min(H - 8, Math.max(h + 8, s[1] - 8 + 6 * (1 - o)));
@@ -465,7 +464,7 @@ const SXBB = (() => {
       if (!drag) { if (Math.abs(vel) > .002) { yaw += vel * dt; vel *= Math.pow(.06, dt); } }
       draw(now); raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
-    const setStep = i => { from = JSON.parse(JSON.stringify(S)); acqOff = i === 0 && from.A.some(v => v > .5) ? 3.3 : 1.8; step = i; stepT = performance.now(); if (onStep) onStep(i, DUR[i]); kick(); if (reduce.matches) draw(performance.now()); };
+    const setStep = i => { from = JSON.parse(JSON.stringify(S)); acqOff = i === 0 && from.A.some(v => v > .5) ? ACQ_LOOP : ACQ0; step = i; stepT = performance.now(); if (onStep) onStep(i, DUR[i]); kick(); if (reduce.matches) draw(performance.now()); };
 
     // plays like a video: Acquire -> Grow -> Universe -> Acquire ...; waits while off screen; a card restarts from its step
     let auto = null, cur = -1;
