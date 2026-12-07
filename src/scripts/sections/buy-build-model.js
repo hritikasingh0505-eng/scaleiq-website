@@ -20,7 +20,7 @@ const SXBB = (() => {
     [2, 6, 'Monitoring added to a pipeline project'],
     [1, 4, 'Solar and wind in one offer']
   ];
-  const DUR = [3300, 6200, 16400];   // ms per step; each ends as its last action settles: no dead time before the next
+  const DUR = [3300, 6200, 14000];   // ms per step; each ends as its last action settles: no dead time before the next
   const ARRIVE_GAP = [0, .1, .1, .1, .1, .1, .1];   // a light ripple: the seven arrivals read as one wave, at a natural speed
   const PULSE_GAP = [0, .3, .27, .25, .23, .21, .2];
   const cum = a => a.reduce((o, g, i) => (o.push((o[i - 1] || 0) + g), o), []);
@@ -270,8 +270,8 @@ const SXBB = (() => {
     // Connect: the three examples of our companies working together draw together, with their tags
     const ARC_AT = [.8, 1.1, 1.4];
     // energy clients rise one after another (no tags), ScaleIQ reaches them, then our companies serve them (their tags together)
-    const EC_T = [4.4, 4.9, 5.4], EC_SHOW = EC_T, EC_CORE = [6.1, 6.4, 6.7], EC_SERVE = [8.1, 8.4, 8.7], SERVE_LEN = 2.6;
-    const PACK_AT = 12.6;                                              // the end: one boundary around everything, the universe packs together
+    const EC_T = [3.6, 3.9, 4.2], EC_SHOW = EC_T, EC_CORE = [4.6, 4.8, 5.0], EC_SERVE = [6.2, 6.4, 6.6], SERVE_LEN = 2.6;
+    const PACK_AT = 10.2;                                              // the end: one boundary around everything, the universe packs together
     // out in the field: each company starts scattered beyond the ring, on its own
     const FAR = cos.map((c, i) => ({ r: R + 3.6 + (i % 3) * .6, a: c.a + (i % 2 ? .16 : -.14) }));
     const S = { V: Array(N).fill(0), Q: Array(N).fill(0), A: Array(N).fill(0), L: Array(N).fill(0), G: Array(N).fill(0), Rg: Array(N).fill(0), B: Array(N).fill(0), H: Array(N * 3).fill(0),
@@ -329,8 +329,8 @@ const SXBB = (() => {
         [BACK_AT, 1.4, .7, GYAW + .25, .44, 1.04, .02] ],               // a touch closer on the core as it steps back
       [ [0, 2.0, .8, -.62, .62, 1.0, -.02],                            // rise (from here the camera keeps turning one way, back to where Acquire starts)
         [1.0, 2.2, .7, -.75, .52, .9, -.02],                            // our companies link up with each other: three examples at once
-        [4.0, 2.4, .8, -1.0, .52, 1.0, -.03],                           // pull back wide: energy clients rise, ScaleIQ reaches them, our companies serve them
-        [12.2, 2.6, .6, -1.6, .66, 1.0, -.03] ]                         // high and calm: the whole ScaleIQ universe, packed together
+        [3.4, 2.4, .8, -1.0, .52, 1.0, -.03],                           // pull back wide: energy clients rise, ScaleIQ reaches them, our companies serve them
+        [9.8, 2.6, .6, -1.6, .66, 1.0, -.03] ]                         // high and calm: the whole ScaleIQ universe, packed together
     ];
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
     function shotAt(sh, t) { const [at, , f, cy, el, d, dr] = sh, y = cy + dr * Math.max(0, t - at);
@@ -370,7 +370,7 @@ const SXBB = (() => {
 
     // ---------- notes: short labels pinned to 3D points (only the universe step uses words) ----------
     const notes = [], note = (stepN, text, anchor, t0, t1, cls) => { const el = document.createElement('span'); el.className = 'sxm-tag' + (cls ? ' ' + cls : ''); el.textContent = text; if (ov) ov.appendChild(el); notes.push({ stepN, el, anchor, t0, t1 }); };
-    PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + 1.0, () => EC_T[0] - .4));
+    PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + 1.0, () => 3.8));   // these hold while the clients start to rise
     note(2, 'A new client, through ScaleIQ', () => eclients[0].top, () => EC_CORE[0] + .6, () => EC_SERVE[0] + .7);
     note(2, 'Served by our company', () => eclients[0].top, () => EC_SERVE[0] + 1.2, () => PACK_AT - .3);
     [1, 2].forEach(e => note(2, ECL[e].label, () => eclients[e].top, () => EC_SERVE[e] + 1.2, () => PACK_AT - .3));
