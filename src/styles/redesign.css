@@ -1669,6 +1669,8 @@ html body #view#view .ab-close-btns .btn-line:hover{background:#fff!important;co
 /* the same gap under the header on every page in this group: on phones the title starts 110px from the top, like Whom We Serve and Our Services */
 @media (max-width:760px){
   #view section.vs-hero-sec,#view section.lx-head-sec{padding-top:110px!important}
+  /* the breadcrumb bar (#crumbs, 100-124px) sits over this hero, so its title starts at 152px like Whom We Serve */
+  #view section.vs-hero-sec{padding-top:152px!important}
   .vs-hero .crumb,.lx-head .crumb{margin-bottom:28px}
 }
 /* small labels on dark sections were grey on navy; make them gold so they read */

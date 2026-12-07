@@ -1480,10 +1480,29 @@ function buildChrome() {
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
     ${MENU.map(m => col(E(m.l), m.items || [['Home', '/'], ['About ScaleIQ', m.href]])).join('')}</div>
     <div class="wordmark"><p id="wordmark" aria-hidden="true">SCALEIQ</p></div>
-    <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><span class="copy-r"><a href="#/privacy">Privacy Policy</a><button type="button" class="to-top" data-to-top>Back to top <span aria-hidden="true">↑</span></button></span></div></div>`;
-  // Back to top: a short glide over the last stretch only. On long pages the jump to about 1.5 screens from the top is
-  // instant, because gliding through every 3D scene on the way drops to ~12 fps. Any wheel or touch stops the glide.
-  $('[data-to-top]').addEventListener('click', () => {
+    <div class="copy"><a href="#/terms">Terms of Use</a><span>© 2026 ScaleIQ Private Limited. All Rights Reserved.</span><a href="#/privacy">Privacy Policy</a></div></div>`;
+  initToTop();
+}
+// Back to top: a small pill fixed at the bottom right. It shows once the reader is a screen down, and its gold ring
+// fills with how far down the page they are. Click: long pages jump to about 1.5 screens from the top (gliding through
+// every 3D scene drops to ~12 fps), then glide the last stretch in 0.7 s. Any wheel or touch stops the glide.
+function initToTop() {
+  if (document.getElementById('toTop')) return;
+  const C = 2 * Math.PI * 16;
+  const b = document.createElement('button'); b.id = 'toTop'; b.type = 'button'; b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = `<span class="tt-dial" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tt-track" cx="18" cy="18" r="16"/><circle class="tt-fill" cx="18" cy="18" r="16" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><svg class="tt-arrow" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span><span class="tt-label">Top</span>`;
+  document.body.appendChild(b);
+  const fill = b.querySelector('.tt-fill'); let queued = false, shown = false, lastOff = -1, lastLift = 0;
+  const update = () => { queued = false; const de = document.documentElement, max = de.scrollHeight - innerHeight, y = scrollY;
+    const on = y > innerHeight * .9; if (on !== shown) { shown = on; b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1; }
+    const off = Math.round(C * (1 - (max > 0 ? Math.min(1, y / max) : 0)) * 10) / 10; if (off !== lastOff) { lastOff = off; fill.setAttribute('stroke-dashoffset', off); }
+    // at the very end, sit just above the footer's last line (Terms · © · Privacy) instead of covering it
+    const row = document.querySelector('#footer .copy'), gap = parseFloat(getComputedStyle(b).bottom) || 0;
+    const lift = row ? Math.max(0, Math.round(innerHeight - row.getBoundingClientRect().top + 12 - gap)) : 0;
+    if (lift !== lastLift) { lastLift = lift; b.style.translate = lift ? `0 ${-lift}px` : ''; } };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update, { passive: true }); addEventListener('hashchange', () => setTimeout(update, 60)); update();
+  b.addEventListener('click', () => {
     const de = document.documentElement, sb = de.style.scrollBehavior;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { toTop(); return; }
     de.style.scrollBehavior = 'auto';
