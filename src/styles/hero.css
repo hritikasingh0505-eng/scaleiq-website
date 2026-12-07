@@ -61,3 +61,24 @@ html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-ta
   html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { font-size: clamp(30px, 8.6vw, 52px) !important; white-space: normal; }
   html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top .hv-ask input::placeholder { font-size: 13px !important; }
 }
+
+/* ---------- Decision tags (2026-12-07): as each scan passes, a few companies say what ScaleIQ decided ----------
+   Same pill language as the "Our model" tags: white, hairline, readable sentence case. Name on top, decision below.
+   x = not for us (grey), k = still in play (navy), c = shortlisted (gold text), g = chosen (gold fill), big = the group's name. */
+#view .hv-notes { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+#view .hv-note { position: absolute; left: 0; top: 0; display: grid; gap: 2px; padding: 8px 14px 9px; border-radius: 14px; background: rgba(255, 255, 255, .96); border: 1px solid rgba(22, 48, 75, .16); box-shadow: 0 12px 28px -18px rgba(10, 23, 38, .45); white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+#view .hv-note::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; background: inherit; border: inherit; border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note b { font: 500 .8125rem/1.25 var(--f-body) !important; letter-spacing: 0 !important; color: #5E708A; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note span { font: 600 .9375rem/1.3 var(--f-body) !important; letter-spacing: -.005em !important; color: #0A1726; }
+#view .hv-note.x span { color: #7C8A9B !important; }
+#view .hv-note.k { border-color: rgba(22, 48, 75, .35); }
+#view .hv-note.c { border-color: #D8B25A; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note.c span { color: #A8842F; }
+#view .hv-note.g { background: #A8842F; border-color: #A8842F; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note.g b { color: rgba(255, 255, 255, .82); }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note.g span { color: #fff; }
+#view .hv-note.big { padding: 10px 20px; border-color: #D8B25A; border-radius: 999px; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note.big span { font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.2 var(--f-body) !important; color: #0A1726; }
+#view .hv-tag.mute { opacity: 0 !important; animation: none !important; }
+@media (max-width: 980px) { #view .hv-note { padding: 6px 11px 7px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note span { font-size: .8125rem !important; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note b { font-size: .6875rem !important; } }
+@media (prefers-reduced-motion: reduce) { #view .hv-note:not(.big) { display: none; } }

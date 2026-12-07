@@ -66,10 +66,11 @@ const SXSEARCH = (() => {
       else if (r < .42) { c.type = 'office'; c.s = 1; c.h0 = .8 + Math.pow(rnd(), 2.2) * 5; [c.d, c.str] = SERVICES[Math.floor(rnd() * SERVICES.length)]; }
       else { const S = SECTOR[c.ci]; c.type = S[Math.floor(rnd() * S.length)]; c.s = 1.35 + rnd() * .35; [c.d, c.str] = KIND[c.type]; } });
     // the few that meet the bar: Oges, plus technology companies placed where the last view shows them
+    // (desktop: a compact group above the headline, so the gold circle round it reads as one group)
     const locked = [], ringN = small ? 6 : 10;
     { const tc = new THREE.PerspectiveCamera(34, 1, 1, 700); frameCam(tc, ...(small ? [390, 844] : [4, 3])); tc.position.set(...END[0]); tc.lookAt(V(END[1])); tc.updateMatrixWorld();
       const rc = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
-      const PTS = [...Array(ringN)].map((_, k) => { const a = Math.PI - k / ringN * Math.PI * 2; return small ? { x: .66 * Math.cos(a), y: .42 + .24 * Math.sin(a) } : { x: .08 + .8 * Math.cos(a), y: .2 + .3 * Math.sin(a) }; }).concat(small ? [{ x: 0, y: .42 }] : [{ x: -.22, y: .2 }, { x: .38, y: .2 }]);
+      const PTS = [...Array(ringN)].map((_, k) => { const a = Math.PI - k / ringN * Math.PI * 2; return small ? { x: .66 * Math.cos(a), y: .42 + .24 * Math.sin(a) } : { x: .14 + .5 * Math.cos(a), y: .3 + .21 * Math.sin(a) }; }).concat(small ? [{ x: 0, y: .42 }] : [{ x: -.02, y: .3 }, { x: .3, y: .3 }]);
       const open = c => { const q = new THREE.Vector3(c.x, 2, c.z).project(tc); return Math.abs(q.x) < .84 && q.y > .08 && q.y < .7 && locked.every(l => Math.hypot(l.x - c.x, l.z - c.z) > 9); };   // phones: on screen and not side by side
       PTS.forEach((pt, k) => { rc.setFromCamera(pt, tc); rc.ray.intersectPlane(plane, hit);
         let best = null, bd = 1e9; field.forEach(c => { if (c.lock || (small && !open(c))) return; const d = (c.x - hit.x) ** 2 + (c.z - hit.z) ** 2; if (d < bd) { bd = d; best = c; } });
@@ -120,6 +121,43 @@ const SXSEARCH = (() => {
     const scanA = scanSet(true, false), scanB = scanSet(false, false), scanC = scanSet(true, true);
     const brs = locked.map(() => { const d = document.createElement('div'); d.className = 'hv-br'; d.innerHTML = '<b></b><s></s>'; o.hud.appendChild(d); return d; });
 
+    /* ---------- decision tags: as each scan passes, three companies near it say what ScaleIQ decided about them ----------
+       scan 1 finds out what each company is, scan 2 keeps the technology companies with potential, scan 3 makes the shortlist;
+       then the chosen ones are selected. Plain words, sentence case, so a first-time visitor can follow the search. */
+    const sc = t => { const x = t.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bepc\b/g, 'EPC').replace(/\biot\b/g, 'IoT').replace(/\boges\b/g, 'Oges'); return x[0].toUpperCase() + x.slice(1); };
+    const nameOf = c => c.lock === 'ALREADY PART OF SCALEIQ' ? 'Oges' : c.tech ? sc(c.str) : sc(c.d);
+    const SCANS = [{ p0: .06, p1: .22, pass: c => passA(c), pick: ['tech', 'energy', 'tech'],
+        say: c => [nameOf(c), c.tech ? 'Energy technology company' : 'Energy company', c.tech ? 'k' : ''] },
+      { p0: .22, p1: .38, pass: c => passB(c), pick: ['energy', 'techOut', 'techGood'],
+        say: c => !c.tech ? [nameOf(c), 'Not a technology company · not for us', 'x'] : c.cat === 'out' ? [nameOf(c), sc(c.why) + ' · not for us', 'x'] : [nameOf(c), c.cat === 'radar' ? 'On our radar' : 'Good potential', 'k'] },
+      { p0: .38, p1: .53, pass: c => passC(c), pick: ['chosen', 'review', 'chosen'],
+        say: c => [nameOf(c), c.lock ? 'Shortlisted' : c.status === 'UNDER REVIEW' ? 'Under review' : 'In progress', c.lock ? 'c' : 'k'] },
+      { p0: .53, p1: .615, pass: () => 99, pick: ['oges', 'chosen'],
+        say: c => [nameOf(c), c.lock === 'ALREADY PART OF SCALEIQ' ? 'Already part of ScaleIQ' : 'Selected by ScaleIQ', 'g'] }];
+    const KINDS = { tech: c => c.tech && !c.lock && c.cat !== 'out', techOut: c => c.tech && !c.lock && c.cat === 'out', techGood: c => c.tech && !c.lock && c.cat !== 'out',
+      energy: c => !c.tech, chosen: c => c.lock && c.lock !== 'ALREADY PART OF SCALEIQ', review: c => c.tech && !c.lock && c.cat !== 'out', oges: c => c.lock === 'ALREADY PART OF SCALEIQ' };
+    const pool = (small ? [0, 1] : [0, 1, 2]).map(() => { const e = document.createElement('div'); e.className = 'hv-note'; e.innerHTML = '<b></b><span></span>'; (o.notes || o.hud).appendChild(e); return { e, c: null, k: '' }; });
+    let shown3 = -1, picks = [];
+    const top3 = c => v.set(c.x, (c.h || 4) + 1.2, c.z).project(cam), onScr = q => [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H];
+    // choose, when a scan starts, companies that are on screen, clear of the text, and well apart; one of each kind the scan needs
+    const choose3 = si => { const S = SCANS[si], all = field.map(c => { const q = top3(c); const [x, y] = onScr(q); return { c, x, y, ok: q.z < 1 && x > W * .06 && x < W * .9 && y > 120 && y < copyY - 70 }; }).filter(a => a.ok);
+      const out = []; S.pick.forEach(kind => { let best = null, bd = -1; all.forEach(a => { if (!KINDS[kind](a.c) || out.includes(a)) return; const d = out.length ? Math.min(...out.map(b => Math.hypot(a.x - b.x, a.y - b.y))) : 1e6 - Math.abs(a.x - W * .4); if (d > bd) { bd = d; best = a; } }); if (best) out.push(best); });
+      return out.slice(0, pool.length).map(a => a.c); };
+    const notesAt = p => { let si = -1; SCANS.forEach((S, i) => { if (p >= S.p0 && p < S.p1) si = i; });
+      if (si !== shown3) { shown3 = si; picks = si < 0 ? [] : choose3(si); pool.forEach((n, i) => { n.c = picks[i] || null; n.e.classList.remove('on'); if (!n.c) return; const [t1, t2, k] = SCANS[si].say(n.c); n.e.className = 'hv-note' + (k ? ' ' + k : ''); n.e.firstChild.textContent = t1; n.e.lastChild.textContent = t2; }); }
+      pool.forEach(n => { if (!n.c || si < 0) { n.e.style.opacity = 0; return; } const S = SCANS[si], b = S.pass(n.c), fade = 1 - cl((p - (S.p1 - .012)) / .012), op = cl((b - 2) / 5) * fade;
+        const [x0, y0] = onScr(top3(n.c)), y = Math.max(n.e.offsetHeight + 96, y0), hw = n.e.offsetWidth / 2 + 10, x = Math.min(W - hw, Math.max(hw, x0)); n.e.style.opacity = (y < copyY - 30 ? op : 0).toFixed(3); n.e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; }); };
+
+    /* ---------- the group at the end: the rest of the city pales, a gold circle draws round the chosen companies ---------- */
+    const GC = locked.reduce((a, c) => [a[0] + c.x / locked.length, a[1] + c.z / locked.length], [0, 0]), GR = Math.max(...locked.map(c => Math.hypot(c.x - GC[0], c.z - GC[1]))) + (small ? 3.2 : 5.5);
+    const circPts = []; for (let k = 0; k < 160; k++) { const a = k / 160 * Math.PI * 2; circPts.push(new THREE.Vector3(GC[0] + Math.cos(a) * GR, .08, GC[1] + Math.sin(a) * GR)); }
+    const circM = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: .95 }), circ = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(circPts, true), 480, small ? .32 : .26, 8, true), circM);
+    circ.geometry.setDrawRange(0, 0); scene.add(circ);
+    const tintT = tex(256, 256, (x, w) => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(216,178,90,.10)'); g.addColorStop(.85, 'rgba(216,178,90,.20)'); g.addColorStop(.98, 'rgba(216,178,90,.36)'); g.addColorStop(1, 'rgba(216,178,90,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+    const tintM = new THREE.MeshBasicMaterial({ map: tintT, transparent: true, opacity: 0, depthWrite: false }), tint = new THREE.Mesh(new THREE.CircleGeometry(GR, 96), tintM); tint.rotation.x = -Math.PI / 2; tint.position.set(GC[0], .04, GC[1]); scene.add(tint);
+    const uni = document.createElement('div'); uni.className = 'hv-note big'; uni.innerHTML = '<span>The ScaleIQ universe</span>'; (o.notes || o.hud).appendChild(uni);
+    const PALE = new THREE.Color(0xE9EEF4);
+
     /* ---------- the scroll story ---------- */
     const KV = KEYS.map(k => [k[0], V(k[1]), V(k[2])]), look = new THREE.Vector3(), v = new THREE.Vector3(); let st = {}, lensOn = 0, copyY = H;
     const camAt = p => { let i = 0; while (i < KV.length - 2 && p > KV[i + 1][0]) i++; const t = ease((p - KV[i][0]) / (KV[i + 1][0] - KV[i][0]));
@@ -139,12 +177,13 @@ const SXSEARCH = (() => {
     const flash = (X, b, s) => { if (s > 0 && s < 1 && b > -5 && b < 5) X.lerp(COL.scan, .85 * (1 - Math.abs(b) / 5)); };
     function update(p, now) {
       const sA = cl((p - .06) / .14), sB = cl((p - .22) / .14), sC = cl((p - .38) / .14), choose = ease((p - .53) / .05), build = cl((p - .62) / .3), linkT = ease(build / .6);
+      const pale = .82 * ease(cl((build - .05) / .45));   // the rest of the city steps back so the group stands out
       st = { sAx: lerp(-110, 105, ease(sA)), sBz: lerp(-95, 80, ease(sB)), sCx: lerp(105, -110, ease(sC)), choose, build }; camAt(p);
       city.forEach(c => { const bA = passA(c), bB = passB(c), bC = passC(c), tA = ease(bA / 8), tB = ease(bB / 8), tC = ease(bC / 8), out = !c.tech || c.cat === 'out';
         C.copy(c.type === 'office' ? COL.office : c.tech ? COL.glass : COL.inst).lerp(COL.known, tA).lerp(out ? COL.out : c.cat === 'radar' ? COL.radar : COL.pot, tB);
         if (!out && c.status === 'UNDER REVIEW') C.lerp(COL.review, tC);
-        flash(C, bA, sA); flash(C, bB, sB); if (!out) flash(C, bC, sC); IM[c.type].setColorAt(c.i, C);
-        if (c.tech) { C.copy(COL.band0).lerp(COL.bandKnown, tA).lerp(out ? COL.bandOut : c.cat === 'radar' ? COL.bandRadar : COL.bandPot, tB); if (!out && c.status === 'UNDER REVIEW') C.lerp(COL.bandRadar, tC); BANDS.setColorAt(c.i, C); } });
+        flash(C, bA, sA); flash(C, bB, sB); if (!out) flash(C, bC, sC); if (pale) C.lerp(PALE, pale); IM[c.type].setColorAt(c.i, C);
+        if (c.tech) { C.copy(COL.band0).lerp(COL.bandKnown, tA).lerp(out ? COL.bandOut : c.cat === 'radar' ? COL.bandRadar : COL.bandPot, tB); if (!out && c.status === 'UNDER REVIEW') C.lerp(COL.bandRadar, tC); if (pale) C.lerp(PALE, pale); BANDS.setColorAt(c.i, C); } });
       Object.values(IM).forEach(m => { m.instanceColor.needsUpdate = true; }); if (BANDS) BANDS.instanceColor.needsUpdate = true;
       const sv = s => cl(Math.min(s * 8, (1 - s) * 8)); scanA(st.sAx, sv(sA)); scanB(st.sBz, sv(sB)); scanC(st.sCx, sv(sC));
       locked.forEach((c, k) => { const tA = ease(passA(c) / 8), tB = ease(passB(c) / 8), tC = ease(passC(c) / 8);
@@ -156,7 +195,10 @@ const SXSEARCH = (() => {
           const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
         Object.assign(b, { left: x0 - 9 + 'px', top: y0 - 9 + 'px', width: x1 - x0 + 18 + 'px', height: y1 - y0 + 18 + 'px', opacity: op, display: y1 + 12 > copyY ? 'none' : 'block' }); });
       GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); g.A.set(a.x, a.h + .3, a.z); g.B.set(b.x, b.h + .3, b.z); B3.lerpVectors(g.A, g.B, Math.max(e, .001));
-        rod(g.m, g.A, B3, .09); g.m.visible = e > .01; g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+        rod(g.m, g.A, B3, .09 + .11 * linkT); g.m.visible = e > .01; g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
+      const ringT = ease(cl((build - .42) / .32)); circ.geometry.setDrawRange(0, Math.floor(ringT * 480) * 8 * 6); circ.visible = ringT > .002; tintM.opacity = .9 * cl(ringT * 1.4 - .3);
+      { const uo = cl((ringT - .75) / .2); uni.style.opacity = uo.toFixed(3); if (uo > 0) { v.set(GC[0], 0, GC[1] - GR).project(cam); const ux = (v.x + 1) / 2 * W, uy = Math.max(96, (1 - v.y) / 2 * H - 14); uni.style.transform = `translate(${ux.toFixed(1)}px, ${uy.toFixed(1)}px) translate(-50%, -100%)`; } }
+      notesAt(p);
       linksLive = GL.some(g => g.dot.visible); moveDots(now);
       lensOn = small || still ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
     }
@@ -177,6 +219,7 @@ const SXSEARCH = (() => {
     const lensAt = (now, k) => { const c = pick(now); let tgt = cur || [W / 2, H / 3]; if (c) { tgt = scr(c); aimT.copy(pos(c)); } if (!cur) { cur = tgt.slice(); aim.copy(aimT); }
       cur[0] += (tgt[0] - cur[0]) * k; cur[1] += (tgt[1] - cur[1]) * k; aim.lerp(aimT, k);
       const vd = c ? verdict(c) : [], key = vd.map(l => l[0]).join('|'), tag = o.tag;
+      tag.classList.toggle('mute', !(now - lastMove < 2600 && mx !== null));   // on its own tour the magnifier stays quiet: the decision tags tell the story
       if (key !== shown) { shown = key; tag.classList.remove('in'); void tag.offsetWidth; tag.innerHTML = vd.map(l => `<span class="${l[1]}">${l[0].replace(/&/g, '&amp;')}</span>`).join(''); if (c) tag.classList.add('in'); }
       tag.classList.toggle('lft', cur[0] > W - 420);   // near the right edge the tag moves to the left of the lens
       o.lens.style.transform = `translate(${cur[0] - LS / 2}px, ${cur[1] - LS / 2}px)`; lensCam.position.copy(cam.position); lensCam.lookAt(aim); };
@@ -200,7 +243,7 @@ const SXSEARCH = (() => {
     resize();
     return { resize, setP(x, jump) { pT = cl(x); if (jump) { p = pT; dirty = true; } }, onFrame(f) { onFrame = f; f(p); },
       show(on) { visible = on; if (on && !still && !raf) { last = 0; dirty = true; raf = requestAnimationFrame(loop); } },
-      dispose() { visible = false; cancelAnimationFrame(raf); removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); o.hud.textContent = ''; o.tag.textContent = '';
+      dispose() { visible = false; cancelAnimationFrame(raf); removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); o.hud.textContent = ''; if (o.notes) o.notes.textContent = ''; o.tag.textContent = '';
         scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); sky.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };
   }
   return { create };
@@ -211,7 +254,7 @@ function sxSearchInit() {
   const hero = document.getElementById('top'), $ = s => hero.querySelector(s); if (!hero || !$('.hv-cv')) return () => {};
   const track = $('.hv-track'), canvas = $('.hv-cv'), copy = $('.hv-copy'), l2 = $('.hv-l2');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 980px)').matches; hero.classList.toggle('hv-still', still);
-  let E = null; try { E = SXSEARCH.create(canvas, { small, still, lens: $('.hv-lens'), tag: $('.hv-tag'), hud: $('.hv-hud'), copyTop: () => copy.offsetTop }); } catch (e) { E = null; }
+  let E = null; try { E = SXSEARCH.create(canvas, { small, still, lens: $('.hv-lens'), tag: $('.hv-tag'), hud: $('.hv-hud'), notes: $('.hv-notes'), copyTop: () => copy.offsetTop }); } catch (e) { E = null; }
   if (!E) { hero.classList.add('hv-still'); return () => hero.classList.remove('hv-still'); }
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => (t = cl(t), t * t * (3 - 2 * t));
   E.onFrame(p => { l2.style.opacity = (.35 + .65 * ease(p / .9)).toFixed(3); });
@@ -225,7 +268,7 @@ function sxSearchInit() {
 }
 
 const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="hv-track"><div class="hv-stage">
-  <div class="hv-scene" aria-hidden="true"><canvas class="hv-cv"></canvas><i class="hv-vig"></i><i class="hv-fade"></i><div class="hv-hud"></div><div class="hv-lens"><div class="hv-br"><b></b><s></s></div><i class="hv-x"></i><div class="hv-tag"></div></div></div>
+  <div class="hv-scene" aria-hidden="true"><canvas class="hv-cv"></canvas><i class="hv-vig"></i><i class="hv-fade"></i><div class="hv-hud"></div><div class="hv-notes"></div><div class="hv-lens"><div class="hv-br"><b></b><s></s></div><i class="hv-x"></i><div class="hv-tag"></div></div></div>
   <div class="hv-copy"><div class="wrap hv-grid">
     <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <span class="hv-l2">building for tomorrow</span></h1>
     <form class="sx-ask hv-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
