@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Choice step options · ScaleIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- Mockup only (not part of the site). Four ways to go from the headline "Investing today, building for tomorrow" to the choice
+     between clients and founders, in place of the two cards. Each plays on a loop; hovering one pauses it. -->
+<style>
+*{box-sizing:border-box} html,body{margin:0} body{font-family:Inter,system-ui,sans-serif;color:#0A1726;background:#F6F8FB}
+header{padding:40px clamp(20px,4vw,56px) 8px}
+header small{font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase}
+header h1{margin:10px 0 6px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+header p{margin:0;color:#5E708A;font-size:15px;line-height:1.5;max-width:760px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px clamp(20px,4vw,56px) 56px}
+.opt h2{margin:0 0 4px;font-size:18px;font-weight:600}.opt h2 b{color:#A8842F;font-weight:600;margin-right:8px}
+.opt p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#5E708A;min-height:42px}
+/* the screen: fogged city stand-in (a faint ground grid under white fog) */
+.scr{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid rgba(10,23,38,.08);
+  background:radial-gradient(90% 80% at 50% 50%,rgba(246,248,251,.86),rgba(246,248,251,1)),
+  repeating-linear-gradient(60deg,rgba(94,112,138,.09) 0 1px,transparent 1px 26px),repeating-linear-gradient(-60deg,rgba(94,112,138,.09) 0 1px,transparent 1px 26px),#E6ECF3}
+.scr::after{content:"Hover to pause";position:absolute;right:10px;top:10px;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#8A99AE;text-transform:uppercase}
+.scr.paused::after{content:"Paused"}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:#D8B25A;width:0}
+.mono{font:500 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:clamp(20px,2.5vw,34px);line-height:1.04;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.g{color:#A8842F}
+.abs{position:absolute}
+.link{font-size:13px;font-weight:500}
+.sub{font-size:12.5px;color:#5E708A;line-height:1.45}
+.ttl{font-size:clamp(15px,1.7vw,21px);font-weight:600;line-height:1.2}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid rgba(10,23,38,.14);background:#fff}
+.pill.d{background:#0A1726;color:#fff;border-color:#0A1726}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <small>Mockup · not live</small>
+  <h1>The step after "Investing today, building for tomorrow"</h1>
+  <p>Four ways to bring in the choice between clients and founders, in place of the two cards. In the real hero these play with your scrolling, over the fogged city. Here each one loops on its own.</p>
+</header>
+<div class="grid">
+  <section class="opt"><h2><b>A</b>The headline splits into the two paths</h2><p>"Investing today" moves left and becomes the client side. "Building for tomorrow" moves right and becomes the founder side. A gold line rises between them.</p><div class="scr" id="A"></div></section>
+  <section class="opt"><h2><b>B</b>A gold line forks into two paths</h2><p>The headline rises and gets smaller. A gold line draws down from it and splits in two, and each end names a path. No boxes, just text.</p><div class="scr" id="B"></div></section>
+  <section class="opt"><h2><b>C</b>The screen opens into two halves</h2><p>The headline dissolves into the fog. A gold seam opens down the middle, and each half becomes one path, with a big title and one line.</p><div class="scr" id="C"></div></section>
+  <section class="opt"><h2><b>D</b>The headline becomes the question</h2><p>The headline's words blur away one by one. The question "Where would you like to start?" settles in the same place, and two buttons rise out of the fog below it.</p><div class="scr" id="D"></div></section>
+</div>
+<script>
+(() => {
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (v, a, b) => cl((v - a) / (b - a)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const css = (el, o) => Object.assign(el.style, o);
+  // each option: build(el) makes its parts once; draw(parts, p) places them for progress p (0 = headline, 1 = the choice)
+  const OPT = {
+    A: {
+      build: s => s.innerHTML = `
+        <div class="h abs" data-k="l" style="text-align:left;left:0;right:auto">Investing today,</div>
+        <div class="h abs g" data-k="r" style="text-align:left;left:0;right:auto">building for tomorrow</div>
+        <div class="abs" data-k="line" style="left:50%;width:1px;background:#D8B25A;transform-origin:50% 100%"></div>
+        <div class="abs" data-k="lc" style="width:38%"><div class="mono">For clients</div><div class="sub" style="margin:8px 0 12px">Services and results for energy operations.</div><div class="link">Explore as a client →</div></div>
+        <div class="abs" data-k="rc" style="width:38%"><div class="mono">For founders</div><div class="sub" style="margin:8px 0 12px">Joining ScaleIQ and how we grow companies.</div><div class="link">Explore as a founder →</div></div>`,
+      draw: (q, p, W, H) => {
+        const m = ease(seg(p, 0, .6)), lw = q.l.offsetWidth, rw = q.r.offsetWidth, sc = lerp(1, .62, m);
+        // centred two-line headline → left half / right half, smaller, sitting above their text
+        css(q.l, { transform: `translate(${lerp((W - lw) / 2, W * .08, m)}px, ${lerp(H * .5 - 36, H * .3, m)}px) scale(${sc})`, transformOrigin: '0 0' });
+        css(q.r, { transform: `translate(${lerp((W - rw) / 2, W * .56, m)}px, ${lerp(H * .5 - 1, H * .3, m)}px) scale(${sc})`, transformOrigin: '0 0' });
+        const k = ease(seg(p, .45, .8));
+        css(q.line, { top: H * .22 + 'px', height: H * .58 + 'px', transform: `scaleY(${k})` });
+        const a = ease(seg(p, .62, .92));
+        css(q.lc, { left: W * .08 + 'px', top: H * .3 + 46 + 'px', opacity: a, transform: `translateY(${(1 - a) * 14}px)` });
+        css(q.rc, { left: W * .56 + 'px', top: H * .3 + 46 + 'px', opacity: ease(seg(p, .68, .98)), transform: `translateY(${(1 - ease(seg(p, .68, .98))) * 14}px)` });
+      } },
+    B: {
+      build: s => s.innerHTML = `
+        <div class="h abs" data-k="h"><span style="display:block">Investing today,</span><span class="g" style="display:block">building for tomorrow</span></div>
+        <svg class="abs" data-k="svg" style="inset:0;width:100%;height:100%;overflow:visible"><path data-k="path" fill="none" stroke="#D8B25A" stroke-width="1.5"/><circle data-k="d1" r="4" fill="#D8B25A"/><circle data-k="d2" r="4" fill="#D8B25A"/></svg>
+        <div class="abs" data-k="q" style="left:0;right:0;text-align:center"><span class="mono">Where would you like to start?</span></div>
+        <div class="abs" data-k="lc" style="width:36%;text-align:center"><div class="ttl">I run an energy business</div><div class="sub" style="margin:6px 0 10px">For clients</div><div class="link">Explore →</div></div>
+        <div class="abs" data-k="rc" style="width:36%;text-align:center"><div class="ttl">I build energy technology</div><div class="sub" style="margin:6px 0 10px">For founders</div><div class="link">Explore →</div></div>`,
+      draw: (q, p, W, H) => {
+        const m = ease(seg(p, 0, .4));
+        css(q.h, { top: lerp(H * .5 - 36, H * .1, m) + 'px', transform: `scale(${lerp(1, .55, m)})`, transformOrigin: '50% 0' });
+        css(q.q, { top: H * .1 + 60 + 'px', opacity: ease(seg(p, .3, .5)) });
+        // the line: down from the middle, then out to both sides and down to the two ends
+        const x = W / 2, y0 = H * .1 + 84, y1 = H * .42, xl = W * .27, xr = W * .73, y2 = H * .56;
+        const d = `M${x} ${y0} L${x} ${y1} M${x} ${y1} C${x} ${y1 + 30} ${xl} ${y1 + 10} ${xl} ${y2} M${x} ${y1} C${x} ${y1 + 30} ${xr} ${y1 + 10} ${xr} ${y2}`;
+        q.path.setAttribute('d', d); const L = q.path.getTotalLength(); q.path.style.strokeDasharray = L; q.path.style.strokeDashoffset = L * (1 - ease(seg(p, .35, .75)));
+        const dd = ease(seg(p, .7, .8)); [[q.d1, xl], [q.d2, xr]].forEach(([c, cx]) => { c.setAttribute('cx', cx); c.setAttribute('cy', y2); c.setAttribute('r', 4 * dd); });
+        const a = ease(seg(p, .74, .98)); [[q.lc, xl], [q.rc, xr]].forEach(([e, cx]) => css(e, { left: cx - W * .18 + 'px', top: y2 + 18 + 'px', opacity: a, transform: `translateY(${(1 - a) * 12}px)` }));
+      } },
+    C: {
+      build: s => s.innerHTML = `
+        <div class="h abs" data-k="h"><span style="display:block">Investing today,</span><span class="g" style="display:block">building for tomorrow</span></div>
+        <div class="abs" data-k="L" style="top:0;bottom:0;left:0;width:50%;background:rgba(255,255,255,.72)"></div>
+        <div class="abs" data-k="R" style="top:0;bottom:0;right:0;width:50%;background:rgba(255,255,255,.55)"></div>
+        <div class="abs" data-k="seam" style="left:50%;top:0;bottom:0;width:1px;background:#D8B25A;transform-origin:50% 50%"></div>
+        <div class="abs" data-k="lc" style="left:7%;width:36%"><div class="mono">For clients</div><div class="ttl" style="font-size:clamp(20px,2.4vw,30px);margin:10px 0 8px">I run an energy business</div><div class="sub" style="margin-bottom:12px">Services, solutions and results for energy operations.</div><div class="link">Explore as a client →</div></div>
+        <div class="abs" data-k="rc" style="left:57%;width:36%"><div class="mono">For founders</div><div class="ttl" style="font-size:clamp(20px,2.4vw,30px);margin:10px 0 8px">I build energy technology</div><div class="sub" style="margin-bottom:12px">Joining ScaleIQ, partnerships and how we grow companies.</div><div class="link">Explore as a founder →</div></div>`,
+      draw: (q, p, W, H) => {
+        const f = ease(seg(p, .05, .4));
+        css(q.h, { top: H * .5 - 36 + 'px', opacity: 1 - f, filter: `blur(${f * 14}px)`, letterSpacing: `${-.02 + f * .12}em` });
+        const s = ease(seg(p, .3, .62));
+        css(q.seam, { transform: `scaleY(${s})` });
+        css(q.L, { opacity: ease(seg(p, .45, .75)), transform: `translateX(${-(1 - ease(seg(p, .45, .75))) * 20}px)` });
+        css(q.R, { opacity: ease(seg(p, .45, .75)), transform: `translateX(${(1 - ease(seg(p, .45, .75))) * 20}px)` });
+        const a = ease(seg(p, .6, .9)), b = ease(seg(p, .66, .96));
+        css(q.lc, { top: H * .5 - 70 + 'px', opacity: a, transform: `translateY(${(1 - a) * 14}px)` });
+        css(q.rc, { top: H * .5 - 70 + 'px', opacity: b, transform: `translateY(${(1 - b) * 14}px)` });
+      } },
+    D: {
+      build: s => {
+        const w = 'Investing today, building for tomorrow'.split(' ');
+        s.innerHTML = `
+        <div class="h abs" data-k="h">${w.map((x, i) => `<span data-w style="display:inline-block;margin:0 .14em" class="${i > 1 ? 'g' : ''}">${x}</span>${i === 1 ? '<br>' : ''}`).join('')}</div>
+        <div class="h abs" data-k="q" style="font-size:clamp(18px,2.2vw,30px);text-transform:none">Where would you like to start?</div>
+        <div class="abs" data-k="btns" style="left:0;right:0;display:flex;justify-content:center;gap:12px"><span class="pill">For clients →</span><span class="pill d">For founders →</span></div>
+        <div class="abs" data-k="sm" style="left:0;right:0;text-align:center"><span class="sub">I run an energy business · I build energy technology</span></div>`;
+      },
+      draw: (q, p, W, H) => {
+        const ws = q.$.querySelectorAll('[data-w]');
+        ws.forEach((e, i) => { const t = ease(seg(p, .05 + i * .05, .25 + i * .05)); css(e, { opacity: 1 - t, filter: `blur(${t * 10}px)`, transform: `translateY(${-t * 10}px)` }); });
+        css(q.h, { top: H * .5 - 36 + 'px' });
+        const a = ease(seg(p, .45, .7));
+        css(q.q, { top: H * .42 + 'px', opacity: a, filter: `blur(${(1 - a) * 8}px)` });
+        const b = ease(seg(p, .62, .92));
+        css(q.btns, { top: H * .42 + 64 + 'px', opacity: b, transform: `translateY(${(1 - b) * 22}px)` });
+        css(q.sm, { top: H * .42 + 120 + 'px', opacity: ease(seg(p, .75, 1)) });
+      } }
+  };
+  // one loop for all: about 2 s on the headline, the change, about 2.5 s on the choice, then back to the start
+  const CYCLE = 8000, run = [];
+  Object.entries(OPT).forEach(([id, o]) => {
+    const s = document.getElementById(id); o.build(s); s.insertAdjacentHTML('beforeend', '<div class="bar"></div>');
+    const q = { $: s, bar: s.querySelector('.bar') }; s.querySelectorAll('[data-k]').forEach(e => q[e.dataset.k] = e);
+    const r = { s, q, o, t: 0, paused: false }; run.push(r);
+    s.addEventListener('mouseenter', () => { r.paused = true; s.classList.add('paused'); });
+    s.addEventListener('mouseleave', () => { r.paused = false; s.classList.remove('paused'); });
+  });
+  let last = performance.now();
+  const loop = now => {
+    const dt = Math.min(64, now - last); last = now;
+    run.forEach(r => { if (r.paused) return; r.t = (r.t + dt) % CYCLE;
+      const u = r.t / CYCLE, p = u < .2 ? 0 : u < .62 ? (u - .2) / .42 : u < .94 ? 1 : 1 - (u - .94) / .06;   // hold, change, hold, quick rewind
+      r.o.draw(r.q, p, r.s.clientWidth, r.s.clientHeight); r.q.bar.style.width = (u * 100).toFixed(1) + '%'; });
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  window.__opt = { run, draw: (id, p) => { const r = run.find(x => x.s.id === id); r.paused = true; r.o.draw(r.q, p, r.s.clientWidth, r.s.clientHeight); } };
+})();
+</script>
+</body>
+</html>
