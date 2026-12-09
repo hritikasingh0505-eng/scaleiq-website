@@ -51,7 +51,8 @@ const exact = new Set([...app.matchAll(/p === '([^']+)'/g)].map(m => m[1]));
 const keyed = { serve: C.serve, services: C.services, products: C.products };
 const routeOk = p => exact.has(p) || /^\/resources\/blogs\/[\w-]+$/.test(p)
   || Object.entries(keyed).some(([k, obj]) => { const m = p.match(new RegExp(`^/${k}/([\\w-]+)$`)); return m && obj && obj[m[1]]; });
-const linkSources = files.filter(f => /\.(js|html)$/.test(f)).map(f => [rel(f), readFileSync(f, 'utf8')]);
+const linkSources = files.filter(f => /\.(js|html)$/.test(f) && !rel(f).includes('visuals-preview/main-home/'))   // main-home: a copy of main's site with its own pages, shown in the hero mockup
+ .map(f => [rel(f), readFileSync(f, 'utf8')]);
 const seen = new Set();
 for (const [name, code] of linkSources) for (const [, p] of code.matchAll(/["'`(]#(\/[\w\-/]*)/g)) {
   const path = p.replace(/\/$/, '') || '/';
