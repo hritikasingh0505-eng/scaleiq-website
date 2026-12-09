@@ -36,7 +36,7 @@ for (const f of files.filter(f => extname(f) === '.css')) {
 }
 const imgs = new Set(files.filter(f => /\.(jpe?g|png|svg|webp|gif|avif)$/i.test(f)).map(f => rel(f).replace(/^(src|dist)\//, '')));
 const imgNames = new Set([...imgs].map(p => p.split('/').pop()));
-for (const f of files.filter(f => extname(f) === '.js')) {
+for (const f of files.filter(f => extname(f) === '.js' && !rel(f).includes('visuals-preview/main-home/'))) {   // main-home finds its images in its own img/ folder
   const code = readFileSync(f, 'utf8');
   for (const [, p] of code.matchAll(/['"`(]((?:img)\/[\w\-./]+\.(?:jpe?g|png|svg|webp|gif|avif))/gi)) if (!imgs.has(p)) errors.push(`${rel(f)} references missing image: ${p}`);
   for (const [, n] of code.matchAll(/['"`]([\w-]+\.(?:jpe?g|png|svg|webp|gif|avif))['"`]/gi)) if (!imgNames.has(n)) errors.push(`${rel(f)} references missing image: ${n}`);
