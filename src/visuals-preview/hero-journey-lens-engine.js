@@ -193,7 +193,7 @@ const SXSEARCH = (() => {
       GL.forEach((g, k) => { const { a, b } = g, e = cl(linkT * 1.8 - k * .05); A3.set(a.x, a.h + .3, a.z); B3.set(b.x, b.h + .3, b.z); B3.lerpVectors(A3, B3, Math.max(e, .001));
         rod(g.m, A3, B3, .09); g.m.visible = e > .01; g.dot.position.lerpVectors(A3, B3, ((now / 2200) + k * .31) % 1); g.dot.visible = e >= 1; }); glMat.opacity = .95 * linkT;
       notesAt(p);
-      lensOn = small || still || FOC || (MAN && !AUTO) ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
+      lensOn = EXT ? EXT.op : small || still || FOC || (MAN && !AUTO) ? 0 : 1 - cl((build - .1) / .15); o.lens.style.opacity = lensOn;
     }
 
     /* ---------- the microscope ---------- */
@@ -209,15 +209,17 @@ const SXSEARCH = (() => {
       if (now - tourT > 2600 || !ok(TOUR[tourI])) { tourT = now; for (let k = 0; k < TOUR.length; k++) { tourI = (tourI + 1) % TOUR.length; if (ok(TOUR[tourI])) break; } }
       return ok(TOUR[tourI]) ? TOUR[tourI] : null; };
     const aim = new THREE.Vector3(), aimT = new THREE.Vector3();
-    const lensAt = (now, k) => { const c = pick(now); let tgt = cur || [W / 2, H / 3]; if (c) { tgt = scr(c); aimT.copy(pos(c)); } if (!cur) { cur = tgt.slice(); aim.copy(aimT); }
+    const lensAt = (now, k) => { const c = EXT ? null : pick(now); let tgt = cur || [W / 2, H / 3]; if (c) { tgt = scr(c); aimT.copy(pos(c)); }
+      if (EXT) { tgt = [EXT.x, EXT.y]; aimT.set(EXT.aim[0], EXT.aim[1], EXT.aim[2]); } if (!cur) { cur = tgt.slice(); aim.copy(aimT); }
       cur[0] += (tgt[0] - cur[0]) * k; cur[1] += (tgt[1] - cur[1]) * k; aim.lerp(aimT, k);
-      const vd = c ? verdict(c) : [], key = vd.map(l => l[0]).join('|'), tag = o.tag;
-      tag.classList.toggle('mute', !(now - lastMove < 2600 && mx !== null));   // as on the live site: on its own tour the magnifier stays quiet, the decision tags tell the story
-      if (key !== shown) { shown = key; tag.classList.remove('in'); void tag.offsetWidth; tag.innerHTML = vd.map(l => `<span class="${l[1]}">${l[0].replace(/&/g, '&amp;')}</span>`).join(''); if (c) tag.classList.add('in'); }
+      const vd = EXT ? EXT.t : c ? verdict(c) : [], key = vd.map(l => l[0]).join('|'), tag = o.tag;
+      tag.classList.toggle('mute', !EXT && !(now - lastMove < 2600 && mx !== null));   // a mockup tour (EXT) always shows its tag   // as on the live site: on its own tour the magnifier stays quiet, the decision tags tell the story
+      if (key !== shown) { shown = key; tag.classList.remove('in'); void tag.offsetWidth; tag.innerHTML = vd.map(l => `<span class="${l[1]}">${l[0].replace(/&/g, '&amp;')}</span>`).join(''); if (c || (EXT && vd.length)) tag.classList.add('in'); }
       tag.classList.toggle('lft', cur[0] > W - 420);   // near the right edge the tag moves to the left of the lens
       o.lens.style.transform = `translate(${cur[0] - LS / 2}px, ${cur[1] - LS / 2}px)`; lensCam.position.copy(cam.position); lensCam.lookAt(aim); };
 
     /* ---------- sizing and drawing ---------- */
+    let EXT = null;   // mockup: the page steers the microscope itself { x, y (screen px), aim: [x, y, z], t: tag lines [[text, class]], op: opacity }
     let LZ = null;   // mockup lens: { x, y, w, h (screen px), aim: [x, y, z], fov }, drawn magnified on top of the city
     let pT = still ? 1 : 0, p = pT, raf = 0, visible = false, last = 0, onFrame = null;
     const draw = now => { const dt = Math.min(.1, last ? (now - last) / 1000 : .016); last = now; p += (pT - p) * (still ? 1 : 1 - Math.exp(-dt * (SXSTEPS.moving ? 22 : 5.7))); update(p, now);
@@ -243,7 +245,7 @@ const SXSEARCH = (() => {
     const add = obj => scene.add(obj), shadows = () => { R.shadowMap.needsUpdate = true; };
     const screen = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05]; };
     const setView = (ps, lk) => { if (MAN) { MAN[0].set(...ps); MAN[1].set(...lk); } };
-    return { auto(on) { AUTO = !!on; }, lens(s) { LZ = s; }, resize, shot, spots, screen, setView, fade, add, shadows, setP(x, jump) { pT = cl(x); if (jump) p = pT; }, onFrame(f) { onFrame = f; f(p); },
+    return { auto(on) { AUTO = !!on; }, lens(s) { LZ = s; }, scope(s) { EXT = s; }, resize, shot, spots, screen, setView, fade, add, shadows, setP(x, jump) { pT = cl(x); if (jump) p = pT; }, onFrame(f) { onFrame = f; f(p); },
       show(on) { visible = on; if (on && FOC && !fly0) fly0 = performance.now(); if (on && !still && !raf) { last = 0; raf = requestAnimationFrame(loop); } },
       dispose() { visible = false; cancelAnimationFrame(raf); removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); o.hud.textContent = ''; o.tag.textContent = '';
         scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); sky.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };

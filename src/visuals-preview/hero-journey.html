@@ -186,8 +186,15 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
   // both sides: the camera stops where the whole ecosystem fits on screen, seen from above. Founders: the gold network (every ScaleIQ
   // company and every link). Clients: the energy businesses on the client side. The page then opens from the middle of that ecosystem.
   const OPEN = { clients: [50, 52], founders: [50, 52] };
-  const ECO = { founders: () => ALL.filter(s => s.lock), clients: () => ALL.filter(s => !s.lock && !s.tech && dist(s, [-8, 0, 4]) < 30) };
-  const VIEW = { founders: [[-14, 60, 86], [8, 2, -8]], clients: [[-40, 40, 66], [-8, 2, 4]] };   // the direction each side is seen from
+  // clients: about ten energy businesses spread over the front left of the city (the founder network sits at the back), picked so each
+  // is far from the others (farthest-point), so the client ecosystem is as big and open as the founder one
+  let CLI = null;
+  const clientSet = () => { if (CLI) return CLI; const c = ALL.filter(s => !s.lock && !s.tech && s.x > -70 && s.x < 12 && s.z > 4 && s.z < 50), pick = [];
+    pick.push(c.reduce((b, s) => dist(s, [-29, 0, 27]) < dist(b, [-29, 0, 27]) ? s : b, c[0]));
+    while (pick.length < 10) { let best = null, bd = -1; c.forEach(s => { if (pick.includes(s)) return; const d = Math.min(...pick.map(p => dist(s, [p.x, 0, p.z]))); if (d > bd) { bd = d; best = s; } }); if (!best || bd < 9) break; pick.push(best); }
+    return CLI = pick; };
+  const ECO = { founders: () => ALL.filter(s => s.lock), clients: clientSet };
+  const VIEW = { founders: [[-14, 60, 86], [8, 2, -8]], clients: [[-52, 60, 129], [-30, 2, 35]] };   // the direction each side is seen from (clients: the same angle as founders)
   const fitted = {};
   const fit = a => { if (fitted[a]) return; fitted[a] = 1; frameTC(); const L = ECO[a](), [P0, L0] = VIEW[a];
     const LK = [L.reduce((m, s) => m + s.x, 0) / L.length, 2.5, L.reduce((m, s) => m + s.z, 0) / L.length];   // aim at the middle of the ecosystem
@@ -202,7 +209,8 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
   // Everything in view turns detailed (energy infrastructure; on the founder side the technology campuses stand among it).
   const DET = {};
   // founders: the whole city turns detailed (every building, as energy infrastructure), rising from the middle outwards; the ScaleIQ companies keep their own towers, which turn gold in the story
-  const details = a => { if (DET[a]) return DET[a]; const [cp, look] = a === 'founders' ? [null, [10, 0, -6]] : PATH[a][2]; frameTC();
+  // both sides now play the same story over the same detailed city, so it is built once (kept under 'founders') and shared
+  const details = a => { a = 'founders'; if (DET[a]) return DET[a]; const [cp, look] = a === 'founders' ? [null, [10, 0, -6]] : PATH[a][2]; frameTC();
     const on = ALL.filter(s => { if (a === 'founders') return !s.lock; if (s.lock) return false; const q = proj(cp, look, [s.x, 1, s.z]); return Math.abs(q.x) < 1.12 && q.y > -1.15 && q.y < 1.12 && q.z < 1; });
     const mx = Math.max(...on.map(s => dist(s, look))), list = on.map(s => [s, dist(s, look) / mx]);
     const one = ([s, dn]) => { const m = HJDETAIL.make(s);
@@ -214,20 +222,50 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
   const pickLabels = a => {
     const look = PATH[a][2][1], D = details(a), hOf = s => (D.find(d => d.s === s) || { h: s.h }).h;
     if (a === 'founders') return [];   // the founder side uses the live hero's own microscope and tags instead
-    const seen = new Set(); return D.map(d => d.s).filter(s => !s.tech).sort((p, q) => dist(p, look) - dist(q, look))
-      .filter(s => !seen.has(s.d) && seen.add(s.d)).slice(0, 9).map(s => ({ s, hy: hOf(s), t: [s.d] }));
+    // client side: the magnifier stops at these energy businesses; each tag says what the business needs and that ScaleIQ has the specialist (placeholder wording)
+    const NEED = ['Predictive maintenance', 'Emissions monitoring', 'Grid analytics', 'Drilling optimisation', 'Asset integrity', 'AI for operations', 'Digital twin', 'Energy trading data', 'Safety analytics'];
+    return clientSet().map((s, i) => ({ s, hy: hOf(s), t: [s.d],
+        tag: [[s.d, ''], ['Needs: ' + NEED[i % NEED.length], 'o'], ['ScaleIQ specialist matched', 'c']] }));
   };
   // the lens stops: up to 6 named companies of the chosen side, placed where they sit on the wide view, in order across the screen
   const STOPS = {};
   const stops = a => { const W = innerWidth, key = a + W + 'x' + H; if (STOPS.k === key) return STOPS.v; frameTC();
-    const [P0, L0] = PATH[a][0], m = small ? 70 : 90;
+    const [P0, L0] = PATH[a][a === 'clients' ? 2 : 0], m = small ? 70 : 90;   // clients: chosen and ordered as they sit once the camera has zoomed in
     let L = lbls.map(l => { const w = [l.s.x, l.hy * .5, l.s.z], q = proj(P0, L0, w); return { ...l, w, x: (q.x + 1) / 2 * W, y: (1 - q.y) / 2 * H }; })
       .filter(p => p.x > m && p.x < W - m && p.y > 64 + m + 10 && p.y < H - m - 20).sort((p, q) => p.x - q.x);
     if (L.length > 6) L = [0, 1, 2, 3, 4, 5].map(k => L[Math.round(k * (L.length - 1) / 5)]);
     STOPS.k = key; STOPS.v = L; return L; };
+  // the client ecosystem (left side of the city), in the same gold as the founder network: each client business the magnifier visits,
+  // and its neighbours, gets a gold ring; gold links join each one to the nearer of two ScaleIQ specialists among them, and the two
+  // specialists to each other; light runs along the links. Built once, the first time For Clients is chosen. ECOC(e, t): e 0–1 = how far it has grown.
+  let ECOC = null;
+  const ecoClients = () => { if (ECOC) return ECOC; const D = details('clients'), hOf = s => (D.find(d => d.s === s) || { h: s.h || 4 }).h, look = PATH.clients[2][1];
+    const cs = lbls.map(l => l.s), near = (s, h) => dist(s, [h.x, 0, h.z]), T0 = ALL.filter(s => s.tech && !s.lock).sort((p, q) => dist(p, look) - dist(q, look));
+    const hubs = T0.length ? [T0[0], T0.find(s => near(s, T0[0]) > 14) || T0[1]].filter(Boolean) : [];   // two specialists near the middle, not side by side
+    const ringM = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0, depthWrite: false }), rodM = new THREE.MeshBasicMaterial({ color: 0xD8B25A, transparent: true, opacity: 0 }), dotM = new THREE.MeshBasicMaterial({ color: 0xFFF3D2 });
+    const ringG = new THREE.RingGeometry(2.1, 2.4, 48), rodG = new THREE.CylinderGeometry(1, 1, 1, 8), dotG = new THREE.SphereGeometry(.22, 10, 8), UP = new THREE.Vector3(0, 1, 0);
+    [...cs, ...hubs].forEach(s => { const r = new THREE.Mesh(ringG, ringM); r.rotation.x = -Math.PI / 2; r.position.set(s.x, .06, s.z); r.scale.setScalar(s.tech ? 2 : 1.6); E.add(r); });
+    // like the founder companies, the buildings in the ecosystem turn gold: each gets its own copy of its materials, warmed towards gold
+    const GOLD = new THREE.Color(0xD8B25A), tint = [];
+    [...cs, ...hubs].forEach(s => { const d = D.find(x => x.s === s); if (!d) return; d.grp.traverse(o => { if (!o.material || !o.material.color) return;
+      o.material = o.material.clone(); tint.push({ m: o.material, c: o.material.color.clone() }); }); });
+    const top = s => new THREE.Vector3(s.x, hOf(s) + .3, s.z);
+    // each specialist links to the three client businesses nearest it (each business once), and the two specialists to each other
+    const pairs = [], used = new Set(); hubs.forEach(h => cs.filter(s => !used.has(s)).sort((p, q) => near(p, h) - near(q, h)).slice(0, 3).forEach(s => { used.add(s); pairs.push([h, s]); }));
+    if (hubs.length > 1) pairs.push([hubs[0], hubs[1]]);
+    // and a ring through the client businesses, in order around their middle, so it reads as one network rather than a star
+    const mx = cs.reduce((m, s) => m + s.x, 0) / cs.length, mz = cs.reduce((m, s) => m + s.z, 0) / cs.length, ring = cs.slice().sort((p, q) => Math.atan2(p.z - mz, p.x - mx) - Math.atan2(q.z - mz, q.x - mx));
+    if (ring.length > 2) ring.forEach((s, k) => pairs.push([s, ring[(k + 1) % ring.length]]));
+    const links = pairs.map(([a, b], k) => { const m = new THREE.Mesh(rodG, rodM), d = new THREE.Mesh(dotG, dotM); m.visible = d.visible = false; E.add(m); E.add(d); return { A: top(a), B: top(b), m, d, k }; });
+    const T = new THREE.Vector3(), DV = new THREE.Vector3();
+    ECOC = (e, t) => { ringM.opacity = .8 * cl(e * 2); rodM.opacity = .95 * cl(e * 2); const k = .62 * ease(e * 1.5); tint.forEach(x => x.m.color.copy(x.c).lerp(GOLD, k));
+      links.forEach(l => { const g = cl(e * 1.6 - l.k * .05); T.lerpVectors(l.A, l.B, Math.max(g, .001)); DV.subVectors(T, l.A); const L = Math.max(DV.length(), .001);
+        l.m.position.addVectors(l.A, T).multiplyScalar(.5); l.m.quaternion.setFromUnitVectors(UP, DV.normalize()); l.m.scale.set(.16, L, .16);
+        l.m.visible = g > .01; l.d.visible = g >= 1; l.d.position.lerpVectors(l.A, l.B, (t / 2.2 + l.k * .31) % 1); }); };
+    return ECOC; };
   let picked = false, pickY = 0, entered = false, ret = false;   // ret: on the way back up from a journey   // picked: the cards go the moment one is clicked, and come back when you scroll back up
   const choose = a => {
-    who = a; picked = true;  fit(a); JN = a === 'founders' ? 5.5 : 8.5;
+    who = a; picked = true;  fit(a); JN = 5.5;   // both sides: the same story, page open by the 5th screen
     pickY = scrollY; if (scrollY < ST * H) scrollTo({ top: ST * H, behavior: 'smooth' });   // settle at the start of the journey; the next scroll begins it
     const P = PAGE[a];
     $('#panel').innerHTML = `<div class="pwrap"><div class="in"><div><span class="k">${P.k}</span><h2><span>${P.h[0]}</span><span>${P.h[1]}</span></h2></div>
@@ -237,6 +275,7 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
     if (hf) hf.addEventListener('load', () => { try { const d = hf.contentDocument, st = d.createElement('style');
       st.textContent = '#top,#nav,#crumbs{display:none!important}body{padding-top:0!important}'; d.head.appendChild(st); } catch (e) {} });
     $('#labels').innerHTML = ''; lbls = pickLabels(a).map(l => { const d = document.createElement('div'); d.className = 'lbl' + (l.g ? ' g' : ''); d.innerHTML = l.t.map(x => `<span>${x}</span>`).join(''); $('#labels').appendChild(d); return { ...l, el: d }; });
+    if (a === 'clients') ecoClients();
     size(); frame();
   };
   document.querySelectorAll('.path').forEach(c => c.addEventListener('click', () => choose(c.dataset.a)));
@@ -289,14 +328,17 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
     const zr = who && !back ? j : 0; zs += (zr - zs) * .06; if (Math.abs(zr - zs) < .0005) zs = zr;
     const z = zs, a = who || 'clients', K = PATH[a], W = innerWidth;
     const t = performance.now() / 1000, drift = 1 - ease(seg(z, 0, S(.5)));   // the city breathes a little until the lens comes in
-    E.setView([K[0][0][0] + Math.sin(t * .15) * 3 * drift, K[0][0][1], K[0][0][2] + Math.cos(t * .12) * 2 * drift], K[0][1]);
+    // clients: the camera zooms from the wide view down into the client side of the city (left), on a smooth curve through PATH's three views, S .2–3.6
+    const cz = a === 'clients' && !!who && !back ? ease(seg(z, S(.2), S(3.6))) : 0, bz = i => K[0][i].map((v, j) => (1 - cz) ** 2 * v + 2 * (1 - cz) * cz * K[1][i][j] + cz * cz * K[2][i][j]), cp = bz(0);
+    E.setView([cp[0] + Math.sin(t * .15) * 3 * drift, cp[1], cp[2] + Math.cos(t * .12) * 2 * drift], bz(1));
     // founders: the live home hero's story plays over 5.8 screens (its camera path, the three scans, the microscope and its tags, the chosen companies turning gold and linking up)
-    const live = a === 'founders' && !!who && !back; E.auto(live); $('#lens').style.visibility = live ? '' : 'hidden';   // the microscope only during the founder story
+    const live = a === 'founders' && !!who && !back, cli = a === 'clients' && !!who && !back; E.auto(live);
+    $('#lens').style.visibility = live || cli ? '' : 'hidden';   // founders: the live story's microscope; clients: the same microscope, on its own tour of the client side
     if (live) E.setP(seg(z, 0, S(4))); else E.setP(0, true);
 
     // the detailed models rise early, under the fog; the lens is what shows them
     let moved = false;
-    Object.entries(DET).forEach(([side, D]) => D.forEach(d => { const kd = side === a && who && !back ? 1 : 0;   // from the click: already infrastructure (swapped while the fog clears), nothing changes on scroll
+    Object.entries(DET).forEach(([side, D]) => D.forEach(d => { const kd = who && !back ? 1 : 0;   // from the click: already infrastructure (swapped while the fog clears), nothing changes on scroll
       if (d.spin) d.spin.rotation.z -= .006;
       if (Math.abs(kd - d.k) < .002 && !(kd === 0 && d.k !== 0) && !(kd === 1 && d.k !== 1)) return;
       d.k = kd; moved = true; E.fade(d.s.i, 1 - ease(seg(kd, 0, .45))); d.grp.visible = kd > .001; d.grp.scale.set(1, Math.max(kd, .001), 1); }));
@@ -304,8 +346,17 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
     // the lens: in (S .3–.6), a stop at each company (S .8 each: glide, then hold with its name), then it grows to fill the screen (S 5.6–7)
     const lz = $('#lz'), tg = $('#ztag'), veil = $('#veil'), lin = ease(seg(z, S(.3), S(.6)));
     const st = who ? stops(a) : [];
-    if (!who || z <= 0 || !st.length) { E.lens(null); lz.style.opacity = 0; tg.style.opacity = 0; }
-    else {
+    E.lens(null); lz.style.opacity = 0; tg.style.opacity = 0;   // the old big lens is no longer used
+    // client side: the founder side's magnifier (same size, brackets and tag) glides from business to business across the client
+    // side, from left to right, following each one on screen while the camera zooms in. In S .3–.6, a stop every S .45, out S 3.1–3.4;
+    // then the client ecosystem lights up in gold (S 3.2–3.9), before the page opens.
+    if (cli && z > 0 && st.length) {
+      const n = st.length, u = (z - S(.6)) / S(.45), i = Math.max(0, Math.min(n - 1, Math.floor(u))), f = u < 0 ? 1 : ease(seg(u - i, 0, .45));
+      const c0 = st[Math.max(0, i - 1)], c1 = st[i], op = lin * (1 - ease(seg(z, S(3.1), S(3.4)))), p0 = E.screen(...c0.w), p1 = E.screen(...c1.w);
+      E.scope({ x: lerp(p0[0], p1[0], f), y: lerp(p0[1], p1[1], f), aim: L3(c0.w, c1.w, f), t: f > .85 && op > .5 ? c1.tag : [], op });
+    } else E.scope(null);
+    if (ECOC) ECOC(cli ? ease(seg(z, S(3.2), S(3.9))) : 0, t);
+    if (0) {
       const n = st.length, u = (z - S(.6)) / S(.8), i = Math.max(0, Math.min(n - 1, Math.floor(u))), f = u < 0 ? 1 : ease(seg(u - i, 0, .4));
       const c0 = st[Math.max(0, i - 1)], c1 = st[i], g = ease(seg(z, S(5.6), S(7)));
       const LS = (small ? 116 : 150) * lerp(.55, 1, lin), sx = lerp(c0.x, c1.x, f), sy = lerp(c0.y, c1.y, f), aim0 = L3(c0.w, c1.w, f);
@@ -327,7 +378,7 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
       tg.style.opacity = (f > .85 && u > -.2 ? lin : 0) * (g > .02 ? 0 : 1);
     }
     // the names (as before): in as the whole ecosystem is in view, up for about half a screen, then out as the page opens
-    const lo = who && !back ? ease(seg(z, S(4), S(4.8))) * (1 - ease(seg(z, S(6), S(6.5)))) : 0;
+    const lo = 0 && who && !back ? ease(seg(z, S(4), S(4.8))) * (1 - ease(seg(z, S(6), S(6.5)))) : 0;
     const used = [];   // a name only shows where it doesn't cover another one
     lbls.forEach((l, i) => { const li = lo * ease(seg(z, S(4 + i * .06), S(4.8 + i * .06))), [sx, sy, on] = E.screen(l.s.x, l.hy + .4, l.s.z), w = l.el.offsetWidth || 200;
       let ok = on && sy > 110 && sy < H - 40 && sx > 10 && sx + w < innerWidth - 10 && !used.some(u => sx < u[0] + u[2] + 12 && sx + w + 12 > u[0] && Math.abs(sy - u[1]) < 40);
@@ -336,14 +387,14 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
     veil.classList.toggle('off', !!who && !back);   // the fog clears once a path is chosen, and comes back with the choice
     // 5: the page opens from the middle of the full-screen lens: a soft opening that spreads from the centre
     const ox = W / 2, oy = H / 2, far = Math.hypot(ox, oy);
-    const PT = a === 'founders' ? [4, 5, 4.5] : [6.7, 8, 7.3];   // founders: opens from the 4th screen, fully open at the 5th
+    const PT = [4, 5, 4.5];   // founders: opens from the 4th screen, fully open at the 5th
     const po = ease(seg(z, S(PT[0]), S(PT[1]))), pr = lerp(0, far / .45 * 1.25, po), P = $('#panel');
     const pm = po >= 1 ? 'none' : `radial-gradient(ellipse ${pr.toFixed(0)}px ${(pr * .8).toFixed(0)}px at 50% 50%, #000 0%, #000 45%, transparent 100%)`;
     P.style.webkitMaskImage = P.style.maskImage = pm; P.style.opacity = ease(seg(z, S(PT[0]), S(PT[2]))).toFixed(3); P.style.pointerEvents = po > .98 ? 'auto' : 'none';
     P.style.setProperty('--rise', ((1 - po) * 26).toFixed(1) + 'px');
   }
   // both sides' detailed cities are built in the background right after the page loads, so a click only swaps them in
-  setTimeout(() => { details('founders'); fit('clients'); details('clients'); }, 600);
+  setTimeout(() => { details('founders'); }, 600);
   window.__hj = { E, PATH, OPEN, ALL, frame, stops, get z() { return zs; } };   // for checking the mockup from the console
   let raf = 0; const loop = () => { frame(); raf = requestAnimationFrame(loop); }; loop();
   addEventListener('resize', size); size();
