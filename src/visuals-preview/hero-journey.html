@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockup · Hero journey · ScaleIQ</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Mockup only (not part of the site). One page: fogged city + headline → scroll: the headline rises and a gold line forks to two paths → click: they go →
      scroll: the camera zooms into that side of the city, the fog clears, names appear, then that audience's page opens from inside the city.
      Scrolling up plays it all back in reverse. Uses the real hero city (scripts/sections/hero.js). -->
@@ -13,7 +13,7 @@
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);background:rgba(255,255,255,.92);border-bottom:1px solid rgba(10,23,38,.06)}
 .logo{font:700 20px/1 Inter;letter-spacing:.18em;color:#A8842F}
 .nav span{font-size:13px;color:#5E708A}
-.mk{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 12px;border-radius:8px;background:#0A1726;color:#fff;font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em}
+.mk{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 12px;border-radius:8px;background:#0A1726;color:#fff;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em}
 #track{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#C9D6E4,#ECF1F7)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -25,30 +25,30 @@
 /* the choice: no boxes, just the gold fork and text */
 .head{transition:opacity .45s ease;transform-origin:50% 0}
 .fork{position:absolute;inset:0;pointer-events:none;transition:opacity .45s ease}
-.fq{position:absolute;left:0;right:0;text-align:center;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.16em;color:#A8842F;text-transform:uppercase}
+.fq{position:absolute;left:0;right:0;text-align:center;font:500 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:#31455F}
 #fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .path{position:absolute;width:min(390px,42vw);align-content:start;display:grid;justify-items:center;gap:6px;padding:8px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:center;pointer-events:auto}
 /* each path sits on a white card (where the gold line ends) so its text reads clearly over the city */
 .path{padding:24px 26px 22px;background:#fff;border:1px solid rgba(10,23,38,.1);border-radius:14px;box-shadow:0 18px 44px rgba(10,23,38,.08);transition:border-color .3s,box-shadow .3s}
-@media (max-width:860px){.path{padding:18px 14px 16px}.path b{font-size:18px}.path i{font-size:13px}}
+@media (max-width:860px){.path{padding:18px 14px 16px}.path b{font-size:18px}.path small{font-size:13px}.path i{font-size:13px}}
 .path:hover,.path:focus-visible{border-color:#D8B25A;box-shadow:0 22px 50px rgba(10,23,38,.12)}
-.path b{font-size:clamp(20px,1.9vw,26px);font-weight:600;line-height:1.2;letter-spacing:-.01em;transition:color .3s}
-.path small{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase}
+.path b{font-size:clamp(20px,1.9vw,26px);font-weight:600;line-height:1.15;letter-spacing:-.01em;transition:color .3s}
+.path small{font:500 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;color:#A8842F;margin:-2px 0 4px}
 .path span{font-size:14px;line-height:1.5;color:#5E708A;max-width:300px}
 .path i{font-style:normal;font-size:14px;font-weight:500;margin-top:4px;transition:transform .3s}
 .path:hover b,.path:focus-visible b{color:#A8842F}.path:hover i,.path:focus-visible i{transform:translateX(4px)}
-.cards .q{grid-column:1/-1;text-align:center;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase;margin-bottom:4px}
+.cards .q{grid-column:1/-1;text-align:center;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase;margin-bottom:4px}
 .card{display:grid;gap:8px;padding:26px 26px 24px;background:#fff;border:1px solid rgba(10,23,38,.1);border-radius:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:0 18px 44px rgba(10,23,38,.08);transition:border-color .3s,transform .3s}
 .card:hover,.card:focus-visible{border-color:#D8B25A;transform:translateY(-3px)}
-.card small{font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase}
+.card small{font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase}
 .card b{font-size:22px;font-weight:600;line-height:1.25}.card p{margin:0;font-size:15px;line-height:1.5;color:#5E708A}
 .card i{font-style:normal;font-size:14px;font-weight:500;margin-top:8px}
 .card.on{border-color:#D8B25A}
-.hint{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#31455F;text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#31455F;text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
 .hint::after{content:"";display:block;width:1px;height:26px;margin:10px auto 0;background:#A8842F;animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
 .lbl{position:absolute;left:0;top:0;display:grid;justify-items:start;gap:3px;translate:0 -100%;pointer-events:none;white-space:nowrap}
-.lbl span{padding:6px 9px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(10,23,38,.08);font:500 11px/1.3 "JetBrains Mono",monospace;letter-spacing:.07em}
+.lbl span{padding:6px 9px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(10,23,38,.08);font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em}
 .lbl span+span{color:#5E708A}.lbl.g span:first-child{background:#A8842F;color:#fff}
 .lbl::after{content:"";width:1px;height:18px;margin-left:12px;background:#A8842F}
 .panel{position:absolute;inset:0;background:#fff;display:flex;align-items:flex-end;opacity:0;pointer-events:none}
@@ -59,7 +59,7 @@
   animation:mist 14s ease-in-out infinite alternate}
 @keyframes mist{from{transform:translate3d(-2%,1%,0) scale(1)}to{transform:translate3d(2%,-1%,0) scale(1.06)}}
 .panel .in{width:100%;padding:0 clamp(20px,4vw,56px) clamp(40px,8vh,90px);display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px 48px;align-items:end}
-.k{display:block;margin-bottom:14px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#A8842F;text-transform:uppercase}
+.k{display:block;margin-bottom:14px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase}
 .panel h2{margin:0;font-weight:600;font-size:clamp(32px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;text-transform:uppercase}.panel h2 span{display:block}.panel h2 span+span{color:#A8842F}
 .panel p{margin:0 0 18px;font-size:16px;line-height:1.55;color:#31455F}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
@@ -73,7 +73,7 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .col{padding:26px;border:1px solid rgba(10,23,38,.1);border-radius:14px}.col b{display:block;font-size:20px;margin-bottom:8px}
 .col div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(10,23,38,.08);font-size:15px}
-.wire{height:260px;border-radius:14px;background:repeating-linear-gradient(135deg,#F3F6FA 0 14px,#EBF0F6 14px 28px);display:flex;align-items:center;justify-content:center;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#5E708A;text-transform:uppercase}
+.wire{height:260px;border-radius:14px;background:repeating-linear-gradient(135deg,#F3F6FA 0 14px,#EBF0F6 14px 28px);display:flex;align-items:center;justify-content:center;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#5E708A;text-transform:uppercase}
 .end{padding:56px;text-align:center;color:#5E708A;font-size:14px}
 @media (max-width:860px){.path span{display:none}.panel .in{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.pimg{display:none}}
 </style>
@@ -91,8 +91,8 @@ main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}mai
   <div class="fork" id="fork">
     <div class="fq" id="fq">Where would you like to start?</div>
     <svg id="fsvg"><path id="fpath" fill="none" stroke="#D8B25A" stroke-width="1.5"/><circle id="fd1" r="0" fill="#D8B25A"/><circle id="fd2" r="0" fill="#D8B25A"/></svg>
-    <button class="path" data-a="founders"><b>I build energy technology</b><small>For founders</small><span>Joining ScaleIQ, partnerships and how we grow companies.</span><i>Explore as a founder →</i></button>
-    <button class="path" data-a="clients"><b>I run an energy business</b><small>For clients</small><span>Services, solutions and results for energy operations.</span><i>Explore as a client →</i></button>
+    <button class="path" data-a="founders"><b>Technology Innovators</b><small>I build energy technology</small><span>Joining ScaleIQ, partnerships and how we grow companies.</span><i>Explore as a founder →</i></button>
+    <button class="path" data-a="clients"><b>Energy Leaders</b><small>I run an energy business</small><span>Services, solutions and results for energy operations.</span><i>Explore as a client →</i></button>
   </div>
   <div class="hint" id="hint">Scroll to explore</div>
   <div class="mist" id="mist"></div>
