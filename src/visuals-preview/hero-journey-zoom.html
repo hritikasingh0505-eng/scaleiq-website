@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Hero journey (zoom, earlier) · ScaleIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Mockup only (not part of the site). One page: fogged city + headline → scroll: the headline rises and a gold line forks to two paths → click: they go →
+     scroll: the camera zooms into that side of the city, the fog clears, names appear, then that audience's page opens from inside the city.
+     Scrolling up plays it all back in reverse. Uses the real hero city (scripts/sections/hero.js). -->
+<style>
+*{box-sizing:border-box} html,body{margin:0} body{font-family:Inter,system-ui,sans-serif;color:#0A1726;background:#ECF1F7}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);background:rgba(255,255,255,.92);border-bottom:1px solid rgba(10,23,38,.06)}
+.logo{font:700 20px/1 Inter;letter-spacing:.18em;color:#A8842F}
+.nav span{font-size:13px;color:#5E708A}
+.mk{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 12px;border-radius:8px;background:#0A1726;color:#fff;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em}
+#track{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#C9D6E4,#ECF1F7)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud,.lens{position:absolute;inset:0;pointer-events:none}.lens{opacity:0}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 80% at 50% 50%,rgba(246,248,251,.9),rgba(246,248,251,1));}
+.head{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+.head h1{margin:0;font-weight:600;font-size:clamp(34px,4.6vw,68px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+.head h1 span{display:block}.head h1 span+span{color:#A8842F}
+/* the choice: no boxes, just the gold fork and text */
+.head{transition:opacity .45s ease;transform-origin:50% 0}
+.fork{position:absolute;inset:0;pointer-events:none;transition:opacity .45s ease}
+.fq{position:absolute;left:0;right:0;text-align:center;font:500 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:#31455F}
+#fsvg{display:none}   /* no fork line: the cards sit straight under the question */
+/* the two choices: a stacked list (option K) - two wide rows under the question, icon, name and line, an arrow at the end */
+.path{position:absolute;width:min(520px,calc(100vw - 40px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:16px 20px 16px 16px;background:#fff;border:1px solid rgba(10,23,38,.1);border-radius:14px;box-shadow:0 14px 36px rgba(10,23,38,.08);cursor:pointer;font:inherit;color:inherit;text-align:left;pointer-events:auto;transition:border-color .3s,box-shadow .3s}
+.path .ic{width:48px;height:48px;border-radius:12px;background:#F1F4F8;display:grid;place-items:center;transition:background .3s}
+.path .ic svg{width:26px;height:26px;stroke:#0A1726;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.path .tx{display:grid;gap:3px}
+.path b{font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.2;letter-spacing:-.01em;transition:color .3s}
+.path small{font:500 15px/1.35 Inter,system-ui,sans-serif;color:#A8842F}
+.path i{font-style:normal;font-size:20px;color:#A8842F;transition:transform .3s}
+.path:hover,.path:focus-visible{border-color:#D8B25A;box-shadow:0 18px 44px rgba(10,23,38,.12)}
+.path:hover .ic,.path:focus-visible .ic{background:#FBF4E4}.path:hover i,.path:focus-visible i{transform:translateX(4px)}
+@media (max-width:600px){.path{gap:12px;padding:12px 14px 12px 12px}.path .ic{width:40px;height:40px;border-radius:10px}.path .ic svg{width:22px;height:22px}.path b{font-size:17px}.path small{font-size:13px}.nav span:not(.logo){display:none}}
+.cards .q{grid-column:1/-1;text-align:center;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase;margin-bottom:4px}
+.card{display:grid;gap:8px;padding:26px 26px 24px;background:#fff;border:1px solid rgba(10,23,38,.1);border-radius:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:0 18px 44px rgba(10,23,38,.08);transition:border-color .3s,transform .3s}
+.card:hover,.card:focus-visible{border-color:#D8B25A;transform:translateY(-3px)}
+.card small{font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase}
+.card b{font-size:22px;font-weight:600;line-height:1.25}.card p{margin:0;font-size:15px;line-height:1.5;color:#5E708A}
+.card i{font-style:normal;font-size:14px;font-weight:500;margin-top:8px}
+.card.on{border-color:#D8B25A}
+.hint{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#31455F;text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
+.hint::after{content:"";display:block;width:1px;height:26px;margin:10px auto 0;background:#A8842F;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
+.lbl{position:absolute;left:0;top:0;display:grid;justify-items:start;gap:3px;translate:0 -100%;pointer-events:none;white-space:nowrap}
+.lbl span{padding:6px 9px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(10,23,38,.08);font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em}
+.lbl span+span{color:#5E708A}.lbl.g span:first-child{background:#A8842F;color:#fff}
+.lbl::after{content:"";width:1px;height:18px;margin-left:12px;background:#A8842F}
+.panel{position:absolute;inset:0;background:#fff;display:flex;align-items:flex-end;opacity:0;pointer-events:none}
+.panel .in{transform:translateY(var(--rise,0))}
+/* the fog that rolls back in before the page: soft drifting clouds, not a shape with edges */
+.mist{position:absolute;inset:-10%;pointer-events:none;opacity:0;filter:blur(40px);
+  background:radial-gradient(38% 30% at 30% 40%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(34% 28% at 70% 35%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(40% 32% at 50% 65%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(30% 26% at 20% 75%,#F6F8FB 0,rgba(246,248,251,0) 70%),radial-gradient(30% 26% at 82% 72%,#F6F8FB 0,rgba(246,248,251,0) 70%);
+  animation:mist 14s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translate3d(-2%,1%,0) scale(1)}to{transform:translate3d(2%,-1%,0) scale(1.06)}}
+.panel .in{width:100%;padding:0 clamp(20px,4vw,56px) clamp(40px,8vh,90px);display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px 48px;align-items:end}
+.k{display:block;margin-bottom:14px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#A8842F;text-transform:uppercase}
+.panel h2{margin:0;font-weight:600;font-size:clamp(32px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;text-transform:uppercase}.panel h2 span{display:block}.panel h2 span+span{color:#A8842F}
+.panel p{margin:0 0 18px;font-size:16px;line-height:1.55;color:#31455F}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
+.btn.g{background:#D8B25A;color:#0A1726}.btn.d{background:#0A1726;color:#fff}
+.pimg{height:38vh;margin:0 clamp(20px,4vw,56px) 28px;border-radius:14px;background-size:cover;background-position:center;align-self:stretch}
+.pwrap{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding-top:64px}
+.panel .in{padding-bottom:0!important}
+main{background:#fff}
+main section{padding:72px clamp(20px,4vw,56px);border-top:1px solid rgba(10,23,38,.06)}
+main h3{margin:0 0 24px;font-size:36px;font-weight:600;letter-spacing:-.01em}main h3 em{font-style:normal;color:#A8842F}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{padding:26px;border:1px solid rgba(10,23,38,.1);border-radius:14px}.col b{display:block;font-size:20px;margin-bottom:8px}
+.col div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(10,23,38,.08);font-size:15px}
+.wire{height:260px;border-radius:14px;background:repeating-linear-gradient(135deg,#F3F6FA 0 14px,#EBF0F6 14px 28px);display:flex;align-items:center;justify-content:center;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#5E708A;text-transform:uppercase}
+.end{padding:56px;text-align:center;color:#5E708A;font-size:14px}
+@media (max-width:860px){.panel .in{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.pimg{display:none}}
+</style>
+</head>
+<body>
+<div class="nav"><span class="logo">SCALEIQ</span><span>About · People &amp; Culture · Portfolio · Our Work · Contact</span></div>
+<div class="mk">MOCKUP · NOT LIVE · labels are placeholders</div>
+
+<div id="track"><div class="stage" id="stage">
+  <canvas id="cv"></canvas><div class="hud" id="hud"></div><div class="lens" id="lens"><div id="tag"></div></div>
+  <div class="veil" id="veil"></div>
+  <div id="labels"></div>
+  <div class="head" id="head"><h1><span>Investing today,</span><span>building for tomorrow</span></h1></div>
+  <!-- the choice (option B): the headline rises, the question appears, a gold line draws down and forks to the two paths -->
+  <div class="fork" id="fork">
+    <div class="fq" id="fq">Where would you like to start?</div>
+    <svg id="fsvg"><path id="fpath" fill="none" stroke="#D8B25A" stroke-width="1.5"/><circle id="fd1" r="0" fill="#D8B25A"/><circle id="fd2" r="0" fill="#D8B25A"/></svg>
+    <button class="path" data-a="founders" aria-label="Technology Innovators: I build energy technology"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></span><span class="tx"><b>Technology Innovators</b><small>I build energy technology</small></span><i>→</i></button>
+    <button class="path" data-a="clients" aria-label="Energy Leaders: I run an energy business"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 7.5 21M12 3l4.5 18M9 15h6M10.2 10h3.6M5 21h14"/></svg></span><span class="tx"><b>Energy Leaders</b><small>I run an energy business</small></span><i>→</i></button>
+  </div>
+  <div class="hint" id="hint">Scroll to explore</div>
+  <div class="mist" id="mist"></div>
+  <div class="panel" id="panel"></div>
+</div></div>
+<main id="page" hidden></main>
+
+<script>window.SXSTEPS = { moving: false };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="hero-journey-engine.js"></script>
+<script src="hero-journey-detail.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => (t = cl(t), t * t * (3 - 2 * t)), seg = (v, a, b) => cl((v - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
+  const L3 = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
+  // the journey: wide view → that side of the city → close in. [camera position, point it looks at]
+  const PATH = { clients: [[[-30, 92, 128], [10, 0, -6]], [[-40, 40, 66], [-8, 2, 4]], [[-19, 9.5, 20], [-7, 2.5, 3]]],
+                 founders: [[[-30, 92, 128], [10, 0, -6]], [[-14, 60, 86], [8, 2, -8]], [[0, 19, 25], [7, 2, -7]]] };
+  const PAGE = {
+    clients: { k: 'For clients', h: ['Specialist technology', 'for energy operations'], p: 'Software, AI and engineering from companies that each know one part of energy deeply.', b: ['Bring us a problem', 'See our services'],
+      main: `<section><h3>What we do, and <em>for whom</em></h3><div class="cols">
+        <div class="col"><b>Our services</b>${['Application Development & Management', 'AI Enablement', 'Staff Augmentation', 'Product Engineering', 'Professional Services', 'Technical Consulting'].map(x => `<div>${x}<span>→</span></div>`).join('')}</div>
+        <div class="col"><b>Whom we serve</b>${['Oil & Gas Companies', 'GCCs', 'Energy Companies', 'Renewables & Utilities', 'Energy ISVs', 'Oil Service Companies'].map(x => `<div>${x}<span>→</span></div>`).join('')}</div></div></section>
+        <section><h3>What our companies change <em>in energy operations</em></h3><div class="wire">existing section · impact</div></section>
+        <section><h3>Results from <em>live energy operations</em></h3><div class="wire">existing section · case studies</div></section>
+        <section><h3>Led by people <em>from inside energy</em></h3><div class="wire">existing section · leadership and numbers</div></section>` },
+    founders: { k: 'For founders', h: ['Your company,', 'in the ScaleIQ universe'], p: 'Keep your name and your focus. Gain capital, people, business development and a network across energy.', b: ['Talk to us about joining', 'See our companies'],
+      main: `<section><h3>About <em>ScaleIQ</em></h3><div class="wire">existing section · about</div></section>
+        <section><h3>From one company to <em>the ScaleIQ universe</em></h3><div class="wire">existing section · the model</div></section>
+        <section><h3>What it means to be <em>a ScaleIQ company</em></h3><div class="wire">existing section · how we work</div></section>
+        <section><h3>Companies in <em>the ScaleIQ universe</em></h3><div class="wire">existing section · our companies</div></section>` } };
+
+  const small = matchMedia('(max-width: 980px)').matches;
+  const E = SXSEARCH.create($('#cv'), { small, still: false, manual: true, lens: $('#lens'), tag: $('#tag'), hud: $('#hud'), copyTop: () => innerHeight });
+  if (!E) { document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;top:80px;left:20px">WebGL is not available here.</p>'); return; }
+  E.setP(0, true); E.show(true);
+  const ALL = E.spots();
+  let who = null, lbls = [], journey = 0, H = innerHeight;
+
+  // a stand-in for the city's camera (same lens and framing), to work out what a camera position will show before it gets there
+  const dist = (s, p) => Math.hypot(s.x - p[0], s.z - p[2]);
+  const tc = new THREE.PerspectiveCamera(34, 1, 1, 700), V3 = new THREE.Vector3(), LK3 = new THREE.Vector3();
+  const frameTC = () => { const w = innerWidth, h = innerHeight; tc.aspect = w / h; tc.fov = small ? 46 : 34; if (small) tc.setViewOffset(w, h, 0, h * .2, w, h); else tc.setViewOffset(w, h, -w * .08, h * .02, w, h); tc.updateProjectionMatrix(); };
+  const proj = (pos, look, p) => { tc.position.set(...pos); tc.lookAt(LK3.set(...look)); tc.updateMatrixWorld(); return V3.set(...p).project(tc).clone(); };
+  // both sides: the camera stops where the whole ecosystem fits on screen, seen from above. Founders: the gold network (every ScaleIQ
+  // company and every link). Clients: the energy businesses on the client side. The page then opens from the middle of that ecosystem.
+  const OPEN = { clients: [50, 52], founders: [50, 52] };
+  const ECO = { founders: () => ALL.filter(s => s.lock), clients: () => ALL.filter(s => !s.lock && !s.tech && dist(s, [-8, 0, 4]) < 30) };
+  const VIEW = { founders: [[-14, 60, 86], [8, 2, -8]], clients: [[-40, 40, 66], [-8, 2, 4]] };   // the direction each side is seen from
+  const fitted = {};
+  const fit = a => { if (fitted[a]) return; fitted[a] = 1; frameTC(); const L = ECO[a](), [P0, L0] = VIEW[a];
+    const LK = [L.reduce((m, s) => m + s.x, 0) / L.length, 2.5, L.reduce((m, s) => m + s.z, 0) / L.length];   // aim at the middle of the ecosystem
+    const D = P0.map((v, i) => v - L0[i]), d0 = Math.hypot(...D), U = D.map(v => v / d0); let best = null;
+    const fits = pos => L.every(s => [0, 5.8].every(y => { const q = proj(pos, LK, [s.x, y, s.z]); return Math.abs(q.x) < .88 && q.y > -.8 && q.y < .72 && q.z < 1; }));
+    for (let d = d0 * 1.6; d > 14; d -= 1.2) { const pos = LK.map((v, i) => v + U[i] * d); if (fits(pos)) best = pos; else if (best) break; }
+    best = best || P0;
+    PATH[a][2] = [best, LK]; PATH[a][1] = [L3(PATH[a][0][0], best, .55), L3(PATH[a][0][1], LK, .55)];
+    const c = L.reduce((m, s) => { const q = proj(best, LK, [s.x, 3, s.z]); return [m[0] + q.x / L.length, m[1] + q.y / L.length]; }, [0, 0]);
+    OPEN[a] = [(c[0] + 1) * 50, (1 - c[1]) * 50]; };
+  // close up, the chosen ecosystem turns into detailed infrastructure (hero-journey-detail.js), built once per side and kept.
+  // Everything in view turns detailed (energy infrastructure; on the founder side the technology campuses stand among it).
+  const DET = {};
+  const details = a => { if (DET[a]) return DET[a]; const [cp, look] = PATH[a][2]; frameTC();
+    const on = ALL.filter(s => { if (s.lock) return a === 'founders'; const q = proj(cp, look, [s.x, 1, s.z]); return Math.abs(q.x) < 1.12 && q.y > -1.15 && q.y < 1.12 && q.z < 1; });
+    const mx = Math.max(...on.map(s => dist(s, look))), list = on.map(s => [s, dist(s, look) / mx]);
+    return DET[a] = list.map(([s, dn]) => { const m = HJDETAIL.make(s);
+      m.grp.position.set(s.x, 0, s.z); m.grp.rotation.y = s.ry; m.grp.visible = false; m.grp.scale.set(1, .001, 1); E.add(m.grp); return { s, ...m, dn: Math.min(1, dn), k: 0 }; }); };
+  // the names that appear as the camera comes close: client side = the energy businesses ScaleIQ works for; founder side = the ScaleIQ companies
+  const pickLabels = a => {
+    const look = PATH[a][2][1], D = details(a), hOf = s => (D.find(d => d.s === s) || { h: s.h }).h;
+    if (a === 'founders') return ALL.filter(s => s.lock).map(s => ({ s, hy: hOf(s), t: [s.d], g: 1 }));
+    const seen = new Set(); return D.map(d => d.s).filter(s => !s.tech).sort((p, q) => dist(p, look) - dist(q, look))
+      .filter(s => !seen.has(s.d) && seen.add(s.d)).slice(0, 9).map(s => ({ s, hy: hOf(s), t: [s.d] }));
+  };
+  let picked = false, pickY = 0, entered = false, ret = false;   // ret: on the way back up from a journey   // picked: the cards go the moment one is clicked, and come back when you scroll back up
+  const choose = a => {
+    who = a; picked = true;  fit(a);
+    pickY = scrollY; if (scrollY < ST * H) scrollTo({ top: ST * H, behavior: 'smooth' });   // settle at the start of the journey; the next scroll begins it
+    const P = PAGE[a];
+    $('#panel').innerHTML = `<div class="pwrap"><div class="in"><div><span class="k">${P.k}</span><h2><span>${P.h[0]}</span><span>${P.h[1]}</span></h2></div>
+      <div><p>${P.p}</p><a class="btn g" href="#">${P.b[0]} →</a><a class="btn d" href="#">${P.b[1]} →</a></div></div></div>`;
+    $('#page').innerHTML = P.main + `<div class="end">End of the ${a === 'clients' ? 'client' : 'founder'} page mockup · scroll up to go back to the choice</div>`; $('#page').hidden = false;
+    $('#labels').innerHTML = ''; lbls = pickLabels(a).map(l => { const d = document.createElement('div'); d.className = 'lbl' + (l.g ? ' g' : ''); d.innerHTML = l.t.map(x => `<span>${x}</span>`).join(''); $('#labels').appendChild(d); return { ...l, el: d }; });
+    size(); frame();
+  };
+  document.querySelectorAll('.path').forEach(c => c.addEventListener('click', () => choose(c.dataset.a)));
+
+  // scroll lengths: 1 screen to bring up the cards; after a choice, JN screens of journey, then the page's hero holds still
+  // (the last half screen of the journey plus HOLD screens) so it can be read; then the rest of the page.
+  // Every step of the journey below is timed in screens of scrolling (S(n) = n screens in), the same on both sides.
+  const HOLD = 2, JN = 8.5, S = n => n / JN;
+  // ST: the journey starts ST screens down. The cards are fully up by 0.9 screens and stay up until then, so they have a stretch
+  // of their own on the way down and, above all, on the way back up (they come back well before the headline does).
+  const ST = 1.8;
+  const size = () => { H = innerHeight; journey = who ? JN * H : 0; $('#track').style.height = ((ST + 1) * H + journey + (who ? HOLD * H : 0)) + 'px'; E.resize(); };
+  // the fork (option B): the headline rises and gets smaller, the question appears under it, then a gold line draws down from it
+  // and splits in two; a dot lands at each end and that path's name comes up under it
+  const FP = [...document.querySelectorAll('.path')];
+  const evenCards = () => { FP.forEach(b => b.style.minHeight = ''); const h = Math.max(...FP.map(b => b.offsetHeight)); FP.forEach(b => b.style.minHeight = h + 'px'); };   // both cards the same height
+  addEventListener('resize', evenCards); requestAnimationFrame(evenCards); document.fonts && document.fonts.ready.then(evenCards);
+  const drawFork = (f, on) => {
+    const W = innerWidth, h1 = $('#head'), hh = h1.offsetHeight, m = ease(seg(f, 0, .4)), s = lerp(1, .56, m);
+    const top = 64 + H * .07, dy = lerp(0, top - H / 2 + hh / 2, m);
+    h1.style.transform = `translateY(calc(-50% + ${dy.toFixed(1)}px)) scale(${s.toFixed(3)})`; h1.style.opacity = on ? 1 : 0;
+    $('#fork').style.opacity = on ? 1 : 0;
+    const yq = top + hh * .56 + 22, qa = ease(seg(f, .3, .5)); $('#fq').style.top = yq + 'px'; $('#fq').style.opacity = qa;
+    const narrow = W < 860, x = W / 2, y0 = yq + 30, y2 = narrow ? H * .5 : H * .56, y1 = y0 + (y2 - y0) * .45, xl = W * (narrow ? .26 : .31), xr = W - (xl);
+    const p = $('#fpath'); p.setAttribute('d', `M${x} ${y0} L${x} ${y1} M${x} ${y1} C${x} ${y1 + 40} ${xl} ${y1 + 10} ${xl} ${y2} M${x} ${y1} C${x} ${y1 + 40} ${xr} ${y1 + 10} ${xr} ${y2}`);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = (L * (1 - ease(seg(f, .35, .75)))).toFixed(1);
+    const dd = ease(seg(f, .7, .8)); [['#fd1', xl], ['#fd2', xr]].forEach(([c, cx]) => { const e = $(c); e.setAttribute('cx', cx); e.setAttribute('cy', y2); e.setAttribute('r', (4 * dd).toFixed(2)); });
+    const yc = yq + (narrow ? 44 : 56);   // the cards' top, just under the question
+    FP.forEach((b, i) => { const a = ease(seg(f, .45 + i * .06, .7 + i * .06));   // stacked: one row above the other, centred
+      b.style.left = (W - b.offsetWidth) / 2 + 'px'; b.style.top = yc + i * (b.offsetHeight + (narrow ? 12 : 14)) + 'px'; b.style.opacity = a; b.style.transform = `translateY(${((1 - a) * 14).toFixed(1)}px)`;
+      b.style.pointerEvents = on && a > .5 ? 'auto' : 'none'; });
+  };
+  let zs = 0;   // the journey eases after the scroll instead of jumping with it, so every change glides
+  function frame() {
+    const y = scrollY, land = cl(y / H), j = journey ? cl((y - ST * H) / journey) : 0;
+    // scrolling back up out of the journey brings the two cards back (not the headline): as soon as you are back at its start,
+    // or, if the journey was never started, once you scroll up past where the card was clicked
+    if (picked && y > (ST - .02) * H) entered = true;
+    if (picked && (entered ? y < (ST - .06) * H : y < pickY - .3 * H)) { picked = false; ret = entered; entered = false; }
+    if (ret && y < .03 * H) ret = false;   // back at the very top: the normal way down again
+    const back = !picked;
+    // 1–2: the choice. f: 0 = the headline alone in the middle, 1 = the whole fork. On the way back up it stays for most of the way.
+    // Once a path is clicked, the headline and the fork fade away together (the city stays); scrolling back brings them back at f = 1.
+    drawFork(ret ? ease(seg(land, .06, .3)) : ease(seg(land, .1, .9)), back);
+    $('#hint').style.opacity = who && !back && j < .03 ? 1 : 0;
+    // 3–4: zoom in, fog clears; founders: the ScaleIQ companies turn gold and link up on the way
+    const zr = who && !back ? j : 0; zs += (zr - zs) * .06; if (Math.abs(zr - zs) < .0005) zs = zr;
+    const z = zs, a = who || 'clients', K = PATH[a], zt = ease(seg(z, 0, S(5.6)));
+    const k = zt < .5 ? [L3(K[0][0], K[1][0], ease(zt * 2)), L3(K[0][1], K[1][1], ease(zt * 2))] : [L3(K[1][0], K[2][0], ease(zt * 2 - 1)), L3(K[1][1], K[2][1], ease(zt * 2 - 1))];
+    const t = performance.now() / 1000, drift = 1 - zt;   // the city breathes a little while nothing is chosen
+    E.setView([k[0][0] + Math.sin(t * .15) * 3 * drift, k[0][1], k[0][2] + Math.cos(t * .12) * 2 * drift], k[1]);
+    // the fog: clears little by little, and only over the chosen side of the city; the rest stays in fog.
+    // Near the end it rolls back in, thicker, and the page comes out of it.
+    // founders: the fog only thickens a little at the end, so the connected network stays visible around the page as it opens
+    const [fx, fy] = E.screen(...K[2][1]), clear = seg(z, S(.4), S(4.6)), back2 = ease(seg(z, S(5.9), S(7))) * (a === 'founders' ? .3 : 1);
+    const R = lerp(80, Math.max(innerWidth, H) * .62, clear) * (1 - .6 * back2), a0 = lerp(lerp(1, .06, ease(clear)), 1, back2);   // a0: how much fog is left over the chosen side
+    const m = `radial-gradient(ellipse ${R.toFixed(0)}px ${(R * .72).toFixed(0)}px at ${fx.toFixed(0)}px ${fy.toFixed(0)}px, rgba(0,0,0,${a0.toFixed(3)}) 0%, rgba(0,0,0,${a0.toFixed(3)}) 30%, #000 100%)`;
+    const veil = $('#veil'); veil.style.webkitMaskImage = veil.style.maskImage = z > 0 ? m : 'none'; veil.style.opacity = (.86 + .14 * back2).toFixed(3);
+    $('#mist').style.opacity = (back2 * (1 - ease(seg(z, S(7.6), S(8.1))))).toFixed(3);
+    E.setP(a === 'founders' && z > 0 ? lerp(.5, 1, ease(seg(z, S(1), S(4.2)))) : 0, true);
+    // the detailed infrastructure rises in place of the simple buildings, nearest first, as the fog clears; the other side's models stay away
+    let moved = false;
+    Object.entries(DET).forEach(([side, D]) => D.forEach(d => { const kd = side === a && z > 0 ? ease(seg(z, S(2 + d.dn * 1.3), S(3.3 + d.dn * 1.3))) : 0;
+      if (d.spin) d.spin.rotation.z -= .006;
+      if (Math.abs(kd - d.k) < .002 && !(kd === 0 && d.k !== 0) && !(kd === 1 && d.k !== 1)) return;
+      d.k = kd; moved = true; E.fade(d.s.i, 1 - ease(seg(kd, 0, .45))); d.grp.visible = kd > .001; d.grp.scale.set(1, Math.max(kd, .001), 1); }));
+    const now = performance.now(); if (moved && now - (frame.sh || 0) > 120) { frame.sh = now; E.shadows(); } else if (!moved && frame.sh && now - frame.sh > 120) { frame.sh = 0; E.shadows(); }
+    // the names: in as the whole ecosystem comes into view, up for about half a screen once all are in, then out as the page opens
+    const lo = ease(seg(z, S(4), S(4.8))) * (1 - ease(seg(z, S(6), S(6.5))));
+    const used = [];   // a name only shows where it doesn't cover another one
+    lbls.forEach((l, i) => { const li = lo * ease(seg(z, S(4 + i * .06), S(4.8 + i * .06))), [sx, sy, on] = E.screen(l.s.x, l.hy + .4, l.s.z), w = l.el.offsetWidth || 200;
+      let ok = on && sy > 110 && sy < H - 40 && sx > 10 && sx + w < innerWidth - 10 && !used.some(u => sx < u[0] + u[2] + 12 && sx + w + 12 > u[0] && Math.abs(sy - u[1]) < 40);
+      if (ok) used.push([sx, sy, w]); l.el.style.opacity = ok ? li : 0; l.el.style.transform = `translate(${sx - 12}px, ${sy}px)`; });
+    // 5: the page comes out of the fog: a soft, misty opening (no hard edges) that spreads from the middle, then the page carries on below
+    // It opens from the middle of the ecosystem and is fully open (the whole hero solid and readable) before the journey ends,
+    // however far that middle is from the corners of the screen.
+    const ox = OPEN[a][0] / 100 * innerWidth, oy = OPEN[a][1] / 100 * H, far = Math.max(Math.hypot(ox, oy), Math.hypot(innerWidth - ox, oy), Math.hypot(ox, H - oy), Math.hypot(innerWidth - ox, H - oy));
+    const po = ease(seg(z, S(6.3), S(8))), pr = lerp(0, far / .45 * 1.25, po), P = $('#panel');
+    const pm = po >= 1 ? 'none' : `radial-gradient(ellipse ${pr.toFixed(0)}px ${(pr * .8).toFixed(0)}px at ${OPEN[a][0].toFixed(1)}% ${OPEN[a][1].toFixed(1)}%, #000 0%, #000 45%, transparent 100%)`;
+    P.style.webkitMaskImage = P.style.maskImage = pm; P.style.opacity = ease(seg(z, S(6.3), S(6.9))).toFixed(3); P.style.pointerEvents = po > .98 ? 'auto' : 'none';
+    P.style.setProperty('--rise', ((1 - po) * 26).toFixed(1) + 'px');
+  }
+  window.__hj = { E, PATH, OPEN, ALL, frame, get z() { return zs; } };   // for checking the mockup from the console
+  let raf = 0; const loop = () => { frame(); raf = requestAnimationFrame(loop); }; loop();
+  addEventListener('resize', size); size();
+})();
+</script>
+</body>
+</html>
