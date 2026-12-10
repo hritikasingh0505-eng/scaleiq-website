@@ -12,6 +12,15 @@ Companies in *the ScaleIQ universe*
 Results from *live energy operations*
 Led by people *from inside energy*
 Small teams, *backed by a group*
+Where would you *like to start?*
+Energy runs on hard problems. *We bring the specialists who solve them.*
+Where does your operation *lose its hours?*
+One partner, *three ways to engage*
+Six weeks of modeling, *now three days*
+Built for *your part of energy*
+From first conversation to *a system in production*
+Why one call reaches *a group of energy specialists*
+Bring us the challenge. *We bring the specialists.*
 *ScaleIQ* in numbers
 We acquire and scale *domain-driven AI companies* for the global energy industry
 AI has moved *from pilots to production*

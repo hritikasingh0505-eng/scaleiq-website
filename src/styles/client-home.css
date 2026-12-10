@@ -1,0 +1,73 @@
+/* Homepage only: "Where would you like to start?" and the Energy Leaders page (scripts/sections/client-home.js).
+   Type, spacing and colour come from the site's own tokens and classes; these rules only lay out the parts that are new. */
+.cl-hide{display:none!important}
+
+/* the two paths */
+.cl-fork .sec-head{margin-bottom:40px}
+.cl-paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.cl-path{display:flex;align-items:center;gap:20px;width:100%;padding:28px 30px;border-radius:28px;border:1px solid rgba(216,178,90,.35);background:linear-gradient(160deg,#fff,var(--gold-mist));box-shadow:0 30px 60px -30px rgba(10,23,38,.25);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast),border-color var(--duration-fast)}
+.cl-path:hover,.cl-path:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 34px 64px -28px rgba(10,23,38,.32)}
+.cl-path[aria-pressed="true"]{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;border-color:var(--gold)}
+.cl-path-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;border:1px solid rgba(216,178,90,.45)}
+.cl-path-ic svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cl-path-tx{flex:1;display:flex;flex-direction:column;gap:4px}
+.cl-path-tx b{font-family:var(--f-display);font-size:1.65rem;font-weight:700;line-height:1.1}
+.cl-path-tx small{font-size:1rem;color:var(--muted)}
+.cl-path[aria-pressed="true"] .cl-path-tx small{color:rgba(255,255,255,.66)}
+
+/* the Energy Leaders hero: the text on top, the connected-ecosystem visual in a band below it */
+.cl-hero{padding-bottom:0;overflow:hidden;background:#fff}
+.cl-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cl-hero h2{margin-top:20px}
+.cl-hero h2 .ln{display:block}
+.cl-hero .lead{margin:0 0 28px}
+.cl-hero .phero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.cl-eco{position:relative;height:clamp(360px,60vh,620px);margin-top:clamp(-40px,-3vh,0px);pointer-events:none}
+.cl-eco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 86%,transparent 100%)}
+
+/* the challenge picker: the list on the left, the chosen answer on a navy panel on the right */
+.cl-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:repeat(6,auto);column-gap:clamp(24px,4vw,56px);align-items:stretch}
+.cl-pk{grid-column:1;display:flex;align-items:baseline;gap:18px;padding:20px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font:inherit;text-align:left;cursor:pointer;transition:color var(--duration-fast)}
+.cl-pk:last-of-type{border-bottom:1px solid var(--line)}
+.cl-pk span{font-size:.74rem;letter-spacing:.2em;color:var(--gold)}
+.cl-pk b{font-family:var(--f-display);font-size:1.45rem;font-weight:700;line-height:1.15}
+.cl-pk:hover,.cl-pk:focus-visible,.cl-pk.on{color:var(--ink)}
+.cl-pk.on b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:8px}
+.cl-pp{grid-column:2;grid-row:1/7;display:none;flex-direction:column;padding:clamp(30px,4vw,52px);border-radius:28px;background:linear-gradient(160deg,var(--navy-2),var(--navy));border:1px solid rgba(216,178,90,.35);color:#fff}
+.cl-pp.on{display:flex}
+.cl-pn{font-size:.74rem;letter-spacing:.2em;color:var(--gold)}
+.cl-pp h3{margin:18px 0 14px;color:#fff}
+.cl-pc{color:rgba(255,255,255,.75);margin:0 0 28px}
+.cl-p2{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:24px;border-top:1px solid rgba(216,178,90,.3)}
+.cl-p2 i,.cl-pe i{display:block;font-style:normal;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.cl-p2 p{margin:0;color:rgba(255,255,255,.85)}
+.cl-pe{margin-top:auto;padding-top:28px;color:#fff;text-decoration:none}
+.cl-pe span{font-weight:600;border-bottom:1px solid var(--gold)}
+
+/* case results: the figures under each case */
+.cl-cases .card p i{display:block;font-style:normal;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cl-cases .card p{margin-bottom:18px}
+.cl-fig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.cl-fig strong{display:block;font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.1;color:var(--ink)}
+.cl-fig small{color:var(--muted)}
+
+/* shared bits */
+.cl-more{margin-top:40px}
+.cl-note{margin-top:18px;font-size:.85rem;color:var(--muted)}
+.cl-quote{margin-top:clamp(56px,7vw,96px)}
+.cl-lines{margin:clamp(40px,5vw,64px) auto 0;text-align:center;max-width:none}
+.cl-lines a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--gold);text-decoration:none}
+.cl-next{margin:24px 0 32px;padding-left:1.2em;color:rgba(255,255,255,.85)}
+.cl-next li{margin:6px 0}
+.cl-small{margin-top:20px}.cl-small a{color:#fff;border-bottom:1px solid var(--gold);text-decoration:none}
+
+@media (max-width:980px){
+  .cl-paths,.cl-hero-grid{grid-template-columns:1fr}
+  .cl-eco{height:clamp(240px,60vw,420px);margin-top:12px}
+  .cl-eco canvas{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%)}
+  .cl-pick{grid-template-columns:1fr;grid-template-rows:none}
+  .cl-pk,.cl-pp{grid-column:1;grid-row:auto!important}
+  .cl-pp.on{margin:4px 0 16px}
+  .cl-p2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.cl-path{transition:none}.cl-path:hover{transform:none}}

@@ -397,6 +397,7 @@ function home() {
   const spCase = C.serve['oil-service'].case;
   const html = `
   ${sxHero()}
+  ${sxFork()}
   ${sxAbout()}
   ${sxModel()}
   ${sxHow()}
@@ -406,7 +407,8 @@ function home() {
   ${sxCases()}
   ${sxLeadStats()}
   ${rethink()}
-  ${cta()}`;
+  ${cta()}
+  ${sxClient()}`;
   return { title: 'ScaleIQ | Acquiring and Scaling AI Companies for Energy', html, home: true };
 }
 
