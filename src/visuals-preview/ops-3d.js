@@ -273,10 +273,19 @@ window.OPS3D = (() => {
       if ((fr++ & 3) === 0) board(t); };
   };
 
+  // One WebGL renderer for every scene on the page. Each scene is drawn into it and copied onto its own (2D) canvas, so six scenes
+  // use one WebGL context instead of six: the browser allows only a few at a time and drops the oldest past that (the hero city).
+  let SH = null, SW = 0, SHh = 0;
+  const shared = () => { if (SH) return SH; try { SH = new THREE.WebGLRenderer({ canvas: document.createElement('canvas'), antialias: true, alpha: true }); } catch (e) { return null; }
+    SH.setPixelRatio(1); SH.setClearColor(0, 0); SH.shadowMap.enabled = true; SH.shadowMap.type = THREE.PCFSoftShadowMap; SH.autoClear = false; return SH; };
+  const draw = (S, cam, g2, w, h) => { const R = SH; if (w > SW || h > SHh) { SW = Math.max(SW, w); SHh = Math.max(SHh, h); R.setSize(SW, SHh, false); }
+    R.setScissorTest(true); R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.clear(); R.render(S, cam); R.setScissorTest(false);
+    g2.clearRect(0, 0, w, h); g2.drawImage(R.domElement, 0, SHh - h, w, h, 0, 0, w, h); };
+
   function mount(cv, kind) {
     if (!window.THREE || !scenes[kind]) return false;
-    let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return false; }
-    R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setClearColor(0, 0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+    const R = shared(), g2 = R && cv.getContext('2d'); if (!g2) return false;
+    const dpr = Math.min(2, devicePixelRatio || 1);
     const S = new THREE.Scene(), K = kit(S);
     S.add(new THREE.HemisphereLight(0xffffff, 0xC9CCD2, .8)); const sun = new THREE.DirectionalLight(0xffffff, .7); sun.position.set(-6, 18, 10); S.add(sun); S.add(sun.target); S.add(new THREE.AmbientLight(0xffffff, .12));
     const tick = scenes[kind](S, K);
@@ -287,18 +296,18 @@ window.OPS3D = (() => {
     K.box(is.x + 1.4, .35, is.z + 1.4, C.slab, ic.x, -.35, ic.z);
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.radius = 4; sun.target.position.copy(ic).setY(0); sun.position.copy(ic).add(V(-6, 18, 10));
     const sc = sun.shadow.camera, half = Math.max(is.x, is.z) * .75 + 2; sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 1; sc.far = 60; sc.updateProjectionMatrix();
-    const bb = boxOf(), corners = [];
+    const bb = cv.dataset.tight ? inner : boxOf(), corners = [];   // tight (in an app window): frame the equipment itself, not the base around it
     [bb.min.x, bb.max.x].forEach(x => [bb.min.y, bb.max.y].forEach(y => [bb.min.z, bb.max.z].forEach(z => corners.push(V(x, y, z).applyMatrix4(cam.matrixWorldInverse)))));
     const ext = { l: Math.min(...corners.map(c => c.x)), r: Math.max(...corners.map(c => c.x)), b: Math.min(...corners.map(c => c.y)), t: Math.max(...corners.map(c => c.y)) };
     let sw = 0, sh = 0; cv._ops = { bb, S };
-    const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h || (w === sw && h === sh)) return; sw = w; sh = h; R.setSize(w, h, false);
-      const cx = (ext.l + ext.r) / 2, cy = (ext.b + ext.t) / 2; let hw = (ext.r - ext.l) / 2 * 1.06, hh = (ext.t - ext.b) / 2 * 1.06; if (hw / hh > w / h) hh = hw * h / w; else hw = hh * w / h;
+    const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h || (w === sw && h === sh)) return; sw = w; sh = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const cx = (ext.l + ext.r) / 2, cy = (ext.b + ext.t) / 2; let hw = (ext.r - ext.l) / 2 * (cv.dataset.tight ? 1.0 : 1.06), hh = (ext.t - ext.b) / 2 * (cv.dataset.tight ? 1.0 : 1.06); if (hw / hh > w / h) hh = hw * h / w; else hw = hh * w / h;
       cam.left = cx - hw; cam.right = cx + hw; cam.top = cy + hh; cam.bottom = cy - hh; cam.updateProjectionMatrix(); };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let seen = true; if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => seen = e.isIntersecting)).observe(cv);
     let t = 0, last = 0;
-    const frame = now => { if (!cv.isConnected) { R.dispose(); return; } requestAnimationFrame(frame); const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
-      if (!seen) return; fit(); if (!still) t += dt; tick(t); R.render(S, cam); };
+    const frame = now => { if (!cv.isConnected) return; requestAnimationFrame(frame); const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+      if (!seen) return; fit(); if (!sw) return; if (!still) t += dt; tick(t); draw(S, cam, g2, cv.width, cv.height); };
     requestAnimationFrame(frame); return true;
   }
   return { mount, kinds: Object.keys(scenes) };

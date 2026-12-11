@@ -112,6 +112,10 @@ hjLinks(document);</script>
 .e2-caps b{display:block;font-size:15px;color:#0A1726;margin-bottom:3px}.e2-caps b em{font-style:normal;color:#B88E30;margin-right:8px;font-size:12px}
 .e2-caps span{font-size:13px;color:#46586E;line-height:1.4}
 @media (max-width:860px){#eco canvas{top:auto;bottom:0;height:48%;-webkit-mask-image:none;mask-image:none}.panel.eco .pwrap{padding-top:76px}.e2-caps{grid-template-columns:repeat(2,1fr);gap:8px}.e2-caps div{padding:10px 12px}.e2-caps span{display:none}}
+/* Technology Innovators hero visual (hero-journey-founders.js, Dec 2026): companies joining the ScaleIQ universe; same place and fades as the client one */
+#fco{position:absolute;inset:0;opacity:0;pointer-events:none}
+#fco canvas{position:absolute;left:0;width:100%;display:block;top:20%;height:84%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 20%,#000 40%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 20%,#000 40%,#000 84%,transparent 100%)}
+@media (max-width:860px){#fco canvas{top:auto;bottom:0;height:48%;-webkit-mask-image:none;mask-image:none}}
 .panel .in{transform:translateY(var(--rise,0))}
 /* the fog that rolls back in before the page: soft drifting clouds, not a shape with edges */
 .mist{position:absolute;inset:-10%;pointer-events:none;opacity:0;filter:blur(40px);
@@ -802,7 +806,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
   </div>
   <div class="hint" id="hint">Scroll to explore</div>
   <div class="mist" id="mist"></div>
-  <div class="pbg" id="pbg"></div><div id="eco" aria-hidden="true" style="visibility:hidden"><canvas id="ecoCv"></canvas></div><canvas class="ln" id="lnB"></canvas>
+  <div class="pbg" id="pbg"></div><div id="eco" aria-hidden="true" style="visibility:hidden"><canvas id="ecoCv"></canvas></div><div id="fco" aria-hidden="true" style="visibility:hidden"><canvas id="fcoCv"></canvas></div><canvas class="ln" id="lnB"></canvas>
   <div class="panel" id="panel"></div><canvas class="ln" id="lnF"></canvas>
 </div></div>
 <main id="page" hidden></main>
@@ -813,6 +817,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
 <script src="hero-journey-detail.js"></script>
 <script src="hero-journey-lx3d.js"></script>
 <script src="hero-journey-eco.js"></script>
+<script src="hero-journey-founders.js"></script>
 <script src="hero-journey-spine.js"></script>
 <!-- each industry's own isometric hero, the same drawing as on its Whom We Serve page (oil & gas has its own file) -->
 <script src="../scripts/sections/oil-gas-hero.js"></script>
@@ -996,7 +1001,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
             ['Safety', 'Records on paper hide repeated hazards.', 'Digital safety records and one AI platform that flags risks early.']]
             .map((o, i) => `<li class="co-it${i ? '' : ' on'}"><h4 class="co-t"><b class="co-mn">0${i + 1}</b>${o[0]}</h4><div class="co-d"><p class="co-p">${o[1]}</p><span class="co-ar" aria-hidden="true">&darr;</span><p class="co-a">${o[2]}</p></div></li>`).join('')}</ol></div></section>
         <div class="hsync"><iframe class="home" id="home" data-from="impact-cmp" src="main-home/index.html#/" title="ScaleIQ sections: what our companies change, our companies, case studies, leadership, closing"></iframe></div>` },
-    founders: { k: 'For founders', h: ['Your company,', 'in the ScaleIQ universe'], p: 'Keep your name and your focus. Gain capital, people, business development and a network across energy.', b: ['Talk to us about joining', 'See our companies'],
+    founders: { k: 'For founders', h: ['Your company,', 'in the ScaleIQ universe'], p: 'Keep your name and your focus. Gain capital, people, business development and a network across energy.', b: ['Talk to us about joining', 'See our companies'], caps: [],   // caps: the centred heading layout, with the founder visual under it
       // every section of main's home page below its hero (About, the model, How we work, Impact, the company group, Case studies,
       // Leaders, Rethink, footer), from a copy of main in main-home/, shown with its own hero and menu hidden
       main: `<div class="hsync"><iframe class="home" id="home" data-skip="impact-cmp" src="main-home/index.html#/" title="ScaleIQ home page sections, copied from main"></iframe></div>` } };
@@ -1142,7 +1147,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
     };
     return { draw, get u() { return lu; } };
   })();
-  let picked = false, pickY = 0, entered = false, ret = false, ecoOn = false;   // ret: on the way back up from a journey   // picked: the cards go the moment one is clicked, and come back when you scroll back up
+  let picked = false, pickY = 0, entered = false, ret = false, ecoOn = false, fcoOn = false;   // ret: on the way back up from a journey   // picked: the cards go the moment one is clicked, and come back when you scroll back up
   const choose = a => {
     who = a; picked = true;  fit(a); JN = 5.5;   // both sides: the same story, page open by the 5th screen
     pickY = scrollY;
@@ -1173,7 +1178,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
             .filter(r => r.selectorText && /(^|,)\s*\.cw/.test(r.selectorText)).map(r => r.cssText).join('\n')
             + '\n@media (max-width:860px){.cw-grid{grid-template-columns:1fr!important}}\n#cp-ways,#view>section#cp-ways{background:#F3F3F1!important}#view>section#impact-cmp{background:#F3F3F1!important}#cp-ways h2 em{color:#D8B25A;-webkit-text-fill-color:#D8B25A;font-style:normal}.cpw-head{margin-bottom:clamp(36px,4vw,56px)}';
           d.head.appendChild(c); }
-        const oc = cs(o), sec = { paddingTop: oc.paddingTop, paddingBottom: oc.paddingBottom, borderTop: '1px solid rgba(10,23,38,.06)' };
+        const oc = cs(o), sec = { paddingTop: oc.paddingTop, paddingBottom: oc.paddingBottom, borderTop: '0' };   // no dividing line: it runs on from "What our companies change" on the same background
         Object.assign(s.style, sec);
         const h = o.querySelector('h2'), e = o.querySelector('.eyebrow');
         if (h) { const hc = cs(h); ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'color', 'margin'].forEach(k => s.querySelector('h2').style[k] = hc[k]); }
@@ -1186,9 +1191,17 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
       // founder page's 3D (that canvas is swapped out, which stops it); the supplied pictures stay hidden behind, keeping the size.
       const ops = () => { if (!P.after) return; const w = d.defaultView;
         if (!w.OPS3D) { if (!d.getElementById('ops3d-js') && w.THREE) { const sc = d.createElement('script'); sc.id = 'ops3d-js'; sc.src = '../ops-3d.js'; sc.onload = ops; d.head.appendChild(sc); } return; }
-        d.querySelectorAll('#impact-cmp canvas.sxf-3d').forEach(old => { const c = d.createElement('canvas'); c.className = 'ops-3d'; c.setAttribute('aria-hidden', 'true');
-          c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; const vis = old.parentElement; vis.style.position = 'relative'; old.replaceWith(c);
-          if (w.OPS3D.mount(c, old.dataset.k)) { const im = vis.querySelector('img'); if (im) im.style.visibility = 'hidden'; } else c.remove(); });
+        // each impact scene plays in an app window (a navy title bar with a live tag), framed tight so its detail reads
+        if (!d.getElementById('ops-win-css')) { const s = d.createElement('style'); s.id = 'ops-win-css'; s.textContent = '.ops-win{border:1px solid rgba(10,23,38,.12);border-radius:12px;overflow:hidden;background:#F7F7F4;box-shadow:0 18px 40px -28px rgba(10,23,38,.45)}'
+          + '.ow-bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#1B2B42}.ow-bar i{width:8px;height:8px;border-radius:50%;background:#5C7090}'
+          + '.ow-bar b{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D8B25A}.ow-bar b::before{content:"";width:7px;height:7px;border-radius:50%;background:#D8B25A;animation:owp 1.6s ease-in-out infinite}'
+          + '#impact-cmp .sxf-track{--vis:clamp(220px,19vw,290px)!important}@media (max-width:1023px){#impact-cmp .sxf-track{--vis:220px!important}}@media (max-width:767px){#impact-cmp .sxf-track{--vis:auto!important}#impact-cmp .ops-win{aspect-ratio:4/3}}'   // taller windows, so each scene shows its detail; the step line follows --vis
+          + '@keyframes owp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ow-bar b::before{animation:none}}'; d.head.appendChild(s); }
+        d.querySelectorAll('#impact-cmp canvas.sxf-3d').forEach(old => { const c = d.createElement('canvas'); c.className = 'ops-3d'; c.setAttribute('aria-hidden', 'true'); c.dataset.tight = '1';
+          c.style.cssText = 'position:absolute;left:0;right:0;top:30px;bottom:0;width:100%;height:calc(100% - 30px);display:block'; const vis = old.parentElement; vis.style.position = 'relative';
+          try { const gl = old.getContext('webgl2') || old.getContext('webgl'), lc = gl && gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {}   // free the replaced renderer's WebGL context now
+          old.replaceWith(c);
+          if (w.OPS3D.mount(c, old.dataset.k)) { const im = vis.querySelector('img'); if (im) im.style.display = 'none';  vis.classList.add('ops-win'); vis.insertAdjacentHTML('afterbegin', '<div class="ow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Live</b></div>'); } else c.remove(); });
         d.querySelectorAll('#cp-ways .cw-vis canvas:not([data-on])').forEach(c => { c.dataset.on = '1'; if (!w.OPS3D.mount(c, c.dataset.k)) c.parentElement.remove(); }); };
       add(); ops(); new MutationObserver(() => { add(); ops(); }).observe(d.body, { childList: true, subtree: true });
       trim(); new MutationObserver(trim).observe(d.body, { childList: true, subtree: true });
@@ -1201,7 +1214,9 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
     $('#labels').innerHTML = ''; lbls = pickLabels(a).map(l => { const d = document.createElement('div'); d.className = 'lbl' + (l.g ? ' g' : ''); d.innerHTML = l.t.map(x => `<span>${x}</span>`).join(''); $('#labels').appendChild(d); return { ...l, el: d }; });
     if (a === 'clients') ecoClients();
     // Energy Leaders hero visual: text at the top, the connected ecosystem below it (built once, drawn only while the hero shows)
-    $('#panel').classList.toggle('eco', a === 'clients'); $('#eco').style.visibility = a === 'clients' ? '' : 'hidden';
+    $('#panel').classList.add('eco'); $('#eco').style.visibility = a === 'clients' ? '' : 'hidden'; $('#fco').style.visibility = a === 'founders' ? '' : 'hidden';
+    // Technology Innovators hero visual: the companies joining the ScaleIQ universe; it plays by itself once the hero shows (no scroll)
+    if (a === 'founders' && !fcoOn && window.FOUNDERHERO) { fcoOn = true; FOUNDERHERO.mount($('#fcoCv'), $('#panel'), () => who === 'founders' && +$('#fco').style.opacity > .6); }
     if (a === 'clients' && !ecoOn && window.ECOHERO) { ecoOn = true; ECOHERO.mount($('#ecoCv'), $('#panel'), () => who === 'clients' && +$('#eco').style.opacity > 0); }
     size(); frame();
     // founders: settle at the start of the journey; the next scroll begins it. Clients: no empty first scroll, the page glides on
@@ -1667,6 +1682,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
     P.style.webkitMaskImage = P.style.maskImage = pm; P.style.opacity = ease(seg(z, S(PT[0]), S(PT[2]))).toFixed(3); P.style.pointerEvents = po > .98 ? 'auto' : 'none';
     const PB = $('#pbg'); PB.style.webkitMaskImage = PB.style.maskImage = pm; PB.style.opacity = P.style.opacity;
     const EC = $('#eco'); EC.style.webkitMaskImage = EC.style.maskImage = pm; EC.style.opacity = who === 'clients' ? P.style.opacity : 0;
+    const FC = $('#fco'); FC.style.webkitMaskImage = FC.style.maskImage = pm; FC.style.opacity = who === 'founders' ? P.style.opacity : 0;
     // the gold line over the hero was removed at Hritika's request (Dec 2026); the LINE module above is kept unused in case it comes back
     P.style.setProperty('--rise', ((1 - po) * 26).toFixed(1) + 'px');
   }
