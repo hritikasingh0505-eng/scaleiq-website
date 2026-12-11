@@ -1176,7 +1176,12 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
         if (!d.getElementById('cpw-css')) { const c = d.createElement('style'); c.id = 'cpw-css';
           c.textContent = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
             .filter(r => r.selectorText && /(^|,)\s*\.cw/.test(r.selectorText)).map(r => r.cssText).join('\n')
-            + '\n@media (max-width:860px){.cw-grid{grid-template-columns:1fr!important}}\n#cp-ways,#view>section#cp-ways{background:#F3F3F1!important}#view>section#impact-cmp{background:#F3F3F1!important}#cp-ways h2 em{color:#D8B25A;-webkit-text-fill-color:#D8B25A;font-style:normal}.cpw-head{margin-bottom:clamp(36px,4vw,56px)}\n@media (min-width:861px){.cw-grid{display:flex;gap:16px;align-items:stretch}.cw-grid .cw{flex:1 1 0!important;min-width:0;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),opacity .7s ease,transform .7s ease,border-color .25s,box-shadow .25s}.cw-grid .cw.open{flex-grow:2.6!important}.cw-grid .cw:not(.open) dl{display:none}.cw-grid .cw:not(.open) .cw-vis{opacity:.7}}';
+            + '\n@media (max-width:860px){.cw-grid{grid-template-columns:1fr!important}}\n#cp-ways,#view>section#cp-ways{background:#F3F3F1!important}#view>section#impact-cmp{background:#F3F3F1!important}#cp-ways h2 em{color:#D8B25A;-webkit-text-fill-color:#D8B25A;font-style:normal}.cpw-head{margin-bottom:clamp(36px,4vw,56px)}\n@media (min-width:861px){.cw-grid{display:flex;gap:16px;align-items:stretch}.cw-grid .cw{flex:1 1 0!important;min-width:0;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),opacity .7s ease,transform .7s ease,border-color .25s,box-shadow .25s,background-color .5s ease}.cw-grid .cw.open{flex-grow:2.6!important}.cw-grid .cw:not(.open) dl{display:none}'
+            // closed columns: light gold (the "What you get" shade), no illustration (its canvas is hidden, so its animation stops), a slow wireframe shape behind the text
+            + '.cw-grid .cw{position:relative;overflow:hidden}.cw-grid .cw>*:not(.cw-wire){position:relative;z-index:1}'
+            + '.cw-grid .cw:not(.open){background:#FBF6EA!important;border-color:rgba(216,178,90,.45)!important}.cw-grid .cw:not(.open) .cw-wire{display:block;opacity:.4}'
+            + '.cw-grid .cw:not(.open) .cw-vis{background:transparent!important;border-bottom-color:transparent!important}.cw-grid .cw:not(.open) .cw-vis canvas{display:none}}'
+            + '.cw-wire{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}';
           d.head.appendChild(c); }
         const oc = cs(o), sec = { paddingTop: oc.paddingTop, paddingBottom: oc.paddingBottom, borderTop: '0' };   // no dividing line: it runs on from "What our companies change" on the same background
         Object.assign(s.style, sec);
@@ -1191,7 +1196,53 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
         const open = i => { cur = i; cards.forEach((c, j) => c.classList.toggle('open', j === i)); };
         open(0);
         cards.forEach((c, i) => { c.addEventListener('mouseenter', () => { hov = true; open(i); }); c.addEventListener('mouseleave', () => { hov = false; }); c.addEventListener('focusin', () => open(i)); });
-        w.setInterval(() => { if (!hov && w.matchMedia('(min-width: 861px)').matches) open((cur + 1) % cards.length); }, 4000); };
+        w.setInterval(() => { if (!hov && w.matchMedia('(min-width: 861px)').matches) open((cur + 1) % cards.length); }, 4000);
+        // the structure behind a closed column, after the client page's About section (hero-journey-spine.js), redrawn in 2D for a light
+        // ground: a central column of stacked platforms (the shared core) with companies as gold nodes on a spiral, each tied to the core,
+        // two orbit rings and a few gold pulses running into the core. Navy lines, gold nodes. 2D canvas, so no extra WebGL context.
+        // It draws only while its column is closed and on screen; reduced motion gets one still frame.
+        const SH = 22, SN = 15, NN = 22, still = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PLATS = Array.from({ length: SN }, (_, k) => { const t = k / (SN - 1); return { y: -SH / 2 + t * SH, s: (3.2 + 1.6 * Math.sin(Math.PI * t)) / 2, r: k * .12, gold: k % 3 === 1 }; });
+        const NODES = Array.from({ length: NN }, (_, i) => { const a = i * 2.39996, r = 5.2 + 1.4 * Math.sin(i * 1.7); return { x: Math.cos(a) * r, y: -SH / 2 + 1.2 + (i / (NN - 1)) * (SH - 2.4), z: Math.sin(a) * r, s: .32 + .12 * (i % 3) }; });
+        const OCT = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], OE = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]];
+        cards.forEach((card, ci) => {
+          const cv = d.createElement('canvas'); cv.className = 'cw-wire'; cv.setAttribute('aria-hidden', 'true'); card.prepend(cv);
+          const g = cv.getContext('2d'); if (!g) return; let seen = false, drawn = false;
+          if ('IntersectionObserver' in w) new w.IntersectionObserver(es => es.forEach(x => seen = x.isIntersecting)).observe(card); else seen = true;
+          const pulses = [0, 1, 2].map(k => ({ i: (ci * 5 + k * 7) % NN, t: -k * .6 }));
+          let last = 0;
+          const frame = now => { w.requestAnimationFrame(frame); const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+            if (!seen || card.classList.contains('open') || !cv.clientWidth) return; if (still && drawn) return; drawn = true;
+            const dpr = Math.min(2, w.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+            if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+            g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+            const T = still ? 2 : now / 1000 + ci * 3, spin = T * .12, tilt = -.08, sc = H / 15.5, Dd = 21;
+            // world (x,y,z) -> screen, turning round the column and looking very slightly down
+            const P = (x, y, z) => { const c = Math.cos(spin), s = Math.sin(spin), x1 = x * c - z * s, z1 = x * s + z * c;
+              const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt), k = Dd / (Dd + z2); return [W / 2 + x1 * k * sc, H / 2 - y2 * k * sc]; };
+            const line = (a, b, col) => { g.strokeStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
+            g.lineWidth = 1;
+            // orbit rings
+            [[5.2, -.22, 'rgba(216,178,90,.35)'], [7.4, .35, 'rgba(27,43,66,.16)']].forEach(([r, rx, col], i) => { const ay = T * (i ? -.15 : .25); g.strokeStyle = col; g.beginPath();
+              for (let k = 0; k <= 96; k++) { const a = k / 96 * Math.PI * 2 + ay, x = Math.cos(a) * r, z0 = Math.sin(a) * r, p = P(x, -z0 * Math.sin(rx), z0 * Math.cos(rx)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); });
+            // uprights and the faint lattice
+            [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => line(P(a * 1.2, -SH / 2, b * 1.2), P(a * 1.2, SH / 2, b * 1.2), 'rgba(27,43,66,.18)'));
+            for (let k = 0; k < SN - 1; k++) { const y0 = PLATS[k].y, y1 = PLATS[k + 1].y, s = k % 2 ? 1 : -1; line(P(-1.2, y0, 1.2 * s), P(1.2, y1, 1.2 * s), 'rgba(27,43,66,.12)'); line(P(1.2 * s, y0, -1.2), P(1.2 * s, y1, 1.2), 'rgba(27,43,66,.12)'); }
+            // the stacked platforms (every third gold)
+            PLATS.forEach((p, k) => { const r = p.r + (p.gold ? 0 : Math.sin(T * .4 + k * .5) * .05), c = Math.cos(r), s = Math.sin(r);
+              const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => P((a * c - b * s) * p.s, p.y, (a * s + b * c) * p.s));
+              g.strokeStyle = p.gold ? 'rgba(201,162,74,.8)' : 'rgba(27,43,66,.38)'; g.beginPath(); pts.forEach((q, n) => n ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke(); });
+            // the companies: ties to the core, then small gold octahedra that turn
+            NODES.forEach(n => line(P(n.x, n.y, n.z), P(0, n.y, 0), 'rgba(201,162,74,.22)'));
+            g.strokeStyle = 'rgba(201,162,74,.85)';
+            NODES.forEach((n, i) => { const ra = T * .6 + i, ca = Math.cos(ra), sa = Math.sin(ra), v = OCT.map(([a, b, c2]) => P(n.x + (a * ca - c2 * sa) * n.s, n.y + b * n.s, n.z + (a * sa + c2 * ca) * n.s));
+              g.beginPath(); OE.forEach(([a, b]) => { g.moveTo(v[a][0], v[a][1]); g.lineTo(v[b][0], v[b][1]); }); g.stroke(); });
+            // pulses: a gold light runs from a company along its tie into the core
+            pulses.forEach((q, k) => { if (!still) q.t += dt * .55; if (q.t >= 1) { q.t = -k * .6; q.i = (q.i + 7 + k * 5) % NN; } if (q.t <= 0) return;
+              const n = NODES[q.i], u = q.t, p = P(n.x * (1 - u), n.y, n.z * (1 - u)); g.globalAlpha = Math.sin(Math.PI * u); g.fillStyle = '#D8B25A'; g.beginPath(); g.arc(p[0], p[1], 2.6, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; });
+          };
+          w.requestAnimationFrame(frame);
+        }); };
       // Client home only (Dec 2026): the detailed isometric scenes (ops-3d.js) in the three impact cards and the three "Three ways
       // to start" cards. Loaded into the shared page so they use its three.js. In the impact cards each scene takes the place of the
       // founder page's 3D (that canvas is swapped out, which stops it); the supplied pictures stay hidden behind, keeping the size.

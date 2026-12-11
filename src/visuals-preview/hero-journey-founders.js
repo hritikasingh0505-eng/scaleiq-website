@@ -156,12 +156,18 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
     g.scale.setScalar(.001); g.visible = false; return g; });
   const ringPts = Array.from({ length: 200 }, (_, i) => { const a = i / 200 * Math.PI * 2; return V(Math.cos(a) * 21, .03, .5 + Math.sin(a) * 13.5); });
   const uRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineDashedMaterial({ color: GOLD, dashSize: .5, gapSize: .35, transparent: true, opacity: 0 })); uRing.computeLineDistances(); sc.add(uRing);
+  // a soft gold beam rising from the hub, and gold dust drifting up over the whole universe
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.6, 1.4, 9, 40, 1, true), new THREE.MeshBasicMaterial({ color: 0xF4CF7E, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  beam.position.set(0, 7.5, .5); sc.add(beam);
+  const DN = 110, dpos = new Float32Array(DN * 3); for (let k = 0; k < DN; k++) { dpos[k * 3] = (Math.random() - .5) * 38; dpos[k * 3 + 1] = Math.random() * 10; dpos[k * 3 + 2] = (Math.random() - .5) * 20; }
+  const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+  const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ color: 0xE8C26A, size: .14, transparent: true, opacity: 0, depthWrite: false })); sc.add(dust);
 
-  // camera: the same low three-quarter view as the client hero; the scene sits in the lower part, the headline keeps the top
+  // camera: a low three-quarter view, closer than before so the scene fills the hero area like the client scene does
   const cam = new THREE.PerspectiveCamera(31, 1, .1, 220), look = V(0, 4.8, 0);
-  let base = V(0, 13, 30), wide = 1, sw = 0, sh = 0;
+  let base = V(0, 12, 30), wide = 1, sw = 0, sh = 0;
   const fit = () => { const w = cv.clientWidth, h = cv.clientHeight, narrow = w < 860; if (!w || !h || (w === sw && h === sh)) return; sw = w; sh = h; R.setSize(w, h, false); cam.aspect = w / h;
-    wide = Math.max(1, 1.75 / cam.aspect); base = V(0, 15 * wide, 37 * wide); look.set(0, !narrow ? 2.2 : cam.aspect < 1 ? 1.4 : 0, -1);
+    wide = Math.max(1, 1.75 / cam.aspect); base = V(0, 12 * wide, 30 * wide); look.set(0, !narrow ? 2.2 : cam.aspect < 1 ? 1.4 : 0, -1);
     sc.fog.near = 42 * wide; sc.fog.far = 76 * wide; cam.updateProjectionMatrix(); };
   addEventListener('resize', fit); fit();
 
@@ -191,13 +197,17 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
     });
     far.forEach((g, k) => { const e = back((I - 3.8 - k * .1) / .8); g.visible = e > 0; g.scale.setScalar(Math.max(.001, e)); });
     uRing.material.opacity = .9 * ease((I - 4.6) / 1.2);
+    beam.material.opacity = (.1 + .06 * Math.sin(T * 1.3)) * ease((I - 2.4) / 1.2);
+    dust.material.opacity = .75 * ease((I - 3) / 1.5);
+    if (!still) { const pa = dgeo.attributes.position.array; for (let k = 0; k < DN; k++) { pa[k * 3 + 1] += dt * .4; if (pa[k * 3 + 1] > 10) pa[k * 3 + 1] = 0; } dgeo.attributes.position.needsUpdate = true; }
     if (companies[1].dish && !still) companies[1].dish.rotation.y = .4 + .5 * Math.sin(T * .3);
     litPanes.forEach(l => { l.p.material.opacity = still ? .9 : .45 + .5 * (Math.sin(T * .6 + l.ph) > -.2 ? 1 : 0); });
     // the shadows follow the build while it moves, then stay still
     if (I < 10 && now - shadowT > 90) { shadowT = now; R.shadowMap.needsUpdate = true; }
     const pull = ease((I - 4.8) / 2.0);   // the camera eases back a little as the universe appears
     px += ((paused ? tx : 0) - px) * .05; py += ((paused ? ty : 0) - py) * .05;
-    cam.position.set(base.x + px * 2.4, base.y * (1 + .1 * pull) - py * 1.2, base.z * (1 + .1 * pull)); cam.lookAt(look);
+    const sway = still ? 0 : Math.sin(T * .14) * 2.6 * ease((I - 5) / 2);   // after the build, the camera drifts slowly side to side
+    cam.position.set(base.x + px * 2.4 + sway, base.y * (1 + .1 * pull) - py * 1.2, base.z * (1 + .1 * pull)); cam.lookAt(look);
     R.render(sc, cam);
   }
   requestAnimationFrame(frame);
