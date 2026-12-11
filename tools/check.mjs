@@ -34,9 +34,11 @@ for (const f of files.filter(f => extname(f) === '.css')) {
     if (!has(target)) errors.push(`${rel(f)} references missing file: ${raw}`);
   }
 }
+// visuals-preview/main-home is a copy of main's site used inside the hero journey page: it has its own img/ folder and its own pages
+const ownSite = f => rel(f).includes('visuals-preview/main-home/');
 const imgs = new Set(files.filter(f => /\.(jpe?g|png|svg|webp|gif|avif)$/i.test(f)).map(f => rel(f).replace(/^(src|dist)\//, '')));
 const imgNames = new Set([...imgs].map(p => p.split('/').pop()));
-for (const f of files.filter(f => extname(f) === '.js')) {
+for (const f of files.filter(f => extname(f) === '.js' && !ownSite(f))) {
   const code = readFileSync(f, 'utf8');
   for (const [, p] of code.matchAll(/['"`(]((?:img)\/[\w\-./]+\.(?:jpe?g|png|svg|webp|gif|avif))/gi)) if (!imgs.has(p)) errors.push(`${rel(f)} references missing image: ${p}`);
   for (const [, n] of code.matchAll(/['"`]([\w-]+\.(?:jpe?g|png|svg|webp|gif|avif))['"`]/gi)) if (!imgNames.has(n)) errors.push(`${rel(f)} references missing image: ${n}`);
@@ -51,7 +53,7 @@ const exact = new Set([...app.matchAll(/p === '([^']+)'/g)].map(m => m[1]));
 const keyed = { serve: C.serve, services: C.services, products: C.products };
 const routeOk = p => exact.has(p) || /^\/resources\/blogs\/[\w-]+$/.test(p)
   || Object.entries(keyed).some(([k, obj]) => { const m = p.match(new RegExp(`^/${k}/([\\w-]+)$`)); return m && obj && obj[m[1]]; });
-const linkSources = files.filter(f => /\.(js|html)$/.test(f)).map(f => [rel(f), readFileSync(f, 'utf8')]);
+const linkSources = files.filter(f => /\.(js|html)$/.test(f) && !ownSite(f)).map(f => [rel(f), readFileSync(f, 'utf8')]);
 const seen = new Set();
 for (const [name, code] of linkSources) for (const [, p] of code.matchAll(/["'`(]#(\/[\w\-/]*)/g)) {
   const path = p.replace(/\/$/, '') || '/';
