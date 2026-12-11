@@ -20,7 +20,7 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
   sc.add(new THREE.HemisphereLight(0xffffff, 0xe3e8ef, .6));
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.position.set(-9, 18, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 1024);
   Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 12, bottom: -12, near: 1, far: 60 }); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sc.add(sun);
-  const hubLight = new THREE.PointLight(0xF2C56A, 0, 14, 2); hubLight.position.set(0, 3, .5); sc.add(hubLight);
+  const hubLight = new THREE.PointLight(0xF2C56A, 0, 18, 2); hubLight.position.set(0, 3, .5); sc.add(hubLight);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ color: 0xF5F7FA, roughness: .9 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
@@ -179,16 +179,16 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
     const dt = Math.min(.1, Math.max(0, (now - last) / 1000) || 0); last = now; const I = still ? 99 : (now - t0) / 1000; if (!paused && !still) t += dt; const T = still ? 9 : t;
     companies.forEach((c, i) => { const a = ease((I - .2 - i * .55) / .9), b = back((I - .2 - i * .55) / .9);
       c.g.visible = a > 0; c.g.position.y = (1 - a) * -1.2; c.top.scale.set(1, Math.max(.001, b), 1);
-      c.tag.material.opacity = ease((I - .9 - i * .55) / .6); c.rim.material.opacity = .9 * ease((I - 4.4 - i * .3) / .6); });
+      c.tag.material.opacity = 0; c.rim.material.opacity = .9 * ease((I - 4.4 - i * .3) / .6); });
     const h = back((I - 2.4) / 1.3); hub.visible = h > 0; hubIn.scale.set(1, Math.max(.001, h), 1); hubRim.material.opacity = .8 * ease((I - 3.6) / .8);
-    hubLight.intensity = (1 + .5 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3.2) / 1);
-    glow.material.opacity = (.26 + .12 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3) / 1);
+    hubLight.intensity = (2 + .8 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3.2) / 1);
+    glow.material.opacity = (.4 + .15 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3) / 1);
     rings[0].rotation.z = T * .25; rings[1].rotation.z = -T * .18; rings[0].position.y = 2.2 + .05 * Math.sin(T); rings[1].position.y = 1.3 + .05 * Math.cos(T);
     bridges.forEach((b, i) => { const e = ease((I - 3.6 - i * .3) / 1.1); b.g.visible = e > 0; b.deck.scale.set(1, 1, Math.max(.001, e));
       const cyc = 4.2, u = ((T + i * 1.05) % cyc) / cyc, on = I > 5.6 && !still && u < .7; b.pulse.visible = on; if (on) b.pulse.position.set(0, .45, b.L * (u / .7));
       const u2 = ((T + i * 1.05 + 2.1) % cyc) / cyc, on2 = I > 6.4 && !still && u2 < .7; b.back.visible = on2; if (on2) b.back.position.set(.22, .42, b.L * (1 - u2 / .7)); });
-    adv.forEach((a, j) => { const e = ease((I - 5.4 - j * .25) / .6); a.s.material.opacity = e; a.s.scale.copy(a.s.userData.k).multiplyScalar(.8 + .2 * e); a.ln.material.opacity = .7 * e;
-      a.s.position.y += ((advY(j) + (still ? 0 : .06 * Math.sin(T * 1.2 + j))) - a.s.position.y) * .2; });
+    adv.forEach((a, j) => { const e = ease((I - 5.4 - j * .25) / .6); a.s.material.opacity = 0; a.ln.material.opacity = 0;
+    });
     far.forEach((g, k) => { const e = back((I - 7.2 - k * .2) / .9); g.visible = e > 0; g.scale.setScalar(Math.max(.001, e)); });
     uRing.material.opacity = .75 * ease((I - 7) / 1.4);
     if (companies[1].dish && !still) companies[1].dish.rotation.y = .4 + .5 * Math.sin(T * .3);
