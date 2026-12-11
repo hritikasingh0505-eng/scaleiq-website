@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mockup · Hero journey · ScaleIQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Inside the site (index.html home, ?embed): the site's own menu sits on top, so this page drops its stand-in menu and mockup labels,
+     and every link to a site page (#/...) opens that page in the site itself. Opened on its own, those links go to ../index.html#/... -->
+<script>window.HJ_EMBED = window.top !== window && /[?&]embed\b/.test(location.search); if (window.HJ_EMBED) document.documentElement.classList.add('embed');
+window.hjGo = function (h) { if (!h || h === '#' || h === '#/') return false; try { if (window.HJ_EMBED) { window.top.location.hash = h; return true; } } catch (e) {} location.href = '../index.html' + h; return true; };
+window.hjLinks = function (doc) { doc.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href'), i = h.indexOf('#/'); if (i < 0 || (i > 0 && h.slice(0, i) !== '../index.html')) return; if (hjGo(h.slice(i))) e.preventDefault(); }, true); };
+hjLinks(document);</script>
 <!-- Mockup only (not part of the site). LENS VERSION (the earlier zoom version is hero-journey-zoom.html): after a choice, a magnifying lens (as on the live home hero) moves over that side of the city instead of the camera zooming in. One page: fogged city + headline → scroll: the headline rises and a gold line forks to two paths → click: they go →
      scroll: the camera zooms into that side of the city, the fog clears, names appear, then that audience's page opens from inside the city.
      Scrolling up plays it all back in reverse. Uses the real hero city (scripts/sections/hero.js). -->
@@ -13,6 +19,8 @@
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);background:rgba(255,255,255,.92);border-bottom:1px solid rgba(10,23,38,.06)}
 .logo{font:700 20px/1 Inter;letter-spacing:.18em;color:#A8842F}
 .nav span{font-size:13px;color:#5E708A}
+.embed .nav,.embed .mk,.embed .end{display:none!important}
+.embed{scrollbar-width:none}.embed::-webkit-scrollbar{display:none}   /* full width, like the site's menu above it, so the content lines up with the logo */
 .nav a{color:inherit;text-decoration:none}.nav .nl a:hover,.nav .nl a:focus-visible{color:#0A1726}.nav a.logo{color:#A8842F}
 .mk{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 12px;border-radius:8px;background:#0A1726;color:#fff;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em}
 #track{position:relative}
@@ -761,6 +769,15 @@ main>section.ind-sec:has(.ins-on){padding-top:0!important;padding-bottom:0!impor
 .lx ~ .end,.lx + .end{background:#0A1726;color:rgba(255,255,255,.5)}
 @media (max-width:860px){.lx-st,.lx-hd,.lx-rin,.lx-skin{grid-template-columns:1fr}.lx-num{grid-template-columns:1fr 1fr}.lx-cg,.lx-sg,.lx-why,.lx-more>div{grid-template-columns:1fr}.lx-steps{grid-template-columns:1fr 1fr}.lx-row{grid-template-columns:48px minmax(0,1fr) 32px}.lxg{right:28px}}
 @media (prefers-reduced-motion:reduce){.lx-rc::before{animation:none}.lw>span{transform:none;transition:none}.rv.up{opacity:1;transform:none;transition:none}}
+/* The site's own type and frame (main-home/styles/typography.css and redesign.css), so this page's sections line up with the site's:
+   one 1280px content frame with the site's side margin, the site's section heading, label and reading sizes. */
+:root{--pad:clamp(20px,4vw,64px);--frame:1280px;--edge:max(var(--pad),calc((100% - var(--frame)) / 2))}
+main section,.panel .in,.end{padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+main section.cob{padding:0!important}.cob-top{left:var(--edge);right:var(--edge)}
+main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.cp-ph-k,.panel .k{font:600 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cp-lead,.panel p{font-size:16px;line-height:1.55;letter-spacing:-.017em;color:#46586E}
+.panel .btn{font-size:16px;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -1141,6 +1158,8 @@ main>section.ind-sec:has(.ins-on){padding-top:0!important;padding-bottom:0!impor
     const hf = $('#home');   // main's home: hide its hero, menu and breadcrumb, so its sections follow straight on from this hero
     if (hf) hf.addEventListener('load', () => { try { const d = hf.contentDocument, st = d.createElement('style');
       st.textContent = '#top,#nav,#crumbs{display:none!important}body{padding-top:0!important}'; d.head.appendChild(st);
+      // links in these sections (cards, footer) open the real site page, not a copy inside this frame
+      if (!d.__hj) { d.__hj = 1; hjLinks(d); const hw = d.defaultView; hw.addEventListener('hashchange', () => { if (hjGo(hw.location.hash)) hw.location.replace('#/'); }); }
       // clients see the page from "What our companies change" on; founders see it without that section (it is on the client page)
       const from = hf.dataset.from, skip = hf.dataset.skip, hide = e => e.style.setProperty('display', 'none', 'important');
       const trim = () => { if (from) { const o = d.getElementById(from); if (o) { let s = o.previousElementSibling; while (s) { hide(s); s = s.previousElementSibling; } } }

@@ -389,6 +389,15 @@ function initViz() {
 }
 
 /* ================== PAGES ================== */
+// hritika_homepage: the home page is the hero journey (visuals-preview/hero-journey.html), shown full screen under the site's own menu.
+// It scrolls inside its frame, so the menu turns solid from the frame's scroll; its links to other pages open them here (#/...).
+// The id="rethink" marker stops the router adding the closing section, which the journey already has.
+function journeyHome() {
+  const html = `<section class="hj-home" id="top"><span id="rethink" hidden></span><iframe class="hj-frame" src="visuals-preview/hero-journey.html?embed" title="ScaleIQ home" onload="hjFrame(this)"></iframe></section>`;
+  return { title: 'ScaleIQ | Acquiring and Scaling AI Companies for Energy', html, home: false };
+}
+window.hjFrame = f => { try { const w = f.contentWindow, nav = document.getElementById('nav'), upd = () => { if (document.body.contains(f)) nav.classList.toggle('solid', w.scrollY > 40); };
+  w.addEventListener('scroll', upd, { passive: true }); upd(); } catch (e) {} };
 function home() {
   const sv = C.services['ai-enablement'], og = C.serve['oil-gas'];
   const spec = [
@@ -1441,7 +1450,7 @@ function resolve(path) {
   const p = path.replace(/\/+$/, '') || '/';
   VIZ_PATH = p;
   let m;
-  if (p === '/') return home();
+  if (p === '/') return journeyHome();
   if ((m = p.match(/^\/serve\/([\w-]+)$/)) && C.serve[m[1]]) return topic('serve', m[1]);
   if ((m = p.match(/^\/services\/([\w-]+)$/)) && C.services[m[1]]) return topic('services', m[1]);
   if ((m = p.match(/^\/products\/([\w-]+)$/)) && C.products[m[1]]) return product(m[1]);

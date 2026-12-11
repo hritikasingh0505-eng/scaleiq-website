@@ -2,6 +2,12 @@
    Type, spacing and colour come from the site's own tokens and classes; these rules only lay out the parts that are new. */
 .cl-hide{display:none!important}
 
+/* hritika_homepage: the hero journey fills the screen under the site's menu (scripts/app.js, journeyHome); it carries its own footer */
+.hj-home{height:100vh;height:100dvh}
+.hj-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;z-index:1;background:#ECF1F7}
+body[data-route="/"] #footer,body[data-route="/"] #crumbs{display:none!important}
+body[data-route="/"]{overflow:hidden}
+
 /* the two paths */
 .cl-fork .sec-head{margin-bottom:40px}
 .cl-paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
