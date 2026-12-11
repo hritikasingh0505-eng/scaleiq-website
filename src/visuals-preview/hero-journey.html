@@ -114,7 +114,7 @@ hjLinks(document);</script>
 @media (max-width:860px){#eco canvas{top:auto;bottom:0;height:48%;-webkit-mask-image:none;mask-image:none}.panel.eco .pwrap{padding-top:76px}.e2-caps{grid-template-columns:repeat(2,1fr);gap:8px}.e2-caps div{padding:10px 12px}.e2-caps span{display:none}}
 /* Technology Innovators hero visual (hero-journey-founders.js, Dec 2026): companies joining the ScaleIQ universe; same place and fades as the client one */
 #fco{position:absolute;inset:0;opacity:0;pointer-events:none}
-#fco canvas{position:absolute;left:0;width:100%;display:block;top:38%;height:62%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+#fco canvas{position:absolute;left:0;width:100%;display:block;top:38%;height:62%}
 @media (max-width:860px){#fco canvas{top:auto;bottom:0;height:48%;-webkit-mask-image:none;mask-image:none}}
 .panel .in{transform:translateY(var(--rise,0))}
 /* the fog that rolls back in before the page: soft drifting clouds, not a shape with edges */
@@ -1176,7 +1176,7 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
         if (!d.getElementById('cpw-css')) { const c = d.createElement('style'); c.id = 'cpw-css';
           c.textContent = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
             .filter(r => r.selectorText && /(^|,)\s*\.cw/.test(r.selectorText)).map(r => r.cssText).join('\n')
-            + '\n@media (max-width:860px){.cw-grid{grid-template-columns:1fr!important}}\n#cp-ways,#view>section#cp-ways{background:#F3F3F1!important}#view>section#impact-cmp{background:#F3F3F1!important}#cp-ways h2 em{color:#D8B25A;-webkit-text-fill-color:#D8B25A;font-style:normal}.cpw-head{margin-bottom:clamp(36px,4vw,56px)}';
+            + '\n@media (max-width:860px){.cw-grid{grid-template-columns:1fr!important}}\n#cp-ways,#view>section#cp-ways{background:#F3F3F1!important}#view>section#impact-cmp{background:#F3F3F1!important}#cp-ways h2 em{color:#D8B25A;-webkit-text-fill-color:#D8B25A;font-style:normal}.cpw-head{margin-bottom:clamp(36px,4vw,56px)}\n@media (min-width:861px){.cw-grid{display:flex;gap:16px;align-items:stretch}.cw-grid .cw{flex:1 1 0!important;min-width:0;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),opacity .7s ease,transform .7s ease,border-color .25s,box-shadow .25s}.cw-grid .cw.open{flex-grow:2.6!important}.cw-grid .cw:not(.open) dl{display:none}.cw-grid .cw:not(.open) .cw-vis{opacity:.7}}';
           d.head.appendChild(c); }
         const oc = cs(o), sec = { paddingTop: oc.paddingTop, paddingBottom: oc.paddingBottom, borderTop: '0' };   // no dividing line: it runs on from "What our companies change" on the same background
         Object.assign(s.style, sec);
@@ -1185,23 +1185,21 @@ main h3:not(.cob-c h3){font-size:clamp(2rem,3.2vw,2.8rem);font-weight:600;letter
         if (e) s.querySelector('.eyebrow').className = e.className;
         // the cards and the closing band rise in, one after another, when the section comes into view
         if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in w) { s.classList.add('cw-anim');
-          const io = new w.IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { s.classList.add('cw-in'); io.disconnect(); } }), { threshold: .2 }); io.observe(s); } };
+          const io = new w.IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { s.classList.add('cw-in'); io.disconnect(); } }), { threshold: .2 }); io.observe(s); }
+        // expanding columns (desktop): one column is open; hover opens another; with no hover, the open one moves on every 4 seconds
+        const cards = [...s.querySelectorAll('.cw')]; let cur = 0, hov = false;
+        const open = i => { cur = i; cards.forEach((c, j) => c.classList.toggle('open', j === i)); };
+        open(0);
+        cards.forEach((c, i) => { c.addEventListener('mouseenter', () => { hov = true; open(i); }); c.addEventListener('mouseleave', () => { hov = false; }); c.addEventListener('focusin', () => open(i)); });
+        w.setInterval(() => { if (!hov && w.matchMedia('(min-width: 861px)').matches) open((cur + 1) % cards.length); }, 4000); };
       // Client home only (Dec 2026): the detailed isometric scenes (ops-3d.js) in the three impact cards and the three "Three ways
       // to start" cards. Loaded into the shared page so they use its three.js. In the impact cards each scene takes the place of the
       // founder page's 3D (that canvas is swapped out, which stops it); the supplied pictures stay hidden behind, keeping the size.
       const ops = () => { if (!P.after) return; const w = d.defaultView;
         if (!w.OPS3D) { if (!d.getElementById('ops3d-js') && w.THREE) { const sc = d.createElement('script'); sc.id = 'ops3d-js'; sc.src = '../ops-3d.js'; sc.onload = ops; d.head.appendChild(sc); } return; }
-        // each impact scene plays in an app window (a navy title bar with a live tag), framed tight so its detail reads
-        if (!d.getElementById('ops-win-css')) { const s = d.createElement('style'); s.id = 'ops-win-css'; s.textContent = '.ops-win{border:1px solid rgba(10,23,38,.12);border-radius:12px;overflow:hidden;background:#F7F7F4;box-shadow:0 18px 40px -28px rgba(10,23,38,.45)}'
-          + '.ow-bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#1B2B42}.ow-bar i{width:8px;height:8px;border-radius:50%;background:#5C7090}'
-          + '.ow-bar b{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D8B25A}.ow-bar b::before{content:"";width:7px;height:7px;border-radius:50%;background:#D8B25A;animation:owp 1.6s ease-in-out infinite}'
-          + '#impact-cmp .sxf-track{--vis:clamp(220px,19vw,290px)!important}@media (max-width:1023px){#impact-cmp .sxf-track{--vis:220px!important}}@media (max-width:767px){#impact-cmp .sxf-track{--vis:auto!important}#impact-cmp .ops-win{aspect-ratio:4/3}}'   // taller windows, so each scene shows its detail; the step line follows --vis
-          + '@keyframes owp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ow-bar b::before{animation:none}}'; d.head.appendChild(s); }
-        d.querySelectorAll('#impact-cmp canvas.sxf-3d').forEach(old => { const c = d.createElement('canvas'); c.className = 'ops-3d'; c.setAttribute('aria-hidden', 'true'); c.dataset.tight = '1';
-          c.style.cssText = 'position:absolute;left:0;right:0;top:30px;bottom:0;width:100%;height:calc(100% - 30px);display:block'; const vis = old.parentElement; vis.style.position = 'relative';
-          try { const gl = old.getContext('webgl2') || old.getContext('webgl'), lc = gl && gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {}   // free the replaced renderer's WebGL context now
-          old.replaceWith(c);
-          if (w.OPS3D.mount(c, old.dataset.k)) { const im = vis.querySelector('img'); if (im) im.style.display = 'none';  vis.classList.add('ops-win'); vis.insertAdjacentHTML('afterbegin', '<div class="ow-bar" aria-hidden="true"><i></i><i></i><i></i><b>Live</b></div>'); } else c.remove(); });
+        d.querySelectorAll('#impact-cmp canvas.sxf-3d').forEach(old => { const c = d.createElement('canvas'); c.className = 'ops-3d'; c.setAttribute('aria-hidden', 'true');
+          c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; const vis = old.parentElement; vis.style.position = 'relative'; old.replaceWith(c);
+          if (w.OPS3D.mount(c, old.dataset.k)) { const im = vis.querySelector('img'); if (im) im.style.visibility = 'hidden'; } else c.remove(); });
         d.querySelectorAll('#cp-ways .cw-vis canvas:not([data-on])').forEach(c => { c.dataset.on = '1'; if (!w.OPS3D.mount(c, c.dataset.k)) c.parentElement.remove(); }); };
       add(); ops(); new MutationObserver(() => { add(); ops(); }).observe(d.body, { childList: true, subtree: true });
       trim(); new MutationObserver(trim).observe(d.body, { childList: true, subtree: true });

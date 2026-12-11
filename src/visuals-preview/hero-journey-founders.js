@@ -22,22 +22,22 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
   Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 12, bottom: -12, near: 1, far: 60 }); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sc.add(sun);
   const hubLight = new THREE.PointLight(0xF2C56A, 0, 18, 2); hubLight.position.set(0, 3, .5); sc.add(hubLight);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ color: 0xF5F7FA, roughness: .9 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ color: 0xDCE4EF, roughness: .9 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
 
   // materials
-  const white = new THREE.MeshStandardMaterial({ color: 0xF8F9FB, roughness: .55, metalness: .05 });
-  const slabM = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: .45, metalness: .05 });
-  const roofM = new THREE.MeshStandardMaterial({ color: 0xE4E8EE, roughness: .7 });
+  const white = new THREE.MeshStandardMaterial({ color: 0x2A4466, roughness: .5, metalness: .05 });
+  const slabM = new THREE.MeshStandardMaterial({ color: 0x1B2B42, roughness: .45, metalness: .1 });
+  const roofM = new THREE.MeshStandardMaterial({ color: 0x14233A, roughness: .6 });
   const glassDk = new THREE.MeshStandardMaterial({ color: 0x2B4466, metalness: .6, roughness: .12, envMapIntensity: 1.2 });
-  const glassLt = new THREE.MeshPhysicalMaterial({ color: 0xEEF4FA, roughness: .05, transparent: true, opacity: .4, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
-  const gold = new THREE.MeshStandardMaterial({ color: 0xE2B04A, metalness: 1, roughness: .22 });
+  const glassLt = new THREE.MeshPhysicalMaterial({ color: 0xF9D98E, roughness: .05, transparent: true, opacity: .55, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xF2B632, metalness: 1, roughness: .2 });
   const steel = new THREE.MeshStandardMaterial({ color: 0xDDE2E9, metalness: 1, roughness: .2 });
   const navyM = new THREE.MeshStandardMaterial({ color: NAVY, metalness: .3, roughness: .4 });
-  const lawn = new THREE.MeshStandardMaterial({ color: 0xBFD0B4, roughness: .95 });
-  const leafA = new THREE.MeshStandardMaterial({ color: 0x9DB38F, roughness: .9 }), leafB = new THREE.MeshStandardMaterial({ color: 0x839C76, roughness: .9 });
+  const lawn = new THREE.MeshStandardMaterial({ color: 0x243B5A, roughness: .9 });
+  const leafA = new THREE.MeshStandardMaterial({ color: 0xC9A24A, roughness: .85 }), leafB = new THREE.MeshStandardMaterial({ color: 0xA8842F, roughness: .85 });
   const trunkM = new THREE.MeshStandardMaterial({ color: 0x8A7A62, roughness: .9 });
-  const pathM = new THREE.MeshStandardMaterial({ color: 0xE9EDF2, roughness: .8 });
+  const pathM = new THREE.MeshStandardMaterial({ color: 0x3A5578, roughness: .8 });
   const edgeG = new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0 });
 
   const rounded = (w, d, h, r) => { const s = new THREE.Shape(), a = w / 2, b = d / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b);
@@ -177,25 +177,25 @@ window.FOUNDERHERO = { mount(cv, hero, active) {
     if (!active()) { last = now; return; }
     fit(); if (!t0) t0 = now;
     const dt = Math.min(.1, Math.max(0, (now - last) / 1000) || 0); last = now; const I = still ? 99 : (now - t0) / 1000; if (!paused && !still) t += dt; const T = still ? 9 : t;
-    companies.forEach((c, i) => { const a = ease((I - .2 - i * .55) / .9), b = back((I - .2 - i * .55) / .9);
+    companies.forEach((c, i) => { const a = ease((I - .2 - i * .08) / .8), b = back((I - .2 - i * .08) / .8);
       c.g.visible = a > 0; c.g.position.y = (1 - a) * -1.2; c.top.scale.set(1, Math.max(.001, b), 1);
-      c.tag.material.opacity = 0; c.rim.material.opacity = .9 * ease((I - 4.4 - i * .3) / .6); });
-    const h = back((I - 2.4) / 1.3); hub.visible = h > 0; hubIn.scale.set(1, Math.max(.001, h), 1); hubRim.material.opacity = .8 * ease((I - 3.6) / .8);
-    hubLight.intensity = (2 + .8 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3.2) / 1);
-    glow.material.opacity = (.4 + .15 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 3) / 1);
+      c.tag.material.opacity = 0; c.rim.material.opacity = .9 * ease((I - 1.4 - i * .08) / .6); });
+    const h = back((I - 1.2) / 1.0); hub.visible = h > 0; hubIn.scale.set(1, Math.max(.001, h), 1); hubRim.material.opacity = .9 * ease((I - 2.2) / .6);
+    hubLight.intensity = (2 + .8 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 2) / 1);
+    glow.material.opacity = (.4 + .15 * (.5 + .5 * Math.sin(T * 1.1))) * ease((I - 1.8) / 1);
     rings[0].rotation.z = T * .25; rings[1].rotation.z = -T * .18; rings[0].position.y = 2.2 + .05 * Math.sin(T); rings[1].position.y = 1.3 + .05 * Math.cos(T);
-    bridges.forEach((b, i) => { const e = ease((I - 3.6 - i * .3) / 1.1); b.g.visible = e > 0; b.deck.scale.set(1, 1, Math.max(.001, e));
-      const cyc = 4.2, u = ((T + i * 1.05) % cyc) / cyc, on = I > 5.6 && !still && u < .7; b.pulse.visible = on; if (on) b.pulse.position.set(0, .45, b.L * (u / .7));
-      const u2 = ((T + i * 1.05 + 2.1) % cyc) / cyc, on2 = I > 6.4 && !still && u2 < .7; b.back.visible = on2; if (on2) b.back.position.set(.22, .42, b.L * (1 - u2 / .7)); });
+    bridges.forEach((b, i) => { const e = ease((I - 2.2 - i * .08) / 1.0); b.g.visible = e > 0; b.deck.scale.set(1, 1, Math.max(.001, e));
+      const cyc = 4.2, u = ((T + i * 1.05) % cyc) / cyc, on = I > 3.4 && !still && u < .7; b.pulse.visible = on; if (on) b.pulse.position.set(0, .45, b.L * (u / .7));
+      const u2 = ((T + i * 1.05 + 2.1) % cyc) / cyc, on2 = I > 4.2 && !still && u2 < .7; b.back.visible = on2; if (on2) b.back.position.set(.22, .42, b.L * (1 - u2 / .7)); });
     adv.forEach((a, j) => { const e = ease((I - 5.4 - j * .25) / .6); a.s.material.opacity = 0; a.ln.material.opacity = 0;
     });
-    far.forEach((g, k) => { const e = back((I - 7.2 - k * .2) / .9); g.visible = e > 0; g.scale.setScalar(Math.max(.001, e)); });
-    uRing.material.opacity = .75 * ease((I - 7) / 1.4);
+    far.forEach((g, k) => { const e = back((I - 3.8 - k * .1) / .8); g.visible = e > 0; g.scale.setScalar(Math.max(.001, e)); });
+    uRing.material.opacity = .9 * ease((I - 4.6) / 1.2);
     if (companies[1].dish && !still) companies[1].dish.rotation.y = .4 + .5 * Math.sin(T * .3);
     litPanes.forEach(l => { l.p.material.opacity = still ? .9 : .45 + .5 * (Math.sin(T * .6 + l.ph) > -.2 ? 1 : 0); });
     // the shadows follow the build while it moves, then stay still
     if (I < 10 && now - shadowT > 90) { shadowT = now; R.shadowMap.needsUpdate = true; }
-    const pull = ease((I - 7) / 2.4);   // the camera eases back a little as the universe appears
+    const pull = ease((I - 4.8) / 2.0);   // the camera eases back a little as the universe appears
     px += ((paused ? tx : 0) - px) * .05; py += ((paused ? ty : 0) - py) * .05;
     cam.position.set(base.x + px * 2.4, base.y * (1 + .1 * pull) - py * 1.2, base.z * (1 + .1 * pull)); cam.lookAt(look);
     R.render(sc, cam);
