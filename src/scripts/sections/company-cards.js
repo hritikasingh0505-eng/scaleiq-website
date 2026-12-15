@@ -65,7 +65,7 @@ window.COSCENES = (() => {
     return K;
   }
 
-  /* 01 Grow what you built: your own site, inside its gold outline, stays whole; a new unit joins beside it */
+  /* 01 Grow what you built: your own site, inside its gold outline, stays whole; a client's site beside it is joined by a gold line */
   function keep(K) {
     const { M } = K, Y = .32;
     K.box(0, 0, 0, 8.6, Y, 8, M.white, .3); K.frame(0, Y - .01, 0, 8.2, 7.6);
@@ -73,10 +73,10 @@ window.COSCENES = (() => {
     K.step(.35, 2.3, -2.2, () => { K.column(-.4, -.4, .26, 3, { y: Y }); K.column(.6, -.6, .19, 2.2, { y: Y, n: 2 }); K.tank(.9, .9, .55, .95, { y: Y }); K.tank(-.4, .9, .5, .75, { y: Y }); K.pipe([[-.4, Y + 1, -.14], [-.4, Y + 1, .9]], .05); K.pipe([[.6, Y + .8, -.4], [.6, Y + .8, .4], [.9, Y + .8, .4]], .045); });
     K.step(.55, 2.3, 2.1, () => { K.box(0, Y, 0, 1.9, .95, 1.5, M.navy, .12); K.box(0, Y + .95, 0, 1.7, .05, 1.3, M.gold, .1); K.box(0, Y + 1, 0, 1.5, .12, 1.1, M.deep, .1); const d = K.cyl(0, 0, 0, .42, .09, M.steel, .42, 48); d.rotation.x = Math.PI / 2; d.position.set(0, Y + .48, .77); const e = K.cyl(0, 0, 0, .1, .14, M.gold, .1, 24); e.rotation.x = Math.PI / 2; e.position.set(0, Y + .48, .82); for (let i = 0; i < 3; i++) { const a = i * 2.094; K.rod([0, Y + .48, .84], [Math.cos(a) * .3, Y + .48 + Math.sin(a) * .3, .84], .025, M.gold); } });
     K.step(.75, -2, 2.4, () => { K.box(0, Y, 0, 3.2, .03, 1.9, M.light, .1); K.truck(-.45, -.42, { y: Y + .03 }); K.truck(.35, .42, { y: Y + .03 }); });
-    // the new unit: connected, beside the site, never on it
+    // a client's site: beside your own, joined to it by the gold line
     K.step(1.2, 6.6, 0, () => { K.box(0, 0, 0, 3.6, Y * .8, 6.4, M.pale, .3); K.office(0, -1.6, 2.2, 1.9, 3, { y: Y * .8 }); K.tank(-.5, 1.1, .5, .7, { y: Y * .8 }); K.tank(.7, 1.1, .5, .9, { y: Y * .8 }); });
     K.line([[.1, Y + .08, -.6], [3.2, Y + .08, -.6], [3.2, Y + .08, 0], [6.6, Y + .08, 0], [6.6, Y + .08, -.5]], 1.7);
-    K.label(-2.6, Y + 1.5, -.2, 'Your leaders', 1.2, -16, -8); K.label(1.9, Y + .5, 2.95, 'Your IP', 1.4, -9, 20, [10, 26]); K.label(-2.6, Y + .4, 2.8, 'Your customers', 1.6, -10, 17);
+    K.label(-2.6, Y + 1.5, -.2, 'Your leaders', 1.2, -16, -8); K.label(1.9, Y + .5, 2.95, 'Your IP', 1.4, -9, 20, [10, 26]); K.label(6.6, 1.64, -1.6, 'Your clients', 1.6, 3, -17);
   }
 
   /* 02 Reach larger clients: one specialist company, open doors, and far larger sites behind them */
