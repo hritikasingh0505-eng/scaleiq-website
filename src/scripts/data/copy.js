@@ -198,7 +198,7 @@
       ['Fleet & Field Operations (HVMS)', 'Field coordination run on spreadsheets and reactive phone calls.', [['30%', 'lower cost per km'], ['35%', 'higher asset utilization']]],
       ['Upstream Command & Control', 'Field data scattered across separate systems, slowing every decision.', [['50+ fields', 'unified'], ['40%', 'faster decisions'], ['25%', 'less unplanned downtime']]],
       ['Completion String Design', 'Engineers checking tool configurations and compatibility by hand.', [['Up to 50%', 'less design time']]],
-      ['Innovation Ecosystems (AI-Dynamics)', 'Scattered AI enthusiasm with no route to real work.', [['918', 'employees'], ['394', 'teams'], ['591', 'problem statements'], ['20', 'AI prototypes']]]],
+      ['Innovation Ecosystems (AI-Dynamis)', 'Scattered AI enthusiasm with no route to real work.', [['918', 'employees'], ['394', 'teams'], ['591', 'problem statements'], ['20', 'AI prototypes']]]],
     // result cards (Hritika's project cards, 2 Dec 2026): title, Before line, figures, photo, photo description, card icon, figures icon
     res_cards: [
       ['Reservoir & Subsurface', 'Before: models rebuilt in a slow, manual process, disconnected from live field data.', '6 weeks → 3 days · 95% forecast accuracy', '01-reservoir-subsurface', 'Drilling site above a cut-through of rock layers and the reservoir, with a reservoir-model data card', 'layers', 'trend'],
@@ -206,10 +206,10 @@
       ['Fleet & Field Operations (HVMS)', 'Before: field coordination run on spreadsheets and reactive phone calls.', '30% lower cost per km · 35% higher utilization', '03-fleet-field-operations', 'Service trucks driving a desert field road, with a fleet-utilization data card', 'truck', 'sun'],
       ['Completion String Design', 'Before: engineers checking tool configurations and compatibility by hand.', 'Up to 50% less design time', '04-completion-string-design', 'Wellhead and completion string below ground, with a design-check data card', 'string', 'timer'],
       ['Upstream Command & Control', 'Before: field data scattered across separate systems, slowing every decision.', '50+ fields unified · 40% faster decisions', '05-upstream-command-control', 'Operator at a control-room desk overlooking a plant, with a fields-connected data card', 'screen', 'db'],
-      ['Innovation Ecosystems (AI-Dynamics)', 'Before: scattered AI enthusiasm with no route to real work.', '918 employees · 591 problems · 20 AI prototypes', '06-innovation-ecosystems', 'Innovation lab with a robot arm and 3D printer, with an AI-Dynamics results data card', 'bulb', 'people']],
+      ['Innovation Ecosystems (AI-Dynamis)', 'Before: scattered AI enthusiasm with no route to real work.', '918 employees · 591 problems · 20 AI prototypes', '06-innovation-ecosystems', 'Innovation lab with a robot arm and 3D printer, with an AI-Dynamis results data card', 'bulb', 'people']],
     pf_h: 'Built to hold more than one company.',
     pf: [
-      { k: 'oges', t: 'Oges — our first portfolio company', d: 'Digital products for oil and gas operations: OgesOne, WIPA, HVMS and AI-Dynamics.', l: 'Visit Oges', href: 'https://oges.co', img: 'img/portfolio/oges-visual.jpg', alt: 'Oges logo over a refinery at dusk' },
+      { k: 'oges', t: 'Oges — our first portfolio company', d: 'Digital products for oil and gas operations: OgesOne, WIPA, HVMS and AI-Dynamis.', l: 'Visit Oges', href: 'https://oges.co', img: 'img/portfolio/oges-visual.jpg', alt: 'Oges logo over a refinery at dusk' },
       { k: 'open', t: 'Your company could be next', d: 'ScaleIQ has room for the companies that join next.', l: 'See what we look for', href: '#/contact/founders' }],
     cta_h: 'Curious what this looks like for your company?',
     cta_p: 'Start with a conversation about where your company is today.' });
@@ -369,7 +369,7 @@
     ogesone: 'OgesOne is a technical ERP for upstream oil and gas. It brings Digital Oilfield operations, oilfield services and logistics into one system, so field activity and resource movement stay in sync in real time.',
     wipa: 'WIPA is a set of digital applications for well services in upstream companies. Teams plan, run and report well interventions in one place, which improves coordination, cuts errors and supports safer decisions.',
     hvms: 'HVMS is a fleet and logistics system for energy companies. It provides real-time tracking, automated scheduling and compliance across sites, which lowers risk and operating costs.',
-    udbhav: 'AI-Dynamics is our AI innovation program for energy companies. Teams explore and test AI on real operational problems in a structured way, and build practical AI skills.' };
+    udbhav: 'AI-Dynamis is our AI innovation program for energy companies. Teams explore and test AI on real operational problems in a structured way, and build practical AI skills.' };
   Object.keys(pd).forEach(k => { if (C.products[k]) C.products[k].desc = pd[k]; });
 
   /* ---------- Contact: the four contact pages take their copy from data/contact.js (SXCT) ---------- */
@@ -382,11 +382,11 @@
     '/about/culture': ['Join Us: Careers Across the ScaleIQ Group | ScaleIQ', 'How ScaleIQ and its specialist energy technology companies work: decisions close to the work, depth in one domain, and sharing what works.'],
     '/about/join-us': ['Careers Across the ScaleIQ Group | ScaleIQ', 'Open roles at ScaleIQ and at the specialist energy technology companies in its group, posted as they open.'],
     '/about/founders-note': ["Founder's Note from Rajeev Sonthalia | ScaleIQ", 'Why ScaleIQ exists, in the words of founder and CEO Rajeev Sonthalia, after three decades in the energy industry.'],
-    '/about/companies': ['Our Companies | ScaleIQ', 'Oges, the first ScaleIQ portfolio company, and its products OgesOne, WIPA, HVMS and AI-Dynamics for oil and gas operations.'],
+    '/about/companies': ['Our Companies | ScaleIQ', 'Oges, the first ScaleIQ portfolio company, and its products OgesOne, WIPA, HVMS and AI-Dynamis for oil and gas operations.'],
     '/about/impact': ['Impact and Growth | ScaleIQ', 'How specialist energy technology companies grow with ScaleIQ: market access, AI-led products and scalable delivery, under their own brand.'],
     '/serve': ['Industries We Serve in Energy | ScaleIQ', 'ScaleIQ serves oil and gas companies, GCCs, energy companies, renewables and utilities, energy ISVs and oil service companies.'],
     '/services': ['Engineering, AI and Consulting Services for Energy | ScaleIQ', 'Application development, AI enablement, staff augmentation, product engineering, professional services and technical consulting for energy.'],
-    '/products': ['Products for Oil and Gas Operations | ScaleIQ', 'OgesOne, WIPA, HVMS and AI-Dynamics: software for upstream operations, well intervention, fleet management and AI innovation.'],
+    '/products': ['Products for Oil and Gas Operations | ScaleIQ', 'OgesOne, WIPA, HVMS and AI-Dynamis: software for upstream operations, well intervention, fleet management and AI innovation.'],
     '/resources/case-studies': ['Energy Case Studies | ScaleIQ', 'Case studies from live energy operations: drilling, reservoir modeling, safety, well intervention, fleet and innovation.'],
     '/resources/blogs': ['Energy Technology Blog | ScaleIQ', 'Articles on digital transformation, AI and engineering in the energy industry.'],
     '/contact': ['Contact ScaleIQ | Bring Us an Energy Problem', 'Send ScaleIQ a brief about a problem in the reservoir, the well, the plant or the grid, or find the right person for investor, founder and partnership inquiries.'],

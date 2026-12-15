@@ -771,9 +771,9 @@ window.CONTENT = {
    ]
   },
   "udbhav": {
-   "name": "AI-Dynamics",
+   "name": "AI-Dynamis",
    "tag": "PRACTICAL AI INNOVATION FOR ENERGY",
-   "desc": "AI-Dynamics is ScaleIQ’s premier AI innovation program, empowering energy companies to explore and experiment with artificial intelligence in a structured environment. It bridges the gap between operational challenges and digital solutions, driving practical AI implementation and transformative insights. By fostering a hands-on culture of innovation, it helps organizations build future-ready capabilities and solve high-impact problems with advanced technology.",
+   "desc": "AI-Dynamis is ScaleIQ’s premier AI innovation program, empowering energy companies to explore and experiment with artificial intelligence in a structured environment. It bridges the gap between operational challenges and digital solutions, driving practical AI implementation and transformative insights. By fostering a hands-on culture of innovation, it helps organizations build future-ready capabilities and solve high-impact problems with advanced technology.",
    "feats": [
     "Real operational challenges",
     "Capability enablement",
@@ -791,18 +791,18 @@ window.CONTENT = {
    "dtitle": "Phase 1: Foundation & Activation",
    "dsub": "Setting direction, alignment, and organizational readiness.",
    "dpara": [
-    "This phase establishes the purpose and scope of AI-Dynamics by aligning leadership expectations, defining focus areas, and preparing teams for participation. Key stakeholders collaborate to identify priority domains where AI-led innovation can create measurable value. The phase also sets the governance framework and communication structure for the program."
+    "This phase establishes the purpose and scope of AI-Dynamis by aligning leadership expectations, defining focus areas, and preparing teams for participation. Key stakeholders collaborate to identify priority domains where AI-led innovation can create measurable value. The phase also sets the governance framework and communication structure for the program."
    ],
    "bullets": [
     "Aligns leadership vision and program objectives",
     "Creates organizational awareness around the initiative",
     "Encourages cross-functional participation"
    ],
-   "ctitle": "Why Energy Companies Choose AI-Dynamics",
+   "ctitle": "Why Energy Companies Choose AI-Dynamis",
    "cards": [
     {
      "t": "Designed for Real Operations",
-     "d": "AI-Dynamics is built around the realities of energy operations, safety requirements, and large-scale assets—ensuring relevance from the start."
+     "d": "AI-Dynamis is built around the realities of energy operations, safety requirements, and large-scale assets—ensuring relevance from the start."
     },
     {
      "t": "Execution-Focused by Design",
@@ -814,7 +814,7 @@ window.CONTENT = {
     },
     {
      "t": "Aligned to Energy Enterprises",
-     "d": "AI-Dynamics fits naturally within existing operational and governance frameworks of energy organizations, without disruption."
+     "d": "AI-Dynamis fits naturally within existing operational and governance frameworks of energy organizations, without disruption."
     }
    ]
   },
@@ -1077,7 +1077,7 @@ window.CONTENT = {
     "OgesOne",
     "WIPA",
     "HVMS",
-    "AI-Dynamics"
+    "AI-Dynamis"
    ],
    "ogesone_d": "The core suite: a single platform managing upstream activities across drilling, production, maintenance, logistics, and safety. OgesOne brings cross-domain analytics together from geology, drilling, and production, and integrates with the enterprise systems and simulation software operators already run.",
    "ogesone_b": [
@@ -1474,8 +1474,8 @@ window.CONTENT = {
  "cases": [
   {
    "cat": "INNOVATION ECOSYSTEMS",
-   "title": "AI-Dynamics - Creating a Competitive AI Innovation Ecosystem",
-   "text": "An oil and gas industry leader launched AI-Dynamics, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
+   "title": "AI-Dynamis - Creating a Competitive AI Innovation Ecosystem",
+   "text": "An oil and gas industry leader launched AI-Dynamis, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
    "meta": {}
   },
   {

@@ -1,14 +1,14 @@
 /* Impact (rev 6): a horizontal transformation workflow — three connected stages of one journey.
-   Fragmented workflows → retained operational knowledge → real-time operational visibility.
+   AI in operations → first principles with AI → specialist software.
    A gold path draws across the stages as the reader scrolls; each stage wakes when the path reaches it
    (its illustration rises in, its text follows). Illustrations supplied by ScaleIQ. Vertical on phones. */
 const SXFLOW = [
-  { h: 'Automate routine work', p: 'Move recurring field and office tasks from spreadsheets and phone calls into a shared digital workflow.', img: 'img/impact/automate-routine-work.svg', alt: 'Scattered spreadsheets and a phone feeding into one screen that runs the workflow automatically' },
-  { h: 'Keep operational knowledge', p: 'Capture procedures and field experience in shared tools, so teams can use them as people and roles change.', img: 'img/impact/keep-operational-knowledge.svg', alt: 'An engineer&#39;s knowledge flowing into a shared, layered model of an energy plant' },
-  { h: 'Act on live production data', p: 'Give teams a timely view of production, so they can spot changes and respond while work is underway.', img: 'img/impact/act-on-live-production-data.svg', alt: 'A live operations dashboard with a rising trend line and level indicators' }
+  { h: 'Bring AI into operations', p: 'Use AI to read reports, update records and flag issues early, so teams can focus on decisions.', img: 'img/impact/ai-in-operations.svg', alt: 'Reports feeding a screen where AI updates records and flags a problem early' },
+  { h: 'Use first principles with AI', p: 'Check AI outputs against pressure, flow and equipment limits, so they hold up in real operating conditions.', img: 'img/impact/first-principles-with-ai.svg', alt: 'An energy plant checked by a pressure gauge, a flow pipe and a limit line, with an AI chip beside it' },
+  { h: 'Build specialist software', p: 'Replace spreadsheets and manual processes with purpose-built software when existing tools fall short.', img: 'img/impact/automate-routine-work.svg', alt: 'A spreadsheet, paper forms and phone calls feeding into one software screen' }
 ];
 const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scene="none" aria-labelledby="sx-imp-h"><div class="sx-imp-in">
-  <div class="sx-imp-head"><span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2></div>
+  <div class="sx-imp-head"><span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies do <em>for energy clients</em></h2></div>
   <div class="sxf-track"><div class="sxf-rail" aria-hidden="true"><i></i></div>
     <ol class="sxf-stages">${SXFLOW.map((d, i) => `<li class="sxf-stage" style="--k:${i}">
       <div class="sxf-vis"><img class="sxf-img" src="${d.img}" width="700" height="384" alt="${d.alt}" loading="lazy" decoding="async"></div>
