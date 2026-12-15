@@ -271,7 +271,7 @@ const SXSCH = (() => {
     const ups = ['M120 420V390', 'M185 420V390', 'M250 420V390', 'M384 420V390', 'M498 420V390'];
     b += ups.map((d, i) => D(d, { g: 1, sw: 1.4, t: 1.6 + i * .08 })).join('') + ups.map((d, i) => Pu(`M${d.slice(1).split('V')[0]}V350`.replace(/^/, ''), 3.4 + i * .6, 2.6)).join('');
     CAP = 1.1;
-    return wrap('0 0 600 540', b, 'Animation: a shared ScaleIQ foundation, with shared infrastructure, a peer network, business development and engineering standards, supports Oges, the first portfolio company, with its products OgesOne, WIPA, HVMS and Udbhav, and has room for the companies that join next', 'sch-panel sch-label').replace('data-sch>', 'data-sch data-fit data-replay>');
+    return wrap('0 0 600 540', b, 'Animation: a shared ScaleIQ foundation, with shared infrastructure, a peer network, business development and engineering standards, supports Oges, the first portfolio company, with its products OgesOne, WIPA, HVMS and AI-Dynamics, and has room for the companies that join next', 'sch-panel sch-label').replace('data-sch>', 'data-sch data-fit data-replay>');
   }
 
   /* ---------- Impact & Growth hero: the same company alone, and with ScaleIQ behind it ---------- */
