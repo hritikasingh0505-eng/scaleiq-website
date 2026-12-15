@@ -68,7 +68,7 @@ window.SXCT = (() => {
   };
 
   const founders = {
-    tag: 'For Founders', h: 'Keep your company. Grow it with a group behind you.', gold: 'a group behind you.',
+    tag: 'For Founders', h: 'Run your company. Grow it with a group behind you.', gold: 'a group behind you.',
     p: 'ScaleIQ acquires profitable, domain-focused AI and software companies in energy. Your leaders, clients and IP stay yours. We add the reach and investment that are hard to build alone.',
     cta: 'Write in confidence',
     scene: { you: 'Your company', hub: 'ScaleIQ', caps: ['Global sales', 'AI investment', 'New markets'] },

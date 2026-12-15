@@ -83,13 +83,13 @@ Products for *oil and gas operations*
 A control room view of *OgesOne.*
 A control room view of *WIPA.*
 A control room view of *HVMS.*
-A control room view of *Udbhav.*
+A control room view of *AI-Dynamics.*
 System *Capabilities*
 Planning & *Requests*
 Why Energy Companies Choose *HVMS*
 Program *Phases*
 Phase 1: *Foundation & Activation*
-Why Energy Companies Choose *UDBHAV*
+Why Energy Companies Choose *AI-Dynamics*
 Application *Modules*
 Opportunity Register *(WSOPP)*
 Why Companies Adopt *WIPA*
@@ -104,7 +104,7 @@ Why Oil and Gas Operations *Continue to Struggle* Despite Heavy Digital Investme
 How the Nature of Work in Oil and Gas Is *Quietly Changing*
 Why *Standardization* Remains a Challenge in Oil and Gas Operations
 Why Most GCCs Fail to Become *True Extensions* of Global Operations
-Udbhav - Creating a Competitive *AI Innovation Ecosystem*
+AI-Dynamics - Creating a Competitive *AI Innovation Ecosystem*
 HVMS – Transforming Fleet Operations into a *Data-Driven Enterprise Capability*
 AI-Based Reservoir Modeling – Turning Subsurface Data into a *Real-Time Decision System*
 Upstream Command & Control – Unifying Siloed Field Data into *Executive Decision Intelligence*
@@ -125,7 +125,7 @@ Bring us the problem. *We bring the specialists.*
 From your problem to *the right specialists*
 Tell us what *you are working on*
 What energy teams *ask us first*
-Keep your company. Grow it with *a group behind you.*
+Run your company. Grow it with *a group behind you.*
 What stays yours, *and what we add*
 From first conversation *to day one*
 Start a *confidential conversation*

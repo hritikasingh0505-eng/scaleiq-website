@@ -69,7 +69,7 @@ The hub is a white building with the ScaleIQ wordmark on its front face, never a
 
 | Part | Line | Source | Why |
 |---|---|---|---|
-| H1 | *Keep your company. Grow it with a group behind you.* | Ours (Deck logic) | Fear of losing the company comes first, so the headline answers it. |
+| H1 | *Run your company. Grow it with a group behind you.* | Ours (Deck logic) | Fear of losing the company comes first, so the headline answers it. |
 | Three promises | *No commitment* · *Confidential* · *With leadership* | Ours | The biggest reason a founder doesn't write is fear of exposure, so this comes straight after the hero. |
 | Stays / adds | leaders and team, clients, name and IP / sell more, sell new, deliver for less | Deck | The deal logic, both sides at once. |
 | Steps | *From first conversation to day one*: conversation → domain-led assessment → day-one value plan → join | Deck framework terms | Nothing hidden about what happens next. |
