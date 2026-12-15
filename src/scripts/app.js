@@ -401,7 +401,7 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('', 'Companies in <em class="gold-t">the ScaleIQ universe</em>', '<p class="lead rv">Each company brings deep expertise in a part of energy and stays focused on the work it knows best.</p>')}
+  ${sec(`<div class="wrap">${secHead('', 'Companies in <em class="gold-t">the ScaleIQ group</em>')}
     <article class="company-card rv"><div class="company-image"><img src="img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="#/about/companies">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}

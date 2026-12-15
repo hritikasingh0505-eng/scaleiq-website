@@ -65,7 +65,7 @@ window.COSCENES = (() => {
     return K;
   }
 
-  /* 01 Keep what you built: your own site, inside its gold outline, stays whole; a new unit joins beside it */
+  /* 01 Grow what you built: your own site, inside its gold outline, stays whole; a new unit joins beside it */
   function keep(K) {
     const { M } = K, Y = .32;
     K.box(0, 0, 0, 8.6, Y, 8, M.white, .3); K.frame(0, Y - .01, 0, 8.2, 7.6);
@@ -113,7 +113,7 @@ window.COSCENES = (() => {
     K.label(1, 3.4, -.8, 'New AI product', 2, 18, -3); K.label(7.6, .1, 1.1, 'To market', 2.3, 6, -13); K.ground = -3.1;
   }
 
-  /* 04 Decide with experienced peers: company leaders around one table, each linked to the company they run */
+  /* 04 Shape decisions with experienced peers: company leaders around one table, each linked to the company they run */
   function peers(K) {
     const { M } = K, N = 6, Rr = 6;
     K.cyl(0, 0, 0, 3.3, .16, M.white, 3.3, 72); { const t = new T.Mesh(new T.TorusGeometry(3.12, .035, 8, 90), M.gold); t.rotation.x = Math.PI / 2; t.position.y = .16; K.root.add(t); }

@@ -1,12 +1,12 @@
-/* From one company to the ScaleIQ universe: a real-time 3D story (Three.js).
+/* How we build the ScaleIQ platform: a real-time 3D story (Three.js).
    The ScaleIQ core stands on a platform. Seven portfolio companies are shown by their industry, not by name:
    pump jack (onshore oil & gas), solar field, camera mast (monitoring), offshore rig, wind turbines,
    control room (software & data) and pipeline.
    01 Acquire           (about 3 s) companies rise at the edge and glide into a ring; a gold line joins each to the core as it lands.
    02 Grow independently (about 5 s) in one wide view, every company gets capital, people and new clients at once and links to its
                          peers; tags name each resource, two or three at a time. Then the core steps back (help, no interference).
-   03 ScaleIQ universe   (about 17 s) three examples of our companies working together draw at once, each with its tag. Energy
-                         clients rise one after another, ScaleIQ reaches them, our companies serve them (tags together), and
+   03 ScaleIQ universe   (about 17 s) three examples of our companies working together draw at once. Energy
+                         clients rise one after another, ScaleIQ reaches them, our companies serve them, and
                          one gold boundary closes around the whole ScaleIQ universe.
    Plays on its own and loops; a step card jumps to that step; drag (or arrow keys) turns the scene.
    Paused off screen. Reduced motion: the end frame of each step, no movement. */
@@ -16,9 +16,9 @@ const SXBB = (() => {
   const KINDS = ['pump', 'solar', 'camera', 'rig', 'wind', 'control', 'pipe'];
   // which companies work together in the universe step, and why (a, b = index in KINDS)
   const PAIRS = [
-    [5, 0, "Software for a sister company's clients"],
-    [2, 6, 'Monitoring added to a pipeline project'],
-    [1, 4, 'Solar and wind in one offer']
+    [5, 0]   /* software for a sister company's clients */,
+    [2, 6]   /* monitoring added to a pipeline project */,
+    [1, 4]   /* solar and wind in one offer */
   ];
   const DUR = [3300, 6200, 14000];   // ms per step; each ends as its last action settles: no dead time before the next
   const ARRIVE_GAP = [0, .1, .1, .1, .1, .1, .1];   // a light ripple: the seven arrivals read as one wave, at a natural speed
@@ -209,9 +209,9 @@ const SXBB = (() => {
     // ---------- energy clients: who the whole group serves. They rise outside the ring in the universe step ----------
     const RC = R + 5.4, angAt = x => -Math.PI / 2 + x * TAU / KINDS.length + .22;
     const ECL = [
-      { kind: 'grid', at: 4.5, by: [2], label: '' },                                                   // shown first (with the zoom); served by one company, the usual case
-      { kind: 'refinery', at: 6.5, by: [6], label: 'A refinery, served by our company' },
-      { kind: 'utility', at: 1.5, by: [1, 4, 5], label: 'A power utility, served by our companies together' }   // the occasional joint case
+      { kind: 'grid', at: 4.5, by: [2] },                                                   // shown first (with the zoom); served by one company, the usual case
+      { kind: 'refinery', at: 6.5, by: [6] },
+      { kind: 'utility', at: 1.5, by: [1, 4, 5] }   // the occasional joint case
     ];
     const lattice = (rb, h, x, y, z) => { const m = mesh(new THREE.CylinderGeometry(rb * .18, rb, h, 4, 4, true), M.lattice, x, y + h / 2, z); m.rotation.y = Math.PI / 4; return m; };
     const CLIENT_MODELS = {
@@ -368,19 +368,14 @@ const SXBB = (() => {
       return { curve, dots }; });
     const steelC = new THREE.Color(0xA9B6C4), goldC = new THREE.Color(GOLD);
 
-    // ---------- notes: short labels pinned to 3D points (only the universe step uses words) ----------
+    // ---------- notes: short labels pinned to 3D points (only step 02 uses words; step 03 has none) ----------
     const notes = [], note = (stepN, text, anchor, t0, t1, cls) => { const el = document.createElement('span'); el.className = 'sxm-tag' + (cls ? ' ' + cls : ''); el.textContent = text; if (ov) ov.appendChild(el); notes.push({ stepN, el, anchor, t0, t1 }); };
-    PAIRS.forEach(([, , txt], k) => note(2, txt, () => { const p = arcs[k].top; return [p.x, p.y, p.z]; }, () => ARC_AT[k] + 1.0, () => 3.8));   // these hold while the clients start to rise
-    note(2, 'A new client, through ScaleIQ', () => eclients[0].top, () => EC_CORE[0] + .6, () => EC_SERVE[0] + .7);
-    note(2, 'Served by our company', () => eclients[0].top, () => EC_SERVE[0] + 1.2, () => PACK_AT - .3);
-    [1, 2].forEach(e => note(2, ECL[e].label, () => eclients[e].top, () => EC_SERVE[e] + 1.2, () => PACK_AT - .3));
     const at3 = (o, dy) => () => [o.position.x, o.position.y + dy, o.position.z];
     // Grow tags follow the resources in turn (one, at most two on screen), each on a different company near the camera
     note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .4, () => 1.9);
     note(1, 'People', at3(people[front[0] * 3 + 1], 1.5), () => 1.8, () => 3.5);
     note(1, 'Business development', at3(clients[front[2]].g, 1.5), () => 3.3, () => 4.8);
     note(1, 'Network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 4.1, () => 5.4);
-    note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.4, () => 99, 'sxm-big');
 
     // ---------- sizing and the camera ----------
     let W = 1, H = 1, yaw = 0, vel = 0, drag = null, raf = 0, visible = false, last = 0;
@@ -499,7 +494,7 @@ const sxModel = () => {
   const STEPS = [['01', 'Acquire'], ['02', 'Federate'], ['03', 'Re-rate']];   // the model's names (docs/content/messaging-guide.md)
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
-    <div class="sxm-head"><span class="eyebrow">Our model</span><h2 id="sxm-h">From one company to the ScaleIQ universe</h2></div>
+    <div class="sxm-head"><span class="eyebrow">Our model</span><h2 id="sxm-h">How we build the ScaleIQ platform</h2></div>
     <div class="sxm-body">
     <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D scene: the ScaleIQ core with seven portfolio companies around it, shown by industry: a pump jack, a solar field, a camera mast, an offshore rig, wind turbines, a control room and a pipeline. ScaleIQ acquires them, helps each grow on its own, and they connect with each other. Drag or use the arrow keys to turn it."></canvas><div class="sxm-ov" aria-hidden="true"></div></div>
     <div class="sxm-rail">

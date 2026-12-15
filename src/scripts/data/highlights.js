@@ -6,9 +6,9 @@ window.SXGOLD = (() => {
   const H = `
 Why specialist companies *grow slowly*
 Why energy companies *can't find them*
-From one company to *the ScaleIQ universe*
+How we build *the ScaleIQ platform*
 What our companies change *in energy operations*
-Companies in *the ScaleIQ universe*
+Companies in *the ScaleIQ group*
 Results from *live energy operations*
 Led by people *from inside energy*
 Small teams, *backed by a group*
