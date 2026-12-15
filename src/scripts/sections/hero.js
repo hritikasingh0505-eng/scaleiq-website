@@ -248,66 +248,35 @@ const SXSEARCH = (() => {
   return { create };
 })();
 
-/* Hero wiring: the scene follows the scroll while the hero is pinned, "building for tomorrow" goes from 35% to full colour. */
+/* Hero wiring: the scene follows the scroll while the hero is pinned. */
 function sxSearchInit() {
   const hero = document.getElementById('top'), $ = s => hero.querySelector(s); if (!hero || !$('.hv-cv')) return () => {};
-  const track = $('.hv-track'), canvas = $('.hv-cv'), copy = $('.hv-copy'), l2 = $('.hv-l2');
+  const track = $('.hv-track'), canvas = $('.hv-cv'), copy = $('.hv-copy');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 980px)').matches; hero.classList.toggle('hv-still', still);
   let E = null; try { E = SXSEARCH.create(canvas, { small, still, lens: $('.hv-lens'), tag: $('.hv-tag'), hud: $('.hv-hud'), notes: $('.hv-notes'), copyTop: () => copy.offsetTop }); } catch (e) { E = null; }
   if (!E) { hero.classList.add('hv-still'); return () => hero.classList.remove('hv-still'); }
-  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = t => (t = cl(t), t * t * (3 - 2 * t));
-  E.onFrame(p => { l2.style.opacity = (.35 + .65 * ease(p / .9)).toFixed(3); });
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const scrollP = () => { const span = track.offsetHeight - canvas.clientHeight; return span > 0 ? cl(-track.getBoundingClientRect().top / span) : 0; };
   const onScroll = () => { if (!still) E.setP(scrollP()); }, onResize = () => { E.resize(); onScroll(); };
   const io = new IntersectionObserver(es => E.show(es[es.length - 1].isIntersecting)); io.observe(canvas);
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize); if (document.fonts) document.fonts.ready.then(() => { if (E) E.resize(); });
   if (!still) E.setP(scrollP(), true);
   return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); E.dispose(); E = null;
-    l2.removeAttribute('style'); canvas.replaceWith(canvas.cloneNode(false)); };   // a fresh canvas (the old one's WebGL context is gone)
+    canvas.replaceWith(canvas.cloneNode(false)); };   // a fresh canvas (the old one's WebGL context is gone)
 }
 
 const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="hv-track"><div class="hv-stage">
   <div class="hv-scene" aria-hidden="true"><canvas class="hv-cv"></canvas><i class="hv-vig"></i><i class="hv-fade"></i><div class="hv-hud"></div><div class="hv-notes"></div><div class="hv-lens"><div class="hv-br"><b></b><s></s></div><i class="hv-x"></i><div class="hv-tag"></div></div></div>
   <div class="hv-copy"><div class="wrap hv-grid">
     <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <span class="hv-l2">building for tomorrow</span></h1>
-    <form class="sx-ask hv-ask" role="search" aria-label="Ask ScaleIQ"><label class="sx-ask-k" for="sx-ask-in">Ask ScaleIQ</label>
-      <div class="sx-ask-box"><span class="sx-ask-ic" aria-hidden="true">✦</span><input id="sx-ask-in" type="text" autocomplete="off" placeholder="What does ScaleIQ do?"><button type="submit" class="sx-ask-go" aria-label="Ask"><span aria-hidden="true">→</span></button></div>
-      <p class="sx-ask-miss" hidden>We couldn't find a page for that. <a href="#/contact">Ask us directly</a> and a real person will reply.</p></form>
   </div></div>
   <p class="sx-vh">An aerial view over the energy industry: rigs, wind turbines, tanks, solar arrays, pylons, refineries and engineering offices, with glass towers among them for energy technology companies. As you scroll, three gold scans pass over the city and narrow it down to a few companies, which turn gold and link up as one group.</p>
   <svg id="sx-hero-svg" aria-hidden="true" style="display:none"></svg>
 </div></div>
 </section>`;
 
-/* Ask ScaleIQ: its questions, the pages they open and the matching rules are in scripts/data/ask.js
-   (readable copy: docs/content/ask-scaleiq.md). The box types questions that fit what the hero is showing. */
+/* Hero start-up: the animation, set up again when the screen crosses between phone and desktop layouts */
 function sxHeroInit() {
-  // the hero animation; set up again when the screen crosses between phone and desktop layouts
   let off = sxSearchInit(); const mq = matchMedia('(max-width: 980px)'), remode = () => { off(); off = sxSearchInit(); }; mq.addEventListener('change', remode);
-  const f = document.querySelector('.sx-ask'), inp = f.querySelector('input'), miss = f.querySelector('.sx-ask-miss');
-  // the questions type themselves; hovering holds the current one, clicking into the box stops them
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pen = document.createElement('canvas').getContext('2d'); let n = 0, back = false, timer = 0, off2 = still;
-  // which part of the hero story is on screen (see SX_ASK_STAGES); the next question comes from that part
-  const track = document.querySelector('#top .hv-track'), cv = document.querySelector('#top .hv-cv');
-  const stageNow = () => { if (!track || !cv) return 0; const span = track.offsetHeight - cv.clientHeight, p = span > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span)) : 0;
-    let k = 0; SX_ASK_STAGES.forEach((st, i) => { if (p >= st.from) k = i; }); return k; };
-  let stage = -1, qi = 0, cur = '';
-  const nextQ = () => { const k = stageNow(), list = SX_ASK_STAGES[k].questions; if (k !== stage) { stage = k; qi = 0; } else qi = (qi + 1) % list.length; cur = list[qi]; };
-  nextQ();
-  const put = s => { const c = getComputedStyle(inp), p = getComputedStyle(inp, '::placeholder'); pen.font = `${p.fontWeight} ${p.fontSize} ${p.fontFamily}`; inp.placeholder = s;
-    const room = inp.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 4; inp.style.textIndent = Math.min(0, room - pen.measureText(s).width) + 'px'; };   // narrow phones: the line slides along as it types
-  const tick = () => { if (off2) return; const s = cur;
-    if (back) { n--; if (n <= 0) { back = false; nextQ(); } } else if (++n >= s.length) { back = true; put(s); timer = setTimeout(tick, 1400); return; }
-    put(s.slice(0, Math.max(n, 0))); timer = setTimeout(tick, back ? 22 : 45); };
-  const hold = () => { if (off2) return; clearTimeout(timer); n = cur.length; back = true; put(cur); }, free = () => { if (off2) return; clearTimeout(timer); timer = setTimeout(tick, 600); };
-  const stop = () => { if (off2) return; off2 = true; clearTimeout(timer); inp.placeholder = cur; inp.style.textIndent = ''; };
-  inp.addEventListener('focus', stop); f.addEventListener('mouseenter', hold); f.addEventListener('mouseleave', free); tick();
-  // scrolled into another part of the story: let the current question go now, so the next one fits what is on screen
-  const onStage = () => { if (off2 || f.matches(':hover') || stageNow() === stage || (back && n <= 0)) return; clearTimeout(timer); back = true; timer = setTimeout(tick, 22); };
-  addEventListener('scroll', onStage, { passive: true });
-  const go = e => { e.preventDefault(); stop(); const t = (inp.value.trim() || inp.placeholder).toLowerCase(); if (!t) return;
-    const page = sxAskRoute(t);
-    if (page) { miss.hidden = true; location.hash = '#' + page; } else miss.hidden = false; };
-  f.addEventListener('submit', go);
-  return () => { mq.removeEventListener('change', remode); removeEventListener('scroll', onStage); off(); off2 = true; clearTimeout(timer); };
+  return () => { mq.removeEventListener('change', remode); off(); };
 }
