@@ -3,9 +3,9 @@
    A gold path draws across the stages as the reader scrolls; each stage wakes when the path reaches it
    (its illustration rises in, its text follows). Illustrations supplied by ScaleIQ. Vertical on phones. */
 const SXFLOW = [
-  { h: 'Automate routine work', p: 'Move recurring field and office tasks from spreadsheets and phone calls into a shared digital workflow.', img: 'img/impact/stage-1.jpg', alt: 'Scattered spreadsheets and a phone feeding into one screen that runs the workflow automatically' },
-  { h: 'Keep operational knowledge', p: 'Capture procedures and field experience in shared tools, so teams can use them as people and roles change.', img: 'img/impact/stage-2.jpg', alt: 'An engineer&#39;s knowledge flowing into a shared, layered model of an energy plant' },
-  { h: 'Act on live production data', p: 'Give teams a timely view of production, so they can spot changes and respond while work is underway.', img: 'img/impact/stage-3.jpg', alt: 'A live operations dashboard with a rising trend line and level indicators' }
+  { h: 'Automate routine work', p: 'Move recurring field and office tasks from spreadsheets and phone calls into a shared digital workflow.', img: 'img/impact/automate-routine-work.svg', alt: 'Scattered spreadsheets and a phone feeding into one screen that runs the workflow automatically' },
+  { h: 'Keep operational knowledge', p: 'Capture procedures and field experience in shared tools, so teams can use them as people and roles change.', img: 'img/impact/keep-operational-knowledge.svg', alt: 'An engineer&#39;s knowledge flowing into a shared, layered model of an energy plant' },
+  { h: 'Act on live production data', p: 'Give teams a timely view of production, so they can spot changes and respond while work is underway.', img: 'img/impact/act-on-live-production-data.svg', alt: 'A live operations dashboard with a rising trend line and level indicators' }
 ];
 const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scene="none" aria-labelledby="sx-imp-h"><div class="sx-imp-in">
   <div class="sx-imp-head"><span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2></div>
