@@ -7,7 +7,7 @@
 const SXLEAD = [
   { k: 'Leadership', img: 'img/home-leadership-photo.jpg', pos: '50% 0%', h: 'Led by people from inside energy',
     p: 'Our senior team has spent decades in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
-  { k: 'People &amp; Culture', hideLabel: true, img: 'img/home-culture-globe.jpg', pos: '50% 50%', h: 'Small teams, backed by a group',
+  { k: 'People &amp; Culture', hideLabel: true, img: 'img/home-culture-globe.jpg', pos: '50% 24%', h: 'Small teams, backed by a group',
     p: 'Each company keeps small, accountable teams, with experts across the group to call on.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
 // Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
