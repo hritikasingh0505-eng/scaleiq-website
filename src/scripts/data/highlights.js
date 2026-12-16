@@ -7,7 +7,7 @@ window.SXGOLD = (() => {
 Why specialist companies *grow slowly*
 Why energy companies *can't find them*
 How we build *the ScaleIQ platform*
-What our companies do *for energy clients*
+What our companies change *in energy operations*
 Companies in *the ScaleIQ group*
 Proven ROI *from our companies*
 Led by people *from inside energy*

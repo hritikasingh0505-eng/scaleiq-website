@@ -167,7 +167,7 @@ FIND
 ```
 REPLACE
 ```
-<span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies do <em>for energy clients</em></h2>
+<span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2>
 ```
 
 | Stage | FIND `h:` | REPLACE `h:` | REPLACE `p:` |
