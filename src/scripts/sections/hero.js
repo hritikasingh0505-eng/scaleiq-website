@@ -257,11 +257,14 @@ function sxSearchInit() {
   if (!E) { hero.classList.add('hv-still'); return () => hero.classList.remove('hv-still'); }
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const scrollP = () => { const span = track.offsetHeight - canvas.clientHeight; return span > 0 ? cl(-track.getBoundingClientRect().top / span) : 0; };
-  const onScroll = () => { if (!still) E.setP(scrollP()); }, onResize = () => { E.resize(); onScroll(); };
+  // the menu's "Talk to us" button comes in with the fourth scene, where the chosen companies turn gold
+  const CTA_AT = .53, body = document.body, cta = () => body.classList.toggle('cta-wait', !still && scrollP() < CTA_AT);
+  cta();
+  const onScroll = () => { cta(); if (!still) E.setP(scrollP()); }, onResize = () => { E.resize(); onScroll(); };
   const io = new IntersectionObserver(es => E.show(es[es.length - 1].isIntersecting)); io.observe(canvas);
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize); if (document.fonts) document.fonts.ready.then(() => { if (E) E.resize(); });
   if (!still) E.setP(scrollP(), true);
-  return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); E.dispose(); E = null;
+  return () => { body.classList.remove('cta-wait'); io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); E.dispose(); E = null;
     canvas.replaceWith(canvas.cloneNode(false)); };   // a fresh canvas (the old one's WebGL context is gone)
 }
 
