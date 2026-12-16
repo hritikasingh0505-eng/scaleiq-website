@@ -5,9 +5,9 @@ window.SXCS = {
 "cards": [
 {
 "slug": "udbhav-ai-innovation-ecosystem",
-"title": "AI-Dynamics - Creating a Competitive AI Innovation Ecosystem",
+"title": "AI-Dynamis - Creating a Competitive AI Innovation Ecosystem",
 "img": "/images/Casestudies/CaseSudy_Udbav.png",
-"summary": "An oil and gas industry leader launched AI-Dynamics, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
+"summary": "An oil and gas industry leader launched AI-Dynamis, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations. The company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
 "cat": "AI Transformation",
 "sub": "Enterprise Innovation Platform",
 "tech": [
@@ -317,12 +317,12 @@ window.SXCS = {
 ],
 "detail": {
 "udbhav-ai-innovation-ecosystem": {
-"title": "AI-Dynamics - Creating a Competitive AI Innovation Ecosystem",
+"title": "AI-Dynamis - Creating a Competitive AI Innovation Ecosystem",
 "title2": "How an Enterprise AI Hackathon Became a Scalable Innovation Engine making immediate business impact",
 "subtitle": "ScaleIQ Oges",
 "heroImage": "/images/Casestudies/CaseSudy_Udbav.png",
-"description": "An oil and gas industry leader launched AI-Dynamics, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations.\nThe company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
-"secondaryText": "ScaleIQ helped design AI-Dynamics as a competitive, high-energy, but governed AI innovation platform — turning distributed expertise into a visible, structured pipeline of AI opportunities, ranked and prioritized to deliver immediate business impact.",
+"description": "An oil and gas industry leader launched AI-Dynamis, an organization-wide AI hackathon designed not as a one-time event, but as a mechanism to build an internal competitive innovation ecosystem and to use AI to achieve quick wins across their operations.\nThe company had deep operational expertise across functions, but innovation was fragmented. Valuable challenges stayed local, AI experimentation was isolated, and there was no structured way to surface, refine and advance ideas across the enterprise. Ranking and prioritizing of use cases across the enterprise was also a challenge.",
+"secondaryText": "ScaleIQ helped design AI-Dynamis as a competitive, high-energy, but governed AI innovation platform — turning distributed expertise into a visible, structured pipeline of AI opportunities, ranked and prioritized to deliver immediate business impact.",
 "coreProblem": "A large energy enterprise had strong interest in AI across the workforce, but no structured mechanism to convert operational challenges into executable digital initiatives. Valuable domain problems remained local, collaboration across functions was limited, and AI experimentation was confined to small specialist groups. Employees across various roles had innovative ideas but no clear path to validation or technical execution.\nThe organization needed a scalable way to surface real business problems, build internal AI capability, and create a repeatable pipeline from idea to validated solution — without disrupting ongoing operations.\nThe primary challenges were:",
 "problemBullets": [
 "No scalable digital framework to intake, evaluate, and prioritize AI ideas",
@@ -333,7 +333,7 @@ window.SXCS = {
 "Difficulty sustaining innovation momentum without shared digital platforms"
 ],
 "extraText": "Without a structured funnel, valuable internal domain insights remained untapped, delaying the organization's AI transformation journey.",
-"solutionIntro": "ScaleIQ Oges designed and operationalized AI-Dynamics as a structured, enterprise-grade AI innovation framework — combining digital enablement, guided workflows, and competitive participation into a governed experimentation pipeline. The solution addressed both technology infrastructure and innovation process gaps:",
+"solutionIntro": "ScaleIQ Oges designed and operationalized AI-Dynamis as a structured, enterprise-grade AI innovation framework — combining digital enablement, guided workflows, and competitive participation into a governed experimentation pipeline. The solution addressed both technology infrastructure and innovation process gaps:",
 "solutionGroups": [
 {
 "head": "Digital Innovation Intake & Refinement Framework",
@@ -381,7 +381,7 @@ window.SXCS = {
 "Accelerated AI capability building across the workforce",
 "Strengthened cross-functional collaboration between business and technology"
 ],
-"sidebarQuote": "AI-Dynamics successfully turned internal expertise into tangible AI value, proving that the best innovations often come from the people closest to the problems."
+"sidebarQuote": "AI-Dynamis successfully turned internal expertise into tangible AI value, proving that the best innovations often come from the people closest to the problems."
 },
 "hvms-heavy-vehicle-management": {
 "title": "HVMS – Transforming Fleet Operations into a Data-Driven Enterprise Capability",

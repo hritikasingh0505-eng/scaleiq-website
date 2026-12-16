@@ -9,7 +9,7 @@ Why energy companies *can't find them*
 How we build *the ScaleIQ platform*
 What our companies change *in energy operations*
 Companies in *the ScaleIQ group*
-Results from *live energy operations*
+Proven ROI *from our companies*
 Led by people *from inside energy*
 Small teams, *backed by a group*
 *ScaleIQ* in numbers
@@ -83,13 +83,13 @@ Products for *oil and gas operations*
 A control room view of *OgesOne.*
 A control room view of *WIPA.*
 A control room view of *HVMS.*
-A control room view of *AI-Dynamics.*
+A control room view of *AI-Dynamis.*
 System *Capabilities*
 Planning & *Requests*
 Why Energy Companies Choose *HVMS*
 Program *Phases*
 Phase 1: *Foundation & Activation*
-Why Energy Companies Choose *AI-Dynamics*
+Why Energy Companies Choose *AI-Dynamis*
 Application *Modules*
 Opportunity Register *(WSOPP)*
 Why Companies Adopt *WIPA*
@@ -104,7 +104,7 @@ Why Oil and Gas Operations *Continue to Struggle* Despite Heavy Digital Investme
 How the Nature of Work in Oil and Gas Is *Quietly Changing*
 Why *Standardization* Remains a Challenge in Oil and Gas Operations
 Why Most GCCs Fail to Become *True Extensions* of Global Operations
-AI-Dynamics - Creating a Competitive *AI Innovation Ecosystem*
+AI-Dynamis - Creating a Competitive *AI Innovation Ecosystem*
 HVMS – Transforming Fleet Operations into a *Data-Driven Enterprise Capability*
 AI-Based Reservoir Modeling – Turning Subsurface Data into a *Real-Time Decision System*
 Upstream Command & Control – Unifying Siloed Field Data into *Executive Decision Intelligence*

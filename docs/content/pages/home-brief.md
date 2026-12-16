@@ -182,7 +182,7 @@ REPLACE
 
 FIND `<span class="eyebrow">From our case studies</span>` → REPLACE `<span class="eyebrow">ScaleIQ case studies</span>`
 
-The heading "Results from live energy operations" stays. Do not mention Oges in this section.
+The heading is "Proven ROI from our companies". Do not mention Oges in this section.
 
 ---
 

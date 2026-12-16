@@ -38,7 +38,7 @@ const SX_ASK_TOPICS = [
     questions: ['Is ScaleIQ hiring?'] },
   { page: '/about/companies', name: 'Our Companies',
     phrases: ['how many', 'number of companies', 'look for', 'look at', 'what kind of companies', 'does scaleiq acquire', 'only acquire', 'majority stake', 'how much equity', 'keep their', 'own name'],
-    words: ['portfolio', 'company', 'own', 'owned', 'stake', 'equity', 'ownership', 'criteria', 'qualify', 'oges', 'wipa', 'hvms', 'udbhav', 'dynamics', 'brand', 'independent'],
+    words: ['portfolio', 'company', 'own', 'owned', 'stake', 'equity', 'ownership', 'criteria', 'qualify', 'oges', 'wipa', 'hvms', 'udbhav', 'dynamics', 'dynamis', 'brand', 'independent'],
     questions: ['How many portfolio companies does ScaleIQ have?', 'What does ScaleIQ look for in a portfolio company?', 'Does ScaleIQ only acquire technology companies?',
       'Does ScaleIQ take a majority stake?', 'Do companies keep their own name?', 'Tell me about Oges', 'What companies are in your portfolio?'] },
   { page: '/services', name: 'Our Services',
