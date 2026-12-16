@@ -4,7 +4,7 @@
    (its illustration rises in, its text follows). Illustrations supplied by ScaleIQ. Vertical on phones. */
 const SXFLOW = [
   { h: 'Bring AI into operations', p: 'Use AI to read reports, update records and flag issues early, so teams can focus on decisions.', img: 'img/impact/ai-in-operations.svg', alt: 'Reports feeding a screen where AI updates records and flags a problem early' },
-  { h: 'Use first principles with AI', p: 'Check AI outputs against pressure, flow and equipment limits, so they hold up in real operating conditions.', img: 'img/impact/first-principles-with-ai.svg', alt: 'An energy plant checked by a pressure gauge, a flow pipe and a limit line, with an AI chip beside it' },
+  { h: 'Combine first principles with&nbsp;AI', p: 'Connect AI with the science behind each operation, so teams can act on its recommendations with confidence.', img: 'img/impact/first-principles-with-ai.svg', alt: 'An energy plant linked to a pressure gauge, a flow pipe, a limit line and an AI chip' },
   { h: 'Build specialist software', p: 'Replace spreadsheets and manual processes with purpose-built software when existing tools fall short.', img: 'img/impact/automate-routine-work.svg', alt: 'A spreadsheet, paper forms and phone calls feeding into one software screen' }
 ];
 const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scene="none" aria-labelledby="sx-imp-h"><div class="sx-imp-in">
