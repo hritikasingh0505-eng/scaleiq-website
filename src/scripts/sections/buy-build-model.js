@@ -3,8 +3,8 @@
    pump jack (onshore oil & gas), solar field, camera mast (monitoring), offshore rig, wind turbines,
    control room (software & data) and pipeline.
    01 Acquire           (about 3 s) companies rise at the edge and glide into a ring; a gold line joins each to the core as it lands.
-   02 Grow independently (about 5 s) in one wide view, every company gets capital, people and new clients at once and links to its
-                         peers; tags name each resource, two or three at a time. Then the core steps back (help, no interference).
+   02 Federate          (about 8 s) in one wide view and without words, every company gets people, then capital (gold coins that land in
+                         a stack), then links to its peers, then new clients (a building with a map pin). Then the core steps back (help, no interference).
    03 ScaleIQ universe   (about 17 s) three examples of our companies working together draw at once. Energy
                          clients rise one after another, ScaleIQ reaches them, our companies serve them, and
                          one gold boundary closes around the whole ScaleIQ universe.
@@ -20,7 +20,7 @@ const SXBB = (() => {
     [2, 6]   /* monitoring added to a pipeline project */,
     [1, 4]   /* solar and wind in one offer */
   ];
-  const DUR = [3300, 6200, 14000];   // ms per step; each ends as its last action settles: no dead time before the next
+  const DUR = [3300, 9000, 14000];   // ms per step; each ends as its last action settles: no dead time before the next
   const ARRIVE_GAP = [0, .1, .1, .1, .1, .1, .1];   // a light ripple: the seven arrivals read as one wave, at a natural speed
   const PULSE_GAP = [0, .3, .27, .25, .23, .21, .2];
   const cum = a => a.reduce((o, g, i) => (o.push((o[i - 1] || 0) + g), o), []);
@@ -262,11 +262,10 @@ const SXBB = (() => {
     // Grow: every company is backed at once, in one wide view. Capital leaves the core in a quick ripple (not a queue),
     // people walk out, new clients rise, peers link up; then the core steps back
     const GYAW = -1.15;                                                // the camera's side in the Grow shot
-    // one resource at a time, so each can be seen arriving: capital, then people, then new clients, then the peer network
-    const CAP_AT = cos.map((c, i) => .2 + i * .05), CAPT = 1.1, GROW_AT = CAP_AT.map(x => x + CAPT);
-    const PPL_AT = (i, j) => 1.5 + i * .05 + j * .18, PPL_LEN = 1.8;   // people walk out along each gold link to the company
-    const CLIENT_AT = cos.map((c, i) => 3.1 + i * .05), PEER_AT = 3.9, PEERS = cos.map((c, i) => [i, (i + 1) % N]), BACK_AT = 5.0;
-    const front = cos.map((c, i) => i).sort((p, q) => Math.sin(cos[q].a + GYAW) - Math.sin(cos[p].a + GYAW));   // companies nearest the camera first: the Grow tags sit on these
+    // one resource at a time, so each can be seen arriving: people, then capital, then the peer network, then new clients
+    const CAP_AT = cos.map((c, i) => 2.4 + i * .05), CAPT = 1.7, COIN_GAP = .26, GROW_AT = CAP_AT.map(x => x + 1.3);
+    const PPL_AT = (i, j) => .2 + i * .05 + j * .18, PPL_LEN = 1.8;   // people walk out along each gold link to the company
+    const CLIENT_AT = cos.map((c, i) => 6.4 + i * .07), PEER_AT = 5.0, PEERS = cos.map((c, i) => [i, (i + 1) % N]), BACK_AT = 7.5;
     // Connect: the three examples of our companies working together draw together, with their tags
     const ARC_AT = [.8, 1.1, 1.4];
     // energy clients rise one after another (no tags), ScaleIQ reaches them, then our companies serve them (their tags together)
@@ -274,23 +273,23 @@ const SXBB = (() => {
     const PACK_AT = 10.2;                                              // the end: one boundary around everything, the universe packs together
     // out in the field: each company starts scattered beyond the ring, on its own
     const FAR = cos.map((c, i) => ({ r: R + 3.6 + (i % 3) * .6, a: c.a + (i % 2 ? .16 : -.14) }));
-    const S = { V: Array(N).fill(0), Q: Array(N).fill(0), A: Array(N).fill(0), L: Array(N).fill(0), G: Array(N).fill(0), Rg: Array(N).fill(0), B: Array(N).fill(0), H: Array(N * 3).fill(0),
+    const S = { V: Array(N).fill(0), Q: Array(N).fill(0), A: Array(N).fill(0), L: Array(N).fill(0), G: Array(N).fill(0), Rg: Array(N).fill(0), B: Array(N).fill(0), H: Array(N * 3).fill(0), M: Array(N * 3).fill(0),
       P: Array(K).fill(0), Pk: 0, Cv: Array(EK).fill(0), Cl: Array(EK).fill(0), Cs: Array(EK).fill(0), D: 0, C: 0, F: 1, cy: -2.1, ce: .34, cd: .8, fx: 0, fy: 1.2, fz: 0 };
     const PER = ['V', 'Q', 'A', 'L', 'G', 'Rg', 'B'];
     const ACQ0 = .35, ACQ_LOOP = .75;   // when ScaleIQ starts reaching out: at once, or after the previous loop has cleared
-    let from = JSON.parse(JSON.stringify(S)), step = -1, stepT = 0, acqOff = ACQ0;
+    let from = JSON.parse(JSON.stringify(S)), peerO = 0, step = -1, stepT = 0, acqOff = ACQ0;
     const reachT = (i, t) => t - (acqOff + ARR[i]);                // seconds since ScaleIQ reached out to company i
     function compute(t) {
       const f = from;
       if (step === 0) {                                   // Acquire
         if (acqOff > ACQ0 && t < .45) { const k = 1 - eio(t / .4);  // the previous loop leaves together, quickly
-          PER.forEach(n => { for (let i = 0; i < N; i++) S[n][i] = f[n][i] * k; }); for (let j = 0; j < S.H.length; j++) S.H[j] = f.H[j] * k;
+          PER.forEach(n => { for (let i = 0; i < N; i++) S[n][i] = f[n][i] * k; }); for (let j = 0; j < S.H.length; j++) { S.H[j] = f.H[j] * k; S.M[j] = f.M[j] * k; }
           for (let k2 = 0; k2 < K; k2++) S.P[k2] = f.P[k2] * k; for (let e = 0; e < EK; e++) { S.Cv[e] = f.Cv[e] * k; S.Cl[e] = f.Cl[e] * k; S.Cs[e] = f.Cs[e] * k; } S.Pk = f.Pk * k; S.D = f.D * k; S.C = f.C * k; S.F = 1 - (1 - f.F) * k; return; }
         const o = acqOff - ACQ0;
         for (let i = 0; i < N; i++) { const r = reachT(i, t);
           S.V[i] = e3((t - o - i * .03) / .5); S.Q[i] = e3((r - .55) / .4); S.A[i] = cl((r - .6) / 1.05); S.L[i] = e3((r - 1.5) / .5);
           S.G[i] = 0; S.Rg[i] = 0; S.B[i] = 0; }
-        S.H.fill(0); S.P.fill(0); S.Cv.fill(0); S.Cl.fill(0); S.Cs.fill(0); S.Pk = 0; S.D = 0; S.C = 0; S.F = 1;
+        S.H.fill(0); S.M.fill(0); S.P.fill(0); S.Cv.fill(0); S.Cl.fill(0); S.Cs.fill(0); S.Pk = 0; S.D = 0; S.C = 0; S.F = 1;
       } else if (step === 1) {                            // Grow independently
         for (let i = 0; i < N; i++) {
           ['V', 'Q', 'A', 'L'].forEach(n => { S[n][i] = val(f[n][i], 1, t, 0, .5); });
@@ -298,7 +297,8 @@ const SXBB = (() => {
           S.Rg[i] = Math.max(f.Rg[i] * (1 - e3(t / .35)), e3((t - GROW_AT[i] - .45) / .7));
           S.B[i] = Math.max(f.B[i] * (1 - e3(t / .35)), e3((t - CLIENT_AT[i]) / .7));
         }
-        for (let j = 0; j < S.H.length; j++) S.H[j] = Math.max(f.H[j] * (1 - e3(t / .35)), cl((t - PPL_AT(Math.floor(j / 3), j % 3)) / PPL_LEN));
+        for (let j = 0; j < S.H.length; j++) { const i = Math.floor(j / 3), k = j % 3, off = 1 - e3(t / .35);
+          S.H[j] = Math.max(f.H[j] * off, cl((t - PPL_AT(i, k)) / PPL_LEN)); S.M[j] = Math.max(f.M[j] * off, cl((t - CAP_AT[i] - k * COIN_GAP) / CAPT)); }
         for (let k = 0; k < K; k++) S.P[k] = val(f.P[k], 0, t, 0, .5);
         for (let e = 0; e < EK; e++) { S.Cv[e] = val(f.Cv[e], 0, t, 0, .5); S.Cl[e] = val(f.Cl[e], 0, t, 0, .5); S.Cs[e] = val(f.Cs[e], 0, t, 0, .5); } S.Pk = val(f.Pk, 0, t, 0, .5);
         S.D = t < BACK_AT ? val(f.D, 0, t, 0, .4) : val(0, 1, t, BACK_AT, 1.0, eio);   // once everyone has grown, the core steps back…
@@ -306,7 +306,7 @@ const SXBB = (() => {
         S.C = val(f.C, 0, t, 0, 1.2, eio);
       } else if (step === 2) {                            // The ScaleIQ universe
         for (let i = 0; i < N; i++) PER.forEach(n => { S[n][i] = val(f[n][i], 1, t, 0, .6); });
-        for (let j = 0; j < S.H.length; j++) S.H[j] = val(f.H[j], 1, t, 0, .6);
+        for (let j = 0; j < S.H.length; j++) { S.H[j] = val(f.H[j], 1, t, 0, .6); S.M[j] = val(f.M[j], 1, t, 0, .6); }
         for (let k = 0; k < K; k++) S.P[k] = Math.max(f.P[k] * (1 - e3(t / .3)), e3((t - ARC_AT[k]) / 1.3));   // each link draws at an easy pace
         for (let e = 0; e < EK; e++) { const k0 = 1 - e3(t / .3); S.Cv[e] = Math.max(f.Cv[e] * k0, e3((t - EC_SHOW[e]) / .8)); S.Cl[e] = Math.max(f.Cl[e] * k0, e3((t - EC_CORE[e]) / .9)); S.Cs[e] = Math.max(f.Cs[e] * k0, cl((t - EC_SERVE[e]) / SERVE_LEN)); }
         S.Pk = Math.max(f.Pk * (1 - e3(t / .3)), eio((t - PACK_AT) / 2.2));
@@ -350,32 +350,38 @@ const SXBB = (() => {
     const beamM = cos.map(() => track(new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 })));
     const beams = cos.map((c, i) => { const b = new THREE.Mesh(beamG, beamM[i]); b.visible = false; world.add(b); return b; });
     const reachPulses = cos.map(() => pulse());
-    // Grow: capital (a gold block), people (three small figures), a new client (a small building that links to the company)
-    const capM = track(std(GOLD, .3, .7, { emissive: GOLD, emissiveIntensity: .3 })), capG = new THREE.BoxGeometry(.42, .26, .3);
-    const caps = cos.map(() => { const m = mesh(capG, capM); m.visible = false; world.add(m); return m; });
+    // Federate: capital (gold coins), people (three small figures), new clients (a small building with a map pin, linked to the company)
+    const capM = track(std(0xE2B94F, .28, .6, { emissive: GOLD, emissiveIntensity: .38 })), capRimM = track(std(0xB98A2E, .35, .6, { emissive: GOLD, emissiveIntensity: .12 }));
+    const coins = cos.flatMap(() => [0, 1, 2]).map(() => { const g = grp(), r1 = torus(.4, .035, capRimM, 0, .085, 0, 32), r2 = torus(.22, .025, capRimM, 0, .085, 0, 28); r1.rotation.x = r2.rotation.x = Math.PI / 2;
+      g.add(cyl(.44, .44, .17, capM, 0, -.085, 0, 32), r1, r2); g.visible = false; world.add(g); return g; });
+    const coinPath = cos.map(c => { const at = (u, r, y) => { const th = c.a + Math.PI + u * (Math.PI - .8); return new THREE.Vector3(Math.cos(c.a) * R + Math.cos(th) * r, y, Math.sin(c.a) * R + Math.sin(th) * r); };
+      const on = u => c.curve.getPoint(u).add(new THREE.Vector3(0, .16, 0));
+      return new THREE.CatmullRomCurve3([on(0), on(.25), on(.5), at(.2, 2.95, .3), at(.45, 2.95, .18), at(.75, 2.8, .12), at(1, 2.5, .1)]); });
     const people = cos.flatMap(() => [0, 1, 2]).map((j) => { const g = grp(); g.add(flatSprite(shadowTex, .9), cyl(.13, .17, .5, j === 1 ? M.gold : M.navy, 0, .02, 0, 14), cyl(.17, .17, .05, j === 1 ? M.gold : M.navy, 0, .47, 0, 14), mesh(new THREE.SphereGeometry(.13, 14, 10), M.white, 0, .68, 0)); g.scale.setScalar(1.5); g.visible = false; world.add(g); return g; });
     // new clients: a small client building rises beside each company and links to it (business development)
+    const pinM = track(std(0xC9962F, .6, .1, { emissive: GOLD, emissiveIntensity: .1 })), pinDotM = track(new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
     const clients = cos.map((c, i) => { const a = c.a + .3, r = R + 2.9, g = grp(Math.cos(a) * r, 0, Math.sin(a) * r);
       g.add(flatSprite(shadowTex, 1.9), box(.72, .66, .56, M.white), box(.74, .07, .58, M.navy, 0, .66, 0), box(.72, .12, .57, M.navy2, 0, .38, 0), box(.16, .26, .01, M.gold, 0, 0, .285)); g.rotation.y = Math.PI / 2 - a; g.visible = false; world.add(g);
       const s0 = new THREE.Vector3(Math.cos(a) * (r - .35), .14, Math.sin(a) * (r - .35)), e0 = new THREE.Vector3(Math.cos(c.a + .12) * (R + 1.7), .14, Math.sin(c.a + .12) * (R + 1.7));
       const m = track(new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: .85 })), tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(s0, e0), 12, .035, 6, false), m); tube.geometry.setDrawRange(0, 0); world.add(tube);
-      return { g, tube }; });
-    // a network of peers: dotted gold paths between neighbouring companies, all the way round
-    const dotG = new THREE.SphereGeometry(.07, 8, 6), peerM = track(new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 }));
+      const pin = grp(0, 1, 0), dot = mesh(new THREE.CircleGeometry(.17, 24), pinDotM, 0, .88, .37); dot.rotation.x = -.3;
+      pin.add(cyl(.33, .015, .72, pinM, 0, 0, 0, 24), mesh(new THREE.SphereGeometry(.36, 24, 18), pinM, 0, .82, 0), dot); g.add(pin);
+      return { g, tube, pin }; });
+    // the peer network: gold lines between neighbouring companies, all the way round, with a bead travelling along each
+    const peerM = track(new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 }));
     const peerPaths = PEERS.map(([i, j]) => { const A = cos[i].a, B = cos[j].a, pa = new THREE.Vector3(Math.cos(A) * R, .35, Math.sin(A) * R), pb = new THREE.Vector3(Math.cos(B) * R, .35, Math.sin(B) * R), dir = pb.clone().sub(pa).normalize();
-      const s0 = pa.clone().addScaledVector(dir, 1.85), e0 = pb.clone().addScaledVector(dir, -1.85), mid = s0.clone().lerp(e0, .5); mid.y = 1.3;
-      const curve = new THREE.QuadraticBezierCurve3(s0, mid, e0), dots = []; for (let k = 0; k <= 16; k++) { const d = mesh(dotG, peerM); d.position.copy(curve.getPoint(k / 16)); d.visible = false; world.add(d); dots.push(d); }
-      return { curve, dots }; });
+      const s0 = pa.clone().addScaledVector(dir, 1.85), e0 = pb.clone().addScaledVector(dir, -1.85), mid = s0.clone().lerp(e0, .5); mid.y = 2.3;
+      const curve = new THREE.QuadraticBezierCurve3(s0, mid, e0), tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, .06, 8, false), peerM); tube.geometry.setDrawRange(0, 0); tube.visible = false; world.add(tube);
+      return { curve, tube, bead: pulse() }; });
     const steelC = new THREE.Color(0xA9B6C4), goldC = new THREE.Color(GOLD);
 
-    // ---------- notes: short labels pinned to 3D points (only step 02 uses words; step 03 has none) ----------
+    // ---------- notes: short labels pinned to 3D points (only step 03 uses words; step 02 shows each resource instead) ----------
     const notes = [], note = (stepN, text, anchor, t0, t1, cls) => { const el = document.createElement('span'); el.className = 'sxm-tag' + (cls ? ' ' + cls : ''); el.textContent = text; if (ov) ov.appendChild(el); notes.push({ stepN, el, anchor, t0, t1 }); };
-    const at3 = (o, dy) => () => [o.position.x, o.position.y + dy, o.position.z];
-    // Grow tags follow the resources in turn (one, at most two on screen), each on a different company near the camera
-    note(1, 'Capital', () => { const p = cos[front[1]].curve.getPoint(.5); return [p.x, p.y + .7, p.z]; }, () => .4, () => 1.9);
-    note(1, 'People', at3(people[front[0] * 3 + 1], 1.5), () => 1.8, () => 3.5);
-    note(1, 'Business development', at3(clients[front[2]].g, 1.5), () => 3.3, () => 4.8);
-    note(1, 'Network', () => { const p = peerPaths[front[1]].curve.getPoint(.5); return [p.x, p.y + .5, p.z]; }, () => 4.1, () => 5.4);
+    // Re-rate, in order: clients arrive, companies join up for the larger ones, the group is worth more, and it closes as one universe
+    note(2, 'New clients', () => eclients[0].top, () => EC_T[0] + .5, () => EC_SERVE[0] + .6);
+    note(2, 'Bigger projects', () => eclients[2].top, () => EC_SERVE[2] + .5, () => PACK_AT - 1.1);   // the client served by several companies together
+    note(2, 'Higher value', () => [0, 5.6, 0], () => PACK_AT - .5, () => PACK_AT + 1.1);
+    note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.6, () => 99);
 
     // ---------- sizing and the camera ----------
     let W = 1, H = 1, yaw = 0, vel = 0, drag = null, raf = 0, visible = false, last = 0;
@@ -408,9 +414,9 @@ const SXBB = (() => {
           bm.position.set(ux * 3.1, .3, uz * 3.1); bm.lookAt(ux * tipD, .3, uz * tipD); bm.scale.set(1, 1, Math.max(.001, tipD - 3.1)); beamM[i].opacity = .95 * (1 - S.L[i]);
           reachPulses[i].set(v3.set(ux * tipD, .3, uz * tipD), r < .6 ? 1 : 0); } else { beamM[i].opacity = 0; reachPulses[i].set(v3, 0); }
         beams[i].visible = onBeam;
-        // Grow: the company's capital travels out along its link as a gold block
-        const cs = CAP_AT[i], cOn = step === 1 && !still && t >= cs && t <= cs + CAPT, cu = cOn ? eio((t - cs) / CAPT) : 0;
-        caps[i].visible = cOn; if (cOn) { caps[i].position.copy(c.curve.getPoint(cu)); caps[i].position.y += .2; caps[i].rotation.y = -c.a; }
+        // Federate: three coins glide out along the gold link, round the side of the company's stand, and settle in a stack beside it
+        for (let j = 0; j < 3; j++) { const o = coins[i * 3 + j], h = S.M[i * 3 + j]; o.visible = h > .001; if (!o.visible) continue;
+          const e = eio(h); o.position.copy(coinPath[i].getPointAt(e)); o.position.y += j * .19 * cl(e * 1.3); }
         // after that, support keeps flowing gently along the link
         let o = 0, u = 0;
         if (step === 1 && !still && t > GROW_AT[i]) { u = ((t - GROW_AT[i]) * .3 + i * .13) % 1; o = .5 * S.F; }
@@ -418,9 +424,11 @@ const SXBB = (() => {
         corePulses[i].set(c.curve.getPoint(u), o * fadeEnds(u));
       }
       // new clients beside each company, and the dotted peer paths
-      clients.forEach((c2, i) => { const b = S.B[i]; c2.g.visible = b > .002; c2.g.scale.setScalar(Math.max(.001, eback(b))); c2.tube.geometry.setDrawRange(0, Math.floor(cl(b * 1.6 - .6) * 12) * 6 * 6); });
-      const peerRev = step === 1 && !still ? cl((t - PEER_AT) / .9) : 0, peerFade = step === 1 && !still ? 1 - cl((t - 5.5) / .6) : 0;
-      peerM.opacity = .9 * peerFade; peerPaths.forEach(pp => pp.dots.forEach((d, k) => { d.visible = peerFade > .01 && k / 16 <= peerRev; }));
+      clients.forEach((c2, i) => { const b = S.B[i]; c2.g.visible = b > .002; const pn = cl(b * 1.7 - .7) * (1 - S.C); c2.pin.visible = pn > .01; c2.pin.scale.setScalar(Math.max(.001, eback(pn))); c2.pin.rotation.y = Math.atan2(camera.position.x - c2.g.position.x, camera.position.z - c2.g.position.z) - c2.g.rotation.y; c2.pin.position.y = .8 + (1 - eback(pn)) * 1.6; c2.g.scale.setScalar(Math.max(.001, eback(b))); c2.tube.geometry.setDrawRange(0, Math.floor(cl(b * 1.6 - .6) * 12) * 6 * 6); });
+      if (step === 1) peerO = t > PEER_AT || still ? 1 : 0; else peerO = Math.min(peerO, 1 - cl(t / .5));   // the network stays to the end of its step, then gives way
+      const peerRev = still ? 1 : step === 1 ? e3((t - PEER_AT) / 1.3) : 1;
+      peerM.opacity = .9 * peerO; peerPaths.forEach((pp, k) => { pp.tube.visible = peerO > .01; pp.tube.geometry.setDrawRange(0, Math.floor(peerRev * 40) * 8 * 6);
+        const u = (time * .45 + k * .17) % 1; pp.bead.set(pp.curve.getPoint(u), !still && peerRev > .98 ? fadeEnds(u) * peerO : 0); });
       // Grow: three people walk out along each company's gold link and step aside onto the edge of its stand, beside the link
       people.forEach((p, n) => { const h = S.H[n]; p.visible = h > .001; if (!p.visible) return; const i = Math.floor(n / 3), j = n % 3, e = eio(h), c = cos[i];
         if (e < .8) p.position.copy(c.curve.getPoint(e / .8)).setY(0);
