@@ -62,7 +62,7 @@ const dioOr = p => { const k = window.DIORAMA && DIORAMA.forPath(p); if (!k) ret
 const phero = o => sec(`<div class="wrap ph-grid"><div class="ph-copy">${crumb(o.crumb)}<h1 class="rv">${o.titleHtml || lines(o.title)}</h1>${(o.leads || []).map(p => `<p class="lead rv">${E(p)}</p>`).join('')}${o.btns ? `<div class="phero-btns rv">${o.btns}</div>` : ''}</div>${o.viz === false ? '' : `<div class="ph-viz rv">${o.viz || dioOr(VIZ_PATH) || wireBox(modelFor(VIZ_PATH))}</div>`}</div>`, { cls: 'phero' + (o.compact ? ' compact' : '') + (o.cls ? ' ' + o.cls : ''), scene: 'phero' });
 const chips = (arr, dark) => sec(`<div class="wrap"><div class="chips rv">${arr.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div></div>`, { cls: 'band' + (dark ? ' dark' : ''), scene: dark ? 'none' : 'page' });
 const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<div class="tilt rv"><article class="card${(o.navy !== false && i % 4 === 1) ? ' navy' : ''}"><span class="num">${pad(i + 1)}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></article></div>`).join('')}</div>`;
-const secHead = (eyebrow, h, extra = '') => `<div class="sec-head"><div>${eyebrow ? `<span class="eyebrow rv">${E(eyebrow)}</span>` : ''}<h2 class="rv">${h}</h2></div>${extra}</div>`;
+const secHead = (h, extra = '') => `<div class="sec-head"><div><h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
 // the closing section (Let's scale with intelligence: the deck's closing line) — the same on every page; added once per page in navigate()
 const rethink = () => sec(`<div class="wrap rt-in"><h2>Let's scale<br>with intelligence.</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn btn-line" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-lt" href="#/contact">Bring us a problem ${A}</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
@@ -80,12 +80,12 @@ const metricsFor = t => { const m = METRICS.find(x => t.startsWith(x[0])); retur
 const metricHtml = (m, sm) => `<div class="metric${sm ? ' sm' : ''} rv"><strong>${/^\d+$/.test(m[0]) ? `<span class="cnt" data-to="${m[0]}">0</span>` : E(m[0])}${E(m[1])}</strong><span>${E(m[2])}</span></div>`;
 const caseCallout = (cs, id) => {
   const ms = metricsFor(cs.title);
-  return sec(`<div class="wrap"><div class="tilt flip lead-card case-card rv"><article class="card" tabindex="0"><span class="glowbg" aria-hidden="true"></span><div class="case-grid"><div><span class="eyebrow">Case study</span><h2>${E(cs.title)}</h2><p class="lead case-text">${E(cs.text)}</p>${caseBtn({ cat: 'Case study', title: cs.title, text: cs.text, meta: {} }, 'Read the full case study')}</div>${ms.length ? `<div class="big">${ms.map(m => metricHtml(m).replace(' rv"', '"')).join('')}</div>` : ''}</div></article></div></div>`, { cls: 'case', scene: 'page', id });
+  return sec(`<div class="wrap"><div class="tilt flip lead-card case-card rv"><article class="card" tabindex="0"><span class="glowbg" aria-hidden="true"></span><div class="case-grid"><div><h2>${E(cs.title)}</h2><p class="lead case-text">${E(cs.text)}</p>${caseBtn({ cat: 'Case study', title: cs.title, text: cs.text, meta: {} }, 'Read the full case study')}</div>${ms.length ? `<div class="big">${ms.map(m => metricHtml(m).replace(' rv"', '"')).join('')}</div>` : ''}</div></article></div></div>`, { cls: 'case', scene: 'page', id });
 };
 
 /* ---------- AI pinned section (design element, content from AI Enablement) ---------- */
 const aiPin = o => sec(`<div class="ai-pin"><div class="wrap ai-grid"><div>
-  <span class="eyebrow rv">${E(o.eyebrow)}</span><h2 class="rv">${o.h}</h2><p class="lead rv">${E(o.lead)}</p>
+  <h2 class="rv">${o.h}</h2><p class="lead rv">${E(o.lead)}</p>
   <div class="gauge rv"><svg viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0A1726"/><stop offset=".6" stop-color="#D8B25A"/><stop offset="1" stop-color="#D8B25A"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="90"/><circle class="val" id="gval" cx="100" cy="100" r="90"/></svg><div class="gauge-c"><strong id="gnum">01</strong><small>of ${pad(o.cards.length)}</small></div></div>
   ${o.btn || ''}</div>
   <div class="pillars" id="pillars">${o.cards.map((c, i) => `<div class="pil"><i><svg viewBox="0 0 24 24">${PIL_ICONS[i % PIL_ICONS.length]}</svg></i><div><h4>${E(c.t)}</h4><p>${E(c.d)}</p></div><em>${pad(i + 1)}</em></div>`).join('')}</div>
@@ -115,7 +115,7 @@ function twinSec() {
   const nodes = TWIN_NODES.map(n => `<g class="node${n.id === 'comp' ? ' sel' : ''}" data-node="${n.id}" tabindex="0" role="button" aria-label="Show ${E(n.name)} readings"><circle class="halo" cx="${n.x}" cy="${n.y}" r="7"/><circle class="core" cx="${n.x}" cy="${n.y}" r="7"/></g>`).join('');
   const kpis = [['Throughput', 'k1', ' bbl/d'], ['Line pressure', 'k2', ' bar'], ['Vibration C-2', 'k3', ' mm/s'], ['Asset health', 'k4', ' %']]
     .map(k => `<div class="kpi"><small>${k[0]}</small><b><span id="${k[1]}">–</span><u>${k[2].trim()}</u></b><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path id="${k[1]}s" d=""/></svg></div>`).join('');
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Digital Engineering</span><h2 class="rv">See your operation as a <em class="gold-t">living digital twin.</em></h2></div><div><p class="lead rv">Every asset streams data. Our AI watches it all at once, spots risk early and tells your engineers what to do next. Select any sensor to see its readings.</p><p class="eng-note rv">Illustrative visual · simulated data</p></div></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">See your operation as a <em class="gold-t">living digital twin.</em></h2></div><div><p class="lead rv">Every asset streams data. Our AI watches it all at once, spots risk early and tells your engineers what to do next. Select any sensor to see its readings.</p><p class="eng-note rv">Illustrative visual · simulated data</p></div></div>
   <div class="twin rv" id="twin">
     <div class="twin-top"><span class="live"><i></i>Live asset network</span><span class="clock" id="twclock">--:--:--</span></div>
     <svg class="twin-svg" viewBox="0 0 1000 440" role="img" aria-label="Digital twin of an oil and gas facility: wellhead, separator, compressor, pipeline and processing units feed data to an AI core, which informs the control room">
@@ -146,7 +146,7 @@ function flowSec() {
     ['03', 'AI &amp; ML models', 'Predictive models that learn your assets and flag risk before it costs you.', '<path d="M32 8 52 20v24L32 56 12 44V20z"/><circle class="gf" cx="32" cy="32" r="6"/><path class="g" d="M32 8v18M52 44 37 35M12 44l15-9"/>'],
     ['04', 'Decisions that pay back', 'Clear actions for engineers and leaders, with results you can measure.', '<g class="bars-anim"><rect class="gf" x="16" y="30" width="8" height="20"/><rect class="gf" x="28" y="22" width="8" height="28"/><rect class="gf" x="40" y="14" width="8" height="36"/></g><path d="M12 52h40"/>']
   ];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">How AI creates value</span><h2 class="rv">From raw field data to <em class="gold-t">decisions that pay back.</em></h2></div><p class="lead rv">Most energy companies already have the data. The value comes from connecting it, modeling it and putting the answer in front of the right person at the right time.</p></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">From raw field data to <em class="gold-t">decisions that pay back.</em></h2></div><p class="lead rv">Most energy companies already have the data. The value comes from connecting it, modeling it and putting the answer in front of the right person at the right time.</p></div>
   <div class="d2d" id="d2d"><div class="d2d-line" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path class="base" d="M0 20H1000"/><path class="draw" id="d2dline" d="M0 20H1000" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><circle class="pk" r="5" cy="20"><animate attributeName="cx" from="0" to="1000" dur="3s" repeatCount="indefinite"/></circle><circle class="pk" r="4" cy="20" opacity=".6"><animate attributeName="cx" from="0" to="1000" dur="3s" begin="1s" repeatCount="indefinite"/></circle><circle class="pk" r="3" cy="20" opacity=".4"><animate attributeName="cx" from="0" to="1000" dur="3s" begin="2s" repeatCount="indefinite"/></circle></svg></div>
   ${st.map(s => `<div class="stage rv"><div class="orb"><svg viewBox="0 0 64 64" aria-hidden="true">${s[3]}</svg></div><span class="k">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div></div>`, { cls: 'eng-sec', scene: 'page', id: 'd2d-sec' });
 }
@@ -161,7 +161,7 @@ function impactSec() {
     ['Less completion design time (up to)', 50, '%', 'Completion String Design'],
     ['Improvement in rate of penetration', 20, '%', 'Drilling Optimization']
   ];
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Proven impact</span><h2 class="rv">Results our clients <em class="gold-t">can measure.</em></h2></div><div><p class="lead rv">Every number below comes from a delivered ScaleIQ engagement. This is what AI looks like when it is built for real energy operations.</p><p class="eng-note rv">Source: ScaleIQ case studies</p></div></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">Results our clients <em class="gold-t">can measure.</em></h2></div><div><p class="lead rv">Every number below comes from a delivered ScaleIQ engagement. This is what AI looks like when it is built for real energy operations.</p><p class="eng-note rv">Source: ScaleIQ case studies</p></div></div>
   <div class="impact" id="impact">${rows.map(r => `<div class="ibar rv"><div class="ibar-top"><span>${r[0]}</span><strong><span class="icnt" data-to="${r[1]}">0</span><small>${r[2]}</small></strong></div><div class="track"><div class="fill" data-to="${r[1]}"></div></div><em>${r[3]}</em></div>`).join('')}</div></div>`, { cls: 'dark eng-sec', scene: 'none', id: 'impact-sec' });
 }
 function initEng() {
@@ -342,7 +342,7 @@ const dashSec = key => { const d = DASH[key]; if (!d) return ''; const mx = Math
 /* ---- interactive explainer (index pages) ---- */
 const explainer = kind => { const isServe = kind === 'serve', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N, data = isServe ? C.serve : C.services;
   const it = list.map(k => ({ k, n: names[k], m: modelFor('/' + kind + '/' + k), t: data[k].title.join(' '), d: (data[k].intro && data[k].intro[0]) || '' }));
-  return sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Interactive explainer</span><h2 class="rv">${isServe ? 'Explore the industries <em class="gold-t">we engineer for.</em>' : 'Explore how each service <em class="gold-t">works.</em>'}</h2></div><p class="lead rv">Hover or select an item to see the asset it is built around, and what we do there.</p></div>
+  return sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">${isServe ? 'Explore the industries <em class="gold-t">we engineer for.</em>' : 'Explore how each service <em class="gold-t">works.</em>'}</h2></div><p class="lead rv">Hover or select an item to see the asset it is built around, and what we do there.</p></div>
   <div class="xpl rv"><div class="xpl-list" role="tablist" aria-label="${isServe ? 'Industries' : 'Services'}">${it.map((x, i) => `<button role="tab" aria-selected="${i ? 'false' : 'true'}" data-i="${i}" data-model="${x.m}" data-title="${E(x.t)}" data-desc="${E(x.d)}" data-href="#/${kind}/${x.k}"><span>${pad(i + 1)}</span>${E(x.n)}</button>`).join('')}</div>
   <div class="xpl-view">${wireBox(it[0].m, 'big')}<div class="xpl-txt" aria-live="polite"><span class="eyebrow" data-xn>${E(it[0].n)}</span><h3 data-xt>${E(it[0].t)}</h3><p data-xd>${E(it[0].d)}</p><a class="btn btn-lt" data-xh href="#/${kind}/${it[0].k}">Learn more ${A}</a></div></div></div></div>`, { cls: 'eng-sec', scene: 'page' }); };
 
@@ -352,7 +352,7 @@ const VIEW3D = [['rig', 'Drilling & well construction', 'Predictive drilling ana
   ['column', 'Refining & processing', 'Instrument data, maintenance and production brought into one technical ERP for the whole facility.', '#/products/ogesone', 'See OgesOne'],
   ['tower', 'Power transmission', 'Grid assets monitored and maintained with data, so the network stays reliable as demand grows.', '#/serve/energy', 'Energy Companies'],
   ['truck', 'Fleet & logistics', 'Centralized fleet intelligence: 30% lower operating cost per kilometer and 35% higher asset utilization.', '#/products/hvms', 'See HVMS']];
-const view3dSec = () => sec(`<div class="wrap"><div class="eng-head"><div><span class="eyebrow rv">Engineering in 3D</span><h2 class="rv">The assets we digitize, <em class="gold-t">down to the last bolt.</em></h2></div><p class="lead rv">Choose an asset and drag to rotate it. Each one is a place where ScaleIQ software is already at work.</p></div>
+const view3dSec = () => sec(`<div class="wrap"><div class="eng-head"><div><h2 class="rv">The assets we digitize, <em class="gold-t">down to the last bolt.</em></h2></div><p class="lead rv">Choose an asset and drag to rotate it. Each one is a place where ScaleIQ software is already at work.</p></div>
   <div class="v3 rv"><div class="v3-tabs" role="tablist" aria-label="Choose an asset">${VIEW3D.map((v, i) => `<button role="tab" aria-selected="${i ? 'false' : 'true'}" data-v="${i}">${E(v[1])}</button>`).join('')}</div>
   <div class="v3-body">${wireBox('rig', 'big')}<div class="v3-txt" aria-live="polite"><span class="eyebrow" data-vn>${E(W3.NAMES.rig)}</span><h3 data-vt>${E(VIEW3D[0][1])}</h3><p data-vd>${E(VIEW3D[0][2])}</p><a class="btn btn-lt" data-vh href="${VIEW3D[0][3]}"><span data-vl>${E(VIEW3D[0][4])}</span> ${A}</a></div></div></div></div>`, { cls: 'dark eng-sec', scene: 'none', id: 'view3d' });
 
@@ -401,7 +401,7 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('', 'Companies in <em class="gold-t">the ScaleIQ group</em>')}
+  ${sec(`<div class="wrap">${secHead('Companies in <em class="gold-t">the ScaleIQ group</em>')}
     <article class="company-card rv"><div class="company-image"><img src="img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="#/about/companies">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}
@@ -437,15 +437,15 @@ function topic(kind, key) {
     ${d.tabs.map((t, i) => `<div class="svt-panel" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}"${i ? ' hidden' : ''}><div class="split"><div><h2>${E(t.title)}</h2><p class="lead">${E(t.d)}</p></div>
     <div><div class="btitle">${isServe ? 'Where We Help' : 'Typical Use Cases'}</div><ul class="checks">${t.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`).join('')}</div></div>`);
   else { h += chips(d.pills);
-  h += sec(`<div class="wrap split"><div><span class="eyebrow rv">${E(d.name)}</span><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
+  h += sec(`<div class="wrap split"><div><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
     <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`); }
   if (isServe) h += schemSec(kind, key);   // service pages have no engineering view and no case study
   if (ai && window.SVCSEC) h += sec(`<div class="wrap gr"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.gears(d.cards, E)}</div>`);
   else if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
-  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead('', E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
+  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead(E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
   else if (adm) h += sec(`<div class="wrap pl"><h2 class="rv">${E(d.ctitle)}</h2><ol class="pl-r rv">${d.cards.map((c, i) => `<li style="--i:${i}"><span class="pl-g" aria-hidden="true">${i + 1}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></li>`).join('')}</ol></div>`);
   else if (!isServe && window.SVCSEC) h += sec(`<div class="wrap ls"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.last(key, d.cards, E)}</div>`);
-  else h += sec(`<div class="wrap">${secHead('', E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
+  else h += sec(`<div class="wrap">${secHead(E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
   if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
   else if (d.case && isServe) h += caseCallout(d.case);
   if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
@@ -467,10 +467,10 @@ function product(key) {
   h += chips(p.feats);
   h += sec(`<div class="wrap"><div class="photo rv" style="aspect-ratio:21/9"><img src="img/${key}.jpg" alt="${E(p.name)}"></div></div>`, { cls: 'pg', scene: 'page' });
   h += dashSec(key);
-  h += sec(`<div class="wrap">${secHead('', E(p.heading))}<div class="chips rv" style="margin-bottom:60px">${p.pills.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div>
+  h += sec(`<div class="wrap">${secHead(E(p.heading))}<div class="chips rv" style="margin-bottom:60px">${p.pills.map(x => `<span class="chip">${E(x)}</span>`).join('')}</div>
     <div class="split"><div><h2 class="rv">${E(p.dtitle)}</h2>${p.dsub ? `<p class="lead rv">${E(p.dsub)}</p>` : ''}${p.dpara.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div><div><ul class="checks rv">${p.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div></div>`);
-  if (p.connectors) h += sec(`<div class="wrap" style="margin-bottom:46px"><span class="eyebrow rv">50+ Data Connectors</span></div><div class="marq rv"><div class="marq-t">${[...p.connectors, ...p.connectors].map(c => `<span>${E(c)}</span>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', E(p.ctitle))}${cardsGrid(p.cards)}</div>`);
+  if (p.connectors) h += sec(`<div class="wrap" style="margin-bottom:46px"><h2 class="rv">50+ Data Connectors</h2></div><div class="marq rv"><div class="marq-t">${[...p.connectors, ...p.connectors].map(c => `<span>${E(c)}</span>`).join('')}</div></div>`, { cls: 'dark', scene: 'none' });
+  h += sec(`<div class="wrap">${secHead(E(p.ctitle))}${cardsGrid(p.cards)}</div>`);
   h += pager(PROD, PROD_N, '/products', key);
   h += cta();
   return { title: `${p.name} | ScaleIQ`, html: h, deg: DEG['products/' + key] };
@@ -489,9 +489,9 @@ function grow() {
   const g = C.grow;
   let h = phero({ crumb: [['Home', '/'], ['About'], ['How We Grow']], title: [g.h], leads: [g.gm_p] });
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.gm_h)}</h2></div><div><span class="btitle rv">What We Look For</span><h3 class="rv" style="font-size:1.9rem;margin-bottom:18px">${E(g.look_h)}</h3><ul class="checks rv">${g.look.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`);
-  h += sec(`<div class="wrap">${secHead('', E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap">${secHead(E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap">${secHead(E(g.num_h))}<div class="stats4">${[['715', 'Global energy experts'], ['250', 'Years of cumulative energy tech & leadership experience'], ['378', 'Projects delivered'], ['171', 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
   return { title: 'How We Grow | ScaleIQ', html: h };
 }
 function founder() {
@@ -580,11 +580,11 @@ function overview() {
           <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="#${t.cta[1]}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
     </div>`;
   h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(sd.h)}</h2></div>${tabs}</div>`, { id: 'ab-sides', cls: 'vs-sec ab-sides-sec' });
-  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><span class="eyebrow rv">${E(s.model.k)}</span><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
+  h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
       <button type="button" class="btn btn-lt rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
     <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
   h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
-  h += sec(`<div class="wrap">${secHead('', E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
+  h += sec(`<div class="wrap">${secHead(E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
   h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-lt" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])} ${A}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
   h = goldWords(h, ['ScaleIQ universe']);
   return { title: 'About | ScaleIQ', html: h };
@@ -612,12 +612,12 @@ function leadership() {
       <div class="wrap lxs-head"><h1>The Leadership</h1><p class="lead">${E(l.intro)}</p></div>
       <h2 class="sx-vh">Leadership team</h2><div class="wrap lxs-row">${row}</div></div>`, { cls: 'lxs-sec', id: 'lx-scene' });
   // the founder's note: opening shown, the rest opens in place (no second portrait: his photo is in the scene above)
-  h += sec(`<div class="wrap fn-wrap"><div class="fn-l"><span class="eyebrow rv">Founder's note</span><blockquote class="rv">${E(fn.h)}</blockquote>
+  h += sec(`<div class="wrap fn-wrap"><div class="fn-l"><blockquote class="rv">${E(fn.h)}</blockquote>
       <div class="fn-sig rv"><div><b>${E(fn.by)}</b><span>${E(fn.role)}</span></div>${li(f[0])}</div></div>
     <div class="fn-r"><p class="fn-first rv">${bold(fn.p[0])}</p>
       <div class="fn-more" id="fn-more" inert><div>${fn.p.slice(1).map(x => `<p>${bold(x)}</p>`).join('')}</div></div>
       <button type="button" class="fn-toggle rv" aria-expanded="false" aria-controls="fn-more" data-fn-toggle><span>Read the full note</span><i aria-hidden="true"></i></button></div></div>`, { id: 'ab-note', cls: 'dark fn-sec', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead('', E(L.approach_h))}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
+  h += sec(`<div class="wrap">${secHead(E(L.approach_h))}<div class="pg-three light">${L.approach.map(a => `<div class="rv"><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div>`).join('')}</div></div>`, { cls: 'lx-approach' });
   return { title: 'Leadership | ScaleIQ', html: h };
 }
 /* Leadership: the founder's note opens in place; the scroll scene runs on wide screens with motion allowed */
@@ -787,10 +787,10 @@ function join() {
   const j = C.join;
   let h = phero({ crumb: [['Home', '/'], ['People & Culture'], ['Join Us']], title: [j.h], leads: [j.p], btns: `<button type="button" class="btn btn-gold" data-to="jx-roles">Find where you fit ${A}</button>`, viz: joinArt(), cls: 'jx-hero' });
   // the culture part of the page (Our Culture was merged in here, Dec 2026): three product-style card pictures
-  h += sec(`<div class="wrap">${secHead('', E(j.how_h))}<p class="lead rv jx-find-p">${E(j.how_p)}</p><div class="cx-steps">${j.how.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
+  h += sec(`<div class="wrap">${secHead(E(j.how_h))}<p class="lead rv jx-find-p">${E(j.how_p)}</p><div class="cx-steps">${j.how.map((x, i) => `<article class="cx-step rv" style="--s:${i}">
       <div class="cx-pic">${cxArt(i)}<span class="cx-n">${pad(i + 1)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { id: 'jx-how', cls: 'cx-steps-sec jx-how' });
   h = goldWords(h, ['ScaleIQ universe'], 'p');
-  h += sec(`<div class="wrap">${secHead(j.find_k, E(j.find_h))}<p class="lead rv jx-find-p">${E(j.find_p)}</p>${pgVTabs('area', j.areas, x => `<div class="jx-area"><h3>${E(x.h)}</h3><p>${E(x.p)}</p>${pgChecks(x.b)}
+  h += sec(`<div class="wrap">${secHead(E(j.find_h))}<p class="lead rv jx-find-p">${E(j.find_p)}</p>${pgVTabs('area', j.areas, x => `<div class="jx-area"><h3>${E(x.h)}</h3><p>${E(x.p)}</p>${pgChecks(x.b)}
       <div class="jx-open"><div class="jx-st"><i class="jx-dot" aria-hidden="true"></i><div><b>${E(j.none_h)}</b><p>${E(j.none_p)}</p></div></div><a class="btn btn-gold" href="#/contact">${E(j.none_cta)} ${A}</a></div></div>`)}
     <div class="jx-any rv"><div><b>${E(j.any_h)}</b><p>${E(j.any_p)}</p></div><a class="btn btn-line" href="#/contact">${E(j.any_cta)} ${A}</a></div></div>`, { id: 'jx-roles', cls: 'jx-roles' });
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(j.every_h)}</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
@@ -805,7 +805,7 @@ function companies() {
   h += sec(`<div class="wrap"><article class="oc-oges rv"><div class="oc-txt"><span class="oc-chip">${E(o.tag)}</span><h2>${E(o.name)}</h2><p>${E(o.d)}</p><a class="oc-visit" href="https://oges.co" target="_blank" rel="noopener">Visit oges.co <span aria-hidden="true">&#8599;</span></a></div><div class="oc-img"><img src="img/portfolio/oges-visual.jpg" alt="Oges logo over a refinery at dusk" loading="lazy"></div></article></div>`, { id: 'oges' });
   // "What Oges has built": same scroll motion as "Our Model" on About: the heading stays put on the left while
   // one card per product slides up and stacks over the one before
-  h += sec(`<div class="wrap"><div class="vs-split vs-head pr-head"><div><h2 class="rv">${E(o.built_h)}</h2></div><div><p class="lead rv">${E(o.built_d)}</p><a class="btn btn-lt rv" href="#/products">See all products ${A}</a></div></div>
+  h += sec(`<div class="wrap"><div class="pr-head"><h2 class="rv">${E(o.built_h)}</h2></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(CS)}
@@ -963,7 +963,7 @@ const pnStage = m => { const n = m.enablers.length, cx = 260, cy = 260, R = 188;
     ${pts.map(([x, y], i) => `<g class="pn-node" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="32"/><text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text></g>`).join('')}
   </svg>`;
   return `<div class="pn" style="--n:${n}"><div class="pn-pin"><div class="wrap">
-    <div class="stack-head-row">${secHead('', E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div>
+    <div class="stack-head-row">${secHead(E(m.port_h), `<div>${m.port_p.map(x => `<p class="lead rv">${E(x)}</p>`).join('')}</div>`)}</div>
     <div class="pn-grid"><div class="pn-fig">${svg}</div>
       <ol class="pn-list">${m.enablers.map((a, i) => `<li data-i="${i}"><span class="pn-num">${String(i + 1).padStart(2, '0')}</span><div><h3>${E(a.t)}</h3><p>${E(a.d)}</p></div></li>`).join('')}</ol></div>
   </div></div></div>`; };
@@ -985,7 +985,7 @@ function pnInit() {
    then Impact (what the portfolio delivers). No "For the Company / Industry" labels. */
 const igStats = m => `<div class="wrap"><div class="sec-head"><div><h2 class="rv">${E(m.stats_h)}</h2></div></div>
     <dl class="ig-stats rv">${m.stats.map(([n, sfx, l]) => `<div><dt><span class="ig-count" data-to="${n}">${n}</span>${E(sfx)}</dt><dd>${E(l)}</dd></div>`).join('')}</dl></div>`;
-const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead('', E(m.st_h))}</div>
+const igStages = m => `<div class="wrap"><div class="stack-head-row">${secHead(E(m.st_h))}</div>
     <ol class="ig-stages">${m.stages.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ig-st-node" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3><small>${String(i + 1).padStart(2, '0')} —</small> ${E(t)}</h3><p>${E(d)}</p></li>`).join('')}</ol></div>`;
 const igPortfolio = m => `<div class="wrap"><div class="igv-head"><h2 class="rv">${E(m.pf_h)}</h2></div>
     <div class="ig-pf">${m.pf.map(c => { const ext = /^https?:/.test(c.href);
@@ -1268,9 +1268,9 @@ function kxLetterInit(f) {
 const kxLetterSec = (key, c, id) => sec(`<div class="wrap kx-talk"><div class="kx-talk-copy"><h2 class="rv">${E(c.lh)}</h2><p class="lead rv">${E(c.lp)}</p>
     ${c.side.length ? `<dl class="kx-lines rv">${c.side.map(l => `<div><dt>${E(l[0])}</dt><dd>${Array.isArray(l[1]) ? l[1].map(E).join('<br>') : kxMail(l[1])}${l[2] ? `<span class="kx-ph">Phone <a href="tel:${CT.PHONE[1]}">${E(CT.PHONE[0])}</a></span>` : ''}</dd></div>`).join('')}</dl>` : ''}</div>
   <div class="kx-paper rv">${kxLetter(key, c)}</div></div>`, { id, cls: 'kx-sec kx-alt kx-letter-sec' });
-const kxFaq = (c, id) => sec(`<div class="wrap kx-faq"><div class="kx-faq-head"><span class="eyebrow rv">FAQ</span><h2 class="rv">${E(c.faqH)}</h2></div>
+const kxFaq = (c, id) => sec(`<div class="wrap kx-faq"><div class="kx-faq-head"><h2 class="rv">${E(c.faqH)}</h2></div>
   <div class="kx-faq-list rv">${c.faq.map(f => `<div class="acc" data-open="false"><button aria-expanded="false"><span class="t">${E(f[0])}</span><i class="kx-plus" aria-hidden="true"></i></button><div class="acc-p"><div><p>${E(f[1])}</p></div></div></div>`).join('')}</div></div>`, { id: id + '-faq', cls: 'kx-sec' });
-const kxSteps = (k, h, steps) => sec(`<div class="wrap">${secHead('', E(h))}${pgFlow(steps)}</div>`, { cls: 'kx-sec' });
+const kxSteps = (k, h, steps) => sec(`<div class="wrap">${secHead(E(h))}${pgFlow(steps)}</div>`, { cls: 'kx-sec' });
 
 function contact() {
   const c = CT.contact;
@@ -1283,7 +1283,7 @@ function contact() {
 function investors() {
   const c = CT.investors;
   let h = kxHero(c, 'investors', 'For Investors', 'inv-talk');
-  h += sec(`<div class="wrap">${secHead('', E(c.wh))}<ol class="kx-thesis">${c.thesis.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(E(c.wh))}<ol class="kx-thesis">${c.thesis.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.nk, c.nh, c.next);
   h += kxLetterSec('investors', c, 'inv-talk');
   h += kxFaq(c, 'inv');
@@ -1295,7 +1295,7 @@ function founders() {
   h += sec(`<div class="wrap"><ul class="kx-pact">${c.pact.map(p => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>${E(p[0])}</b><span>${E(p[1])}</span></div></li>`).join('')}</ul></div>`, { cls: 'kx-sec kx-pact-sec' });
   const ico = { keep: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', add: '<path d="M12 5v14M5 12h14"/>' };
   const col = (k, cls, arr) => `<div class="kx-col ${cls} rv"><span class="kx-k">${E(k)}</span><ul>${arr.map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico[cls]}</svg><div><b>${E(x[0])}</b><p>${E(x[1])}</p></div></li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead('', E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.hk, c.hh, c.how);
   h += kxLetterSec('founders', c, 'fd-talk');
   h += kxFaq(c, 'fd');
@@ -1305,11 +1305,11 @@ function partners() {
   const c = CT.partners;
   let h = kxHero(c, 'partners', 'For Partners', 'pt-talk');
   const side = (s, cls) => `<div class="kx-side ${cls}"><span class="kx-k">${E(s.k)}</span><ul>${s.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead('', E(c.bh))}<div class="kx-xchg rv">${side(c.you, 'you')}
+  h += sec(`<div class="wrap">${secHead(E(c.bh))}<div class="kx-xchg rv">${side(c.you, 'you')}
       <div class="kx-mid"><span class="kx-flow l" aria-hidden="true"><i></i><i></i><i></i></span><span class="kx-flow r" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="kx-both"><span class="kx-k">${E(c.both.k)}</span><ul>${c.both.items.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>
       ${side(c.we, 'we')}</div></div>`, { cls: 'kx-sec' });
-  h += sec(`<div class="wrap">${secHead('', E(c.th))}<ol class="kx-cards">${c.types.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(E(c.th))}<ol class="kx-cards">${c.types.map((t, i) => `<li class="rv"><span class="kx-n">${pad(i + 1)}</span><h3>${E(t[0])}</h3><p>${E(t[1])}</p></li>`).join('')}</ol></div>`, { cls: 'kx-sec' });
   h += kxLetterSec('partners', c, 'pt-talk');
   h += kxFaq(c, 'pt');
   return { title: 'For Partners | ScaleIQ', html: h };

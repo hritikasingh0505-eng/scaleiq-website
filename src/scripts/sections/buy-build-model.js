@@ -494,7 +494,7 @@ const sxModel = () => {
   const STEPS = [['01', 'Acquire'], ['02', 'Federate'], ['03', 'Re-rate']];   // the model's names (docs/content/messaging-guide.md)
   return `<section class="sx sx-model" id="model" data-scene="none" aria-labelledby="sxm-h">
   <div class="wrap">
-    <div class="sxm-head"><span class="eyebrow">Our model</span><h2 id="sxm-h">How we build the ScaleIQ platform</h2></div>
+    <div class="sxm-head"><h2 id="sxm-h">How we build the ScaleIQ platform</h2></div>
     <div class="sxm-body">
     <div class="sxm-stage"><canvas class="sxm-cv" tabindex="0" role="img" aria-label="3D scene: the ScaleIQ core with seven portfolio companies around it, shown by industry: a pump jack, a solar field, a camera mast, an offshore rig, wind turbines, a control room and a pipeline. ScaleIQ acquires them, helps each grow on its own, and they connect with each other. Drag or use the arrow keys to turn it."></canvas><div class="sxm-ov" aria-hidden="true"></div></div>
     <div class="sxm-rail">

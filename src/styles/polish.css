@@ -75,6 +75,8 @@ html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html b
 /* ---------- Small label above a section heading: one style, one distance ---------- */
 html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #46586E !important; }
 html body #view#view#view#view#view#view .eyebrow + :is(h2, blockquote, p) { margin-top: 0 !important; }
+/* These headings used to follow an eyebrow (eyebrows were removed from every page); they now start where their section starts */
+html body #view#view#view#view#view#view :is(.vs-stack-l > h2, .kx-faq-head > h2, .fn-l > blockquote) { margin-top: 0 !important; }
 html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
 /* Every other small label (step numbers, card tags, side notes, pager words) tracks like the eyebrow.
    Sizes, colours and capitals stay as each page set them; only weight and letter spacing line up. */

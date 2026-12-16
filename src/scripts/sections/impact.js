@@ -8,7 +8,7 @@ const SXFLOW = [
   { h: 'Build specialist software', p: 'Replace spreadsheets and manual processes with purpose-built software when existing tools fall short.', img: 'img/impact/automate-routine-work.svg', alt: 'A spreadsheet, paper forms and phone calls feeding into one software screen' }
 ];
 const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scene="none" aria-labelledby="sx-imp-h"><div class="sx-imp-in">
-  <div class="sx-imp-head"><span class="eyebrow">For energy companies</span><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2></div>
+  <div class="sx-imp-head"><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2></div>
   <div class="sxf-track"><div class="sxf-rail" aria-hidden="true"><i></i></div>
     <ol class="sxf-stages">${SXFLOW.map((d, i) => `<li class="sxf-stage" style="--k:${i}">
       <div class="sxf-vis"><img class="sxf-img" src="${d.img}" width="700" height="384" alt="${d.alt}" loading="lazy" decoding="async"></div>

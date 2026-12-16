@@ -1072,7 +1072,6 @@ window.CONTENT = {
    "name": "Oges",
    "d": "Oges builds software that keeps oil and gas operations running — trusted by public sector operators, drilling contractors, and service vendors across the industry. It's the proof of what a ScaleIQ company looks like in practice.",
    "built_h": "What Oges has built",
-   "built_d": "Four products, each solving a specific operational problem rather than one platform trying to do everything.",
    "prods": [
     "OgesOne",
     "WIPA",
