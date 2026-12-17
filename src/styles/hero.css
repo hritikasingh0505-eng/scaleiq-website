@@ -109,3 +109,23 @@ html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-car
 
 /* ---------- Company cards on phones and tablets: the same side margin as every section ---------- */
 html body .sx-linear #how .sx-cards { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+
+/* ---------- One section, one screen: these three fill the screen below the menu (desktop) ---------- */
+@media (min-width: 981px) {
+  html body.sx-home #view#view#view#view#view#view#view#view > section:is(#impact-cmp, #case-studies, #leaders).scr { min-height: var(--scr) !important; }
+}
+/* taller screens: the pictures grow with the room, the text keeps its size */
+@media (min-width: 1280px) and (min-height: 880px) {
+  #view .lpn-cards { margin-top: 72px; }
+  #view .lpn-card { padding: 52px; }
+}
+@media (min-width: 1440px) and (min-height: 980px) {
+  body.sx-home #impact-cmp .sxf-track { --vis: 220px; }
+  body.sx-home #impact-cmp .sxf-stages { gap: 64px; }
+  body.sx-home #impact-cmp .sxf-img { max-width: 392px; }
+  body.sx-home #view#view #impact-cmp .sx-imp-head { margin-bottom: 88px !important; }
+  html body.sx-home #view #case-studies .cslide { --w: 490px; height: 554px; }
+  html body.sx-home #view #case-studies .sx-cs-track { height: 602px; }
+  #view .lpn-cards { margin-top: 104px; }
+  #view .lpn-card { padding: 64px; }
+}
