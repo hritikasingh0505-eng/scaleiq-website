@@ -141,7 +141,7 @@
 </div></section>
 
 <section class="limit"><div class="wrap">
-  <div class="head"><h2>From specialist strength to enterprise scale</h2><p>Deep domain expertise earns client trust. Competing for major energy programs also demands commercial scale, market coverage and AI investment, which are difficult to build independently.</p></div>
+  <div class="head"><h2>From specialist strength <em class="gold-t">to enterprise scale</em></h2><p>Deep domain expertise earns client trust. Competing for major energy programs also demands commercial scale, market coverage and AI investment, which are difficult to build independently.</p></div>
   <div class="grow"><svg class="art" viewBox="0 0 570 462" aria-hidden="true"><circle cx="230" cy="235" r="224" fill="#fff" class="rim"/><circle cx="230" cy="290" r="170" fill="#EEF2F7"/><circle cx="230" cy="345" r="115" fill="#F5E6C1"/><circle cx="230" cy="400" r="60" fill="#D8B25A"/><text x="230" y="395">Specialist</text><text x="230" y="417">strength</text><path d="M264 65H560"/><circle cx="560" cy="65" r="5" fill="#D8B25A"/><svg x="209" y="44" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 43h38M9 43V25h9v18M19.500 43V15h9v28M30 43V5h9v38M33 12h3M33 19h3M33 26h3M33 33h3M22.500 22h3M22.500 29h3"/></svg><path d="M264 175H560"/><circle cx="560" cy="175" r="5" fill="#D8B25A"/><svg x="209" y="154" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 5 8.500 12 8.500 19S30 38 24 43c-6-5-8.500-12-8.500-19S18 10 24 5zM8 14.500h32M8 33.500h32"/></svg><path d="M264 285H560"/><circle cx="560" cy="285" r="5" fill="#D8B25A"/><svg x="209" y="264" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 4v7M24 4v7M30 4v7M18 37v7M24 37v7M30 37v7M4 18h7M4 24h7M4 30h7M37 18h7M37 24h7M37 30h7M17 30l4-12 4 12M18.500 26.500h5M30 18v12"/></svg><path d="M300 400H560"/><circle cx="560" cy="400" r="5" fill="#D8B25A"/></svg><ol>
     <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 43h38M9 43V25h9v18M19.500 43V15h9v28M30 43V5h9v38M33 12h3M33 19h3M33 26h3M33 33h3M22.500 22h3M22.500 29h3"/></svg><h3>Commercial scale</h3><p>Large energy companies award work through major tenders and look for partners with the scale to deliver.</p></li>
     <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 5 8.500 12 8.500 19S30 38 24 43c-6-5-8.500-12-8.500-19S18 10 24 5zM8 14.500h32M8 33.500h32"/></svg><h3>Market coverage</h3><p>An enterprise sales organization with international reach takes years to establish.</p></li>
@@ -167,7 +167,7 @@
 </div></section>
 
 <section class="adds"><div class="wrap">
-  <div class="head"><h2>Shared capabilities for enterprise growth</h2><p>ScaleIQ complements domain expertise with coordinated investment in market access, AI and delivery.</p></div>
+  <div class="head"><h2>Shared capabilities <em class="gold-t">for enterprise growth</em></h2><p>ScaleIQ complements domain expertise with coordinated investment in market access, AI and delivery.</p></div>
   <ul class="abc"><!-- the gold lines are drawn by the script -->
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><h3>Enterprise market access</h3><p>Coordinated go-to-market and technology partnerships support access to larger accounts, major tenders and new regions.</p></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg><h3>AI-led product development</h3><p>Investment turns proprietary expertise into AI-enabled products that can serve clients across the group.</p></li>
@@ -176,7 +176,7 @@
 </div></section>
 
 <section class="oges" id="oges"><div class="wrap">
-  <div class="head"><h2>Oges: extending an established upstream business</h2><p>Oges brings deep expertise in upstream oil and gas. As part of ScaleIQ, it now takes that expertise to new regions, new client segments and new AI services. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
+  <div class="head"><h2>Oges: extending <em class="gold-t">an established upstream business</em></h2><p>Oges brings deep expertise in upstream oil and gas. As part of ScaleIQ, it now takes that expertise to new regions, new client segments and new AI services. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
   <div class="viz map" id="v-map" role="img" aria-label="Raised map showing India linked to the Middle East and Africa"><canvas></canvas><span class="tag hot" data-at="india">India</span><span class="tag" data-at="me">Middle East</span><span class="tag" data-at="africa">Africa</span></div>
   <dl class="shift">
     <div><dt>Geographic reach</dt><dd>India</dd><dd>India, the Middle East and Africa</dd></div>
@@ -189,7 +189,7 @@
 <section class="uni"><div class="wrap two">
   <div class="viz" id="v-uni" role="img" aria-label="ScaleIQ, the parent company, at the center, joined by gold lines to Oges and other companies on their own platforms"><canvas></canvas></div>
   <div class="txt">
-    <h2>Collective strength across the group</h2>
+    <h2>Collective strength <em class="gold-t">across the group</em></h2>
     <p>The ScaleIQ universe connects specialist energy technology companies under one parent company, with 715+ energy experts, 378+ projects delivered and 171+ customers. As the group expands, so do the opportunities available to each company.</p>
     <ul>
       <li><h3>Cross-portfolio growth</h3><p>Solutions developed by one company can be introduced to clients across the group.</p></li>
@@ -200,7 +200,7 @@
 </div></section>
 
 <section class="end"><div class="wrap">
-  <h2>Explore a strategic partnership</h2>
+  <h2>Explore <em class="gold-t">a strategic partnership</em></h2>
   <p>ScaleIQ works with founders and leadership teams of profitable, domain-focused energy technology companies. The process begins with a confidential discussion of growth priorities.</p>
   <a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
 </div></section>`;
