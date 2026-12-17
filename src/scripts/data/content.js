@@ -1067,7 +1067,7 @@ window.CONTENT = {
   "name": "ScaleIQ Oges",
   "d": "Brings deep data engineering and AI expertise purpose-built for upstream oil and gas operations. It enables energy companies to turn complex field, subsurface, and production data into actionable insights that improve performance, reliability, and decision-making.",
   "oges": {
-   "intro": "ScaleIQ invests in and grows energy-technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.",
+   "intro": "ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.",
    "tag": "OIL & GAS · FIRST TO JOIN",
    "name": "Oges",
    "d": "Oges builds software that keeps oil and gas operations running — trusted by public sector operators, drilling contractors, and service vendors across the industry. It's the proof of what a ScaleIQ company looks like in practice.",
@@ -1086,9 +1086,9 @@ window.CONTENT = {
    ],
    "change_h": "What changes, and what doesn't",
    "change_p": [
-    "Growing an energy-technology company usually means choosing between two hard paths: raise outside capital and give up control, or grow slowly on your own cash flow while competitors with deeper pockets move faster.",
-    "Joining the ScaleIQ portfolio removes that choice. Companies keep their name, their leadership, and their customers. What they gain is capital without a boardroom takeover, an engineering bench that already understands energy workflows, and — as the portfolio grows — a network of peer companies who've already solved the scaling problems the next one is facing.",
-    "Founders who join ScaleIQ don't hand over their company. They add a partner who's already built what they're trying to build next."
+    "A specialist energy technology company can be excellent at its work and still grow slowly. Large clients prefer partners with the people and reach to deliver major projects. New AI products need funding long before they bring in revenue. Few companies can manage both alone.",
+    "Joining ScaleIQ changes what a company can reach, not what it is known for. Clients see the same name and work with the same experts. The products and IP stay where they were built. What's new is a sales team that opens doors to larger clients, capital to build new products, and shared services that cut the cost of growth.",
+    "The same leaders run the business. ScaleIQ helps them take it further."
    ]
   }
  },

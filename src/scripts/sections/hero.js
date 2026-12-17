@@ -271,7 +271,7 @@ function sxSearchInit() {
 const sxHero = () => `<section class="sx sxh hv" id="top" data-scene="none" aria-labelledby="sx-h1"><div class="hv-track"><div class="hv-stage">
   <div class="hv-scene" aria-hidden="true"><canvas class="hv-cv"></canvas><i class="hv-vig"></i><i class="hv-fade"></i><div class="hv-hud"></div><div class="hv-notes"></div><div class="hv-lens"><div class="hv-br"><b></b><s></s></div><i class="hv-x"></i><div class="hv-tag"></div></div></div>
   <div class="hv-copy"><div class="wrap hv-grid">
-    <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <span class="hv-l2">building for tomorrow</span></h1>
+    <h1 id="sx-h1"><span class="hv-l1">Investing today,</span> <em class="gold-t hv-l2">building for tomorrow</em></h1>
   </div></div>
   <p class="sx-vh">An aerial view over the energy industry: rigs, wind turbines, tanks, solar arrays, pylons, refineries and engineering offices, with glass towers among them for energy technology companies. As you scroll, three gold scans pass over the city and narrow it down to a few companies, which turn gold and link up as one group.</p>
   <svg id="sx-hero-svg" aria-hidden="true" style="display:none"></svg>

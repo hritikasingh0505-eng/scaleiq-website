@@ -2,7 +2,7 @@
    Two or three short strips may share one screen (GROUP). When a section's content is taller than the screen, its body
    (everything except the heading) is scaled down until it fits, never below MIN so the text stays readable. */
 window.SXFIT = (() => {
-  const SKIP = '#rethink, #top, #about, #model, #how, .lxs, #lx-scene, .rx-head, .rx-body, .rx-hero, .lg-hero, .lg-body, .blog-hero, .blog-body, .igf-sec, .sv-sec, .pr-sec, .ib-sec, .rx-article, :has(> .article), :has(> .vs-stack)';   // scroll scenes and long reading pages
+  const SKIP = '#rethink, #top, #about, #ab-invest, #model, #how, .lxs, #lx-scene, .rx-head, .rx-body, .rx-hero, .lg-hero, .lg-body, .blog-hero, .blog-body, .igf-sec, .sv-sec, .pr-sec, .ib-sec, .rx-article, :has(> .article), :has(> .vs-stack)';   // scroll scenes and long reading pages
   const GROUP = '.band, .pg.sp-join, .kx-pact-sec';   // strips that share the screen with a neighbour
   const MIN = .78;
   const wide = () => innerWidth > 980;

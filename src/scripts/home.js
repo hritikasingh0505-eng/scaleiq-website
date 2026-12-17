@@ -53,7 +53,8 @@ function initSxHome(page) {
   function howSize() {
     if (!how || linear) return;
     const H = innerHeight, NAV = 76, TAB = HL.TAB, cta = 92, cards = how.querySelector('.sx-cards');
-    const cw = Math.min(1180, innerWidth * .9); how.style.setProperty('--cw', cw.toFixed(0) + 'px');
+    const hs = getComputedStyle(how.querySelector('.sx-how-head')), cw = how.clientWidth - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight);   // the front card fills the shared content width
+    how.style.setProperty('--cw', cw.toFixed(0) + 'px');
     const room = H - NAV - 20 - 3 * TAB - cta - 12;                 // what is left for the featured card
     const need = fs => { how.style.setProperty('--fs', fs.toFixed(3)); cards.classList.add('sx-measure');
       const m = Math.max(...hCards.map(c => c.offsetHeight)); cards.classList.remove('sx-measure'); return m; };

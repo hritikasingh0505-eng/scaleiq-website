@@ -69,15 +69,15 @@ window.SXCT = (() => {
 
   const founders = {
     tag: 'For Founders', h: 'Run your company. Grow it with a group behind you.', gold: 'a group behind you.',
-    p: 'ScaleIQ acquires profitable, domain-focused AI and software companies in energy. Your leaders, clients and IP stay yours. We add the reach and investment that are hard to build alone.',
+    p: 'ScaleIQ acquires profitable, domain-focused AI and software companies in energy. The name, IP, clients, leaders and team stay with the company. ScaleIQ adds the reach and investment that are hard to build alone.',
     cta: 'Write in confidence',
     scene: { you: 'Your company', hub: 'ScaleIQ', caps: ['Global sales', 'AI investment', 'New markets'] },
     pact: [['No commitment', 'A first conversation is only a conversation.'], ['Confidential', 'Your clients and team hear nothing from us.'], ['With leadership', 'You talk to the people who decide, not a sales team.']],
-    sk: 'What changes', sh: 'What stays yours, and what we add',
-    stays: [['Your leaders and team', 'The people running the company today keep running it.'], ['Your clients', 'Every client relationship stays with you.'], ['Your name and IP', 'Your company keeps its identity and what it has built.']],
-    adds: [['Sell more', 'One global sales team takes you to large energy clients and bigger tenders.'], ['Sell new', 'Investment in new AI products built on your domain knowledge.'], ['Deliver for less', 'AI in how the work gets done lowers the cost of each contract.']],
+    sk: 'What changes', sh: 'What stays with the company, and what ScaleIQ adds',
+    stays: [['Leaders and team', 'The people who run the company today continue to run it.'], ['Clients', 'Clients keep working with the people they already trust.'], ['Name and IP', 'The brand, the products and the IP stay where they were built.']],
+    adds: [['Larger clients', 'A global sales team opens doors to major energy companies and bigger tenders.'], ['New products', 'Investment turns the company’s domain knowledge into new AI products.'], ['Better margins', 'AI in day-to-day delivery lowers the cost of each contract.']],
     hk: 'How it works', hh: 'From first conversation to day one',
-    how: [['A confidential conversation', 'You talk to ScaleIQ leadership.'], ['Domain-led assessment', 'People who know your part of energy look at your work.'], ['Day-one value plan', 'We agree on what changes on day one, before you join.'], ['Join the group', 'You keep running your company, with the group behind you.']],
+    how: [['A confidential conversation', 'You speak directly with ScaleIQ leadership.'], ['Domain-led assessment', 'Specialists from your field of energy assess the company’s products, clients and delivery.'], ['Day-one value plan', 'Together, we agree on what changes from day one and what stays the same.'], ['Join the group', 'The company joins the group under its own name, with you still leading it.']],
     lk: 'Talk to us', lh: 'Start a confidential conversation', lp: 'Your letter is read by ScaleIQ leadership only.',
     side: [],
     letter: { to: MAIL.gen, toName: 'Leadership, ScaleIQ', ref: 'FDR', conf: 1, sub: v => `Confidential: ${v.co || 'founder conversation'}`, route: () => 'ScaleIQ leadership', dear: 'Dear ScaleIQ leadership,', btn: 'Send in confidence', sign: 'Regards,',
@@ -87,13 +87,13 @@ window.SXCT = (() => {
         ['I would like a confidential first conversation.']] },
     faqH: 'What founders ask us first',
     faq: [
-      ['Do I commit to anything by talking to you?', 'No. A first conversation is only a conversation. You decide if and when it goes further.'],
-      ['Will my clients or team hear about this?', 'No. Your letter is read by ScaleIQ leadership only, and company details are shared under NDA.'],
-      ['Will I still run my company?', 'Yes. Delivery leadership stays with you and your leaders. ScaleIQ adds sales, AI investment, governance and partners around the company.'],
+      ['Do I commit to anything by talking to you?', 'No. You decide whether the conversation goes further, and when.'],
+      ['Will my clients or team hear about this?', 'No. Only ScaleIQ leadership reads your letter, and company details are shared under NDA.'],
+      ['Will I still run my company?', 'Yes. You and your leaders run it day to day. ScaleIQ guides its growth and adds sales, AI investment, governance and partners.'],
       ['Will my company’s name disappear?', 'No. Each company in the group keeps its own identity: its name, its leaders, its clients and its IP.'],
-      ['What happens to my people?', 'They stay with the company. ScaleIQ adds to what is around them and does not replace the people who do the work.'],
-      ['What do I gain beyond capital?', 'A global sales team that takes you to larger clients and tenders, investment in new AI products, AI in delivery that lowers costs, plus technology partners and new markets.'],
-      ['How do you value a company?', 'Through a domain-led assessment of profitability, domain strength and delivery capability. Terms are discussed in confidence once both sides see a fit.'],
+      ['What happens to my people?', 'They stay with the company. ScaleIQ strengthens the support around them and does not replace the people who do the work.'],
+      ['What do I gain beyond capital?', 'Access to larger clients and tenders, investment in new AI products, lower delivery costs, technology partners and new markets.'],
+      ['How do you value a company?', 'We look at profitability, domain strength and delivery capability. Terms are discussed in confidence once both sides see a fit.'],
       ['We are not profitable yet. Should we still write?', 'We acquire profitable companies. If you are close, write anyway. It helps to know each other early.']]
   };
 

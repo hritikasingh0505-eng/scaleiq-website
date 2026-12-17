@@ -11,8 +11,8 @@ What our companies change *in energy operations*
 Companies in *the ScaleIQ group*
 Proven results *from our companies*
 *ScaleIQ* in numbers
-We acquire and scale *domain-driven AI companies* for the global energy industry
-AI has moved *from pilots to production*
+Specialist AI companies for energy, *in one group*
+Why *ScaleIQ exists*
 How we *close the gap*
 Acquire, federate, *re-rate*
 What we *look for*
@@ -124,7 +124,7 @@ From your problem to *the right specialists*
 Tell us what *you are working on*
 What energy teams *ask us first*
 Run your company. Grow it with *a group behind you.*
-What stays yours, *and what we add*
+What stays with the company, *and what ScaleIQ adds*
 From first conversation *to day one*
 Start a *confidential conversation*
 What founders *ask us first*
@@ -152,6 +152,6 @@ Privacy *Policy*`;
     parts.forEach(([a, b], t) => { if (!t.data.slice(a, b).trim()) return; const r = document.createRange(); r.setStart(t, a); r.setEnd(t, b); const em = document.createElement('em'); em.className = 'gold-t'; r.surroundContents(em); });
   }
   // the two home headings that animate word by word carry their own gold word
-  const apply = root => root.querySelectorAll('h1, h2').forEach(h => { if (!h.closest('.sxh, #how, #rethink') && !h.querySelector('[class*="sxh-"]')) mark(h); });
+  const apply = root => root.querySelectorAll('h1, h2').forEach(h => { if (!h.closest('.sxh, #how, #rethink') && !h.querySelector('[class*="sxh-"], .hv-l2')) mark(h); });
   return { apply, mark };
 })();

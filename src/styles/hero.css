@@ -12,8 +12,8 @@
 #view#view #top .hv-copy { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4.4vh, 44px); z-index: 3; pointer-events: none; }
 #view#view #top .hv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; align-items: end; }
 html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { max-width: none; margin: 0 !important; font-weight: 600; font-size: min(4.3vw, 62px) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; text-transform: uppercase; color: #0A1726; white-space: nowrap; }
-html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 span { display: block; font: inherit !important; letter-spacing: inherit !important; }
-#view .hv-l2 { color: #BF8C1A; }   /* solid gold from the first frame, deep enough to read on the pale city */
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 :is(span, em) { display: block; font: inherit !important; letter-spacing: inherit !important; }
+html body #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 em.hv-l2 { background: none !important; color: #BF8C1A !important; -webkit-text-fill-color: #BF8C1A !important; font-style: normal !important; }   /* solid gold from the first frame, deep enough to read on the pale city */
 
 /* the microscope and the brackets around chosen companies */
 #view .hv-br { position: absolute; }
@@ -85,7 +85,7 @@ html body #view#view#view#view#view#view #model .sxm-tag { padding: 5px 12px !im
 
 /* Last homepage section: three numbers whose digits roll in, then the Leadership and People & Culture cards (sections/leadership.js) */
 #view > section#leaders.lpn { background: #F3F3F1; }
-#view .lpn-in { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 52px); }
+#view .lpn-in { box-sizing: border-box; max-width: calc(var(--frame) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }   /* the same edges as every section */
 #view .lpn-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
 #view .lpn-row li { margin: 0; padding: 0; }
 html body #view#view#view#view#view#view .lpn-num, html body #view#view#view#view#view#view .lpn-num * { font-family: var(--f-body) !important; font-size: clamp(80px, 9.4vw, 136px) !important; font-weight: 600 !important; line-height: 1.24 !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; color: #D8B25A !important; }
@@ -96,8 +96,36 @@ html body #view#view#view#view#view#view .lpn-num, html body #view#view#view#vie
 html body #view#view#view#view#view#view .lpn-lbl { display: block; text-wrap: balance !important; max-width: 26ch; margin: 0 auto; font-size: clamp(17px, 1.4vw, 20px) !important; line-height: 1.4 !important; font-weight: 500 !important; color: #0A1726 !important; }
 #view .lpn-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(40px, 4.6vw, 68px); }
 #view .lpn-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border-radius: 24px; padding: clamp(28px, 3.2vw, 48px); box-shadow: 0 0 0 1px rgba(70, 88, 110, .08), 0 30px 60px -42px rgba(10, 23, 38, .45); }
-html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h2 { margin: 0 !important; max-width: none !important; font-size: clamp(30px, 2.8vw, 40px) !important; line-height: 1.12 !important; color: #0A1726 !important; }
+html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h2 { margin: 0 !important; max-width: none !important; font-size: var(--fs-l) !important; line-height: 1.12 !important; color: #0A1726 !important; }
 html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h3 { margin: 12px 0 0 !important; max-width: none !important; font-size: clamp(19px, 1.6vw, 22px) !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -.01em !important; color: #D8B25A !important; }
 html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card p { margin: 8px 0 24px !important; max-width: 50ch !important; line-height: 1.55 !important; color: #46586E !important; }
 #view .lpn-card .btn { margin-top: auto !important; }
 @media (max-width: 860px) { #view .lpn-row { grid-template-columns: minmax(0, 1fr); gap: 28px; } #view .lpn-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Read case study: the arrow steps forward on hover ---------- */
+#view .sx-cs .sx-cs-link .arrow { transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) { #view .sx-cs .sx-cs-link:hover .arrow { translate: 5px 0; } }
+@media (prefers-reduced-motion: reduce) { #view .sx-cs .sx-cs-link .arrow { transition: none; translate: none; } }
+
+/* ---------- Company cards and their buttons on phones and tablets: the same side margin as every section ---------- */
+html.sx-linear body #how :is(.sx-cards, .sx-how-cta) { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+
+/* ---------- One section, one screen: these three fill the screen below the menu (desktop) ---------- */
+@media (min-width: 981px) {
+  html body.sx-home #view#view#view#view#view#view#view#view > section:is(#impact-cmp, #case-studies, #leaders).scr { min-height: var(--scr) !important; }
+}
+/* taller screens: the pictures grow with the room, the text keeps its size */
+@media (min-width: 1280px) and (min-height: 880px) {
+  #view .lpn-cards { margin-top: 72px; }
+  #view .lpn-card { padding: 52px; }
+}
+@media (min-width: 1440px) and (min-height: 980px) {
+  body.sx-home #impact-cmp .sxf-track { --vis: 220px; }
+  body.sx-home #impact-cmp .sxf-stages { gap: 64px; }
+  body.sx-home #impact-cmp .sxf-img { max-width: 392px; }
+  body.sx-home #view#view #impact-cmp .sx-imp-head { margin-bottom: 88px !important; }
+  html body.sx-home #view #case-studies .cslide { --w: 490px; height: 554px; }
+  html body.sx-home #view #case-studies .sx-cs-track { height: 602px; }
+  #view .lpn-cards { margin-top: 104px; }
+  #view .lpn-card { padding: 64px; }
+}

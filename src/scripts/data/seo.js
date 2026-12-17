@@ -36,7 +36,7 @@ window.SXSEO = (() => {
     '/resources/case-studies': ['Case Studies', 'Case studies from live energy operations: drilling, reservoir modeling, safety, well intervention, fleet and innovation.'],
     '/resources/blogs': ['Blogs', 'Articles on AI, digital transformation and engineering in the energy industry.'],
     '/contact': ['Contact Us', 'Tell ScaleIQ about a problem in the reservoir, the well, the plant or the grid, and reach the right specialists.'],
-    '/contact/founders': ['For Founders', 'See what stays yours and what ScaleIQ adds when your energy AI or software company joins the group.'],
+    '/contact/founders': ['For Founders', 'See what stays with the company and what ScaleIQ adds when your energy AI or software company joins the group.'],
     '/contact/investors': ['For Investors', 'See why ScaleIQ acquires and scales AI companies for energy, and how to request the investor deck.'],
     '/contact/partners': ['For Partners', 'Partner with ScaleIQ to reach the specialist energy AI companies in the group and the energy clients they serve.'],
     '/terms': ['Terms of Use', 'The terms that cover how you may use the ScaleIQ website and its content.'],
