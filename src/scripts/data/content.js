@@ -1086,8 +1086,8 @@ window.CONTENT = {
    ],
    "change_h": "What changes, and what doesn't",
    "change_p": [
-    "A specialist energy technology company can be excellent at its work and still grow slowly. Large clients prefer partners with the people and reach to deliver major projects. New AI products need funding long before they bring in revenue. Few companies can manage both alone.",
-    "Joining ScaleIQ changes what a company can reach, not what it is known for. Clients see the same name and work with the same experts. The products and IP stay where they were built. What's new is a sales team that opens doors to larger clients, capital to build new products, and shared services that cut the cost of growth.",
+    "A specialist energy technology company can be excellent at its work and still grow slowly. Large clients prefer partners with the people and reach to deliver major projects. Building new AI products also takes sustained investment. Few companies can manage both alone.",
+    "Joining ScaleIQ changes what a company can reach, not what it is known for. Clients see the same name and work with the same experts. The products and the IP remain with the company. What's new is a sales team that opens doors to larger clients, capital to build new products, and shared services that cut the cost of growth.",
     "The same leaders run the business. ScaleIQ helps them take it further."
    ]
   }
