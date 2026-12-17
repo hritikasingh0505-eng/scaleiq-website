@@ -76,7 +76,6 @@ window.COSCENES = (() => {
     // a client's site: beside your own, joined to it by the gold line
     K.step(1.2, 6.6, 0, () => { K.box(0, 0, 0, 3.6, Y * .8, 6.4, M.pale, .3); K.office(0, -1.6, 2.2, 1.9, 3, { y: Y * .8 }); K.tank(-.5, 1.1, .5, .7, { y: Y * .8 }); K.tank(.7, 1.1, .5, .9, { y: Y * .8 }); });
     K.line([[.1, Y + .08, -.6], [3.2, Y + .08, -.6], [3.2, Y + .08, 0], [6.6, Y + .08, 0], [6.6, Y + .08, -.5]], 1.7);
-    K.label(-2.6, Y + 1.5, -.2, 'Your leaders', 1.2, -16, -8); K.label(1.9, Y + .5, 2.95, 'Your IP', 1.4, -9, 20, [10, 26]); K.label(6.6, 1.64, -1.6, 'Your clients', 1.6, 3, -17);
   }
 
   /* 02 Reach larger clients: one specialist company, open doors, and far larger sites behind them */
@@ -91,7 +90,6 @@ window.COSCENES = (() => {
       const G = K.step(.35 + i * .25, cx, cz, () => { K.box(0, 0, 0, 1.9, .06, .5, M.gold, .05); [-.8, .8].forEach(a => K.box(a, .05, 0, .14, 2, .22, M.navy, .02)); K.box(0, 2.05, 0, 1.74, .16, .22, M.navy, .02); K.box(0, 2.21, 0, 1.84, .04, .28, M.gold, .01);
         [-1, 1].forEach(s => { const hinge = new T.Group(); hinge.position.set(s * .72, 0, 0); const leaf = K.box(-s * .34, .06, 0, .68, 1.94, .07, M.white, .02), pane = K.box(-s * .34, .5, .03, .44, 1.2, .03, M.glass, .02), knob = K.ball(-s * .6, 1, .07, .04, M.gold); [leaf, pane, knob].forEach(m => hinge.add(m)); K.box(0, 0, 0, .01, .01, .01, M.navy, .001).parent.add(hinge); K.movers.push((t, a) => { hinge.rotation.y = s * 1.35 * out((a - 1.1 - i * .25) / 1.2); }); }); }); G.rotation.y = q;
       K.line([[H[0] + ux * 1.35, .07, H[1] + uz * 1.35], [x - ux * 2.5, .07, z - uz * 2.5]], 1.5 + i * .25, .06); });
-    K.label(H[0] + .9, .5, H[1], 'Your company', .6, 18, 3, [-27, 9]); K.label(D[0][0] - 1.1, 2.6, D[0][1] - 1, 'Power', 1.8, -4, -11); K.label(D[1][0] - 1.6, 3.6, D[1][1] - 1.5, 'Oil and gas', 2.1, -16, -2); K.label(D[2][0] + .6, 1, D[2][1] + 2, 'Renewables', 2.4, 8, 17);
   }
 
   /* 03 Build the next AI product: it rises on the deep foundation of what you already know, then leaves for the market */
@@ -110,7 +108,7 @@ window.COSCENES = (() => {
     // finished products travel out to customers
     K.step(1.5, 6.1, 1.5, () => { K.box(0, -.16, 0, 5, .16, 1.5, M.white, .08); for (let i = 0; i < 9; i++) K.box(-2.1 + i * .52, 0, 0, .26, .012, .05, M.gold, .004); [-.68, .68].forEach(z => K.box(0, 0, z, 4.9, .06, .05, M.steel, .01)); [-1.4, 1.4].forEach(x => K.box(x, -3.1, 0, .22, 2.95, .9, M.navy, .05));
       for (let i = 0; i < 3; i++) { const a = K.box(0, .02, 0, .62, .42, .62, M.navy, .06), b = K.box(0, .44, 0, .4, .04, .4, M.gold, .04); K.movers.push(t => { const u = (t * .09 + i / 3) % 1, s = Math.min(1, u * 8, (1 - u) * 8); a.position.x = b.position.x = -2.2 + u * 4.4; a.scale.setScalar(Math.max(.001, s)); b.scale.setScalar(Math.max(.001, s)); b.position.y = .02 + .42 * s; }); } });
-    K.label(1, 3.4, -.8, 'New AI product', 2, 18, -3); K.label(7.6, .1, 1.1, 'To market', 2.3, 6, -13); K.ground = -3.1;
+    K.ground = -3.1;
   }
 
   /* 04 Shape decisions with experienced peers: company leaders around one table, each linked to the company they run */
@@ -131,8 +129,6 @@ window.COSCENES = (() => {
       K.step(.9 + i * .12, x * 2.35, z * 2.35, () => { K.person(0, 0, { y: .16, m: you ? M.gold : i % 2 ? M.navy : M.steel, s: 1.2 }); });
       K.box(x * 1.22, 1.06, z * 1.22, .34, .025, .34, M.glass, .03).rotation.y = -a;
       K.line([[x * (Rr - 1.2), .06, z * (Rr - 1.2)], [x * 3.3, .06, z * 3.3]], 1.5 + i * .1, .06); }
-    const at = (i, r) => { const a = i / N * Math.PI * 2 + Math.PI / 12; return [Math.cos(a) * r, Math.sin(a) * r]; };
-    K.label(at(0, Rr)[0] + .76, .7, at(0, Rr)[1], 'Your company', 1.9, 17, 4);
   }
 
   const SCENES = [keep, reach, build, peers];
