@@ -12,8 +12,8 @@
 #view#view #top .hv-copy { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4.4vh, 44px); z-index: 3; pointer-events: none; }
 #view#view #top .hv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; align-items: end; }
 html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { max-width: none; margin: 0 !important; font-weight: 600; font-size: min(4.3vw, 62px) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; text-transform: uppercase; color: #0A1726; white-space: nowrap; }
-html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 span { display: block; font: inherit !important; letter-spacing: inherit !important; }
-#view .hv-l2 { color: #BF8C1A; }   /* solid gold from the first frame, deep enough to read on the pale city */
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 :is(span, em) { display: block; font: inherit !important; letter-spacing: inherit !important; }
+html body #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 em.hv-l2 { background: none !important; color: #BF8C1A !important; -webkit-text-fill-color: #BF8C1A !important; font-style: normal !important; }   /* solid gold from the first frame, deep enough to read on the pale city */
 
 /* the microscope and the brackets around chosen companies */
 #view .hv-br { position: absolute; }

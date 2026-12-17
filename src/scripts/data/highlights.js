@@ -152,6 +152,6 @@ Privacy *Policy*`;
     parts.forEach(([a, b], t) => { if (!t.data.slice(a, b).trim()) return; const r = document.createRange(); r.setStart(t, a); r.setEnd(t, b); const em = document.createElement('em'); em.className = 'gold-t'; r.surroundContents(em); });
   }
   // the two home headings that animate word by word carry their own gold word
-  const apply = root => root.querySelectorAll('h1, h2').forEach(h => { if (!h.closest('.sxh, #how, #rethink') && !h.querySelector('[class*="sxh-"]')) mark(h); });
+  const apply = root => root.querySelectorAll('h1, h2').forEach(h => { if (!h.closest('.sxh, #how, #rethink') && !h.querySelector('[class*="sxh-"], .hv-l2')) mark(h); });
   return { apply, mark };
 })();
