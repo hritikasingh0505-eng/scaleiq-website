@@ -565,8 +565,10 @@ function overview() {
   const s = PG().aboutStory;
   const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
   let h = phero({ crumb: [['Home', '/'], ['About']], titleHtml: E(s.hero.h), leads: [s.hero.p], viz: '<div class="co-viz ab-viz" id="v-about" role="img" aria-label="Separate tiles with company buildings and energy sites come together around one tower and form a single group"><canvas></canvas></div>', cls: 'co-head ab-head' });
-  h += sec(`<div class="wrap"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2><div>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
-    </div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+  // Why ScaleIQ exists: the two sides, and the bridge between them that rises from the ScaleIQ strip (.yx, polish.css)
+  const side = x => `<article class="yx-side"><img src="${x[2]}" width="396" height="346" alt="${E(x[3])}" decoding="async"><h3>${E(x[0])}</h3><p>${E(x[1])}</p></article>`;
+  h += sec(`<div class="wrap"><h2 class="rv">${E(s.why.h)}</h2><div class="yx" data-yx>${side(s.why.sides[0])}<div class="yx-mid" aria-hidden="true"><i class="yx-l"></i><i class="yx-r"></i><i class="yx-v"></i><b></b></div>${side(s.why.sides[1])}
+    <div class="yx-close">${E(s.why.close[0])} <em>${E(s.why.close[1])}</em>${E(s.why.close[2])}</div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec yx-sec' });
   // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
   const sd = s.sides;
   const tabs = `<div class="ab-tabs" data-abtabs>
@@ -1609,6 +1611,8 @@ function initPage(page) {
       rows.forEach((r, k) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = k; } });
       rows.forEach((r, k) => r.classList.toggle('on', k === best)); nr.style.setProperty('--n', best); };
     addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick(); });
+  // About, Why ScaleIQ exists: the bridge joins the two sides once both can be seen
+  $$('[data-yx]').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 55%', once: true, onEnter: () => el.classList.add('is-in') }));
   // About: diagrams and accents that start when they scroll into view
   $$('.ab-live').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('is-in') }));
   // counters
