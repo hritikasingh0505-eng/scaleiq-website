@@ -96,7 +96,7 @@ html body #view#view#view#view#view#view .lpn-num, html body #view#view#view#vie
 html body #view#view#view#view#view#view .lpn-lbl { display: block; text-wrap: balance !important; max-width: 26ch; margin: 0 auto; font-size: clamp(17px, 1.4vw, 20px) !important; line-height: 1.4 !important; font-weight: 500 !important; color: #0A1726 !important; }
 #view .lpn-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(40px, 4.6vw, 68px); }
 #view .lpn-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border-radius: 24px; padding: clamp(28px, 3.2vw, 48px); box-shadow: 0 0 0 1px rgba(70, 88, 110, .08), 0 30px 60px -42px rgba(10, 23, 38, .45); }
-html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h2 { margin: 0 !important; max-width: none !important; font-size: clamp(30px, 2.8vw, 40px) !important; line-height: 1.12 !important; color: #0A1726 !important; }
+html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h2 { margin: 0 !important; max-width: none !important; font-size: var(--fs-l) !important; line-height: 1.12 !important; color: #0A1726 !important; }
 html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card h3 { margin: 12px 0 0 !important; max-width: none !important; font-size: clamp(19px, 1.6vw, 22px) !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -.01em !important; color: #D8B25A !important; }
 html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card p { margin: 8px 0 24px !important; max-width: 50ch !important; line-height: 1.55 !important; color: #46586E !important; }
 #view .lpn-card .btn { margin-top: auto !important; }
