@@ -85,7 +85,7 @@ html body #view#view#view#view#view#view #model .sxm-tag { padding: 5px 12px !im
 
 /* Last homepage section: three numbers whose digits roll in, then the Leadership and People & Culture cards (sections/leadership.js) */
 #view > section#leaders.lpn { background: #F3F3F1; }
-#view .lpn-in { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 52px); }
+#view .lpn-in { box-sizing: border-box; max-width: calc(var(--frame) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }   /* the same edges as every section */
 #view .lpn-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
 #view .lpn-row li { margin: 0; padding: 0; }
 html body #view#view#view#view#view#view .lpn-num, html body #view#view#view#view#view#view .lpn-num * { font-family: var(--f-body) !important; font-size: clamp(80px, 9.4vw, 136px) !important; font-weight: 600 !important; line-height: 1.24 !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; color: #D8B25A !important; }
@@ -106,3 +106,6 @@ html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-car
 #view .sx-cs .sx-cs-link .arrow { transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) { #view .sx-cs .sx-cs-link:hover .arrow { translate: 5px 0; } }
 @media (prefers-reduced-motion: reduce) { #view .sx-cs .sx-cs-link .arrow { transition: none; translate: none; } }
+
+/* ---------- Company cards on phones and tablets: the same side margin as every section ---------- */
+html body .sx-linear #how .sx-cards { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
