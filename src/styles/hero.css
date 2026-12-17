@@ -107,8 +107,8 @@ html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-car
 @media (hover: hover) { #view .sx-cs .sx-cs-link:hover .arrow { translate: 5px 0; } }
 @media (prefers-reduced-motion: reduce) { #view .sx-cs .sx-cs-link .arrow { transition: none; translate: none; } }
 
-/* ---------- Company cards on phones and tablets: the same side margin as every section ---------- */
-html body .sx-linear #how .sx-cards { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+/* ---------- Company cards and their buttons on phones and tablets: the same side margin as every section ---------- */
+html.sx-linear body #how :is(.sx-cards, .sx-how-cta) { padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
 
 /* ---------- One section, one screen: these three fill the screen below the menu (desktop) ---------- */
 @media (min-width: 981px) {
