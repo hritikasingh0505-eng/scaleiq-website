@@ -9,9 +9,7 @@ Why energy companies *can't find them*
 How we build *the ScaleIQ platform*
 What our companies change *in energy operations*
 Companies in *the ScaleIQ group*
-Proven ROI *from our companies*
-Led by people *from inside energy*
-Small teams, *backed by a group*
+Proven results *from our companies*
 *ScaleIQ* in numbers
 We acquire and scale *domain-driven AI companies* for the global energy industry
 AI has moved *from pilots to production*

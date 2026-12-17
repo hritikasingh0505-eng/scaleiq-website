@@ -1,61 +1,38 @@
-/* Leadership · People & Culture · ScaleIQ in numbers — one section on light grey.
-   Left: the Leadership and People & Culture panels share one fixed space and crossfade (opacity only) on a
-   steady cycle; it pauses while hovered or focused, off screen, or in a hidden tab, and restarts cleanly from
-   Leadership when it comes back into view. The small indicators show the timing and switch panels.
-   Right: the four figures in a 2×2 grid, with the same count-up + drawing gold line as the Numbers section
-   (sxNumsInit in numbers.js drives both; it replays whenever you scroll back down to it). */
+/* ScaleIQ in numbers · Leadership · People & Culture: the last section of the homepage, on light grey.
+   Top: three numbers in a row. Each digit runs once through 0 to 9 and stops on its own value, left to right, faint at the start and solid
+   when it stops. It plays when the numbers come into view and again after a rest. Reduced motion: the numbers simply stand there.
+   Below: two cards of equal size, each with a name, one line, a short text and a button. */
 const SXLEAD = [
-  { k: 'Leadership', img: 'img/home-leadership-photo.jpg', pos: '50% 0%', h: 'Led by people from inside energy',
-    p: 'Our senior team has spent decades in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
-  { k: 'People &amp; Culture', hideLabel: true, img: 'img/home-culture-globe.jpg', pos: '50% 24%', h: 'Small teams, backed by a group',
-    p: 'Each company keeps small, accountable teams, with experts across the group to call on.', cta: ['Read about our culture', '#/about/join-us'] }
+  { k: 'Leadership', h: 'Led by people from inside energy', p: 'Our leaders have spent their careers in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
+  { k: 'People &amp; Culture', h: 'Small teams, backed by a group', p: 'Each company keeps its own leaders, team and way of working, with experts across the group to call on.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
-// Leadership panel: the five leaders' portraits (from scaleiqglobal.ogesone.com/people-culture/leadership); initials show if a photo can't load
-const sxLeadTeam = () => { const L = (window.CONTENT && CONTENT.leadership.leaders) || [], ph = (window.SXPG && SXPG.leadership.photos) || {};
-  return `<ul class="lps-team" aria-label="Leadership team">${L.map(([n, r], i) => `<li class="${i ? '' : 'lead'}"><span class="lps-ph">${ph[n] ? `<img src="${ph[n]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i aria-hidden="true">${n.split(' ').map(w => w[0]).join('')}</i></span><span class="lps-cap"><b>${n}</b><small>${r.replace('&', '&amp;')}</small></span></li>`).join('')}</ul>`; };
-const SXLEAD_STATS = [['715', 'Energy technology experts across the group'], ['250', 'Years of combined leadership experience in energy'], ['378', 'Projects delivered'], ['171', 'Customers in energy and related industries']];
-const sxLeadStats = () => `<section class="sx lps" id="leaders" data-scene="none" aria-label="Leadership, people and culture, and ScaleIQ in numbers">
-  <div class="lps-in">
-    <div class="lps-left">
-      <div class="lps-stack" aria-live="off">${SXLEAD.map((d, i) => `<article class="lps-panel${i ? '' : ' on'}" id="lps-p${i}"${i ? ' inert aria-hidden="true"' : ''}>
-        <div class="lps-media">${d.team ? sxLeadTeam() : `<img src="${d.img}" alt="" loading="lazy" decoding="async" style="object-position:${d.pos}">`}</div>
-        <div class="lps-body"><h2>${d.h}</h2><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></div>
-      </article>`).join('')}</div>
-      <div class="lps-ind" role="group" aria-label="Choose a panel">${SXLEAD.map((d, i) => `<button type="button" class="lps-dot${i ? '' : ' on'}" aria-controls="lps-p${i}" aria-pressed="${!i}"${d.hideLabel ? ` aria-label="${d.k}"` : ''}><span class="lps-fill"></span>${d.hideLabel ? '' : `<span class="lps-dl">${d.k}</span>`}</button>`).join('')}</div>
-    </div>
-    <div class="lps-right" id="numbers"><h2 class="sxn-sr">ScaleIQ in numbers</h2>
-      <ul class="lps-grid">${SXLEAD_STATS.map((s, i) => `<li style="--k:${i}"><span class="sxn-sr">${s[0]}+ ${s[1]}</span><strong aria-hidden="true"><span class="sxn-v" data-to="${s[0]}">${s[0]}</span>+</strong><span class="sxn-rail" aria-hidden="true"><i class="fill"></i><b class="head"></b><b class="bit"></b></span><span class="lps-lbl" aria-hidden="true">${s[1]}</span></li>`).join('')}</ul>
-    </div>
+const SXLEAD_STATS = [['250', 'Years of combined leadership experience in energy'], ['378', 'Projects delivered'], ['171', 'Customers in energy and related industries']];
+const sxLeadAt = k => `translateY(${(-k * 1.24).toFixed(2)}em)`;          // 1.24em = height of one digit in hero.css
+const sxLeadStats = () => { const strip = [...'01234567890123456789'].map(d => `<b>${d}</b>`).join('');
+  return `<section class="sx lpn" id="leaders" data-scene="none" aria-label="ScaleIQ in numbers, leadership, and people and culture">
+  <div class="lpn-in">
+    <ul class="lpn-row">${SXLEAD_STATS.map(s => `<li><span class="sxn-sr">${s[0]}+</span><span class="lpn-num" aria-hidden="true">${[...s[0]].map(d => `<span class="lpn-d" data-d="${d}"><i style="transform:${sxLeadAt(+d)}">${strip}</i></span>`).join('')}<span class="lpn-plus">+</span></span><span class="lpn-lbl">${s[1]}</span></li>`).join('')}</ul>
+    <div class="lpn-cards">${SXLEAD.map(d => `<article class="lpn-card"><h2>${d.k}</h2><h3>${d.h}</h3><p>${d.p}</p><a class="btn btn-lt" href="${d.cta[1]}">${d.cta[0]} <span class="arrow"></span></a></article>`).join('')}</div>
   </div>
-</section>`;
+</section>`; };
 function sxLeadInit() {
-  const root = document.getElementById('leaders'); if (!root || !root.classList.contains('lps')) return () => {};
-  const panels = [...root.querySelectorAll('.lps-panel')], dots = [...root.querySelectorAll('.lps-dot')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const HOLD = 5000;                                                     // time each panel stays before the crossfade
-  let cur = 0, timer = 0, onScreen = false, held = false, t0 = 0, left = HOLD;
-  const show = i => { cur = i; panels.forEach((p, k) => { const on = k === i; p.classList.toggle('on', on); p.toggleAttribute('inert', !on); p.setAttribute('aria-hidden', String(!on)); });
-    dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', String(k === i)); }); };
-  const running = () => onScreen && !held && !document.hidden && !reduce.matches;   // reduced motion: no automatic changes; the indicators still switch
-  const arm = ms => { clearTimeout(timer); timer = 0; root.style.setProperty('--lps-hold', `${ms}ms`);
-    root.classList.remove('lps-run'); void root.offsetWidth;                 // restart the indicator's fill
-    if (!running()) return; root.classList.add('lps-run'); t0 = performance.now(); left = ms;
-    timer = setTimeout(() => { timer = 0; show((cur + 1) % panels.length); arm(HOLD); }, ms); };
-  const pause = () => { if (!timer) return; clearTimeout(timer); timer = 0; left = Math.max(400, left - (performance.now() - t0)); root.classList.add('lps-paused'); };
-  const resume = () => { root.classList.remove('lps-paused'); if (running() && !timer) { if (root.classList.contains('lps-run')) { t0 = performance.now(); timer = setTimeout(() => { timer = 0; show((cur + 1) % panels.length); arm(HOLD); }, left); } else arm(HOLD); } };
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); arm(HOLD); }));
-  // held while a pointer is over the panels or keyboard focus is inside them, so nobody has to chase the text
-  const stack = root.querySelector('.lps-left');
-  const hold = v => { held = v; v ? pause() : resume(); };
-  stack.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
-  stack.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
-  stack.addEventListener('focusin', () => hold(true)); stack.addEventListener('focusout', e => { if (!stack.contains(e.relatedTarget)) hold(false); });
-  // off screen: stop; coming back: start cleanly from Leadership
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    const was = onScreen; onScreen = e.isIntersecting;
-    if (onScreen && !was) { root.classList.add('lps-snap'); show(0); void root.offsetWidth; root.classList.remove('lps-snap'); arm(HOLD); }
-    if (!onScreen) { clearTimeout(timer); timer = 0; root.classList.remove('lps-run', 'lps-paused'); } }), { threshold: .25 }) : null;
-  if (io) io.observe(root); else { onScreen = true; arm(HOLD); }
-  const vis = () => { if (document.hidden) pause(); else resume(); }; document.addEventListener('visibilitychange', vis);
-  return () => { clearTimeout(timer); if (io) io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+  const row = document.querySelector('#leaders .lpn-row');
+  if (!row || !row.animate || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  const ROLL = 1500, STEP = 420, NEXT = 260, REST = 5000;                 // one digit's roll · digit to digit · number to number · rest before it plays again
+  let timer = 0, anims = [], onScreen = false;
+  const stop = () => { clearTimeout(timer); anims.forEach(a => a.cancel()); anims = []; };
+  const play = first => {
+    stop(); const from = first ? 0 : 1;
+    row.querySelectorAll('li').forEach((li, n) => {
+      const opt = (k, easing = 'linear') => ({ duration: ROLL + k * 120, delay: n * NEXT + k * STEP, fill: first ? 'backwards' : 'none', easing });
+      li.querySelectorAll('.lpn-d').forEach((d, k) => { const v = +d.dataset.d;
+        anims.push(d.firstChild.animate([{ transform: sxLeadAt(v) }, { transform: sxLeadAt(v + 10) }], opt(k, 'cubic-bezier(.3, .1, .2, 1)')),
+          d.animate([{ opacity: from, offset: 0 }, { opacity: .12, offset: .16 }, { opacity: .3, offset: .5 }, { opacity: 1, offset: 1 }], opt(k))); });
+      anims.push(li.querySelector('.lpn-plus').animate([{ opacity: from }, { opacity: .08, offset: .2 }, { opacity: 1 }], opt(3)));
+    });
+    timer = setTimeout(() => play(false), ROLL + 360 + 3 * STEP + 2 * NEXT + REST);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting === onScreen) return; onScreen = e.isIntersecting; if (onScreen) play(true); else stop(); }), { threshold: .25 });
+  io.observe(row);
+  return () => { io.disconnect(); stop(); };
 }

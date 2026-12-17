@@ -25,7 +25,7 @@ html body #view#view section.lg-body { padding-top: 24px !important; }
 #view .lg-prose a, .lg-choice { color: #0A1726; text-decoration: underline; text-underline-offset: 3px; }
 .lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
 
-/* ---------- Closing band ("Let's scale with intelligence."): the same on every page ---------- */
+/* ---------- Closing band ("Tomorrow is built together."): the same on every page ---------- */
 html body #view#view#view > section#rethink { padding: clamp(48px, 4.4vw, 64px) 0 !important; }
 html body #view#view#view #rethink .rt-in { align-items: center; }
 html body #view#view#view #rethink h2 { font-size: var(--fs-l, 48px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
