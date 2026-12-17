@@ -1492,14 +1492,17 @@ function initToTop() {
   const b = document.createElement('button'); b.id = 'toTop'; b.type = 'button'; b.setAttribute('aria-label', 'Back to top');
   b.innerHTML = `<span class="tt-dial" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="tt-track" cx="18" cy="18" r="16"/><circle class="tt-fill" cx="18" cy="18" r="16" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><svg class="tt-arrow" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span><span class="tt-label">Top</span>`;
   document.body.appendChild(b);
-  const fill = b.querySelector('.tt-fill'); let queued = false, shown = false, lastOff = -1, lastLift = 0;
+  const fill = b.querySelector('.tt-fill'); let queued = false, shown = false, lastOff = -1, lastLift = 0, aside = false;
   const update = () => { queued = false; const de = document.documentElement, max = de.scrollHeight - innerHeight, y = scrollY;
     const on = y > innerHeight * .9; if (on !== shown) { shown = on; b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1; }
     const off = Math.round(C * (1 - (max > 0 ? Math.min(1, y / max) : 0)) * 10) / 10; if (off !== lastOff) { lastOff = off; fill.setAttribute('stroke-dashoffset', off); }
     // at the very end, sit just above the footer's last line (Terms · © · Privacy) instead of covering it
     const row = document.querySelector('#footer .copy'), gap = parseFloat(getComputedStyle(b).bottom) || 0;
     const lift = row ? Math.max(0, Math.round(innerHeight - row.getBoundingClientRect().top + 12 - gap)) : 0;
-    if (lift !== lastLift) { lastLift = lift; b.style.translate = lift ? `0 ${-lift}px` : ''; } };
+    if (lift !== lastLift) { lastLift = lift; b.style.translate = lift ? `0 ${-lift}px` : ''; }
+    // never on top of the hero line or the footer logo: step aside while they meet
+    const r = b.getBoundingClientRect(), hit = [...document.querySelectorAll('#sx-h1 > *, #wordmark')].some(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.width && q.right > r.left - 8 && q.left < r.right + 8 && q.bottom > r.top - 8 && q.top < r.bottom + 8; });
+    if (hit !== aside) { aside = hit; b.classList.toggle('aside', hit); } };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update, { passive: true }); addEventListener('hashchange', () => setTimeout(update, 60)); update();
   b.addEventListener('click', () => {
