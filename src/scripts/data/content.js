@@ -1067,7 +1067,7 @@ window.CONTENT = {
   "name": "ScaleIQ Oges",
   "d": "Brings deep data engineering and AI expertise purpose-built for upstream oil and gas operations. It enables energy companies to turn complex field, subsurface, and production data into actionable insights that improve performance, reliability, and decision-making.",
   "oges": {
-   "intro": "ScaleIQ acquires and grows energy-technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.",
+   "intro": "ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.",
    "tag": "OIL & GAS · FIRST TO JOIN",
    "name": "Oges",
    "d": "Oges builds software that keeps oil and gas operations running — trusted by public sector operators, drilling contractors, and service vendors across the industry. It's the proof of what a ScaleIQ company looks like in practice.",
