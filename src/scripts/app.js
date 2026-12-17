@@ -564,17 +564,16 @@ function overview() {
   // Copy lives in copy.js (P.aboutStory).
   const s = PG().aboutStory;
   const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
-  let h = sec(`<div class="wrap"><div class="vs-hero">${crumb([['Home', '/'], ['About']])}
-    <div class="vs-split"><h1 class="rv">${E(s.hero.h)}</h1><p class="lead rv">${E(s.hero.p)}</p></div></div></div>`, { cls: 'vs-hero-sec' });
-  h += sec(`<div class="wrap"><div class="vs-who"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
-    <div class="vs-who-img rv"><img src="img/about-gap.webp" alt="Three connected wheels: the ScaleIQ wheel joins founders and energy companies" loading="lazy"></div></div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
+  let h = phero({ crumb: [['Home', '/'], ['About']], titleHtml: E(s.hero.h), leads: [s.hero.p], viz: '<div class="co-viz ab-viz" id="v-about" role="img" aria-label="Separate tiles with company buildings and energy sites come together around one tower and form a single group"><canvas></canvas></div>', cls: 'co-head ab-head' });
+  h += sec(`<div class="wrap"><div class="vs-who-card rv"><h2>${E(s.why.h)}</h2><div>${s.why.p.map((x, i) => `<p${i === s.why.p.length - 1 ? ' class="vs-who-last"' : ''}>${E(x)}</p>`).join('')}</div>
+    </div></div>`, { id: 'ab-purpose', cls: 'vs-sec' });
   // How we close the gap: one tab per side. The visitor picks theirs and reads that side's whole story.
   const sd = s.sides;
   const tabs = `<div class="ab-tabs" data-abtabs>
       <div class="ab-tablist" role="tablist" aria-label="Who we work with">${sd.tabs.map((t, i) => `<button type="button" role="tab" id="ab-t-${t.id}" aria-controls="ab-p-${t.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.k)}</button>`).join('')}</div>
       ${sd.tabs.map((t, i) => `<div class="ab-panel" role="tabpanel" id="ab-p-${t.id}" aria-labelledby="ab-t-${t.id}" tabindex="0"${i ? ' hidden' : ''}>
         <div class="ab-pn-top"><span class="ab-pn-ico">${abIco(t.id === 'f' ? 'connect' : 'energy')}</span><h3 class="ab-pn-h">${E(t.sub)}</h3></div>
-        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who you are</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">What holds you back</span><p>${E(t.gap)}</p></div></div>
+        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who they are</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">What holds them back</span><p>${E(t.gap)}</p></div></div>
         <div class="ab-pn-r"><span class="ab-pn-k">What ScaleIQ brings</span><ul class="ab-pn-list">${t.brings.map(b => `<li><b>${E(b[0])}</b><p>${E(b[1])}</p></li>`).join('')}</ul>
           ${t.note ? `<p class="ab-pn-note">${E(t.note)}</p>` : ''}
           <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="#${t.cta[1]}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
@@ -583,7 +582,7 @@ function overview() {
   h += sec(`<div class="wrap vs-stack"><div class="vs-stack-l"><h2 class="rv">${E(s.model.h)}</h2><p class="lead rv">${E(s.model.p)}</p>
       <button type="button" class="btn btn-lt rv" data-to="ab-invest">${E(s.model.btn)} ${A}</button></div>
     <div class="vs-stack-r">${s.model.steps.map((x, i) => `<article class="vs-card ab-step" style="--i:${i}"><div class="ab-step-top"><span class="vs-n">${pad(i + 1)}</span><span class="ab-step-ico">${abIco(x[3])}</span></div><h3>${E(x[0])}</h3><p>${E(x[1])}</p><ul class="ab-chips">${x[2].map(c => `<li>${E(c)}</li>`).join('')}</ul></article>`).join('')}</div></div>`, { id: 'ab-model', cls: 'dark vs-dark', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(s.principles.h)}</h2><p class="lead rv">${E(s.principles.p)}</p></div><ol class="ab-plist">${s.principles.items.map((p, i) => `<li class="rv"><div class="ab-pl-t"><span class="ab-pl-n">${pad(i + 1)}</span><h3>${E(p[0])}</h3></div><p>${E(p[1])}</p></li>`).join('')}</ol></div>`, { id: 'ab-invest', cls: 'vs-sec' });
+  h += sec(`<div class="wrap"><div class="ab-stack-head"><h2 class="rv">${E(s.principles.h)}</h2>${s.principles.p ? `<p class="lead rv">${E(s.principles.p)}</p>` : ''}</div><div class="ab-look" data-ablook><div class="ab-lk-nb" aria-hidden="true"><div class="ab-lk-nr">${s.principles.items.map((p, i) => `<span>${pad(i + 1)}</span>`).join('')}</div></div><ol class="ab-lk-ls">${s.principles.items.map((p, i) => `<li class="ab-lk-it${i ? '' : ' on'}"><h3><b aria-hidden="true">${pad(i + 1)}</b>${E(p[0])}</h3><p>${E(p[1])}</p></li>`).join('')}</ol></div></div>`, { id: 'ab-invest', cls: 'vs-sec' });
   h += sec(`<div class="wrap">${secHead(E(s.proof.h))}<div class="ab-proof-n ab-live">${s.proof.nums.map(n => `<div class="ab-num rv"><strong><span class="cnt" data-to="${n[0]}">0</span><i>+</i></strong><span>${E(n[1])}</span></div>`).join('')}</div></div>`, { id: 'ab-proof', cls: 'vs-sec ab-proof-sec' });
   h += sec(`<div class="wrap"><div class="ab-lead rv"><div><h3>${E(s.lead.h)}</h3><p>${E(s.lead.p)}</p></div><div class="ab-lead-cta"><a class="btn btn-lt" href="#${s.lead.cta[1]}">${E(s.lead.cta[0])} ${A}</a><a class="btn btn-line" href="#${s.lead.cta2[1]}">${E(s.lead.cta2[0])} ${A}</a></div></div></div>`, { id: 'ab-leaders', cls: 'ab-lead-sec' });
   h = goldWords(h, ['ScaleIQ universe']);
@@ -1295,7 +1294,7 @@ function founders() {
   h += sec(`<div class="wrap"><ul class="kx-pact">${c.pact.map(p => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>${E(p[0])}</b><span>${E(p[1])}</span></div></li>`).join('')}</ul></div>`, { cls: 'kx-sec kx-pact-sec' });
   const ico = { keep: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', add: '<path d="M12 5v14M5 12h14"/>' };
   const col = (k, cls, arr) => `<div class="kx-col ${cls} rv"><span class="kx-k">${E(k)}</span><ul>${arr.map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico[cls]}</svg><div><b>${E(x[0])}</b><p>${E(x[1])}</p></div></li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead(E(c.sh))}<div class="kx-split">${col('Stays yours', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(E(c.sh))}<div class="kx-split">${col('Stays with the company', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.hk, c.hh, c.how);
   h += kxLetterSec('founders', c, 'fd-talk');
   h += kxFaq(c, 'fd');
@@ -1591,6 +1590,13 @@ function initPage(page) {
   // About: who-we-work-with tabs (click, or arrow keys between the two tabs)
   $$('[data-abtabs]').forEach(box => { const tabs = $$('[role=tab]', box), pick = t => tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
     tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); }); });
+  // About, What we look for: the number stays in the middle of the screen and rolls to the row level with it
+  $$('[data-ablook]').forEach(box => { const rows = $$('.ab-lk-it', box), nr = box.querySelector('.ab-lk-nr');
+    const pick = () => { if (!box.isConnected) { removeEventListener('scroll', pick); removeEventListener('resize', pick); return; }
+      const mid = innerHeight / 2; let best = 0, bd = Infinity;
+      rows.forEach((r, k) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      rows.forEach((r, k) => r.classList.toggle('on', k === best)); nr.style.setProperty('--n', best); };
+    addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick(); });
   // About: diagrams and accents that start when they scroll into view
   $$('.ab-live').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('is-in') }));
   // counters

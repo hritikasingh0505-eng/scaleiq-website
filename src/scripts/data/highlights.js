@@ -11,8 +11,8 @@ What our companies change *in energy operations*
 Companies in *the ScaleIQ group*
 Proven results *from our companies*
 *ScaleIQ* in numbers
-We acquire and scale *domain-driven AI companies* for the global energy industry
-AI has moved *from pilots to production*
+Specialist AI companies for energy, *in one group*
+Why *ScaleIQ exists*
 How we *close the gap*
 Acquire, federate, *re-rate*
 What we *look for*
@@ -124,7 +124,7 @@ From your problem to *the right specialists*
 Tell us what *you are working on*
 What energy teams *ask us first*
 Run your company. Grow it with *a group behind you.*
-What stays yours, *and what we add*
+What stays with the company, *and what ScaleIQ adds*
 From first conversation *to day one*
 Start a *confidential conversation*
 What founders *ask us first*

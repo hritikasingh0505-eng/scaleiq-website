@@ -135,7 +135,7 @@
 
   const html = `<section class="hero"><div class="wrap"><div class="txt">
   <h1><em class="gold-t">Enterprise scale</em> for specialist energy technology companies</h1>
-  <p>As the parent company, ScaleIQ partners with domain-led companies to expand enterprise market access, develop AI-led products and scale delivery. Each company continues to operate under its own brand and leadership.</p>
+  <p>ScaleIQ acquires specialist energy technology companies and gives them the reach, investment and delivery strength to compete for enterprise work. Each company keeps its name and its leaders.</p>
   <div class="btns"><a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
   <div class="viz" id="v-hero" role="img" aria-label="A specialist energy company on the coast, with gold lines reaching out to an offshore platform, a wind farm and a gas carrier"><canvas></canvas></div>
 </div></section>
@@ -176,7 +176,7 @@
 </div></section>
 
 <section class="oges" id="oges"><div class="wrap">
-  <div class="head"><h2>Oges: extending an established upstream business</h2><p>Oges brings deep expertise in upstream oil and gas. Its partnership with ScaleIQ, the parent company, is extending that expertise into new regions, client segments and AI services. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
+  <div class="head"><h2>Oges: extending an established upstream business</h2><p>Oges brings deep expertise in upstream oil and gas. As part of ScaleIQ, it now takes that expertise to new regions, new client segments and new AI services. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
   <div class="viz map" id="v-map" role="img" aria-label="Raised map showing India linked to the Middle East and Africa"><canvas></canvas><span class="tag hot" data-at="india">India</span><span class="tag" data-at="me">Middle East</span><span class="tag" data-at="africa">Africa</span></div>
   <dl class="shift">
     <div><dt>Geographic reach</dt><dd>India</dd><dd>India, the Middle East and Africa</dd></div>
@@ -207,6 +207,7 @@
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;
     const co = document.getElementById('v-company'); if (co && window.COTOWER) { stops.push(COTOWER(co)); return; }
+    const ab = document.getElementById('v-about'); if (ab && window.ABOUTHERO) { stops.push(ABOUTHERO(ab)); return; }
     const host = document.getElementById('growth'); if (!host) return;
     const css = document.querySelector('link[href*="growth-page.css"]').getAttribute('href');   // the link in index.html carries the build's ?v= version, so visitors always get the latest file
     ROOT = host.attachShadow({ mode: 'open' }); ROOT.innerHTML = `<link rel="stylesheet" href="${css}"><div class="igp" style="visibility:hidden">${html}</div>`;
