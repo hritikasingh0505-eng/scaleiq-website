@@ -1501,7 +1501,19 @@ function initToTop() {
     if (lift !== lastLift) { lastLift = lift; b.style.translate = lift ? `0 ${-lift}px` : ''; }
     // never on top of the hero line or the footer logo: step aside while they meet
     const r = b.getBoundingClientRect(), hit = [...document.querySelectorAll('#sx-h1 > *, #wordmark')].some(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.width && q.right > r.left - 8 && q.left < r.right + 8 && q.bottom > r.top - 8 && q.top < r.bottom + 8; });
-    if (hit !== aside) { aside = hit; b.classList.toggle('aside', hit); } };
+    // Our Companies and Impact & Growth: never on top of text. It leaves at once and comes back a moment after the text has passed
+    const text = !hit && on && overText(r); if (hit || text) { clearTimeout(back); back = 0; if (!aside) { aside = true; b.classList.add('aside'); } }
+    else if (aside && !back) back = setTimeout(() => { back = 0; aside = false; b.classList.remove('aside'); }, 250); };
+  let back = 0;
+  const overText = r => { if (!/^#\/about\/(companies|impact)\/?$/.test(location.hash)) return false;
+    const seen = new Set();
+    for (const fx of [0, .5, 1]) for (const fy of [0, .5, 1]) { const x = r.left + r.width * fx, y = r.top + r.height * fy;
+      let e = document.elementsFromPoint(x, y).find(n => !b.contains(n)); if (e && e.shadowRoot) e = e.shadowRoot.elementFromPoint(x, y);
+      const t = e && e.closest('p, li, h1, h2, h3, dt, dd, a, button'); if (!t || seen.has(t) || t.closest('#footer')) continue; seen.add(t);
+      const g = document.createRange(); g.selectNodeContents(t);
+      if ([...g.getClientRects()].some(q => q.width && q.right > r.left - 6 && q.left < r.right + 6 && q.bottom > r.top - 6 && q.top < r.bottom + 6)) return true; }
+    return false; };
+  setInterval(() => { if (shown && !document.hidden && /^#\/about\/(companies|impact)/.test(location.hash)) update(); }, 400);   // cards there also move on their own
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update, { passive: true }); addEventListener('hashchange', () => setTimeout(update, 60)); update();
   b.addEventListener('click', () => {
