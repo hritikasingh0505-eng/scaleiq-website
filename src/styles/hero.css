@@ -101,3 +101,8 @@ html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-car
 html body #view#view#view#view#view#view#view#view#view section#leaders .lpn-card p { margin: 8px 0 24px !important; max-width: 50ch !important; line-height: 1.55 !important; color: #46586E !important; }
 #view .lpn-card .btn { margin-top: auto !important; }
 @media (max-width: 860px) { #view .lpn-row { grid-template-columns: minmax(0, 1fr); gap: 28px; } #view .lpn-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Read case study: the arrow steps forward on hover ---------- */
+#view .sx-cs .sx-cs-link .arrow { transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) { #view .sx-cs .sx-cs-link:hover .arrow { translate: 5px 0; } }
+@media (prefers-reduced-motion: reduce) { #view .sx-cs .sx-cs-link .arrow { transition: none; translate: none; } }
