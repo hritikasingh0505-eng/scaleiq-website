@@ -4,7 +4,7 @@
    Change a heading's words? Change them here too. Called by the router each time a page opens. */
 window.SXGOLD = (() => {
   const H = `
-Why specialist companies *grow slowly*
+What specialist companies *need to grow*
 Why energy companies *can't find them*
 How we build *the ScaleIQ platform*
 What our companies change *in energy operations*
@@ -45,8 +45,8 @@ How we help at each stage of *oil and gas*
 From surface to reservoir, *every meter instrumented.*
 What we bring to *oil and gas*
 Oil and gas *case studies*
-Build your energy capability center *in India*
-How we help you build and run *a GCC*
+Build an energy capability center *in India*
+How we build *a GCC*
 One capability center, *connected to operations worldwide.*
 Why energy companies choose *ScaleIQ for GCCs*
 Related *case studies*
