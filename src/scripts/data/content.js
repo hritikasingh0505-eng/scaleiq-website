@@ -1070,7 +1070,7 @@ window.CONTENT = {
    "intro": "ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.",
    "tag": "OIL & GAS · FIRST TO JOIN",
    "name": "Oges",
-   "d": "Oges builds software that keeps oil and gas operations running — trusted by public sector operators, drilling contractors, and service vendors across the industry. It's the proof of what a ScaleIQ company looks like in practice.",
+   "d": "Oges builds software for oil and gas operations, used by public sector operators and oilfield service companies. Its products turn upstream domain knowledge into tools that field and office teams rely on.",
    "built_h": "What Oges has built",
    "prods": [
     "OgesOne",

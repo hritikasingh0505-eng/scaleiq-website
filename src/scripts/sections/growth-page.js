@@ -73,135 +73,76 @@
 
   function growth() {
 
-  /* ---------- 1 hero: a specialist company on the coast; its gold lines reach three energy markets, which then come to life ---------- */
-  later('v-hero', () => { const s = new Scene('v-hero'), SEA = '#6C8FB2', grow = (b, rise) => s.add(b, { rise });
-    s.add(m => { box(m, -8, -6, -1, 16, 12, .5, C.navy2); box(m, -8, -6, -.5, 16, 12, .3, SEA); box(m, -8, -6, -.2, 5.4, 12, .2, C.plate); box(m, -2.6, -6, -.2, .16, 12, .26, C.edge); road(m, [-3.5, -5.4], [-3.5, 5.4], .8); box(m, -2.6, 3.5, -.1, 3.4, .7, .24, C.pale); for (let x = -2; x < 1; x += .9) for (const y of [3.6, 4.1]) tube(m, [x, y, -.2], [x, y, 0], .06, C.steelD, 5); });
-    // the company: workshop, yard and mast
-    s.add(m => { tower(m, -7.2, .6, 2.9, 3, 2, { glass: C.navy2, lit: .2 }); box(m, -7.2, 3.62, 1.55, 2.9, .06, .32, C.gold, .4); tube(m, [-6.6, 1.2, 2], [-6.6, 1.2, 4.4], .05, C.steelD, 5); cyl(m, -6.6, 1.2, 4.3, .14, .18, C.gold, 10, .6); tank(m, -6.2, -2, .9, 1.2); tank(m, -6.2, -4.3, .9, 1.2); });
-    // gold lines leave the company one after another
-    const L = [[[-4.2, 2.4], [-1, 2.4], [-1, .2], [2, .2]], [[-4.2, 1.6], [-1.8, 1.6], [-1.8, -4.4], [6.4, -4.4]], [[-4.2, 3.1], [-3, 3.1], [-3, 3.85], [.7, 3.85]]], at = [.5, 1.7, 2.9], Z = [-.12, -.12, .22];
-    L.forEach((p, i) => { const q = p.map(([x, y]) => [x, y, i === 2 ? .2 : .06]), len = 14; for (let k = 0; k < len; k++) { const a = pointAt(q, k / len), b = pointAt(q, (k + 1) / len), st = at[i] + k * .07, c = []; // keep corners square
-        c.push(a); p.forEach(([x, y]) => { if ((x - a[0]) * (x - b[0]) <= 0 && (y - a[1]) * (y - b[1]) <= 0 && Math.abs(a[0] - b[0]) > .01 && Math.abs(a[1] - b[1]) > .01) c.push([x, y, a[2]]); }); c.push(b); s.add(m => strip(m, c, .06, a[2] + .02), { hide: t => t < st }); }
-      s.flow(q.map(v => [v[0], v[1], v[2] + .1]), 2, .13, .15, { hide: t => t < at[i] + 1.4 }); });
-    // offshore platform
-    grow(m => { const x = 3.6, y = .2; for (const a of [-1.2, 1.2]) for (const b of [-1.2, 1.2]) tube(m, [x + a * 1.15, y + b * 1.15, -.2], [x + a, y + b, 2], .13, C.gold, 8); for (const a of [-1.2, 1.2]) { tube(m, [x - 1.3, y + a * 1.1, .2], [x + 1.2, y + a, 1.8], .05, C.steelD, 5); tube(m, [x + a * 1.1, y - 1.3, .2], [x + a, y + 1.2, 1.8], .05, C.steelD, 5); }
-      box(m, x - 1.7, y - 1.7, 1.9, 3.4, 3.4, .24, C.white); box(m, x - 1.5, y - 1.5, 2.14, 1.3, 2.6, .9, C.navy2); box(m, x - 1.5, y + 1.12, 2.5, 1.3, .04, .26, C.gold, .5); box(m, x - 1.7, y - 1.7, 3.04, 1.7, 1.7, .12, C.pale); cyl(m, x - .85, y - .85, 3.17, .6, .04, C.gold, 24);
-      const P = (a, b, k) => [x + .8 + a * .6 * (1 - k * .7), y + b * .6 * (1 - k * .7), 2.14 + k * 3.6]; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { tube(m, P(a, b, 0), P(a, b, 1), .05, C.navy2, 5); for (let i = 0; i < 5; i++) { tube(m, P(a, b, i / 5), P(-b, a, (i + 1) / 5), .025, C.steelD, 4); tube(m, P(a, b, (i + 1) / 5), P(-b, a, (i + 1) / 5), .025, C.steelD, 4); } } box(m, x + .55, y - .25, 5.7, .5, .5, .22, C.gold); }, at[0] + 1);
-    // wind farm: the blades keep turning
-    [.6, 3.5, 6.4].forEach((x, i) => { const y = -4.4, h = 5.2, st = at[1] + .7 + i * .35; grow(m => { cyl(m, x, y, -.2, .42, .4, C.gold, 18); lathe(m, x, y, [[.17, 0], [.09, h]], C.white, 14); box(m, x - .14, y - .4, h - .05, .28, .8, .28, C.white); }, st);
-      s.add(m => { const q = ISO3D.hex('#8FA3BA'); for (let k = 0; k < 3; k++) { const a = k * 2.0944, c = Math.cos(a), n = Math.sin(a), p = (u, v) => [u * c - v * n, u * n + v * c, 0]; m.quad(p(0, -.07), p(.7, -.17), p(.7, .1), p(0, .07), q, .12); m.quad(p(.7, -.17), p(2.15, -.03), p(2.15, .03), p(.7, .1), q, .12); } cyl(m, 0, 0, -.13, .12, .26, C.gold, 12, .3); },
-        { free: 1, hide: t => t < st + .9, at: t => { const k = ease((t - st - .9) / .7), a = t * 1.1 + i * .8, c = Math.cos(a) * k, n = Math.sin(a) * k; return new Float32Array([c, n, 0, 0, -n, c, 0, 0, 0, 0, 1, 0, x, h + .1, y + .5, 1]); } }); });
-    s.add(m => box(m, .6, -4.4, 7.4, .1, .1, .1, C.white), { hide: () => true }); // room for the blade tips
-    // gas carrier comes in to the jetty
-    s.add(m => { const q = ISO3D.hex(C.navy), g = ISO3D.hex(C.white), H = [[-2.3, -.65], [1.6, -.65], [2.6, 0], [1.6, .65], [-2.3, .65]]; H.forEach(([a, b], i) => { const [c, d] = H[(i + 1) % 5]; m.quad([a, -.2, b], [c, -.2, d], [c, .55, d], [a, .55, b], q, 0); m.tri([0, .55, 0], [c, .55, d], [a, .55, b], g, 0); }); box(m, -2.25, .655, .25, 3.8, .02, .1, C.gold, .4);
-      for (const x of [-.7, .35, 1.4]) lathe(m, x, 0, [[.46, .5], [.46, .72], [.38, .95], [.2, 1.1], [0, 1.15]], C.pale, 20); box(m, -2.1, -.5, .55, .8, 1, .9, C.white); box(m, -1.29, -.42, 1.1, .02, .84, .18, C.glass); box(m, -1.95, -.2, 1.45, .35, .4, .4, C.gold); }, { free: 1, at: t => mat(5.2 - 1.6 * ease((t - 1) / 4), Math.sin(t * .9) * .03, 4.3) });
-    s.run(); });
-  /* ---------- 3 identity: one panel open at a time ---------- */
+  /* ---------- 1 hero: drawn by growth-hero.js ---------- */
+  if (window.GROWTHHERO) stops.push(GROWTHHERO(ROOT.getElementById('v-hero')));
+  /* ---------- 2 what ScaleIQ adds: one panel open at a time ---------- */
   { const it = [...ROOT.querySelectorAll('.op-i')], bs = it.map(x => x.firstElementChild), open = i => it.forEach((x, k) => { x.classList.toggle('on', k === i); bs[k].setAttribute('aria-expanded', k === i); });
     bs.forEach((b, i) => { b.addEventListener('click', () => open(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (i + d + it.length) % it.length; open(k); bs[k].focus(); }); }); }
+  /* ---------- 5 Oges: one picture for each result, all three on the same size of ground ---------- */
+  const PIC = { rect: [-10.7 * U, -8.2 * U, 21.4 * U, 15.1 * U] }, ground = m => { box(m, -6, -6, -.6, 12, 12, .4, C.edge); box(m, -5.88, -5.88, -.2, 11.76, 11.76, .2, C.plate); };
+  // an oil field: a pad with a pump on it
+  const pump = (m, x, y) => { box(m, x - 1.15, y - .8, 0, 2.3, 1.6, .1, C.pale); box(m, x - .85, y - .24, .1, 1.5, .48, .12, C.steelD); for (const d of [-.2, .2]) { tube(m, [x - .3, y + d, .2], [x, y, 1.3], .05, C.navy2, 6); tube(m, [x + .3, y + d, .2], [x, y, 1.3], .05, C.navy2, 6); }
+    tube(m, [x - .85, y, 1.18], [x + .78, y, 1.46], .085, C.navy, 8); box(m, x + .7, y - .1, 1.05, .2, .2, .56, C.gold, .15); tube(m, [x + .82, y, .1], [x + .82, y, 1.1], .025, C.steelD, 5); box(m, x - .95, y - .2, .5, .34, .4, .56, C.navy2); tube(m, [x - .82, y, .9], [x - .82, y, 1.2], .035, C.steelD, 5); };
+  later('v-p1', () => { const s = new Scene('v-p1', PIC), F = [[0, -4.4], [4.4, -4.4], [4.4, 0], [4.4, 4.4], [0, 4.4], [-4.4, 4.4], [-4.4, 0], [-4.4, -4.4]];
+    s.add(ground).add(m => { tower(m, -1.3, -1.3, 2.6, 2.6, 3, { glass: C.navy2, lit: .35 }); });
+    F.forEach(([x, y], i) => { const q = x && y ? [[0, Math.sign(y) * 2.4], [x * .55, Math.sign(y) * 2.4], [x * .55, y], [x, y]] : [[0, 0], [x, y]]; s.add(m => pump(m, x, y)).add(m => strip(m, q, .05, .06)).flow((x && y ? [[0, 0], ...q] : q).map(([a, b]) => [a, b, .12]).reverse(), 1, .14 + (i % 3) * .02, .13); });
+    s.run(); });
+  later('v-p2', () => { const s = new Scene('v-p2', { rect: [-10.7 * U, -7.9 * U, 21.4 * U, 15.8 * U] }), A = 4.7, T = 1.1, H = [[0, '#D9C9A3'], [.7, '#B7A98C'], [1.45, '#8E9BAC'], [2.3, C.gold], [2.95, C.glass2], [3.5, C.navy2], [4, null]], wave = (u, k) => k === 0 || k === 6 ? 0 : Math.sin(u * .42 + .5) * .34 + Math.sin(u * .9 + k * .6) * .07;
+    s.add(m => { const n = 36, at = (i, k) => { const t = i / n * 4 * A, u = t - 2 * A, z = T - H[k][0] + wave(u, k); return t < 2 * A ? [-A + t, z, A] : [A, z, A - (t - 2 * A)]; }; // the two cut faces, unrolled from the left corner to the right one
+      for (let k = 0; k < 6; k++) for (let i = 0; i < n; i++) m.quad(at(i, k + 1), at(i + 1, k + 1), at(i + 1, k), at(i, k), ISO3D.hex(H[k][1]), k === 3 ? .18 : 0); box(m, -A, -A, T, 2 * A, 2 * A, .16, C.plate); });
+    s.add(m => { const r = new Mesh(); rig(r, 0, 0, 5); for (let i = 0; i < r.p.length; i += 3) m.p.push(r.p[i] - 1.6, r.p[i + 1] + T + .16, r.p[i + 2] - .5); m.n.push(...r.n); m.c.push(...r.c); tank(m, 3.4, -3.2, .7, .9 + T); tank(m, 3.4, -1.4, .7, .9 + T); strip(m, [[-1.6, 1], [-1.6, A]], .07, T + .22); });
+    // sensors on the ground and the well that leads to the gold layer
+    s.add(m => { for (let i = 0; i < 6; i++) { cyl(m, -3.9 + i * 1.5, 3.9, T + .16, .13, .16, C.gold, 12, .4); cyl(m, 3.9, 3.9 - i * 1.5 + (i ? 0 : -9), T + .16, .13, .16, C.gold, 12, .4); } });
+    const w = [[-1.6, A + .06, T + .2], [-1.6, A + .06, -1], [-1.2, A + .06, -1.45], [2.6, A + .06, -1.25]]; s.add(m => { for (let i = 0; i < 3; i++) tube(m, w[i], w[i + 1], .075, C.white, 8); }).flow(w.map(([x, y, z]) => [x, y + .06, z]).reverse(), 3, .2, .15); s.run(); });
+  later('v-p3', () => { const s = new Scene('v-p3', PIC), R = 4.3, loop = [[-R, -R, 0], [R, -R, 0], [R, R, 0], [-R, R, 0], [-R, -R, 0]], turn = u => pointAt(loop, ((u % 1) + 1) % 1);
+    s.add(ground).add(m => { for (let i = 0; i < 4; i++) road(m, loop[i], loop[i + 1], 2); for (let i = 0; i < 4; i++) for (let k = 1; k < 9; k++) { const [x, y] = pointAt([loop[i], loop[i + 1]], k / 9), h = i % 2; box(m, x - (h ? .04 : .26), y - (h ? .26 : .04), .03, h ? .08 : .52, h ? .52 : .08, .02, C.gold, .3); } });
+    s.add(m => { tower(m, -2.5, -2.3, 2.9, 2, 2, { lit: .25 }); tank(m, 1.9, -1.4, .75, 1.3); tank(m, 1.9, .6, .75, 1.3); box(m, -2.5, .9, 0, 3, 1.5, .08, C.pale); for (let i = 0; i < 4; i++) box(m, -2.4 + i * .95, .95, .08, .05, 1.4, .02, C.gold, .3); });
+    [0, .25, .5, .75].forEach(o => s.add(m => truckMesh(m), { free: 1, at: t => { const u = t * .035 + o + .1, a = turn(u - .008), b = turn(u + .008), p = turn(u); return mat(p[0], .04, p[1], .78, .78, .78, Math.atan2(a[1] - b[1], b[0] - a[0])); } })); s.run(); });
 
-  /* ---------- 4 capabilities: two gold lines weave past the three points, across on wide screens and down on small ones ---------- */
-  { const ul = ROOT.querySelector('.abc'), li = [...ul.querySelectorAll('li')], svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); ul.prepend(svg);
-    const draw = () => { const tall = innerWidth < 1000, [g, G, rc, rb] = tall ? [11, 21, 30, 17] : [18, 36, 40, 25], W = ul.clientWidth, H = ul.clientHeight;
-      // u runs along the row of points, v runs across it
-      const box = li.map(x => { const a = [x.offsetLeft, x.offsetLeft + x.offsetWidth], b = [x.offsetTop, x.offsetTop + x.offsetHeight]; return tall ? [...b, ...a] : [...a, ...b]; });
-      const P = (u, v) => tall ? `${v} ${u}` : `${u} ${v}`, ring = (i, o) => { const [a, b, c, d] = box[i]; return { a: a - o, b: b + o, c: c - o, d: d + o, r: rc + o }; }, arc = (r, s, u, v) => `A${r} ${r} 0 0 ${tall ? 1 - s : s} ${P(u, v)}`;
-      const weave = (o, from, to) => { const [x, y, z] = o.map((k, i) => ring(i, k)); return `M${P(from, x.d)}L${P(x.a + x.r, x.d)}` + arc(x.r, 1, x.a, x.d - x.r) + `L${P(x.a, x.c + x.r)}` + arc(x.r, 1, x.a + x.r, x.c) + `L${P(x.b - x.r, x.c)}` + arc(x.r, 1, x.b, x.c + x.r)
-        + `L${P(y.a, y.d - y.r)}` + arc(y.r, 0, y.a + y.r, y.d) + `L${P(y.b - y.r, y.d)}` + arc(y.r, 0, y.b, y.d - y.r)
-        + `L${P(z.a, z.c + z.r)}` + arc(z.r, 1, z.a + z.r, z.c) + `L${P(z.b - z.r, z.c)}` + arc(z.r, 1, z.b, z.c + z.r) + `L${P(z.b, z.d - z.r)}` + arc(z.r, 1, z.b - z.r, z.d) + `L${P(to, z.d)}`; };
-      const mid = i => (box[i][0] + box[i][1]) / 2, s = box[0][1] - rc, t = box[2][0] + rc, at = (u, v) => { const [x, y] = P(u, v).split(' '); return `cx="${x}" cy="${y}"`; };
-      svg.setAttribute('width', W); svg.setAttribute('height', H);
-      svg.innerHTML = `<path d="${weave([g, G, g], s, t)}"/><path d="${weave([G, g, G], mid(0), mid(2))}"/><circle class="dot" ${at(s, box[0][3] + g)} r="6"/><circle class="dot" ${at(t, box[2][3] + g)} r="6"/>`
-        + [0, 1, 2].map(i => { const [x, y] = P(mid(i), box[i][3] + G).split(' '), k = i === 1 ? ' b' : ''; return `<circle class="let${k}" cx="${x}" cy="${y}" r="${rb}"/><text class="${k.trim()}" x="${x}" y="${+y + 8}">${'ABC'[i]}</text>`; }).join(''); };
-    const ro = new ResizeObserver(draw); ro.observe(ul); stops.push(() => ro.disconnect()); }
-  /* ---------- 5 Oges: raised map, north at the top ---------- */
-  later('v-map', () => { const L = { africa: [[-17, 21], [-16, 15], [-17, 12.5], [-13, 9], [-8, 4.5], [-3, 5], [2, 6], [5, 4.5], [9, 4], [9.5, 1], [9, -1], [12, -5], [13.5, -9], [12, -17], [15, -27], [18, -33], [20, -35], [26, -34], [31, -30], [33, -26], [35.5, -24], [35, -20], [40.5, -15.5], [40.5, -10.5], [39, -6], [41.5, -2], [46, 2.5], [51, 11.5], [44, 11], [43, 12], [39.5, 15.5], [37, 21], [34, 27], [32.5, 30], [32, 31.3], [25, 31.7], [20, 31], [19, 30.3], [15, 32.3], [11, 33.5], [10.5, 37], [3, 37], [-2, 35.2], [-6, 35.8], [-9.5, 31], [-13, 27.7]],
-      mada: [[44, -25], [47, -25], [50, -16], [49.3, -12], [44.5, -17], [43.5, -22]],
-      me: [[34.5, 31], [36, 36.5], [42, 37.2], [45, 39], [48.5, 38.5], [50, 37], [54, 37], [60.5, 36.5], [61, 31], [61.5, 25.2], [57, 27], [52, 27.5], [49, 30], [48, 29.8], [50, 26.5], [51.5, 24.5], [54, 24.2], [56, 26], [56.5, 24.5], [59.8, 22.5], [57.5, 19], [52, 15.5], [45, 12.8], [43, 13], [42.5, 16.5], [39, 21], [35, 28]],
-      india: [[68.5, 23.7], [71, 24.5], [70, 28], [74, 31.5], [73, 36.8], [80, 35.8], [79, 31], [81, 30], [84, 27.5], [88, 26.5], [92, 27.8], [97, 28.5], [95, 26], [93, 22.5], [91.5, 23], [92, 25], [89, 25.5], [88.5, 22], [87, 21], [82, 16.5], [80, 13.5], [79.8, 10.3], [77.5, 8], [76, 10], [73, 16], [72.7, 20.5], [70, 21]] };
-    const inside = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
-    const K = .25, g = (lon, lat, z = 0) => { const e = (lon - 38) * K, n = -lat * K * 1.25; return [(e + n) * .7071, (n - e) * .7071, z]; }; // turned so that north points up the screen
-    const H = { india: [1.15, C.gold], me: [.7, C.glass], africa: [.5, '#9FB0C4'], mada: [.5, '#9FB0C4'] }, s = new Scene('v-map', { still: true, tags: { india: g(88, 34, 1.4), me: g(46, 33, 1.6), africa: g(12, 14, 1.2) } });
-    Object.keys(L).forEach((k, n) => s.add(m => { let r = 0; for (let y = -36; y < 40; y += 1.5, r++) for (let x = -18 + (r % 2) * .95; x < 98; x += 1.9) if (inside(L[k], x, y)) { const [a, b] = g(x, y); cyl(m, a, b, 0, .235, H[k][0] + rnd(x * 3 + y) * .14, H[k][1], 6, k === 'india' ? .1 : 0); } }, { rise: k === 'india' ? 0 : .8 + n * .35 }));
-    [[[51, 25], .75, 1.6], [[32, 2], .55, 2.4]].forEach(([q, z, st]) => { const p = arcPts(g(77, 20, 1.3), g(...q, z), 2.6); s.add(m => line3(m, p, .045), { hide: t => t < st }); }); s.run(); });
-
-  /* ---------- 6 the ScaleIQ universe: the parent company at the center, its companies around it ---------- */
-  later('v-uni', () => { const S = [[0, 0], [10.5, -3], [-3, -10.5], [-10.5, 3], [3, 10.5]], T = [4.4, 5.6, 5.2, 4.6, 3.6], s = new Scene('v-uni', { still: true, bg: [.07, .13, .2], tags: { scaleiq: [0, 0, 9.8], oges: [-10.5, 3, 6.9], you: [10.5, -3, 7.2] } });
-    S.forEach(([x, y], i) => s.add(m => { cyl(m, x, y, -.7, 3.7, .5, C.navy2, 48); cyl(m, x, y, -.2, 3.5, .2, i < 2 || i === 3 ? C.plate : '#8C9DB1', 48); cyl(m, x, y, -.26, 3.74, .07, C.gold, 48, i < 2 || i === 3 ? .4 : 0, false);
-      if (i === 0) { tower(m, x - 1.9, y - 1.9, 3.8, 3.8, 8, { glass: C.navy2, lit: .25 }); sign(m, 'SCALEIQ', x, y + 1.96, 6.5, .12); } if (i === 1) { tower(m, x - 1.4, y - 1.6, 2.2, 3, 5); tower(m, x + .8, y - 1, 1.4, 2.4, 3, { glass: C.navy2 }); }
-      if (i === 2) { tower(m, x - 1.8, y - 1.4, 3.6, 2, 4); } if (i === 3) { tower(m, x - 1.5, y - 1.5, 3, 3, 5, { glass: C.glass, lit: .2 }); sign(m, 'OGES', x, y + 1.56, 3.8, .12); } if (i === 4) { tower(m, x - 2, y - 1.2, 4, 2.4, 2); } }, { rise: i * .4, dim: i < 2 || i === 3 ? 0 : .5 }));
-    [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [2, 3], [3, 4], [4, 1]].forEach(([a, b], i) => { const A = S[a], B = S[b], l = Math.hypot(A[0] - B[0], A[1] - B[1]), u = (B[0] - A[0]) / l * 3.6, v = (B[1] - A[1]) / l * 3.6, p = [[A[0] + u, A[1] + v, -.1], [B[0] - u, B[1] - v, -.1]], st = 1.6 + i * .25; s.add(m => line3(m, p, .06), { hide: t => t < st }); }); s.run(); });
   }
 
   const html = `<section class="hero"><div class="wrap"><div class="txt">
   <h1><em class="gold-t">Enterprise scale</em> for specialist energy technology companies</h1>
-  <p>ScaleIQ acquires specialist energy technology companies and gives them the reach, investment and delivery strength to compete for enterprise work. Each company keeps its name and its leaders.</p>
+  <p>ScaleIQ acquires established companies with proven technology and provides the market reach, investment and project capacity they need to secure larger contracts.</p>
   <div class="btns"><a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
-  <div class="viz" id="v-hero" role="img" aria-label="A specialist energy company on the coast, with gold lines reaching out to an offshore platform, a wind farm and a gas carrier"><canvas></canvas></div>
+  <div class="viz" id="v-hero" role="img" aria-label="A specialist company's glass tower on the waterfront, with an offshore platform, a wind farm and a gas carrier around it"><canvas></canvas></div>
 </div></section>
 
 <section class="limit"><div class="wrap">
-  <div class="head"><h2>From specialist strength <em class="gold-t">to enterprise scale</em></h2><p>Deep domain expertise earns client trust. Competing for major energy programs also demands commercial scale, market coverage and AI investment, which are difficult to build independently.</p></div>
-  <div class="grow"><svg class="art" viewBox="0 0 570 462" aria-hidden="true"><circle cx="230" cy="235" r="224" fill="#fff" class="rim"/><circle cx="230" cy="290" r="170" fill="#EEF2F7"/><circle cx="230" cy="345" r="115" fill="#F5E6C1"/><circle cx="230" cy="400" r="60" fill="#D8B25A"/><text x="230" y="395">Specialist</text><text x="230" y="417">strength</text><path d="M264 65H560"/><circle cx="560" cy="65" r="5" fill="#D8B25A"/><svg x="209" y="44" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 43h38M9 43V25h9v18M19.500 43V15h9v28M30 43V5h9v38M33 12h3M33 19h3M33 26h3M33 33h3M22.500 22h3M22.500 29h3"/></svg><path d="M264 175H560"/><circle cx="560" cy="175" r="5" fill="#D8B25A"/><svg x="209" y="154" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 5 8.500 12 8.500 19S30 38 24 43c-6-5-8.500-12-8.500-19S18 10 24 5zM8 14.500h32M8 33.500h32"/></svg><path d="M264 285H560"/><circle cx="560" cy="285" r="5" fill="#D8B25A"/><svg x="209" y="264" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 4v7M24 4v7M30 4v7M18 37v7M24 37v7M30 37v7M4 18h7M4 24h7M4 30h7M37 18h7M37 24h7M37 30h7M17 30l4-12 4 12M18.500 26.500h5M30 18v12"/></svg><path d="M300 400H560"/><circle cx="560" cy="400" r="5" fill="#D8B25A"/></svg><ol>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 43h38M9 43V25h9v18M19.500 43V15h9v28M30 43V5h9v38M33 12h3M33 19h3M33 26h3M33 33h3M22.500 22h3M22.500 29h3"/></svg><h3>Commercial scale</h3><p>Large energy companies award work through major tenders and look for partners with the scale to deliver.</p></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 5 8.500 12 8.500 19S30 38 24 43c-6-5-8.500-12-8.500-19S18 10 24 5zM8 14.500h32M8 33.500h32"/></svg><h3>Market coverage</h3><p>An enterprise sales organization with international reach takes years to establish.</p></li>
-    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 4v7M24 4v7M30 4v7M18 37v7M24 37v7M30 37v7M4 18h7M4 24h7M4 30h7M37 18h7M37 24h7M37 30h7M17 30l4-12 4 12M18.500 26.500h5M30 18v12"/></svg><h3>AI investment</h3><p>New AI products require sustained capital before they generate commercial returns.</p></li>
-    <li class="core">ScaleIQ brings these capabilities to specialist companies while preserving the strengths that differentiate them.</li>
-  </ol></div>
-</div></section>
-
-<section class="keep"><div class="wrap">
-  <div class="head"><h2>Growth that <em class="gold-t">preserves identity</em></h2><p>Portfolio companies join ScaleIQ with established market credibility. The foundations of that credibility remain in place.</p></div>
+  <div class="head"><h2>Building on <em class="gold-t">specialist strength</em></h2><p>Specialist companies earn client trust through the quality of their work. Larger projects also require scale, and ScaleIQ helps each company build it.</p></div>
   <div class="op"><div class="op-row">
-    <div class="op-i on"><button type="button" class="op-b" id="op-b0" aria-expanded="true" aria-controls="op-p0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM8.5 8.5h.01"/></svg><span>Brand</span></button>
-      <div class="op-p" id="op-p0" role="region" aria-labelledby="op-b0"><div><h3>Brand</h3><p>The company continues to serve the market under its established name.</p><b>What stays in place</b><ul><li>Company name</li><li>Market presence</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9l7 8-8 8-8-7zM8.5 8.5h.01"/></svg></div></div>
-    <div class="op-i"><button type="button" class="op-b" id="op-b1" aria-expanded="false" aria-controls="op-p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.400 2 7 6"/></svg><span>Leadership</span></button>
-      <div class="op-p" id="op-p1" role="region" aria-labelledby="op-b1"><div><h3>Leadership</h3><p>The existing leadership team continues to run the business.</p><b>What stays in place</b><ul><li>Existing leadership team</li><li>Day-to-day direction of the business</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.400 2 7 6"/></svg></div></div>
-    <div class="op-i"><button type="button" class="op-b" id="op-b2" aria-expanded="false" aria-controls="op-p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9.500h8M8 12.500h5"/></svg><span>Client relationships</span></button>
-      <div class="op-p" id="op-p2" role="region" aria-labelledby="op-b2"><div><h3>Client relationships</h3><p>Accounts remain with the teams that understand each client's operations.</p><b>What stays in place</b><ul><li>Established account teams</li><li>Knowledge of each client's operations</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9.500h8M8 12.500h5"/></svg></div></div>
-    <div class="op-i"><button type="button" class="op-b" id="op-b3" aria-expanded="false" aria-controls="op-p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V6zM9 12l2.200 2.200L15.200 10"/></svg><span>Intellectual property</span></button>
-      <div class="op-p" id="op-p3" role="region" aria-labelledby="op-b3"><div><h3>Intellectual property</h3><p>Proprietary products and technical knowledge remain with the company.</p><b>What stays in place</b><ul><li>Proprietary products</li><li>Technical knowledge</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V6zM9 12l2.200 2.200L15.200 10"/></svg></div></div>
-    <div class="op-i"><button type="button" class="op-b" id="op-b4" aria-expanded="false" aria-controls="op-p4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Delivery</span></button>
-      <div class="op-p" id="op-p4" role="region" aria-labelledby="op-b4"><div><h3>Delivery</h3><p>Domain specialists retain leadership of project delivery.</p><b>What stays in place</b><ul><li>Specialist-led projects</li><li>Domain expertise within delivery teams</li></ul></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div></div>
+    <div class="op-i on"><button type="button" class="op-b" id="op-b0" aria-expanded="true" aria-controls="op-p0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/></svg><span>Scalable delivery</span></button>
+      <div class="op-p" id="op-p0" role="region" aria-labelledby="op-b0"><div><h3>Scalable delivery</h3><p>AI in everyday delivery work helps teams take on larger projects and maintain consistent quality.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/></svg></div></div>
+    <div class="op-i"><button type="button" class="op-b" id="op-b1" aria-expanded="false" aria-controls="op-p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span>Enterprise market access</span></button>
+      <div class="op-p" id="op-p1" role="region" aria-labelledby="op-b1"><div><h3>Enterprise market access</h3><p>ScaleIQ's sales team introduces each company to larger clients and helps it bid for major projects in new regions.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg></div></div>
+    <div class="op-i"><button type="button" class="op-b" id="op-b2" aria-expanded="false" aria-controls="op-p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10.500 10.500h3v3h-3zM10 7V3.500M14 7V3.500M10 20.500V17M14 20.500V17M7 10H3.500M7 14H3.500M20.500 10H17M20.500 14H17"/></svg><span>AI product development</span></button>
+      <div class="op-p" id="op-p2" role="region" aria-labelledby="op-b2"><div><h3>AI product development</h3><p>ScaleIQ invests in turning a company's specialist knowledge into AI products that clients across the group can use.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10.500 10.500h3v3h-3zM10 7V3.500M14 7V3.500M10 20.500V17M14 20.500V17M7 10H3.500M7 14H3.500M20.500 10H17M20.500 14H17"/></svg></div></div>
   </div></div>
 </div></section>
 
-<section class="adds"><div class="wrap">
-  <div class="head"><h2>Shared capabilities <em class="gold-t">for enterprise growth</em></h2><p>ScaleIQ complements domain expertise with coordinated investment in market access, AI and delivery.</p></div>
-  <ul class="abc"><!-- the gold lines are drawn by the script -->
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><h3>Enterprise market access</h3><p>Coordinated go-to-market and technology partnerships support access to larger accounts, major tenders and new regions.</p></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg><h3>AI-led product development</h3><p>Investment turns proprietary expertise into AI-enabled products that can serve clients across the group.</p></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/></svg><h3>Scalable delivery</h3><p>AI embedded in delivery workflows supports consistent execution, efficient projects and capacity to scale.</p></li>
-  </ul>
-</div></section>
-
-<section class="oges" id="oges"><div class="wrap">
-  <div class="head"><h2>Oges: extending <em class="gold-t">an established upstream business</em></h2><p>Oges brings deep expertise in upstream oil and gas. As part of ScaleIQ, it now takes that expertise to new regions, new client segments and new AI services. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
-  <div class="viz map" id="v-map" role="img" aria-label="Raised map showing India linked to the Middle East and Africa"><canvas></canvas><span class="tag hot" data-at="india">India</span><span class="tag" data-at="me">Middle East</span><span class="tag" data-at="africa">Africa</span></div>
-  <dl class="shift">
-    <div><dt>Geographic reach</dt><dd>India</dd><dd>India, the Middle East and Africa</dd></div>
-    <div><dt>Client segments</dt><dd>Exploration and production</dd><dd>Drilling contractors, downstream and renewables added</dd></div>
-    <div><dt>Go-to-market</dt><dd>Direct engagement and smaller tenders</dd><dd>Partner-supported engagement on larger opportunities</dd></div>
-    <div><dt>Service portfolio</dt><dd>Upstream domain expertise</dd><dd>High-complexity AI services delivered as software</dd></div>
+<section class="keep"><div class="wrap">
+  <div class="head"><h2>Growth that <em class="gold-t">preserves identity</em></h2><p>Every company joins ScaleIQ with a reputation it has earned. The people, products and relationships behind that reputation remain with the company.</p></div>
+  <dl class="stay">
+    <div><dt>Brand</dt><dd>The company continues to operate under its established name.</dd></div>
+    <div><dt>Leadership</dt><dd>The existing leaders continue to run the business and set its direction.</dd></div>
+    <div><dt>Client relationships</dt><dd>Clients keep the same contacts and account managers.</dd></div>
+    <div><dt>Intellectual property</dt><dd>The software, designs and methods a company has developed remain with that company.</dd></div>
+    <div><dt>Delivery</dt><dd>The team that clients already trust continues to lead their projects.</dd></div>
   </dl>
 </div></section>
 
-<section class="uni"><div class="wrap two">
-  <div class="viz" id="v-uni" role="img" aria-label="ScaleIQ, the parent company, at the center, joined by gold lines to Oges and other companies on their own platforms"><canvas></canvas></div>
-  <div class="txt">
-    <h2>Collective strength <em class="gold-t">across the group</em></h2>
-    <p>The ScaleIQ universe connects specialist energy technology companies under one parent company, with 715+ energy experts, 378+ projects delivered and 171+ customers. As the group expands, so do the opportunities available to each company.</p>
-    <ul>
-      <li><h3>Cross-portfolio growth</h3><p>Solutions developed by one company can be introduced to clients across the group.</p></li>
-      <li><h3>Integrated expertise</h3><p>Companies can combine complementary capabilities to address complex client requirements.</p></li>
-      <li><h3>Shared AI knowledge</h3><p>Methods proven in one company can inform product development and delivery in others.</p></li>
-    </ul>
-  </div>
+<section class="oges" id="oges"><div class="wrap">
+  <div class="head"><h2>Oges: a specialist company <em class="gold-t">in action</em></h2><p>Oges, a ScaleIQ company, develops AI and software for oil and gas operations. Its results reflect the standard of work ScaleIQ looks for when it acquires a company. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
+  <ul class="proof">
+    <li><div class="viz" id="v-p1" role="img" aria-label="Eight oil fields joined by gold lines to one control room"><canvas></canvas></div><b>50+ fields</b><h3>Connected operations</h3><p>A major operator now monitors performance across all its fields through a single, real-time view.</p></li>
+    <li><div class="viz" id="v-p2" role="img" aria-label="A block of ground cut open to show its layers, with a well reaching the gold one"><canvas></canvas></div><b>6 weeks to 3 days</b><h3>Faster planning</h3><p>An energy operator reduced the time required to build the models that guide its field development decisions.</p></li>
+    <li><div class="viz" id="v-p3" role="img" aria-label="Heavy vehicles driving a loop of road around a depot"><canvas></canvas></div><b>30% lower cost per kilometer</b><h3>Efficient fleet management</h3><p>An energy services company improved the use of its heavy vehicles and reduced its reliance on external rentals.</p></li>
+  </ul>
 </div></section>
 
 <section class="end"><div class="wrap">
-  <h2>Explore <em class="gold-t">a strategic partnership</em></h2>
-  <p>ScaleIQ works with founders and leadership teams of profitable, domain-focused energy technology companies. The process begins with a confidential discussion of growth priorities.</p>
+  <h2>The next stage of growth <em class="gold-t">starts here</em></h2>
+  <p>ScaleIQ acquires profitable energy technology companies with strong leadership and a clear specialty. Each discussion begins in confidence and focuses on the founder's long-term goals for the business.</p>
   <a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
 </div></section>`;
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);

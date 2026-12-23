@@ -423,6 +423,7 @@ const indCases = key => (IND_CASES[key] || []).map(s => OG_CASES.find(c => c[0] 
 function topic(kind, key) {
   const d = C[kind][key], isServe = kind === 'serve';
   const base = isServe ? 'serve' : 'services', list = isServe ? SERVE : SVC, names = isServe ? SERVE_N : SVC_N;
+  const gcc = isServe && key === 'gccs';   // GCCs: no map, no case studies (none is a GCC project), the reasons on white
   const ai = key === 'ai-enablement', og = isServe && key === 'oil-gas' && window.OGHERO, art = og ? OGHERO.html() : window.INDHERO ? INDHERO.html(key) : '';
   // Application Development & Management: topics as opening panels, no engineering view and no case study
   const adm = key === 'application-development-management';
@@ -439,16 +440,18 @@ function topic(kind, key) {
   else { h += chips(d.pills);
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(d.dtitle)}</h2>${d.dpara.map(p => `<p class="lead rv">${E(p)}</p>`).join('')}</div>
     <div><div class="btitle rv">${E(d.btitle || '')}</div><ul class="checks rv">${d.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></div>`); }
-  if (isServe) h += schemSec(kind, key);   // service pages have no engineering view and no case study
+  if (isServe && !gcc) h += schemSec(kind, key);   // service pages have no engineering view and no case study
   if (ai && window.SVCSEC) h += sec(`<div class="wrap gr"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.gears(d.cards, E)}</div>`);
   else if (ai) h += aiPin({ eyebrow: 'AI Enablement', h: E(d.ctitle.replace(/ AI$/, '')) + ' <em class="gold-t">AI</em>', lead: 'Outcomes-first. Demonstrable. Production-grade. Reusable.', cards: d.cards });
-  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead(E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: 'dark lkc-sec', scene: 'none' });
+  else if (isServe && window.SUPRINGS) h += sec(`<div class="wrap">${secHead(E(d.ctitle))}${SUPRINGS.html(d.cards, E)}</div>`, { cls: gcc ? 'lkc-sec lkc-light' : 'dark lkc-sec', scene: 'none' });
   else if (adm) h += sec(`<div class="wrap pl"><h2 class="rv">${E(d.ctitle)}</h2><ol class="pl-r rv">${d.cards.map((c, i) => `<li style="--i:${i}"><span class="pl-g" aria-hidden="true">${i + 1}</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p></li>`).join('')}</ol></div>`);
   else if (!isServe && window.SVCSEC) h += sec(`<div class="wrap ls"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.last(key, d.cards, E)}</div>`);
   else h += sec(`<div class="wrap">${secHead(E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
-  if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
+  if (gcc) { /* no case studies */ }
+  else if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="#/resources/case-studies">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
   else if (d.case && isServe) h += caseCallout(d.case);
-  if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
+  if (d.quotes) h += quoteSlides(d.quotes);
+  else if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
   h += pager(list, names, '/' + base, key);
   h += cta();
   return { title: `${d.name} | ScaleIQ`, html: h, deg: DEG[base + '/' + key] };
@@ -542,6 +545,16 @@ const pgTabs = (id, items, panel, cls = '') => `<div class="pg-tabs ${cls}" data
 // vertical tabs with one shared visual (a 3D wire model or a photo per panel)
 const pgVTabs = (id, items, panel, viz) => `<div class="pg-vt rv" data-tabs><div class="pg-tablist pg-vlist" role="tablist" aria-orientation="vertical">${items.map((x, i) => `<button type="button" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}"${x.model ? ` data-model="${x.model}"` : ''}><span>${pad(i + 1)}</span>${E(x.t)}</button>`).join('')}</div><div class="pg-vbody">${viz ? `<div class="pg-vviz">${viz}</div>` : ''}<div class="pg-vpanels">${items.map((x, i) => `<div class="pg-panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"${i ? ' hidden' : ''}>${panel(x, i)}</div>`).join('')}</div></div></div>`;
 const pgFlow = (steps, cls = '') => `<ol class="pg-flow ${cls} rv" style="--n:${steps.length}">${steps.map((s, i) => `<li><i class="pg-dot">${pad(i + 1)}</i><b>${E(Array.isArray(s) ? s[0] : s)}</b>${Array.isArray(s) ? `<p>${E(s[1])}</p>` : ''}</li>`).join('')}</ol>`;
+// several client quotes in one place: dots to choose, moves on by itself every 7 seconds (not while pointed at or focused, not with reduced motion)
+const quoteSlides = list => sec(`<div class="wrap"><h2 class="sx-vh">What clients say</h2><div class="tq rv" data-tq><div class="tq-r">${list.map((q, i) => `<figure class="pg-quote tq-s${i ? '' : ' on'}"${i ? ' aria-hidden="true"' : ''}><blockquote>${E(q[0])}</blockquote><figcaption>${E(q[1])}</figcaption></figure>`).join('')}</div>
+  <div class="tq-d">${list.map((q, i) => `<button type="button" aria-label="Show testimonial ${i + 1} of ${list.length}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></div></div>`, { cls: 'dark tq-sec', scene: 'none' });
+function tqInit() {
+  const w = $('#view [data-tq]'); if (!w) return;
+  const S = [...w.querySelectorAll('.tq-s')], B = [...w.querySelectorAll('.tq-d button')]; let at = 0, t = 0;
+  const show = n => { at = (n + S.length) % S.length; S.forEach((s, i) => { s.classList.toggle('on', i === at); i === at ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true'); }); B.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+  const stop = () => clearInterval(t), play = () => { stop(); if (!reduce) t = setInterval(() => { if (!w.isConnected) return stop(); if (!w.matches(':hover') && !w.contains(document.activeElement)) show(at + 1); }, 7000); };
+  B.forEach((b, i) => b.addEventListener('click', () => { show(i); play(); })); play();
+}
 const pgQuote = (q, by) => sec(`<div class="wrap"><figure class="pg-quote rv"><blockquote>${E(q)}</blockquote><figcaption>${E(by)}</figcaption></figure></div>`, { cls: 'dark', scene: 'none' });
 
 /* About — one page: purpose, model, what we do, how we grow, leadership, founder's note */
@@ -748,7 +761,7 @@ const WY_IC = {
 };
 const WY_SET = [[['rig', 'Energy'], ['factory', 'Operations'], ['shield', 'Compliance'], ['flow', 'Workflows'], ['gauge', 'Challenges']],
   [['code', 'Engineering'], ['layers', 'Architecture'], ['gear', 'Technology'], ['rocket', 'Delivery'], ['check', 'Standards']],
-  [['team', 'Your teams'], ['target', 'Objectives'], ['sliders', 'Flexibility'], ['chat', 'Communication'], ['puzzle', 'Partnership']]];
+  [['team', 'Client'], ['target', 'Objectives'], ['sliders', 'Flexibility'], ['chat', 'Communication'], ['puzzle', 'Partnership']]];
 function wyArt(k) {
   const ic = (n, c) => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${WY_IC[n]}</svg>`;
   const [hub, ...sat] = WY_SET[k];
@@ -1116,9 +1129,8 @@ function indexPage(kind) {
     // problem-card format (ref: databahn "Your SIEM bill…"): centred heading + intro, then 3 cards whose title sits in a raised tab over the card's top edge
     const p0 = w.p[0], cut = p0.indexOf('safety.') + 7;
     const CARDS = w.cards || [['Industry knowledge from day one', p0.slice(cut).trim()], ['The same standard as our own companies', w.p[1]], ['Your language, not a learning curve', w.close]];
-    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${goldW(w.h, 'ScaleIQ')}</h2><p class="lead rv">${E(w.lead || p0.slice(0, cut))}</p></div>
+    h += sec(`<div class="wrap"><div class="wy-head"><h2 class="rv">${goldW(w.h, 'ScaleIQ')}</h2>${w.lead ? `<p class="lead rv">${E(w.lead)}</p>` : ''}</div>
       <div class="wy2-grid">${CARDS.map((c, i) => `<article class="cx-step wy2 rv" style="--s:0;--i:${i}">${wyArt(i)}<div class="wy2-body"><span class="cx-n">${pad(i + 1)}</span><h3>${E(c[0])}</h3><p>${E(c[1])}</p></div></article>`).join('')}</div></div>`, { cls: 'wr-sec wy-sec' });
-    h += pgQuote(w.quote[0], w.quote[1]);
     // the round case study carousel from Home (sections/case-studies.js)
     h += sxCases({ h: goldW(ix.proof_h || 'Proof, not promises', 'Proof'), link: `<a class="pg-link" href="#/resources/case-studies">See all 17 case studies ${A}</a>`,
       list: [['drilling-optimization-predictive-analytics', 'Drilling Optimization'], ['ai-powered-risk-detection-hseq', 'AI-Powered Risk Detection'], ['well-intervention-planning-unit-utilization', 'Well Intervention Planning']].map(([k, t]) => ({ key: k, img: SXPHOTO(k), h: t, text: E(PG().cases[k][1].split('. ')[0] + '.') })) });
@@ -1386,6 +1398,7 @@ function ecoInit() {
 function initPg() {
   if (window.DIORAMA && DIORAMA.mount) DIORAMA.mount($('#view'));
   if (window.OGHERO) OGHERO.mount($('#view')); if (window.OGPLATES) OGPLATES.mount($('#view')); if (window.INDSEC) INDSEC.mount($('#view')); if (window.OGWELL) OGWELL.mount($('#view')); if (window.INDMODEL) INDMODEL.mount($('#view')); if (window.OPENPANELS) OPENPANELS.mount($('#view')); if (window.SUPRINGS) SUPRINGS.mount($('#view')); if (window.CASERING) CASERING.mount($('#view')); if (window.GROWTH) GROWTH.mount();
+  tqInit();
   baInit();
   ixInit();
   jrInit();
