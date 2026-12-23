@@ -66,7 +66,7 @@
     why: { k: 'Why ScaleIQ', h: 'Why ScaleIQ exists',
       sides: [
         ['Energy companies', 'Energy companies now use AI in their daily operations. For it to work well, the people who build it must understand how those operations run.', 'img/about/energy-company.svg', 'An energy site with tanks, process columns and a control building'],
-        ['Specialist companies', 'Specialist companies understand these operations well, but many energy companies do not know they exist. Even when the fit is right, winning a large project is difficult without the scale to support it.', 'img/about/specialist-companies.svg', 'Four separate specialist companies, each on its own site']],
+        ['Specialist companies', 'Specialist companies understand these operations well. To win larger projects, they need wider recognition and greater scale.', 'img/about/specialist-companies.svg', 'Four separate specialist companies, each on its own site']],
       close: ['ScaleIQ', 'closes that gap', ', for both sides.'] },
     model: { k: 'Our model', h: 'Acquire, federate, re-rate',
       p: 'For energy companies, each new company in the group adds another specialist to call on.',
@@ -79,7 +79,7 @@
       tabs: [
         { id: 'e', k: 'For energy companies', sub: 'Energy teams with complex problems',
           who: 'Companies that run energy operations, or the technology behind them: oil and gas operators, refining and downstream, renewables and utilities, energy majors and their global capability centers.',
-          gap: 'Large IT firms can take a long time to show results. Working with several specialists means managing separate teams and contracts.',
+          gap: 'Complex projects often need several specialists, each with a separate team and contract.',
           brings: [['Specialists', 'Teams that have delivered similar projects for other energy companies.'],
             ['One contact', 'One point of contact for every company in the group.'],
             ['Scale', 'Companies combine their teams for larger projects, with the group behind them.']],
