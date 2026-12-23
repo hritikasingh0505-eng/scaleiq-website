@@ -5,7 +5,7 @@
 const SXFLOW = [
   { h: 'AI in daily operations', p: 'AI reads the reports, updates the records and flags problems early, so teams can spend their time on decisions.', img: 'img/impact/ai-in-operations.svg', alt: 'Reports feeding a screen where AI updates records and flags a problem early' },
   { h: 'AI built on first principles', p: 'AI works from the science behind each operation, so teams understand its recommendations and can act on them.', img: 'img/impact/first-principles-with-ai.svg', alt: 'An energy plant linked to a pressure gauge, a flow pipe, a limit line and an AI chip' },
-  { h: 'Software built for the job', p: 'Where spreadsheets and manual work slow teams down, purpose-built software takes their place.', img: 'img/impact/automate-routine-work.svg', alt: 'A spreadsheet, paper forms and phone calls feeding into one software screen' }
+  { h: 'Software built for the job', p: 'Purpose-built software replaces spreadsheets and manual work, so teams work faster.', img: 'img/impact/automate-routine-work.svg', alt: 'A spreadsheet, paper forms and phone calls feeding into one software screen' }
 ];
 const sxImpact = () => `<section class="sx sx-imp sxf" id="impact-cmp" data-scene="none" aria-labelledby="sx-imp-h"><div class="sx-imp-in">
   <div class="sx-imp-head"><h2 id="sx-imp-h">What our companies change <em>in energy operations</em></h2></div>
