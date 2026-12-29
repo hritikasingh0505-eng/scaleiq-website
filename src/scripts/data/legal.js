@@ -24,6 +24,7 @@ window.SXLEGAL = (() => {
         'Any decision you make based on this content is at your own discretion and risk.'] },
       { h: 'Intellectual property', b: [
         `All materials on this website, including text, graphics, logos, design elements, images, videos, documents and data, belong to ${CO} or its licensors. They are protected by copyright, trademark and other intellectual property laws.`,
+        'This includes the 3D scene and animation at the top of the Home page, and all other illustrations, 3D models and animations on this website. You may not copy, record, recreate or adapt them, in full or in part, without prior written permission from ScaleIQ.',
         'You may view the content for personal, informational and non-commercial purposes only. You may not:',
         ['Copy, reproduce, modify, distribute, publish or display the content without prior written permission', 'Use any materials from the website for commercial purposes', 'Remove copyright or proprietary notices from any content'],
         'Unauthorized use may violate intellectual property laws and may result in legal action.'] },
@@ -39,7 +40,7 @@ window.SXLEGAL = (() => {
       { h: 'Messages you send us', b: [
         'If you send ScaleIQ feedback, suggestions, inquiries or other messages through this website or by email, we may use them for business or operational purposes.',
         'Unless we agree otherwise in writing:',
-        ['Your message will be treated as non-confidential. [NEED: legal check. The Contact pages invite founders and investors to write in confidence, so this line may need an exception for them.]', 'ScaleIQ may use it to improve services or develop solutions', 'No compensation is owed for ideas or feedback you submit'],
+        ['Your message will be treated as non-confidential, except for conversations with founders and investors that we have agreed to keep confidential', 'ScaleIQ may use it to improve services or develop solutions', 'No compensation is owed for ideas or feedback you submit'],
         'You are responsible for making sure that anything you send does not violate the rights of others.'] },
       { h: 'Links to other websites', b: [
         'This website may link to third-party websites for information and convenience. ScaleIQ does not control or endorse those websites and is not responsible for their content, policies, availability or accuracy.',
@@ -119,7 +120,7 @@ window.SXLEGAL = (() => {
       { h: 'Other websites', b: [
         'This website may link to third-party websites. They operate independently and may have their own privacy policies. ScaleIQ does not control and is not responsible for their content, policies or privacy practices.'] },
       { h: 'Children’s privacy', b: [
-        'This website is not intended for anyone under the age of 13. [NEED: legal check of this age limit for India.] We do not knowingly collect personal information from children.',
+        'This website is not intended for anyone under the age of 18. We do not knowingly collect personal information from children.',
         'If we learn that a child has provided personal information without appropriate consent, we will take reasonable steps to remove it from our records.'] },
       { h: 'Updates to this policy', b: [
         'ScaleIQ may update this Privacy Policy from time to time to reflect changes in our practices, technologies or legal obligations. Updates will be posted on this page with a new revision date. Please check this page from time to time.'] },
