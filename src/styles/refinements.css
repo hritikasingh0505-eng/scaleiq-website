@@ -11,7 +11,7 @@
 }
 
 /* 2. Quieter section labels: smaller tracking, slate instead of gold text */
-#view .eyebrow { letter-spacing: .14em; font-size: .74rem; color: #46586E; }
+#view .eyebrow { letter-spacing: .14em; font-size: .74rem; color: #4A5B72; }
 
 /* 3. Typography: size-specific tracking, tight leading on display, comfortable body */
 #view h1 { letter-spacing: -.025em; }

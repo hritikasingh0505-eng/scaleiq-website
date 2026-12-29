@@ -2459,9 +2459,9 @@ window.CONTENT = {
       ['Solutions designed around industry workflows', 'Pilots built to scale', 'Product extensions with operational context', 'Product teams working with energy experts', 'Fast prototypes tested with real energy data'])];
   S['oil-service'].tabs = [
     T('Field Operations & Service Execution', 'Field Operations & Service Execution', 'Service providers operate across remote sites and diverse client environments where coordination and data flow are critical.',
-      ['Integration of field data with engineering, logistics, and enterprise systems', 'Digital workflows for field service planning, scheduling, and execution', 'Unified data platforms supporting remote monitoring and client reporting', 'Standardized integration across distributed and complex field operations']),
+      ['Job planning, scheduling and execution', 'Remote monitoring and client reporting', 'One integration standard for every site']),
     T('Engineering & Project Workflows', 'Engineering & Project Workflows', 'Managing complex engineering and design workflows requires strict alignment with client standards and existing asset systems.',
-      ['Integration of specialized engineering tools with project and document systems', 'Data platforms supporting cross-discipline engineering and technical collaboration', 'Digital foundations for project lifecycle visibility and performance tracking', 'Technical interoperability with client engineering, design, and asset systems']),
+      ['Shared data across engineering disciplines', 'Project tracking from design to handover', 'Links to client design and asset systems']),
     T('Bespoke Data Platforms', 'Bespoke Data Platforms', 'Leveraging digital capabilities improves efficiency, reduces risk, and allows providers to offer higher-value, tech-enabled services to customers.',
-      ['Data platforms enabling performance benchmarking and operational optimization', 'AI-enabled insights embedded into specialized service-delivery workflows', 'Digital foundations supporting new, tech-enabled service business offerings', 'Standardized data architectures supporting scalable service delivery models', 'Custom analytics dashboards delivering actionable insights to clients and internal teams'])];
+      ['Performance benchmarks across jobs', 'AI insights in daily service work', 'Dashboards for clients and internal teams'])];
 })(window.CONTENT.serve);

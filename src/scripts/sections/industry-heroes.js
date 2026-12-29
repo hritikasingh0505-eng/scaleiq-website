@@ -11,7 +11,9 @@ const at = (m, x, y, z, s) => { const [a, b] = P(x, y, z); return `<g transform=
 const onY = (x, y, z, s) => at('.866 .5 0 1', x, y, z, s);      // left-hand face
 const onX = (x, y, z, s) => at('.866 -.5 0 1', x, y, z, s);     // right-hand face, starting at its front corner
 const onZ = (x, y, z, s) => at('.866 .5 -.866 .5', x, y, z, s); // lying flat
-const word = (t, w, h, c = K.gold) => `<text y="${h}" font-family="Orbitron,sans-serif" font-weight="700" font-size="${h * 1.35}" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${c}">${t}</text>`;
+// the ScaleIQ name is set in the logo face; every other word is Inter, centered in the same space
+const word = (t, w, h, c = K.gold) => t === 'SCALEIQ' ? `<text y="${h}" font-family="Orbitron,sans-serif" font-weight="700" font-size="${h * 1.35}" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${c}">${t}</text>`
+  : `<text x="${w / 2}" y="${h}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="${h * 1.35}" fill="${c}">${t}</text>`;
 const R = (x, y, w, h, c, r = 0) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${c}"/>`;
 // a software dashboard: side menu, line chart, two figures and bars
 function ui(w, h) { const b = [.35, .55, .42, .7, .6, .88, .76], p = [.75, .58, .64, .4, .48, .22, .3]; let s = R(0, 0, w, h, '#0F2140', 1.5) + R(0, 0, w, h * .11, '#27406A') + R(w * .03, h * .17, w * .1, h * .76, '#1A2F52');

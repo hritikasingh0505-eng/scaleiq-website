@@ -1,19 +1,19 @@
 /* ScaleIQ: site-wide polish (Dec 2026). Loaded last, so one rule here holds on every page. */
 
 /* ---------- Cookie choice (scripts/consent.js): the same bar as scaleiqglobal.com ---------- */
-#cookies { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 0; box-sizing: border-box; width: min(95%, 896px); padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #E5E7EB; border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25); font: 400 14px/1.625 var(--f-body); }
+#cookies { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 0; box-sizing: border-box; width: min(95%, 896px); padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #E6E8EB; border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25); font: 400 14px/1.625 var(--f-body); }
 #cookies p { margin: 0; color: inherit; font: inherit; } #cookies b { font-weight: 600; color: #fff; } #cookies p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 .ck-btns { display: flex; flex: none; gap: 12px; }
-.ck-btn { min-height: 42px; padding: 8px 20px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; background: none; color: #fff; font: 400 16px/1.5 var(--f-body); cursor: pointer; transition: background-color .15s ease; } .ck-yes { border-color: transparent; background: #95691F; }
+.ck-btn { min-height: 42px; padding: 8px 20px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; background: none; color: #fff; font: 400 16px/1.5 var(--f-body); cursor: pointer; transition: background-color .15s ease; } .ck-yes { border-color: transparent; background: #D8B25A; color: #0A1726; }
 #cookies .ck-btn:focus-visible { outline-color: #D8B25A !important; }
-@media (hover: hover) { .ck-btn:hover { background: rgba(255, 255, 255, .1); } .ck-yes:hover { background: #B8862B; } }
+@media (hover: hover) { .ck-btn:hover { background: rgba(255, 255, 255, .1); } .ck-yes:hover { background: #E6C779; } }
 @media (max-width: 767px) { #cookies { flex-direction: column; align-items: flex-start; } }
 
 /* ---------- Terms of Use and Privacy Policy: the blog article layout ---------- */
 html body #view#view section.lg-hero { min-height: 0 !important; padding-top: 148px !important; padding-bottom: 40px !important; }
 #view .lg-hero .ph-grid { display: block; }
 #view .lg-hero h1 .ln { display: inline; }
-#view .lg-date { margin-top: 16px; font-size: 16px; color: #46586E; }
+#view .lg-date { margin-top: 16px; font-size: 16px; color: #4A5B72; }
 html body #view#view section.lg-body { padding-top: 24px !important; }
 .toc .toc-h { font: 600 16px/1.4 var(--f-body); color: #0A1726; margin: 0 0 12px; }
 #view .lg-prose h2 { scroll-margin-top: 110px; }
@@ -66,14 +66,14 @@ html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html b
 /* ---------- Breadcrumb: one style, one position on every page ---------- */
 #crumbs { position: absolute; z-index: 20; top: 100px; left: 0; right: 0; width: 100%; max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); pointer-events: none; }
 #crumbs:empty { display: none; }
-#crumbs .crumb { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; font: 500 14px/24px var(--f-body); letter-spacing: 0; text-transform: none; color: #46586E; white-space: nowrap; }
-#crumbs a { color: #46586E; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
+#crumbs .crumb { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; font: 500 14px/24px var(--f-body); letter-spacing: 0; text-transform: none; color: #4A5B72; white-space: nowrap; }
+#crumbs a { color: #4A5B72; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
 #crumbs a:hover { color: #0A1726; text-decoration: underline; text-underline-offset: 4px; }
 #crumbs i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #D8B25A; }
 #crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #0A1726; }
 
 /* ---------- Small label above a section heading: one style, one distance ---------- */
-html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #46586E !important; }
+html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #4A5B72 !important; }
 html body #view#view#view#view#view#view .eyebrow + :is(h2, blockquote, p) { margin-top: 0 !important; }
 /* These headings used to follow an eyebrow (eyebrows were removed from every page); they now start where their section starts */
 html body #view#view#view#view#view#view :is(.vs-stack-l > h2, .kx-faq-head > h2, .fn-l > blockquote) { margin-top: 0 !important; }
@@ -84,7 +84,7 @@ html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-
 /* labels inside the product pictures (dashboards, letter, layer cards) keep their weight, so they still read as software */
 html body #view#view#view#view#view#view#view#view#view#view :is(.wb, .wb b, .twin-top .live, .twin-top .clock, .dp-k, .dg small, .cu-layer span, .kl-conf) { letter-spacing: .06em !important; }
 /* case study pages open on a dark photo banner */
-body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: rgba(255, 255, 255, .78); }
+body[data-route^="/resources/case-studies/"] #crumbs :is(a, b, .crumb) { color: #FFFFFF; }
 body[data-route^="/resources/case-studies/"] #crumbs b { color: #fff; }
 @media (hover: hover) { body[data-route^="/resources/case-studies/"] #crumbs a:hover { color: #fff; } }
 
@@ -161,7 +161,6 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
   :root { --scr-pad: 22px; }
   #view .cards.sm .card { padding: 22px; } #view .cards.sm .card h3 { margin: 12px 0 8px; }
   #view .pg-case-img { height: 15svh; } #view .pg-case-body { padding: 14px 18px 16px; } #view .pg-case h3 { margin: 0; } #view .pg-case p { margin-top: 6px; line-height: 1.45 !important; }
-  #view .ibk-n { margin-top: 24px; }
 }
 @media (min-width: 981px) {
   #view .scr .cards.sm:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } #view .scr .cards.sm:has(> :nth-child(4):last-child) .card { padding: 24px 22px; }
@@ -201,7 +200,7 @@ html body.sx-home #view .company-image { width: 100%; min-width: 0; height: 100%
    Quiet and the same everywhere. :where() keeps these weak, so a button with its own hover keeps it. */
 :where(#nav, #view, #footer, #crumbs, #modal) :where(a, button, summary):where(:not(.rv)) { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease, scale .12s ease-out; }
 @media (hover: hover) {
-  #nav .logo:hover, #view :is(.lps-dot:not(.on), .oc-visit, .igf-pp, .igf-chs button, .igf-pts button, .isp-b, .op-b, .svx-b, .acc button, .ab-tablist button, .idk-n button, .ibk-n button, .kx-ph a, dd a, .lg-prose a, .lg-choice):hover { opacity: .72; }
+  #nav .logo:hover, #view :is(.lps-dot:not(.on), .oc-visit, .igf-pp, .igf-chs button, .igf-pts button, .isp-b, .op-b, .svx-b, .acc button, .ab-tablist button, .idk-n button, .kx-ph a, dd a, .lg-prose a, .lg-choice):hover { opacity: .72; }
   #view .rx-blog:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   #view .cr-card:hover img { filter: brightness(1.08); }
 }
@@ -244,10 +243,10 @@ html body #view#view#view .ab-head .ph-copy, html body #view#view#view .ab-head 
 /* larger headings and text, sized to fill the card */
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card { grid-template-columns: minmax(0, 9fr) minmax(0, 12fr); }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card-txt { padding: 36px 24px 36px clamp(32px, 3.4vw, 52px); }
-html body #view#view#view#view#view#view#view#view#view #how#how .sx-card .sx-num { display: flex; align-items: center; gap: 14px; margin-bottom: calc(22px * var(--fs, 1)); font-size: 18px !important; font-weight: 600; color: #95691F; }
+html body #view#view#view#view#view#view#view#view#view #how#how .sx-card .sx-num { display: flex; align-items: center; gap: 14px; margin-bottom: calc(22px * var(--fs, 1)); font-size: 18px !important; font-weight: 600; color: #D8B25A; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card .sx-num::after { content: ''; width: 44px; height: 2px; background: #D8B25A; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card h3 { margin: 0 0 calc(20px * var(--fs, 1)) !important; font-family: var(--f-body) !important; font-size: clamp(24px, min(2.3vw, 3.8svh), 32px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }   /* a card title: below the section headings, above the small titles */
-html body #view#view#view#view#view#view#view#view#view #how#how .sx-card p { max-width: 36ch; font-size: calc(clamp(17px, 1.42vw, 20px) * var(--fs, 1)) !important; line-height: 1.55 !important; color: #33475E; }
+html body #view#view#view#view#view#view#view#view#view #how#how .sx-card p { max-width: 36ch; font-size: calc(clamp(17px, 1.42vw, 20px) * var(--fs, 1)) !important; line-height: 1.55 !important; color: #4A5B72; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card-vis { border-left: 0; overflow: hidden; background: radial-gradient(90% 80% at 50% 45%, #fff, #EEF2F6); }
 #how .sx-card-vis:has(.cos-cv) .sx-card-ph { display: none; }   /* the photograph shows only where 3D is not available */
 #view .cos-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -266,7 +265,7 @@ html body #view#view#view#view > section.rx-hero { padding-top: calc(var(--nav-h
 
 /* Round case study carousel on Whom We Serve: short text instead of the metric rings, and a link beside the arrows */
 #view .sx-cs-side { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; }
-html body #view#view #case-studies .sx-cs-txt { margin: 0; color: #46586E; }
+html body #view#view #case-studies .sx-cs-txt { margin: 0; color: #4A5B72; }
 
 /* Footer: six lists, as in the header */
 @media (min-width: 981px) { html body #footer#footer .foot { grid-template-columns: repeat(6, auto) !important; justify-content: space-between; } }
@@ -297,13 +296,24 @@ html body.sx-home #view#view#view#view#view section#leaders .lps-body p { margin
 /* Home, opening line: lines share the words evenly, so no word is left alone on the last line */
 #view .sx-about .sx-ch .sx-statement{text-wrap:balance}
 
+/* Two navies (#16304B and #0A1726) only in these places: the founder's quote, Our Companies "What changes", Join Us "What every role offers",
+   Whom We Serve "Why teams choose", the GCC testimonial and the top of each case study. Every other navy section is plain #0A1726. Background only. */
+@media screen {
+  html body #view#view#view#view#view#view > section:is(.fn-sec, .oc-change, .tq-sec, .rx-hero),
+  html body:has(.jx-hero) #view#view#view#view#view#view > section.dark:not(.phero),
+  html body[data-route="/serve"] #view#view#view#view#view#view > section.wr-sec.wy-sec { background-image: radial-gradient(90% 120% at 80% 20%, #16304B, #0A1726 70%) !important; }
+}
+/* Join Us hero: the 3D blocks (scripts/sections/join-hero.js) sit behind the words and cards */
+#view section.jx-hero { position: relative; overflow: hidden; }
+#view .jx-hero > .jx-3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#view .jx-hero > .wrap { position: relative; z-index: 1; }
 /* ---------- About, Why ScaleIQ exists: two sides, joined by a gold bridge that rises from the ScaleIQ strip ---------- */
 #view .yx-sec h2 { margin: 0 0 clamp(20px, 3svh, 32px); }
 .yx { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); --e: cubic-bezier(.23, 1, .32, 1); }
 .yx-side { background: #F6F4EF; border-radius: 12px; padding: clamp(18px, 2.6svh, 28px) clamp(20px, 2.2vw, 32px) clamp(22px, 3svh, 32px); }
 .yx-side img { display: block; width: auto; max-width: 100%; height: clamp(150px, calc(100svh - 545px), 300px); margin: 0 auto 14px; object-fit: contain; }
 #view .yx-side h3 { margin: 0 0 8px; color: #0A1726; }
-#view .yx-side p { margin: 0; max-width: none; color: #46586E; text-wrap: pretty; }
+#view .yx-side p { margin: 0; max-width: none; color: #4A5B72; text-wrap: pretty; }
 .yx-mid { position: relative; }
 .yx-mid i { position: absolute; background: #D8B25A; transition: transform .7s var(--e); }
 .yx-mid :is(.yx-l, .yx-r) { top: calc(50% - 1px); height: 2px; width: 50%; transition-delay: .55s; }
@@ -341,7 +351,7 @@ html body #view#view#view .yx .yx-close { grid-column: 1 / -1; margin: 0; max-wi
 html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec { background: #0A1726 !important; -webkit-mask-image: none !important; mask-image: none !important; }
 html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec .wy-head h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec .wy-head h2 .gold-t { color: #D8B25A !important; -webkit-text-fill-color: #D8B25A !important; }
-html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec .wy-head .lead { color: rgba(255, 255, 255, .82) !important; }
+html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec .wy-head .lead { color: #FFFFFF !important; }
 html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec::before, html body[data-route="/serve"] #view#view#view#view#view#view > section.wy-sec::after { display: none !important; }
 @media (min-width: 1001px) and (max-height: 900px) { html body[data-route="/serve"] #view#view#view .wy-sec .wy2-art.wyi { height: 225px !important; } }
 html body[data-route="/serve"] #view#view#view .wy-sec .wy-head:not(:has(.lead)) { grid-template-columns: minmax(0, 1fr); }
@@ -360,3 +370,7 @@ html body #view#view#view#view#view#view#view .lkc-light .sec-head h2 :is(.gold-
 #view .tq-d button[aria-current]::before { background: #D8B25A; transform: scale(1.25); }
 #view .tq-d button:focus-visible { outline: 2px solid #D8B25A; outline-offset: 0; }
 @media (prefers-reduced-motion: reduce) { #view .tq-s, #view .tq-s.on { transition: none; } }
+
+/* Terms of Use and Privacy Policy keep their own text color. */
+body:has(.lg-body) #view#view#view :is(.phero .lead, .lg-date),
+body:has(.lg-body) #view .toc a:not(:hover, .on, .active, [aria-current]) { color: #46586E !important; }
