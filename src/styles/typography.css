@@ -62,7 +62,7 @@
 
 /* ---------- 4. Labels ---------- */
 /* section labels: Inter, small caps-style, one per section */
-#view .eyebrow, #view #sx-nums-h { font-family: var(--f-body) !important; font-size: .8125rem !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #46586E !important; line-height: 1 !important; }
+#view .eyebrow, #view #sx-nums-h { font-family: var(--f-body) !important; font-size: .8125rem !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #4A5B72 !important; line-height: 1 !important; }
 /* number labels: Inter with tabular figures */
 #view .sx-nums-idx, #view .sx-cs .cnt2, #view .sx-cs .pimg span, #view .sx-card-num, #view .sx-card-tab .n {
   font-family: var(--f-body) !important; font-variant-numeric: tabular-nums; font-size: .8125rem !important; letter-spacing: .08em !important; line-height: 1 !important; font-weight: 600;

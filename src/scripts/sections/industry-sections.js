@@ -1,5 +1,5 @@
 /* Second section of five industry pages: GCCs (panels that open, .isp), Energy Companies (a stage that turns, .ise),
-   Renewables (a stack of cards, .idk), Energy ISVs (tabs with a picture, .ivt) and Oil Service (a book, .ibk).
+   Renewables (a stack of cards, .idk), Energy ISVs (tabs with a picture, .ivt) and Oil Service (three sites on one gold line, .ibk).
    Pictures use the drawing kit of the hero visuals. Styles are in redesign.css. */
 (() => {
 const kit = window.OGHERO && OGHERO.kit, more = window.INDHERO && INDHERO.kit; if (!kit || !more) return;
@@ -124,13 +124,11 @@ const isvArt = () => { const { pt, box: b, plate, NAVY, BLUE, PALE, GOLD } = SVC
 const isvs = (tabs, E) => { const art = isvArt(); return `<h2 class="rv ivt-h">Where we help with your energy software</h2><div class="ivt rv"><div class="ivt-t" role="tablist" aria-label="Where we help">${tabs.map((t, i) => `<button type="button" role="tab" id="ivt-b${i}" aria-controls="ivt-p${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${E(t.t)}</button>`).join('')}</div>
   <div class="ivt-s">${tabs.map((t, i) => `<div class="ivt-p${i ? '' : ' on'}" role="tabpanel" id="ivt-p${i}" aria-labelledby="ivt-b${i}">${art[i] || ''}<div><h3>${E(t.title)}</h3><ul>${t.b.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`).join('')}</div></div>`; };
 // each leaf has one topic's text on its front and the next topic's picture on its back
-const page = (i, s, c) => `<div class="ibk-p ${c}${i ? '' : ' on'}" data-i="${i}">${s}</div>`;
-const oilService = (tabs, E) => { const n = tabs.length, T = i => page(i, `<div>${text(tabs[i], E)}</div>`, 'ibk-x'), G = i => page(i, pic(OILSVC, i, 'ibk'), 'ibk-g'); return head('Where we help in oil service work', 'Three areas, from field work to client reporting. Turn the page to read each one.') + `<div class="ibk rv"><div class="ibk-b">${G(0)}${T(n - 1)}${tabs.slice(1).map((t, i) => `<div class="ibk-l">${T(i)}${G(i + 1)}</div>`).join('')}</div><div class="ibk-n"><button type="button">Previous page</button><span aria-live="polite">1 of ${n}</span><button type="button">Next page</button></div></div>`; };
+const oilService = (tabs, E) => head('Where we help in oil service work', 'Three areas where ScaleIQ companies help, from the job site to the client report.') + `<div class="ibk rv">${tabs.map((t, i) => `<div class="ibk-s"><div class="ibk-g">${pic(OILSVC, i, 'ibk')}</div>${text(t, E)}</div>`).join('')}</div>`;
 const PAGES = { gccs: [gccs, 'isp-sec'], energy: [energy, 'ise-sec'], renewables: [renewables, 'idk-sec'], 'energy-isvs': [isvs, 'ivt-sec'], 'oil-service': [oilService, 'ibk-sec'] };
 
 const press = (bs, k) => bs.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 // 3D objects need a fixed height: use the tallest page
-const fit = (w, sel) => { const go = () => { if (!w.isConnected) return removeEventListener('resize', go); w.style.setProperty('--h', '0px'); w.style.setProperty('--h', Math.ceil(Math.max(...[...w.querySelectorAll(sel)].map(e => e.scrollHeight))) + 'px'); }; go(); addEventListener('resize', go); if (document.fonts) document.fonts.ready.then(go); };
 // on small screens the buttons are below the text, so go back to the top after each change
 const toTop = w => { const y = w.getBoundingClientRect().top - 84; if (innerWidth <= 1100 && y < 0) scrollBy({ top: y, behavior: 'instant' }); };
 function mountCards(w) { const [a, b] = w.querySelectorAll('.idk-n button'), say = w.querySelector('.idk-a'), cs = [...w.querySelectorAll('.idk-c')], n = cs.length; let top = 0;
@@ -143,12 +141,9 @@ function mountTabs(w) { const bs = [...w.querySelectorAll('.ivt-t button')], ps 
   w.addEventListener('pointerenter', () => { over = true; }); w.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { over = false; left = 3000; } });
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; left = 3000; }, { threshold: .3 }).observe(w);
   let last = performance.now(); const timer = setInterval(() => { const now = performance.now(), dt = Math.min(250, now - last); last = now; if (!w.isConnected) return clearInterval(timer); if (calm || over || !seen || document.hidden || w.querySelector(':focus-visible')) return; left -= dt; if (left <= 0) open((cur + 1) % n); }, 100); }
-function mountBook(w) { const ls = [...w.querySelectorAll('.ibk-l')], ps = [...w.querySelectorAll('.ibk-p')], [a, b] = w.querySelectorAll('.ibk-n button'), no = w.querySelector('.ibk-n span'), n = ls.length + 1; let k = 0;
-  const go = q => { k = Math.max(0, Math.min(n - 1, q)); ls.forEach((l, i) => { const t = i < k; l.style.transform = `rotateY(${t ? -180 : 0}deg) translateZ(${t ? -(i + 1) : n - i}px)`; }); ps.forEach(p => { const on = +p.dataset.i === k; p.classList.toggle('on', on); on ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true'); }); a.disabled = !k; b.disabled = k === n - 1; no.textContent = `${k + 1} of ${n}`; };
-  a.addEventListener('click', () => { go(k - 1); toTop(w); }); b.addEventListener('click', () => { go(k + 1); toTop(w); }); w.querySelectorAll('.ibk-x').forEach(p => p.addEventListener('click', () => matchMedia('(min-width:1101px)').matches && !String(getSelection()) && go(k + 1))); w.querySelectorAll('.ibk-g').forEach(p => p.addEventListener('click', () => matchMedia('(min-width:1101px)').matches && go(k - 1))); go(0); fit(w, '.ibk-x>div'); }
 
-function mount(root) { root = root || document; const w = root.querySelector('.isp,.ise,.idk,.ivt,.ibk'); if (!w) return;
-  if (w.matches('.idk')) mountCards(w); if (w.matches('.ivt')) mountTabs(w); if (w.matches('.ibk')) mountBook(w);
+function mount(root) { root = root || document; const w = root.querySelector('.isp,.ise,.idk,.ivt'); if (!w) return;
+  if (w.matches('.idk')) mountCards(w); if (w.matches('.ivt')) mountTabs(w);
   const items = [...w.querySelectorAll('.isp-i,.ise-i')], figs = [...w.querySelectorAll('.ise-f')], n = items.length;
   const open = k => { items.forEach((e, i) => { e.classList.toggle('on', i === k); e.querySelector('button').setAttribute('aria-expanded', i === k); }); figs.forEach((e, i) => { e.dataset.p = (i - k + n) % n; }); };
   // where panels are stacked, closing the one above must not push the opened one off the screen

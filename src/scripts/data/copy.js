@@ -314,9 +314,9 @@
     'Billing, CRM and service systems hold regulated customer data. We connect them with operations, so new service models launch on reliable data.',
     'Long-life generation and grid assets face changing loads and weather. We use their data to predict failures and plan maintenance before an outage.']);
   tabD(C.serve['oil-service'], [
-    'Crews work at remote sites for different clients, and every job depends on timely data. We connect field data to planning, logistics and client reporting.',
-    'Engineering work must follow each client\'s standards and asset systems. We connect your engineering tools with project and document systems.',
-    'Data on your own performance lets you sell clients more than crews and equipment. We build platforms that benchmark jobs and support new, tech-enabled services.']);
+    'Crews work at remote sites for many clients. We connect their field data with engineering, logistics and office systems.',
+    'Each client has its own engineering standards. We connect engineering tools with project and document systems.',
+    'Good job data shows clients how well the work was done. We build platforms that grow with the business and support new digital services.']);
 
   /* service pages: [hero title lines, intro, approach heading, tab descriptions] */
   const vs = {
