@@ -95,7 +95,7 @@
 @keyframes kxRight { 0% { left: 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 @keyframes kxLeft { 0% { left: 100%; opacity: 0; } 10%, 90% { opacity: 1; } 100% { left: 0; opacity: 0; } }
 .kx-both { position: relative; z-index: 1; width: 100%; padding: 22px 24px; border-radius: 20px; background: #F6F4EF; border: 1px solid rgba(216, 178, 90, .6); text-align: center; box-shadow: 0 24px 48px -32px rgba(154, 117, 32, .45); }
-.kx-both li { padding: 6px 0; color: #0A1726; font-weight: 600; }
+.kx-both li { padding: 6px 0; color: #0A1726; font-weight: 500; }
 .kx-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.8vw, 24px); }
 .kx-cards li { padding: clamp(24px, 2.6vw, 34px); border-radius: 20px; background: #fff; border: 1px solid #E6E8EB; transition: border-color .25s, box-shadow .25s, transform .25s cubic-bezier(.22, 1, .36, 1); }
 .kx-cards li:hover { border-color: rgba(216, 178, 90, .7); box-shadow: 0 24px 48px -32px rgba(10, 23, 38, .3); transform: translateY(-2px); }
@@ -221,5 +221,4 @@ html body:not([data-route="/"]) #view#view#view#view#view .kl-mark, html body:no
   .kl-ref span:last-child { margin-left: 0; text-align: right; }
 }
 
-.kl-df em { font-style: italic; color: #D8B25A; }
-html body:not([data-route="/"]) #view#view#view#view#view .kl-df, html body:not([data-route="/"]) #view#view#view#view#view .kl-df * { font-size: 13.5px !important; }
+.kl-df em { font-style: italic; color: #D8B25A; font-weight: 600; }

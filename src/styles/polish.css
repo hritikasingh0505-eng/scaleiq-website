@@ -37,7 +37,7 @@ html body #view#view#view #rethink .lead { margin: 0 0 32px !important; max-widt
    .btn-gold  primary: gold, only for the most important action, one per section
    .btn-lt    secondary: navy (white on dark sections)
    .btn-line  secondary: white */
-html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 48px !important; padding: 0 26px !important; border: 1px solid transparent !important; border-radius: 999px !important; font: 600 16px/1 var(--f-body) !important; letter-spacing: -.01em !important; text-transform: none !important; white-space: nowrap !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 48px !important; padding: 0 26px !important; border: 1px solid transparent !important; border-radius: 999px !important; font: 500 16px/1 var(--f-body) !important; letter-spacing: -.01em !important; text-transform: none !important; white-space: nowrap !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-gold { background: #D8B25A !important; color: #0A1726 !important; border-color: #D8B25A !important; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-line { background: #fff !important; color: #0A1726 !important; border-color: rgba(10, 23, 38, .2) !important; }
@@ -73,7 +73,7 @@ html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html b
 #crumbs a { color: #4A5B72; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
 #crumbs a:hover { color: #0A1726; text-decoration: underline; text-underline-offset: 4px; }
 #crumbs i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #D8B25A; }
-#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #0A1726; }
+#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: #0A1726; }
 
 /* ---------- Small label above a section heading: one style, one distance ---------- */
 html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #4A5B72 !important; }
@@ -83,7 +83,8 @@ html body #view#view#view#view#view#view :is(.vs-stack-l > h2, .kx-faq-head > h2
 html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
 /* Every other small label (step numbers, card tags, side notes, pager words) tracks like the eyebrow.
    Sizes, colours and capitals stay as each page set them; only weight and letter spacing line up. */
-html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-tab-num, .sx-num, .company-k, .cnt2, .oc-chip, .cx-n, .sv-n, .fn-toggle span, .btitle, .longs .n, .idx .n, .ab-pn-k, .kx-k, .kx-n, .toc-h, .card > .num, .pager small, .quote cite, .eng-note) { font-weight: 600 !important; letter-spacing: .06em !important; }
+html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-tab-num, .sx-num, .oc-chip, .cx-n, .sv-n, .fn-toggle span, .btitle, .longs .n, .idx .n, .ab-pn-k, .kx-k, .kx-n, .toc-h, .card > .num, .quote cite) { font-weight: 600 !important; letter-spacing: .06em !important; }
+html body #view#view#view#view#view#view#view#view#view#view :is(.company-k, .cnt2, .pager small, .eng-note) { font-weight: 500 !important; letter-spacing: .06em !important; }
 /* labels inside the product pictures (dashboards, letter, layer cards) keep their weight, so they still read as software */
 html body #view#view#view#view#view#view#view#view#view#view :is(.wb, .wb b, .twin-top .live, .twin-top .clock, .dp-k, .dg small, .cu-layer span, .kl-conf) { letter-spacing: .06em !important; }
 /* case study pages open on a dark photo banner */
@@ -397,15 +398,3 @@ html body #view#view#view#view#view#view#view#view#view#view .rx-grid { column-g
 
 /* Case study cards: the text fills the full width of the card on both sides; long words may break so the gaps stay even */
 html body #view#view#view .rx-card .rx-sum p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }
-
-/* ---------- Three text weights ----------
-   600: headings, small titles and all gold text. 500: buttons, links that act as buttons, menu, tabs and labels. 400: normal text.
-   Drawings, product screens and the letter keep their own weights. The :not() only raises the priority of the rule. */
-html body :is(.btn, .nav-cta, .more, .pg-link, .sv-more, .ib-go, .oc-visit, .rx-fdd-btn, .rx-tab, .rt-btns a,
-  .dd a, .dd-has > a, .dd-fly a, .dr-nest > a.dr-sub, .tt-label, .crumb b, .sx-cs-cnt, .company-k, .company-copy > a,
-  .ab-tablist > button, .idk-n > button, .ivt-t > button, .isp-b, .isp-b > span, .svx-b, .svx-b > span, .svx-l, .op-l, .pager small,
-  .rx-toc a, .rx-f-res, .rx-by, .eng-note, .jx-chips > span, .chips > .chip, .kx-both li):not(#a#b#c#d#e#f#g#h#i#j#k) { font-weight: 500 !important; }
-html body :is(.dd-fly h6, .dr-nest > summary, .dd-chev, .foot-h, .note2 b, .sx-w2, .pg-flow li > b, button.x,
-  .vs-n, .ab-lk-nr > span, .ab-chips > li, .pr-n, .rx-t2, .pg-pull, .tq-s figcaption, .rx-meta > i, .kl-df > em, .rx-tab.on):not(#a#b#c#d#e#f#g#h#i#j#k#l) { font-weight: 600 !important; }
-html body:has(.jx-hero) #crumbs b:not(#a#b#c#d#e#f#g#h#i#j#k#l) { font-weight: 600 !important; }   /* gold on this page */
-html body :is(.sx-points > li):not(#a#b#c#d#e#f#g#h#i#j#k) { font-weight: 400 !important; }
