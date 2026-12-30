@@ -4,9 +4,9 @@
    Rules: one persona per page; people appear only as an email address; no reply times; no repeated group figures;
    no confidential deck figures; no partner names until agreements are signed; the phone number appears once (Contact Us). */
 window.SXCT = (() => {
-  const MAIL = { bd: 'chitwan.garg@scaleiqglobal.com', inv: 'rajeev.sonthalia@scaleiqglobal.com', pt: 'rajvardhan.singh@scaleiqglobal.com', gen: 'contact@scaleiqglobal.com' };
-  const PHONE = ['(+91) 98211 06466', '+919821106466'];
-  const HQ = ['506A&B, 5th Floor, Tower B, Pioneer Urban Square', 'Golf Course Ext Rd, Sector 62, Gurugram 122011, India'];
+  const MAIL = { bd: SITE.email.business, inv: SITE.email.investors, pt: SITE.email.partners, gen: SITE.email.general };   // set in site.js
+  const PHONE = [SITE.phone.shown, SITE.phone.dial];
+  const HQ = SITE.address;
   // letter fields: { i: id, p: placeholder } is a blank; { s: id, o: options } is a choice
   const F = (i, p, w) => ({ i, p, w }), S = (s, o) => ({ s, o });
 

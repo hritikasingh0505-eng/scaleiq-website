@@ -25,9 +25,9 @@ html = html.replace(/((?:src|href)=")((?:styles|scripts)\/[^"?]+\.(?:css|js))"/g
 });
 writeFileSync(indexPath, html);
 
-let commit = process.env.VERCEL_GIT_COMMIT_SHA || '';
-if (!commit) { try { commit = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { commit = 'local'; } }
-writeFileSync(join(DIST, 'build-info.json'), JSON.stringify({ builtAt: new Date().toISOString(), commit: commit.slice(0, 12), env: process.env.VERCEL_ENV || 'local' }, null, 2) + '\n');
+let commit = '';
+try { commit = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { commit = 'local'; }
+writeFileSync(join(DIST, 'build-info.json'), JSON.stringify({ builtAt: new Date().toISOString(), commit: commit.slice(0, 12) }, null, 2) + '\n');
 
 execSync(`node ${JSON.stringify(join(ROOT, 'tools/check.mjs'))} --dist`, { stdio: 'inherit' });
 console.log(`✓ Built dist/ (${n} stylesheets and scripts fingerprinted). Preview it with: npm run preview`);

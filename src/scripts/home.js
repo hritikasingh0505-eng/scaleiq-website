@@ -4,7 +4,7 @@ function initSxHome(page) {
   const heroSvg = document.getElementById('sx-hero-svg');
   if (!page.home && document.getElementById('case-studies')) window.__sxOff = sxCasesInit();   // the same carousel on Whom We Serve
   if (!page.home || !heroSvg) return;
-  const heOff = sxHeroInit(); const imOff = sxImpactInit(); const nmOff = sxNumsInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
+  const heOff = sxHeroInit(); const imOff = sxImpactInit(); const ldOff = sxLeadInit(); const csOff = sxCasesInit(); const mdOff = sxModelInit();
   const { seg, ease, clamp } = SX, root = document.documentElement;
   const mReduce = matchMedia('(prefers-reduced-motion: reduce)'), mNarrow = matchMedia('(max-width: 980px)');
   const heroUpd = () => {};   // V4: the hero runs its own live landscape (sections/hero.js)
@@ -102,12 +102,6 @@ function initSxHome(page) {
     wT = hp; if (!wRun) { wRun = true; requestAnimationFrame(wTick); }
   }
   let linear = false;
-  // ScaleIQ in numbers: one quiet fade when it first appears; the blueprint's 3D drift runs on its own clock while on screen
-  const nums = document.getElementById('numbers'); let numsIO = null, BP = null;
-  if (nums) { const bpc = nums.querySelector('.sx-nums-cv'); BP = null;   // the numbers section no longer has a canvas scene
-    const vis = on => { if (on) nums.classList.add('bp-on'); if (BP) on ? BP.start() : BP.stop(); };
-    if (!('IntersectionObserver' in window)) vis(true);
-    else { numsIO = new IntersectionObserver(es => es.forEach(e => vis(e.isIntersecting)), { threshold: .1 }); numsIO.observe(nums); } }
   const prog = el => { const r = el.getBoundingClientRect(), span = el.offsetHeight - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; };
   function frame() {
     if (!document.body.contains(heroSvg)) return;
@@ -144,13 +138,13 @@ function initSxHome(page) {
     if (linear) { chs.forEach(c => { c.inert = false; c.style.opacity = ''; c.style.transform = ''; c.style.visibility = ''; }); if (conclusion) { conclusion.inert = false; conclusion.setAttribute('aria-hidden', 'false'); conclusion.removeAttribute('style'); conclusion.querySelectorAll('.sx-conclusion-brand,.sx-conclusion-words>span,i').forEach(e => e.removeAttribute('style')); } snap(); }
   }
   const setMode = () => { linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); if (how && linear) how.querySelectorAll('.sx-card,.sx-card-tab,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); hwQ.length = 0; howSize(); hwSize(); hSize(); if (HG) hDraw(hC); frame(); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
-  const onResize = () => { if (BP) BP.resize(); howSize(); hwSize(); hwQ.length = 0; gSize(); if (G3) G3.draw(gC); hSize(); if (HG) hDraw(hC); frame(); };
+  const onResize = () => { howSize(); hwSize(); hwQ.length = 0; gSize(); if (G3) G3.draw(gC); hSize(); if (HG) hDraw(hC); frame(); };
   let tk = false; const onScroll = () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; frame(); }); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
   mReduce.addEventListener('change', setMode); mNarrow.addEventListener('change', setMode);
   if (about) about.querySelectorAll('.sx-points li[data-mod]').forEach(li => { const i = +li.dataset.mod, on = () => { filmUpd.highlight(i); figs[2].highlight(i); if (G3) { G3.setHighlight(i); G3.draw(gC); } }, off = () => { filmUpd.highlight(-1); figs[2].highlight(-1); if (G3) { G3.setHighlight(-1); G3.draw(gC); } };
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off); });
-  linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; if (BP) BP.resize(); howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
-  window.__sxOff = () => { coOff.forEach(f => f()); if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-card-tab,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } if (numsIO) numsIO.disconnect(); if (BP) BP.dispose(); csOff(); mdOff(); imOff(); nmOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
+  linear = mReduce.matches || mNarrow.matches; root.classList.toggle('sx-linear', linear); howSize(); gSize(); hSize(); hwSize(); frame(); if (document.fonts) document.fonts.ready.then(() => { if (!document.body.contains(heroSvg)) return; howSize(); hwQ.length = 0; hwSize(); frame(); }); if (HG) { hC = hT; hDraw(hC); } if (G3 && !linear) { gC = gT; G3.setShift(shiftOf(gC)); G3.draw(gC); }
+  window.__sxOff = () => { coOff.forEach(f => f()); if (G3) G3.dispose(); if (HG) HG.dispose(); HW.forEach(r => r && r.dispose()); if (how) { how.querySelectorAll('.sx-card,.sx-card-tab,.sx-how-head,.sx-w1,.sx-w3,.sx-how-cta').forEach(e => e.removeAttribute('style')); how.removeAttribute('style'); } csOff(); mdOff(); imOff(); ldOff(); heOff(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); mReduce.removeEventListener('change', setMode); mNarrow.removeEventListener('change', setMode); root.classList.remove('sx-linear'); };
 }
 

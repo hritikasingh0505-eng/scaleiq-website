@@ -1,44 +1,38 @@
-# Deployment — GitHub + Vercel
+# Putting the website live
 
-## Why Vercel fits
+The live site, **https://scaleiqglobal.ogesone.com**, runs on the company server and is published by the tech team.
+Merging into `main` does **not** change the live site by itself.
 
-The site is static (HTML, CSS, JavaScript and images). Vercel serves static sites from its global CDN, builds them from GitHub automatically, and gives every pull request its own preview URL — no server to run.
+## Steps
 
-## Settings (already in `vercel.json`)
+1. Merge the approved work into `main`.
+2. On GitHub, open `main` and choose **Code → Download ZIP**.
+3. Send the ZIP to the tech team, with the notes below.
 
-| Setting | Value |
+## Notes for the tech team
+
+* The site is static: HTML, CSS, JavaScript and images. There is no server code or database.
+* Run `npm run build` (Node.js 18 or newer, nothing to install). Publish the **contents of `dist/`**.
+* **Replace the whole site folder**; don't copy over the old one. Files are moved and removed between versions.
+* `dist/` adds a version code to every CSS and JavaScript link, so visitors get the new files straight away.
+  If you publish `src/` directly instead, clear the Cloudflare cache after each release.
+* `dist/build-info.json` shows which version is live and when it was built.
+
+### Recommended server headers
+
+| Files | Cache-Control |
 | --- | --- |
-| Framework preset | Other (none) |
-| Install command | `npm install` (no dependencies to download) |
-| Build command | `npm run build` (runs the checker, then builds `dist/`) |
-| Output directory | `dist` |
-| Node.js | 22.x (`.nvmrc`) |
-| Production branch | `main` |
-| Environment variables | none |
+| `/` and `index.html` | `public, max-age=0, must-revalidate` |
+| `/styles/*`, `/scripts/*` (only when publishing `dist/`) | `public, max-age=31536000, immutable` |
+| `/img/*` | `public, max-age=86400, stale-while-revalidate=604800` |
 
-`vercel.json` also sets security headers (no MIME sniffing, no framing by other sites, strict referrer) and caching: the page itself always revalidates; CSS/JS are cached for a year (their URLs change with each build via `?v=<hash>`); images for a day.
+For every file: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`,
+`Permissions-Policy: camera=(), microphone=(), geolocation=()`.
 
-## One-time setup
+## Going back to the previous version
 
-1. **GitHub** — create a private repository named `ScaleIQ-Apple-Redesign` and push this project to `main`.
-2. **Vercel** — *Add New → Project → Import* the repository (Vercel picks up `vercel.json`). Or let Claude create the project through the Vercel connector.
-3. **Deployment protection** — keep *Vercel Authentication* on for **preview** deployments so only your team can open preview links; production stays public.
-4. **Domain** (optional) — *Project → Settings → Domains → Add* (e.g. `www.scaleiqglobal.com`), then add the DNS record Vercel shows.
+Publish the previous ZIP again, or undo the change in GitHub (**Revert** on the pull request) and publish the new ZIP.
 
-## Everyday flow
+## Moving to a new web address
 
-| Event | What happens |
-| --- | --- |
-| Push to any branch / open a pull request | CI runs `npm run check` + `npm run build`; Vercel builds a **preview** and comments the link |
-| Merge into `main` | Vercel builds and promotes it to **production** (the live site) |
-| A build fails | The deployment is marked *Error*, the previous live version stays online, the GitHub check turns red, and Vercel notifies the project owner by email |
-
-## Rolling back
-
-Vercel → Project → Deployments → pick the last good deployment → **Promote to Production** (instant). Or revert the commit on GitHub and merge.
-
-## Error reporting
-
-* Build errors: the GitHub check and the Vercel deployment page show the exact message from `npm run check`/`build`.
-* Notifications: Vercel → Account Settings → Notifications → enable *Deployment failures* (email).
-* Runtime: the site has no server code, so there are no server errors; browser errors can be checked with the browser console.
+Change it in four places: `src/scripts/data/site.js`, `src/index.html`, `src/robots.txt` and `src/sitemap.xml`.

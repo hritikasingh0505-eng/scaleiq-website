@@ -1,8 +1,8 @@
-/* Page titles and search descriptions for every page. Loaded after copy.js.
+/* Page titles and search descriptions for every page. 
    Title: "Page name | ScaleIQ". Description: one plain sentence, under 160 characters.
-   SITE is the live address. Change it here, in index.html, robots.txt and sitemap.xml when the site gets its own domain. */
+   The live address is in site.js. When the site gets its own domain, change it there and in index.html, robots.txt and sitemap.xml. */
 window.SXSEO = (() => {
-  const SITE = 'https://scaleiqglobal.ogesone.com';
+  const LIVE = SITE.url;
   const OG = 'img/hero/refinery-dusk.jpg';
   const P = {
     '/': ['Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales specialist AI companies for the energy industry, and gives energy companies one place to find them.'],
@@ -76,11 +76,11 @@ window.SXSEO = (() => {
     let p = path.replace(/\/+$/, '') || '/'; p = ALIAS[p] || p;
     const slug = p.split('/').pop(), article = /^\/resources\/(blogs|case-studies)\/./.test(p) && D[slug];
     const m = P[p], title = m ? m[0] + ' | ScaleIQ' : fallback, desc = m ? m[1] : article || P['/'][1], found = !!(m || article);
-    const img = article ? (/blogs/.test(p) ? 'img/blog/' : 'img/cases/') + slug + '.jpg' : OG, url = SITE + (p === '/' ? '/' : '/#' + p);
+    const img = article ? (/blogs/.test(p) ? 'img/blog/' : 'img/cases/') + slug + '.jpg' : OG, url = LIVE + (p === '/' ? '/' : '/#' + p);
     document.title = title;
     set('meta[name="description"]', 'content', desc); set('meta[name="robots"]', 'content', found ? 'index, follow' : 'noindex, follow');
     set('link[rel="canonical"]', 'href', url); set('meta[property="og:url"]', 'content', url);
-    set('meta[property="og:title"]', 'content', title); set('meta[property="og:description"]', 'content', desc); set('meta[property="og:image"]', 'content', SITE + '/' + img);
+    set('meta[property="og:title"]', 'content', title); set('meta[property="og:description"]', 'content', desc); set('meta[property="og:image"]', 'content', LIVE + '/' + img);
   }
   return { apply };
 })();

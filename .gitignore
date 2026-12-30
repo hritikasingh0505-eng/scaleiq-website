@@ -1,4 +1,4 @@
-# build output (Vercel builds it from source)
+# build output (made by npm run build)
 dist/
 node_modules/
 

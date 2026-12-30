@@ -2,7 +2,7 @@
    Text carried over from the previous ScaleIQ website (last updated March 2026), tidied in December 2026.
    Each section: { h: heading, b: blocks }. A block is a paragraph (string), a sub-heading ({ s: '…' }) or a list (array). */
 window.SXLEGAL = (() => {
-  const CO = 'ScaleIQ Private Limited', MAIL = 'contact@scaleiqglobal.com';
+  const CO = SITE.company, MAIL = SITE.email.general;
   const updated = 'Last updated: December 2026';
 
   const terms = {

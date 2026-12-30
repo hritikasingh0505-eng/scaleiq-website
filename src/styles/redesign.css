@@ -972,7 +972,7 @@ html:not(.sx-linear) #view .sx-globe .sx-globe-ui{margin-top:calc(-1 * clamp(24p
   #view #model .sxm-step .sxm-sp { grid-column: 1 / -1; font-size: 1rem; line-height: 1.5; }
 }
 
-/* ---------- Schematics (sections/schematics.js): line drawings that draw in, then carry slow data pulses ---------- */
+/* ---------- Schematics (pages/shared/schematics.js): line drawings that draw in, then carry slow data pulses ---------- */
 .sch svg{display:block;width:100%;height:auto;overflow:visible}
 .sch .d{stroke:#A3B4C8;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
 .sch .d.g{stroke:#D8B25A}
@@ -2507,7 +2507,7 @@ html body:not([data-route="/"]) #view#view#view#view#view :is(.ib-core span,.sx-
 #view .lx-dark .lx-card .lx-role{color:#FFFFFF!important}
 #view .lx-dark .lx-card .lx-rule{background:rgba(255,255,255,.18)}
 
-/* Low-poly isometric dioramas (sections/diorama.js) in the page heroes */
+/* Low-poly isometric dioramas (pages/shared/diorama.js) in the page heroes */
 #view .ph-viz .dz{width:100%;display:grid;place-items:center}
 #view .ph-viz .dz svg{width:100%;height:auto;max-height:min(460px,56vh);overflow:visible;filter:drop-shadow(0 30px 40px rgba(10,23,38,.14))}
 #view .dz .dz-i{animation:dzIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(120ms + var(--i) * 28ms)}
@@ -2871,7 +2871,7 @@ html body:not([data-route="/"]) #view#view#view#view#view .ig-stats dt,html body
 #view .ig-lg-head>:last-child{color:#D8B25A;background:#0A1726}
 #view .ig-keep{margin-top:40px;display:grid;grid-template-columns:minmax(150px,.55fr) minmax(0,2fr);gap:8px 22px;padding:24px 22px;border-left:2px solid #D8B25A;background:#F6F7F8;border-radius:0 10px 10px 0}
 #view .ig-keep h3{margin:0;color:#0A1726}#view .ig-keep p{margin:0;color:#4A5B72;max-width:70ch}
-/* 3 · "Before ScaleIQ. After ScaleIQ." as two short films (sections/ig-movie.js). Fonts and sizes come from the site's own
+/* 3 · "Before ScaleIQ. After ScaleIQ." as two short films. Fonts and sizes come from the site's own
    type scale; only colour, layout and the screen chrome are set here. */
 #view .igf-head{text-align:center;max-width:900px;margin:0 auto clamp(28px,3.4vw,48px)}
 #view .igf-head .eyebrow{justify-content:center}#view .igf-head h2{margin:12px 0 0}#view .igf-head .lead{margin:14px auto 0;max-width:56ch}
@@ -3781,7 +3781,7 @@ html body #view#view#view#view#view#view .wyi .wyi-lbl{position:absolute;left:50
 html body #view#view#view#view#view#view .wyi .wyi-hub .wyi-lbl{top:calc(100% + 8px);color:#D8B25A!important;font-weight:700!important}
 html body #view#view .wy2-art.wyi{height:clamp(250px,21vw,280px)!important}
 
-/* ---- Oil & Gas hero: the value chain lights up stage by stage (scripts/sections/oil-gas-hero.js); --d is when each part starts ---- */
+/* ---- Oil & Gas hero: the value chain lights up stage by stage (scripts/pages/our-work/oil-gas-hero.js); --d is when each part starts ---- */
 [data-grp=work] #view .phero.og-hero .ph-grid{grid-template-columns:minmax(0,5.4fr) minmax(0,7.6fr);gap:clamp(20px,2.4vw,36px);align-items:center}
 [data-grp=work] #view .phero.og-hero .ph-viz{order:0;max-width:none;width:100%;opacity:1!important;filter:none!important;transform:none!important;will-change:auto}
 #view .phero.og-hero h1{margin-top:30px}
@@ -3808,7 +3808,7 @@ html body #view#view .wy2-art.wyi{height:clamp(250px,21vw,280px)!important}
 @keyframes ogRun{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#view .og-fig .og-zone{opacity:1;animation:none}#view .og-fig .og-draw{stroke-dashoffset:0;animation:none}#view .og-fig .og-pulse{display:none}}
 
-/* ---- Oil & Gas: the value chain as four floating plates (scripts/sections/oil-gas-plates.js); --y lines each text up with its plate ---- */
+/* ---- Oil & Gas: the value chain as four floating plates (scripts/pages/our-work/oil-gas-plates.js); --y lines each text up with its plate ---- */
 #view section.ogp-sec{background:#F3F3F1}
 #view .ogp{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:88px}
 #view .ogp-pic svg{display:block;width:100%;height:auto;overflow:visible}
@@ -3830,7 +3830,7 @@ html body #view#view#view#view#view#view .ogp-txt h3{font-size:var(--fs-m)!impor
   #view .ogp-txt>li::before{right:auto;left:0;top:10px;width:22px;height:13px;border:0;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 }
 @media (max-width:640px){#view .ogp-txt{grid-template-columns:minmax(0,1fr);gap:28px}}
-/* ---- Oil & Gas: how we support, as three linked circles on navy (scripts/sections/support-rings.js) ---- */
+/* ---- Oil & Gas: how we support, as three linked circles on navy (scripts/pages/our-work/support-rings.js) ---- */
 #view section.lkc-sec{background:#0A1726}
 #view .lkc-sec .sec-head{display:block!important;text-align:center}
 html body #view#view#view#view#view#view .lkc-sec .sec-head h2{color:#fff!important;max-width:none!important;margin-inline:auto!important}
@@ -3860,7 +3860,7 @@ html body #view#view#view#view#view#view :is(.ogp-sec,.ind-sec) .sec-head h2,htm
 #view .eng-sec:has(.ogw) .eng-head{margin-bottom:16px!important}
 #view .eng-sec:has(.ogw) .eng-note{margin:32px 0 0!important;line-height:1.4!important}
 @media (min-width:900px){html body #view#view#view#view#view#view :is(.ogp-sec,.ind-sec) .sec-head h2,html body #view#view#view#view#view#view .eng-sec:has(.ogw) .eng-head h2{white-space:nowrap!important}}
-/* ---- Round case-study carousel (scripts/sections/case-ring.js) ---- */
+/* ---- Round case-study carousel (scripts/pages/our-work/case-ring.js) ---- */
 #view section.cr-sec{overflow-x:clip}
 #view .cr{--w:min(440px,76vw);margin-top:28px}
 #view .cr-stage{position:relative;height:calc(var(--w)*.625 + 190px);touch-action:pan-y;user-select:none;cursor:grab}
@@ -3878,7 +3878,7 @@ html body #view#view#view#view#view#view :is(.ogp-sec,.ind-sec) .sec-head h2,htm
 #view .cr-nav button:focus-visible{outline:2px solid #0A1726;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){#view .cr-nav button:hover{border-color:#D8B25A}}
 @media (max-width:640px){#view .cr-stage{height:calc(var(--w)*.625 + 176px)}#view .cr-card{top:40px}#view .cr-card span{min-height:104px;padding:14px 18px;font-size:16px}#view .cr-floor{height:80px}}
-/* ---- Oil & Gas well cutaway (scripts/sections/oil-gas-well.js): assembles once, then stays live; --d is when each part starts ---- */
+/* ---- Oil & Gas well cutaway (scripts/pages/our-work/oil-gas-well.js): assembles once, then stays live; --d is when each part starts ---- */
 /* longer headings on the GCC and renewables models: one line only where it fits */
 html body #view#view#view#view#view#view .eng-sec:has(.ogw-ind) .eng-head h2{letter-spacing:-.034em!important;text-wrap:balance}
 @media (max-width:1400px){html body #view#view#view#view#view#view .eng-sec:has(.ogw-ind) .eng-head h2{white-space:normal!important}}
@@ -3925,7 +3925,7 @@ html body #view#view#view#view#view#view .eng-sec:has(.ogw-ind) .eng-head h2{let
 /* every topic takes the same space, so the page below does not jump */
 @media (min-width:981px){#view .svt{display:grid}#view .svt-tabs{grid-area:1/1}#view .svt-panel{grid-area:2/1}#view .svt-panel[hidden]{display:block!important;visibility:hidden}}
 
-/* ---- GCCs and Energy Companies: second section (scripts/sections/industry-sections.js) ---- */
+/* ---- GCCs and Energy Companies: second section (scripts/pages/our-work/industry-sections.js) ---- */
 #view section.ind-sec{background:#F6F8FB}
 #view section:is(.isp-sec,.idk-sec){background:#F3F3F1} /* GCCs, Renewables */
 #view section.ise-sec{background:#fff} /* Energy Companies */

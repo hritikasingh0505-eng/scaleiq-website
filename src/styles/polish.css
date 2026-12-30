@@ -303,7 +303,7 @@ html body.sx-home #view#view#view#view#view section#leaders .lps-body p { margin
   html body:has(.jx-hero) #view#view#view#view#view#view > section.dark:not(.phero),
   html body[data-route="/serve"] #view#view#view#view#view#view > section.wr-sec.wy-sec { background-image: radial-gradient(90% 120% at 80% 20%, #16304B, #0A1726 70%) !important; }
 }
-/* Join Us hero: the 3D blocks (scripts/sections/join-hero.js) sit behind the words and cards */
+/* Join Us hero: the 3D blocks (scripts/pages/people/join-hero.js) sit behind the words and cards */
 #view section.jx-hero { position: relative; overflow: hidden; }
 #view .jx-hero > .jx-3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #view .jx-hero > .wrap { position: relative; z-index: 1; }

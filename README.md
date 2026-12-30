@@ -1,81 +1,78 @@
-# ScaleIQ website — Apple-style redesign (navy & gold)
+# ScaleIQ website
 
-The ScaleIQ marketing website: one page app with a homepage and about 20 inner pages (Whom We Serve, Services, Products, About, Resources, Contact).
-It is plain **HTML, CSS and JavaScript** — no framework and no bundler — deployed on **Vercel** from this GitHub repository.
+The official ScaleIQ website: a homepage and about 60 inner pages.
+Live at **https://scaleiqglobal.ogesone.com**.
 
-> This repository is the redesign (`ScaleIQ-Apple-Redesign`). The original ScaleIQ website is separate and is not touched by anything here.
+It is plain **HTML, CSS and JavaScript**. There is no framework and nothing to install apart from Node.js.
 
----
+## Start here
 
-## Quick start
-
-Requirements: **Node.js 18 or newer** (22 recommended — see `.nvmrc`) and Git. Nothing else.
+You need **Node.js 18 or newer** (22 recommended, see `.nvmrc`) and Git.
 
 ```bash
-git clone https://github.com/<your-account>/ScaleIQ-Apple-Redesign.git
-cd ScaleIQ-Apple-Redesign
-npm install          # nothing to download — the project has no dependencies; this just sets up npm
-npm run dev          # → http://localhost:5173  (reloads the browser when you save a file)
+git clone https://github.com/hritikasingh0505-eng/scaleiq-website.git
+cd scaleiq-website
+npm run dev          # opens on http://localhost:5173 and reloads when you save a file
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Serves `src/` at **http://localhost:5173** with live reload |
-| `npm run check` | Checks JavaScript syntax, missing images/files, and links to pages that don't exist |
-| `npm run build` | Runs the check, then writes the production site to `dist/` (CSS/JS get cache-busting hashes) |
-| `npm run preview` | Serves the production build at **http://localhost:4173** — exactly what Vercel serves |
-| `npm test` | Same as `npm run build` (used by CI) |
+| `npm run dev` | Shows the site from `src/` at http://localhost:5173, with live reload |
+| `npm run check` | Finds broken code, missing images, unused scripts and links to pages that don't exist |
+| `npm run build` | Runs the check, then writes the finished site to `dist/` |
+| `npm run preview` | Shows the finished site from `dist/` at http://localhost:4173 |
 
----
+## I want to change…
 
-## Project structure
+| What | Where |
+| --- | --- |
+| Company name, emails, phone, address, key figures | `src/scripts/data/site.js` (change once, updates everywhere) |
+| Words on a page | `src/scripts/data/` (the full list is in [MAINTAINING.md](docs/MAINTAINING.md)) |
+| Menu and footer | `MENU` and `buildChrome()` in `src/scripts/app.js` |
+| A homepage section | `src/scripts/sections/` |
+| An inner page's 3D scene or special section | `src/scripts/pages/` |
+| Pictures | `src/img/` |
 
-```
-src/                              ← the website (everything that is deployed)
-├─ index.html                     page shell: fonts, styles, scripts, empty nav/main/footer
-├─ styles/
-│  ├─ base.css                    tokens (colours, type), layout, navigation, inner pages, footer
-│  ├─ motion.css                  engineering-motion layer (shared animation styles)
-│  ├─ site-redesign.css           site-wide navy & gold redesign layer
-│  ├─ sections.css                homepage section styles (hero, about, how, cases…)
-│  ├─ refinements.css             Apple-style refinements (buttons, nav, headings)
-│  ├─ typography.css              type scale and alignment system (one 1280px frame)
-│  └─ redesign.css                latest section designs (model, impact, numbers, leadership…)
-├─ scripts/
-│  ├─ data/content.js             ALL page text — edit copy here
-│  ├─ engines/webgl-scenes.js     3D engine: hero site model, About structure, How-we-work scenes
-│  ├─ engines/svg-scenes.js       line-drawing engine (fallbacks when 3D isn't available)
-│  ├─ sections/                   one file per homepage section (markup + its behaviour)
-│  │  ├─ hero.js  about.js  buy-build-model.js  how-we-work.js
-│  │  └─ impact.js  numbers.js  case-studies.js
-│  ├─ home.js                     starts the homepage sections and their scroll motion
-│  ├─ background-scene.js         the Three.js background used on inner pages
-│  └─ app.js                      router (#/pages), navigation, footer, inner pages, modals
-└─ img/                           photos and illustrations (impact/ holds the Impact artwork)
-
-tools/   serve.mjs (dev/preview server) · build.mjs (production build) · check.mjs (site checker)
-docs/    MAINTAINING.md (how to change the site) · DEPLOYMENT.md (GitHub + Vercel)
-.github/ workflows/ci.yml (check + build on every pull request) · pull_request_template.md
-vercel.json  build settings, security and caching headers
-```
-
-Scripts load in a fixed order from `src/index.html` (classic scripts sharing one global scope), so a section file can use the engines loaded before it. Keep that order when adding files.
-
-Outside resources (public, no keys): Google Fonts (Playfair Display, Inter, Orbitron for the wordmark) and cdnjs (Three.js r128, GSAP 3.12.5 + ScrollTrigger).
-
----
-
-## How changes go live
+## Folders
 
 ```
-edit on a branch → pull request → CI ✓ + Vercel preview link → owner approves → merge to main → Vercel deploys the live site
+src/                        the website; everything visitors get is in here
+├─ index.html               the page shell; loads every style and script, in order
+├─ styles/                  the look (loading order matters, see MAINTAINING.md)
+├─ img/                     pictures
+└─ scripts/
+   ├─ data/                 ALL the words and facts
+   │  ├─ site.js            company name, emails, phone, address, key figures
+   │  ├─ content.js         industries, services, products, company pages, blog articles
+   │  ├─ pages.js           About, and the cards on overview pages
+   │  ├─ contact.js         the four Contact pages
+   │  ├─ cases.js           case studies and the blog list
+   │  ├─ legal.js           Terms of Use, Privacy Policy
+   │  ├─ seo.js             page titles and descriptions for Google
+   │  ├─ highlights.js      which words in a heading are gold
+   │  └─ photos.js          case study photos
+   ├─ sections/             homepage sections, one file each
+   ├─ pages/                inner-page scenes and sections, grouped like the menu
+   │  ├─ about/  people/  portfolio/  our-work/  resources/
+   │  └─ shared/            used by more than one page
+   ├─ engines/              the 3D and line-drawing engines
+   ├─ home.js               starts the homepage sections
+   ├─ app.js                page addresses, menu, footer, and the layout of inner pages
+   ├─ fit.js  consent.js    text fitting; the cookie bar
+tools/                      the dev server, checker and build
+docs/                       MAINTAINING.md, DEPLOYMENT.md and the content guides
 ```
 
-* Every pull request gets its own **preview URL** from Vercel. Nothing reaches the live site until it is merged into `main`.
-* If a build fails, Vercel marks the deployment as failed, keeps the previous live version online, and emails the project owner; the GitHub check turns red.
+## How it works
 
-Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · Making changes: [docs/MAINTAINING.md](docs/MAINTAINING.md)
+1. `index.html` loads the text files, the section files, then `app.js`.
+2. `app.js` reads the address (for example `#/about/overview`) and finds that page in `resolve()`.
+3. The page function builds the page from the text in `data/`, and starts its animations.
 
-## Environment variables
+The scripts are plain files that share one global space, so **the order in `index.html` matters**.
+Google Fonts, Three.js and GSAP are loaded from public servers. There are no keys or passwords in this project.
 
-None are needed. See `.env.example` for how to add one safely if a future feature requires it. Never commit secrets.
+## Before you change anything
+
+Work on a branch, never directly on `main`: `main` is the official version. The steps are in [docs/MAINTAINING.md](docs/MAINTAINING.md),
+and how the site goes live is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

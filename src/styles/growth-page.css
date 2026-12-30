@@ -1,4 +1,4 @@
-/* Impact & Growth page. The page sits in its own shadow root (scripts/sections/growth-page.js), so only this file styles it and nothing here reaches other pages. */
+/* Impact & Growth page. The page sits in its own shadow root (scripts/pages/portfolio/growth-page.js), so only this file styles it and nothing here reaches other pages. */
 :host { --fs-l: clamp(32px, min(3.4vw, 5.4svh), 48px); --fs-m: clamp(20px, 1.55vw, 22px); --fs-s: 16px; --navy: #0A1726; --body: #4A5B72; --gold: #D8B25A; --rule: rgba(10, 23, 38, .12); }
 * { box-sizing: border-box; margin: 0; }
 .igp { visibility: visible !important; padding-top: 124px; text-align: left; font: 400 var(--fs-s)/1.6 Inter, system-ui, sans-serif; letter-spacing: -.01em; color: var(--body); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }

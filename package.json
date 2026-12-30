@@ -1,8 +1,8 @@
 {
-  "name": "scaleiq-apple-redesign",
+  "name": "scaleiq-website",
   "version": "1.0.0",
   "private": true,
-  "description": "ScaleIQ website (Apple-style redesign, navy & gold) — static HTML/CSS/JS, deployed on Vercel.",
+  "description": "ScaleIQ website: static HTML, CSS and JavaScript, no framework.",
   "type": "module",
   "engines": {
     "node": ">=18"

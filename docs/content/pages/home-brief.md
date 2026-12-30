@@ -239,7 +239,7 @@ The buttons "Talk to us about joining" and "Bring us a problem" stay.
 
 ## 10. Page title and search description
 
-Change these in **both** `src/index.html` (the `<title>` and `meta name="description"`) and `src/scripts/data/copy.js` (the `'/':` entry):
+Change these in **both** `src/index.html` (the `<title>` and `meta name="description"`) and `src/scripts/data/seo.js` (the `'/':` entry):
 
 - Title: `ScaleIQ | Acquiring and Scaling AI Companies for Energy`
 - Description: `ScaleIQ acquires and scales specialist AI companies for the energy industry, and gives energy companies one place to find them.`

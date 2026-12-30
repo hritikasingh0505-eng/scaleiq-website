@@ -437,6 +437,6 @@
       destroy() { if (raf) cancelAnimationFrame(raf); ro.disconnect(); io && io.disconnect(); } };
   }
   window.IGCMP = { mount, mountSweep, mountPair, mountCine, zones: ZONES.map(z => z.k) };
-  // building blocks shared with the Before/After film (ig-movie.js)
+  // building blocks shared with the Impact & Growth page (growth-page.js)
   window.IGCMP.lib = { K, box, cyl, cone, tube, tank, building, fence, person, desk, truckMesh, mat, pointAt, P2, fitTo, mix, FOG };
 })();

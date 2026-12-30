@@ -1,6 +1,6 @@
 # About page: copy and rationale
 
-Live copy: `src/scripts/data/copy.js` → `P.aboutStory`. Layout: `overview()` in `src/scripts/app.js`.
+Live copy: `src/scripts/data/pages.js` → `aboutStory`. Layout: `overview()` in `src/scripts/app.js`.
 
 **Source key**
 - **Deck**: approved wording from the investor pitch deck or teaser (Original version), used as-is or near as-is.

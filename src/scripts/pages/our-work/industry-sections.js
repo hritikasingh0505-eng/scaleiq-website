@@ -127,7 +127,6 @@ const isvs = (tabs, E) => { const art = isvArt(); return `<h2 class="rv ivt-h">W
 const oilService = (tabs, E) => head('Where we help in oil service work', 'Three areas where ScaleIQ companies help, from the job site to the client report.') + `<div class="ibk rv">${tabs.map((t, i) => `<div class="ibk-s"><div class="ibk-g">${pic(OILSVC, i, 'ibk')}</div>${text(t, E)}</div>`).join('')}</div>`;
 const PAGES = { gccs: [gccs, 'isp-sec'], energy: [energy, 'ise-sec'], renewables: [renewables, 'idk-sec'], 'energy-isvs': [isvs, 'ivt-sec'], 'oil-service': [oilService, 'ibk-sec'] };
 
-const press = (bs, k) => bs.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 // 3D objects need a fixed height: use the tallest page
 // on small screens the buttons are below the text, so go back to the top after each change
 const toTop = w => { const y = w.getBoundingClientRect().top - 84; if (innerWidth <= 1100 && y < 0) scrollBy({ top: y, behavior: 'instant' }); };

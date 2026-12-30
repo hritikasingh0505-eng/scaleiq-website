@@ -1,6 +1,6 @@
 # People & Culture: copy and rationale
 
-Live copy: `src/scripts/data/copy.js` (People & Culture block, and `C.founder`). Layout: `leadership()`, `culture()`, `join()` in `src/scripts/app.js`.
+Live copy: `src/scripts/data/content.js` (`leadership`, `founder`, `join`). Layout: `leadership()`, `culture()`, `join()` in `src/scripts/app.js`.
 
 **Source key:** **Deck** = approved deck wording · **Deck logic** = the deck's idea in website words · **Ours** = written for the site; a candidate for senior review.
 

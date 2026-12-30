@@ -6,7 +6,7 @@ const SXLEAD = [
   { k: 'Leadership', h: 'Led by people from inside energy', p: 'Our leaders have spent their careers in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
   { k: 'People &amp; Culture', h: 'Specialist teams, backed by a group', p: 'People work in focused teams and can call on experts across the group.', cta: ['Read about our culture', '#/about/join-us'] }
 ];
-const SXLEAD_STATS = [['250', 'Years of combined leadership experience in energy'], ['378', 'Projects delivered'], ['171', 'Customers in energy and related industries']];
+const SXLEAD_STATS = [[SITE.years, 'Years of combined leadership experience in energy'], [SITE.projects, 'Projects delivered'], [SITE.customers, 'Customers in energy and related industries']];
 const sxLeadAt = k => `translateY(${(-k * 1.24).toFixed(2)}em)`;          // 1.24em = height of one digit in hero.css
 const sxLeadStats = () => { const strip = [...'01234567890123456789'].map(d => `<b>${d}</b>`).join('');
   return `<section class="sx lpn" id="leaders" data-scene="none" aria-label="ScaleIQ in numbers, leadership, and people and culture">

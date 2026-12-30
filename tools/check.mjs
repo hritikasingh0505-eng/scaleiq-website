@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // ScaleIQ site checker — runs before every build and in GitHub CI.
 // Fails (exit 1) on: JavaScript syntax errors, missing local files referenced from HTML/CSS/JS,
+// scripts or stylesheets that index.html does not load,
 // and in-site links (#/...) that point to a page the router doesn't have.
 // No dependencies: Node 18+ only.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -42,9 +43,12 @@ for (const f of files.filter(f => extname(f) === '.js')) {
   for (const [, n] of code.matchAll(/['"`]([\w-]+\.(?:jpe?g|png|svg|webp|gif|avif))['"`]/gi)) if (!imgNames.has(n)) errors.push(`${rel(f)} references missing image: ${n}`);
 }
 
+// every script and stylesheet is loaded by index.html, so no unused file is left behind
+for (const f of files.filter(f => /\.(js|css)$/.test(f))) { const p = rel(f).replace(/^(src|dist)\//, ''); if (!html.includes(`"${p}`)) errors.push(`${rel(f)} is not loaded by index.html: add it there, or delete the file`); }
+
 // 3. In-site links resolve to a page the router knows
-const sandbox = { window: {} }; vm.createContext(sandbox);
-vm.runInContext(readFileSync(join(SRC, 'scripts/data/content.js'), 'utf8'), sandbox);
+const sandbox = {}; sandbox.window = sandbox; vm.createContext(sandbox);
+for (const f of ['site.js', 'content.js']) vm.runInContext(readFileSync(join(SRC, 'scripts/data', f), 'utf8'), sandbox);
 const C = sandbox.window.CONTENT || {};
 const app = readFileSync(join(SRC, 'scripts/app.js'), 'utf8');
 const exact = new Set([...app.matchAll(/p === '([^']+)'/g)].map(m => m[1]));
