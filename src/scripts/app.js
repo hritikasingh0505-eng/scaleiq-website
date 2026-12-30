@@ -426,7 +426,7 @@ function grow() {
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.gm_h)}</h2></div><div><span class="btitle rv">What We Look For</span><h3 class="rv" style="font-size:1.9rem;margin-bottom:18px">${E(g.look_h)}</h3><ul class="checks rv">${g.look.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>`);
   h += sec(`<div class="wrap">${secHead(E(g.pr_h))}<div style="border-top:1px solid var(--line)">${g.principles.map((p, i) => `<div class="acc rv" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="t">${E(p.t)}<span class="s">${E(p.s)}</span></span><svg viewBox="0 0 24 24"><path d="M4 9l8 7 8-7"/></svg></button><div class="acc-p"><div><p>${E(p.d)}</p></div></div></div>`).join('')}</div></div>`);
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(g.why_h)}</h2></div><ul class="checks rv">${g.why.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>`, { cls: 'dark', scene: 'none' });
-  h += sec(`<div class="wrap">${secHead(E(g.num_h))}<div class="stats4">${[[SITE.experts, 'Global energy experts'], [SITE.years, 'Years of cumulative energy tech & leadership experience'], [SITE.projects, 'Projects delivered'], [SITE.customers, 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
+  h += sec(`<div class="wrap">${secHead(E(g.num_h))}<div class="stats4 pg-stats3">${[[SITE.years, 'Years of cumulative energy tech & leadership experience'], [SITE.projects, 'Projects delivered'], [SITE.customers, 'Customers in energy and associated companies']].map(s => `<div class="rv"><strong><span class="cnt" data-to="${s[0]}">0</span>+</strong><span>${E(s[1])}</span></div>`).join('')}</div></div>`);
   return { title: 'How We Grow | ScaleIQ', html: h };
 }
 function founder() {
@@ -715,7 +715,7 @@ function joinArt() {
     <div class="cu-panel jx-me"><div class="cu-row">${av('Y', 'g')}<div><b>Your profile</b><small>Production engineer · 9 yrs</small></div></div>
       <div class="jx-chips"><span>Production</span><span>Data &amp; AI</span><span>Field ops</span></div></div>
     <div class="jx-teams">${team('Production analytics', 'A company in the group', true)}${team('Drilling software', 'A company in the group')}${team('Corporate development', 'ScaleIQ')}</div>
-    <div class="cu-panel jx-stat"><b>${SITE.experts}+</b><small>energy technology experts across the group</small></div></div>`;
+    <div class="cu-panel jx-stat"><b>${SITE.projects}+</b><small>projects delivered across the group</small></div></div>`;
 }
 function join() {
   const j = C.join;
@@ -1169,10 +1169,14 @@ function buildChrome() {
     <ul class="links" role="menubar">${MENU.map((m, i) => `<li class="${(m.items && m.items.length > 1) || m.cols ? 'has' : ''}" data-i="${i}"><a href="#${m.href || m.cols[0].items[0][1]}">${E(m.l)}</a>${(m.items && m.items.length > 1) || m.cols ? dd(m) : ''}</li>`).join('')}</ul>
     <a class="btn btn-lt nav-cta" href="#/contact">Talk to us ${A}</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU</button></div>`;
   $('#drawer').innerHTML = `<button class="x" id="drawerX">CLOSE ✕</button>${MENU.map(m => !(m.items || m.cols) ? `<a class="dr-solo" href="#${m.href}">${E(m.l)}</a>` : `<details><summary>${E(m.l)}</summary>${(m.cols ? m.cols.flatMap(c => c.items) : m.items).map(i => `<a href="#${i[1]}">${E(i[0])}</a>` + (i[3] ? `<details class="dr-nest"><summary>${E(i[3].h)}</summary>${i[3].items.map(j => `<a class="dr-sub" href="#${j[1]}" data-ind="${j[2]}">${E(j[0])}</a>`).join('')}</details>` : '')).join('')}</details>`).join('')}`;
-  // the footer lists are the header's menus
-  const col = (h, items) => `<div><p class="foot-h">${h}</p>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
+  // the footer lists every page by name; a new industry or service added to SERVE / SVC above appears here by itself
+  const menu = l => MENU.find(m => m.l === l), pages = (keys, names, base) => keys.map(k => [names[k], `${base}/${k}`]);
+  const col = (h, items, to) => `<div><p class="foot-h">${to ? `<a href="#${to}">${E(h)}</a>` : E(h)}</p>${items.map(i => `<a href="#${i[1]}">${E(i[0])}</a>`).join('')}</div>`;
   $('#footer').innerHTML = `<div class="wrap"><div class="foot">
-    ${MENU.map(m => col(E(m.l), m.items || [['Home', '/'], ['About ScaleIQ', m.href]])).join('')}</div>
+    ${col('Company', [['Home', '/'], ['About ScaleIQ', menu('About').href], ...menu('People & Culture').items, ...menu('Portfolio').items])}
+    ${col('Whom We Serve', pages(SERVE, SERVE_N, '/serve'), '/serve')}
+    ${col('Our Services', pages(SVC, SVC_N, '/services'), '/services')}
+    <div class="foot-pair">${col('Resources', menu('Resources').items)}${col('Contact', menu('Contact').items)}</div></div>
     <div class="wordmark"><p id="wordmark" aria-hidden="true">SCALEIQ</p></div>
     <div class="copy"><a href="#/terms">Terms of Use</a><span>© ${SITE.year} ${SITE.company}. All Rights Reserved.</span><a href="#/privacy">Privacy Policy</a></div></div>`;
   initToTop();

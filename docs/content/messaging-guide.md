@@ -64,7 +64,7 @@ ScaleIQ never delivers projects itself. When an energy company comes to ScaleIQ,
 
 - **Never state or hint at ScaleIQ's age.** No "founded in", "since", "first year". Avoid "our first company" too. Say "Oges, a ScaleIQ company".
 - **Don't count the portfolio** ("3 companies"). Talk about the group and the companies by name.
-- **Group figures are shown as ScaleIQ's** (decided 2026-12-02): 715+ energy technology experts, 250+ years of combined leadership experience, 378+ projects, 171+ customers. Present them as "across the group". Oges-specific results (case studies) stay labelled as Oges.
+- **Group figures are shown as ScaleIQ's** (decided 2026-12-02): 250+ years of combined leadership experience, 378+ projects, 171+ customers. Present them as "across the group". Oges-specific results (case studies) stay labelled as Oges.
 - **Leadership experience is our strongest ScaleIQ-level proof.** The founder spent three decades in energy technology leadership at SLB.
 - **No invented numbers, clients or quotes.** A missing fact shows as `[NEED: …]` in drafts.
 

@@ -14,7 +14,6 @@ window.SITE = {
   phone: { shown: '(+91) 98211 06466', dial: '+919821106466' },
   address: ['506A&B, 5th Floor, Tower B, Pioneer Urban Square', 'Golf Course Ext Rd, Sector 62, Gurugram 122011, India'],
   // key figures, without the plus sign (the pages add it)
-  experts: '715',                                // energy technology experts
   years: '250',                                  // years of combined leadership experience
   projects: '378',                               // projects delivered
   customers: '171'                               // customers

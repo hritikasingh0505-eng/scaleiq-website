@@ -26,9 +26,11 @@ html body #view#view section.lg-body { padding-top: 24px !important; }
 .lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
 
 /* ---------- Closing band ("The future, built together"): the same on every page ---------- */
-html body #view#view#view > section#rethink { padding: clamp(48px, 4.4vw, 64px) 0 !important; }
-html body #view#view#view #rethink .rt-in { align-items: center; }
-html body #view#view#view #rethink h2 { font-size: var(--fs-l, 48px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+html body #view#view#view > section#rethink { padding: clamp(72px, 9.6vw, 140px) 0 clamp(64px, 6.7vw, 96px) !important; }
+html body #view#view#view #rethink .rt-in { align-items: start; }
+@media (min-width: 768px) { html body #view#view#view #rethink .rt-in { grid-template-columns: 1fr 1fr; } }
+/* larger than the other headings on purpose; the repeated #view beats the site-wide heading size below */
+html body #view#view#view#view#view#view#view#view #rethink h2 { font-size: clamp(44px, 5.6vw, 72px) !important; line-height: 1.05 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
 html body #view#view#view #rethink .lead { margin: 0 0 32px !important; max-width: 52ch !important; }
 
 /* ---------- Buttons: one shape, two ranks ----------
@@ -265,8 +267,13 @@ html body #view#view#view#view > section.rx-hero { padding-top: calc(var(--nav-h
 #view .sx-cs-side { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; }
 html body #view#view #case-studies .sx-cs-txt { margin: 0; color: #4A5B72; }
 
-/* Footer: six lists, as in the header */
-@media (min-width: 981px) { html body #footer#footer .foot { grid-template-columns: repeat(6, auto) !important; justify-content: space-between; } }
+/* Footer: five lists. Below 981px they sit in two columns, with Resources and Contact stacked in one */
+#footer .foot-pair { display: grid; gap: 32px; align-content: start; }
+html body #footer#footer .foot .foot-h a { padding: 0 !important; font: inherit !important; letter-spacing: inherit; }
+@media (min-width: 981px) {
+  html body #footer#footer .foot { grid-template-columns: repeat(5, auto) !important; justify-content: space-between; }
+  #footer .foot-pair { display: contents; }
+}
 
 /* Case study pictures are drawn at 3:2: show them whole */
 html body #view#view#view :is(.rx-card .rx-img, .rx-hero-img, .sx-cs .pimg) { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 2 !important; }

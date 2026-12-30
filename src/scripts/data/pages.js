@@ -148,7 +148,7 @@ window.SXPG = {
       ],
       [
         'Proven delivery at scale',
-        `Large projects succeed when the right people work together. With ${SITE.experts}+ experts across our companies, clients get a complete team, from software engineers to energy specialists.`
+        'Large projects succeed when the right people work together. Clients get a complete team, from software engineers to energy specialists.'
       ],
       [
         'Shaped around each client',

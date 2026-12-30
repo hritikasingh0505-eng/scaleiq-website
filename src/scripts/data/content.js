@@ -794,7 +794,7 @@ window.CONTENT = {
       title: ['Energy specialists who', 'join your team fast'],
       intro: [
         'Energy companies run digital programs on tight timelines, and specialist skills take months to hire.',
-        `We place engineers, data and AI specialists and domain experts who already know energy systems, so they contribute from the start. ${SITE.experts}+ energy technology experts work across the group.`
+        'We place engineers, data and AI specialists and domain experts who already know energy systems, so they contribute from the start.'
       ],
       tabs: [
         {
