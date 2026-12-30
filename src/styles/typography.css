@@ -22,10 +22,9 @@
   max-width: calc(var(--frame) + 2 * var(--pad)) !important; margin-left: auto !important; margin-right: auto !important;
   padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box;
 }
-#view .sx-imp-in, #view .sx-nums-in { width: auto !important; max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); box-sizing: border-box; }
+#view .sx-imp-in { width: auto !important; max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); box-sizing: border-box; }
 #view .sx-cs-head { max-width: calc(var(--frame) + 2 * var(--pad)); margin-left: auto; margin-right: auto; padding-left: var(--pad) !important; padding-right: var(--pad) !important; box-sizing: border-box; }
 #view .sx-how-head { padding-left: max(var(--pad), calc((100% - var(--frame)) / 2)) !important; padding-right: max(var(--pad), calc((100% - var(--frame)) / 2)) !important; }
-#view .sx-nums-row li:first-child { padding-left: 0 !important; }
 
 /* ---------- 2. Display & headings (Inter) ---------- */
 #view #sx-h1, #view h1 { font-family: var(--f-display); font-size: var(--t-display) !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-weight: 600; }
@@ -36,25 +35,20 @@
 #oges .sec-head h2, #leaders h2, #impact-cmp .sx-imp-head h2, #case-studies .sx-cs-head h2 { max-width: 22ch; }
 #view #about h2:not(#sx-nums-h):not(.sx-statement) { font-size: var(--t-h2) !important; }
 #view .sx-statement, #view .sx-ch .sx-statement { font-size: var(--t-statement) !important; letter-spacing: -.015em !important; line-height: 1.25 !important; font-weight: 500 !important; }
-#view .sx-nums-row strong { font-size: var(--t-stat) !important; letter-spacing: -.03em !important; line-height: 1 !important; }
 
 /* card and panel titles */
-#view .sx-card h3, #view .sx-imp-l h3, #view .sx-cs .cslide h3, #view .oges h3, #view .lead-card h3, #view section .card h3 {
+#view .sx-card h3, #view .sx-cs .cslide h3, #view .oges h3, #view .lead-card h3, #view section .card h3 {
   font-family: var(--f-display); font-size: var(--t-h3) !important; letter-spacing: -.01em !important; line-height: 1.2 !important; font-weight: 600;
 }
-/* small headings move to Inter */
-#view .sx-imp-c h4 { font-family: var(--f-body) !important; font-size: var(--t-h4) !important; font-weight: 600 !important; letter-spacing: -.017em !important; line-height: 1.3 !important; }
 
 /* ---------- 3. Reading text (Inter) ---------- */
-#view .lead, #view .sx-lede, #view .sx-imp-l p {
+#view .lead {
   font-family: var(--f-body); font-size: var(--t-lead) !important; letter-spacing: -.017em !important; line-height: 1.55 !important; max-width: 60ch;
 }
-#view .sx-card p, #view .sx-imp-c li, #view .oges p, #view .lead-card p, #view .sx-cs .note2, #view .sx-nums-lbl, #view section .card p {
+#view .sx-card p, #view .oges p, #view .lead-card p, #view .sx-cs .note2, #view section .card p {
   font-family: var(--f-body); font-size: var(--t-body) !important; letter-spacing: -.013em !important; line-height: 1.6 !important;
 }
-#view .sx-nums-lbl { line-height: 1.45 !important; font-weight: 500 !important; }
-#view .sx-cs .g1 small, #view .sx-imp-tabs button, #view .chip { font-size: var(--t-small) !important; letter-spacing: -.006em !important; }
-#view .sx-imp-tabs button { font-size: clamp(.875rem, 1.1vw, 1rem) !important; }
+#view .sx-cs .g1 small, #view .chip { font-size: var(--t-small) !important; letter-spacing: -.006em !important; }
 
 /* buttons and menu */
 .btn, .nav-cta, #view .more { font-family: var(--f-body); font-size: 1rem !important; letter-spacing: -.01em !important; line-height: 1 !important; }
@@ -64,7 +58,7 @@
 /* section labels: Inter, small caps-style, one per section */
 #view .eyebrow, #view #sx-nums-h { font-family: var(--f-body) !important; font-size: .8125rem !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; color: #4A5B72 !important; line-height: 1 !important; }
 /* number labels: Inter with tabular figures */
-#view .sx-nums-idx, #view .sx-cs .cnt2, #view .sx-cs .pimg span, #view .sx-card-num, #view .sx-card-tab .n {
+#view .sx-cs .cnt2, #view .sx-cs .pimg span, #view .sx-card-tab .n {
   font-family: var(--f-body) !important; font-variant-numeric: tabular-nums; font-size: .8125rem !important; letter-spacing: .08em !important; line-height: 1 !important; font-weight: 600;
 }
 
@@ -72,8 +66,7 @@
 #view .sec-head h2, #view .sx-imp-head h2, #view .sx-cs-head h2 { margin-top: 16px !important; }          /* label → heading */
 #view .sec-head { margin-bottom: 48px !important; }                                                       /* intro → content */
 #view .sx-imp-head { margin-bottom: 48px !important; }
-#view section h2 + .lead, #view section h2 + p, #view .sx-imp-l h3 + p { margin-top: 24px; }            /* heading → intro */
-#view .sx-imp-l h3 { margin-bottom: 16px !important; }
+#view section h2 + .lead, #view section h2 + p { margin-top: 24px; }            /* heading → intro */
 #impact-cmp, #oges, #leaders, #rethink { padding-top: clamp(72px, 8.4vw, 120px) !important; padding-bottom: clamp(72px, 8.4vw, 120px) !important; }
 #case-studies { padding-top: clamp(72px, 8.4vw, 120px) !important; padding-bottom: clamp(64px, 7vw, 104px) !important; }
 

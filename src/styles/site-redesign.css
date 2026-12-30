@@ -11,10 +11,10 @@ main>section:not(.dark):not(.hero):not(.ai)::after{content:"";position:absolute;
 main>section{isolation:isolate}
 /* engineered shapes: tighter radii + gold corner ticks */
 .btn{border-radius:6px;letter-spacing:.08em}
-.tabs,.tabs button,.pill{border-radius:8px}
-.card,.idx a,.person,.prod,.metric,.vm>div,.pil{border-radius:var(--r)!important}
-.card,.idx a,.person,.prod,.vm>div{background-image:linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),var(--cbg,linear-gradient(160deg,#fff,#fff))!important;background-repeat:no-repeat!important;background-size:22px 2px,2px 22px,22px 2px,2px 22px,100% 100%!important;background-position:0 0,0 0,100% 100%,100% 100%,0 0!important}
-.card.navy,.vm>div:first-child,.idx.dk a,.prod{--cbg:linear-gradient(160deg,#16304B,#0A1726)}
+.tabs,.tabs button{border-radius:8px}
+.card,.idx a,.person,.metric,.pil{border-radius:var(--r)!important}
+.card,.idx a,.person{background-image:linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),linear-gradient(#D8B25A,#D8B25A),var(--cbg,linear-gradient(160deg,#fff,#fff))!important;background-repeat:no-repeat!important;background-size:22px 2px,2px 22px,22px 2px,2px 22px,100% 100%!important;background-position:0 0,0 0,100% 100%,100% 100%,0 0!important}
+.card.navy,.idx.dk a{--cbg:linear-gradient(160deg,#16304B,#0A1726)}
 .idx.dk a[style]{--cbg:linear-gradient(160deg,#fff,#fff)}
 .chip{border-radius:6px}
 .tag{border-radius:6px}

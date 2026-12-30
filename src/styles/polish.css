@@ -51,8 +51,8 @@ html body .btn.btn-lt::before { background: #D8B25A; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) :is(.btn-gold, .btn-line):focus-visible { color: #fff !important; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt:focus-visible { color: #0A1726 !important; }
 /* small round controls are never gold: gold is for the one main action */
-html body #view#view#view#view .sx-ask-go, html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next) { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
-@media (hover: hover) { html body #view#view#view#view .sx-ask-go:hover, html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next):hover { background: #16304B !important; } }
+html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next) { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
+@media (hover: hover) { html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next):hover { background: #16304B !important; } }
 @media (max-width: 420px) { html body #view#view#view#view#view .btn { padding: 0 20px !important; gap: 10px; } }
 @media (max-width: 980px) { html body #nav#nav#nav .nav-cta { display: none !important; } }
 
@@ -131,12 +131,10 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
   /* case study cards */
   #view .pg-case-img { aspect-ratio: auto; height: clamp(110px, 20svh, 230px); flex: none; }
   #view .pg-case-body { padding: 20px 22px 22px; }
-  #view .pg-case p.oc-full { margin-bottom: 16px; }
   /* letters */
   .kl-doc { padding-top: 32px; } .kl-lh { padding-bottom: 14px; } .kl-ref, .kl-subj { margin-top: 14px; } .kl-to { margin-top: 16px; } .kl-body { padding: 14px 0 4px; } .kl-sig { margin-top: 12px; } .kl-df { margin-top: 16px; padding: 10px 0 14px; } .kl-act { margin-top: 14px; }
   #view .kl .kl-l, #view .kl .kl-auto { line-height: 2.05 !important; }
 }
-#view > section.igv-res-sec:not(.igv-res-2) { padding-bottom: 8px !important; } #view > section.igv-res-2 { padding-top: 8px !important; }
 @media (min-width: 981px) {
   /* heads: one line where it fits, less space below on shorter screens */
   html body #view#view#view#view#view#view section.scr :is(.sec-head, .eng-head) { margin-bottom: clamp(14px, calc(9svh - 48px), 48px) !important; }
@@ -274,19 +272,6 @@ html body #view#view #case-studies .sx-cs-txt { margin: 0; color: #4A5B72; }
 html body #view#view#view :is(.rx-card .rx-img, .rx-hero-img, .sx-cs .pimg) { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 2 !important; }
 html body #view#view .cr-card img { aspect-ratio: 3 / 2; }
 html body #view #case-studies .sx-cs-track { height: 568px; } html body #view #case-studies .cslide { height: 520px; }
-
-/* ---------- Home, Leadership and People & Culture cards: picture on top (about two thirds), text on white below ---------- */
-html body #view#view section#leaders .lps-media { aspect-ratio: 1; width: 100%; min-width: 0; max-width: 100%; }
-html body #view#view section#leaders .lps-body { --fs-l: clamp(26px, 2.2vw, 32px); padding: 22px clamp(22px, 2.2vw, 32px) 24px; }
-html body.sx-home #view#view#view#view#view section#leaders .lps-body h2 { margin: 0 !important; max-width: none !important; }
-html body.sx-home #view#view#view#view#view section#leaders .lps-body p { margin: 8px 0 16px !important; max-width: none !important; }
-@media (min-width: 981px) { html body #view#view section#leaders .lps-media { aspect-ratio: auto; height: clamp(280px, calc(var(--scr) - 2 * var(--scr-pad) - 262px), 480px); } }
-/* On a laptop the card is narrower than half the row; the figures take the rest */
-@media (min-width: 1180px) {
-  html body #view#view section#leaders .lps-in { grid-template-columns: 470px minmax(0, 1fr); }
-  html body #view#view section#leaders .lps-body { --fs-l: 26px; padding-inline: 24px; }
-  html body.sx-home #view#view#view#view#view#view#view#view#view section#leaders .lps-body p { font-size: 15px !important; line-height: 1.5 !important; zoom: 1 !important; }
-}
 
 /* Home, screens 2 and 3: every pointer stays on one line on laptops and larger screens */
 @media (min-width:1100px){

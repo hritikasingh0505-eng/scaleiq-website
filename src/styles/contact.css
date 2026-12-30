@@ -204,20 +204,8 @@ select.kl-in option { color: #0A1726; font-weight: 400; }
   .kx-thesis li { grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; }
   .kx-thesis p { grid-column: 2; }
 }
-@media (max-width: 640px) {
 
-
-}
 /* the letter never pushes past the screen: grid children may shrink, long lines wrap or clip */
-
-@media (max-width: 640px) {
-
-}
-
-
-@media (max-width: 640px) {
-
-}
 
 html body:not([data-route="/"]) #view#view#view#view#view .kl-mark, html body:not([data-route="/"]) #view#view#view#view#view .kl-mark b { font-size: 22px !important; }
 /* the scenes get the larger share of the hero, and may run a little past the frame on the right */
@@ -226,7 +214,6 @@ html body:not([data-route="/"]) #view#view#view#view#view .kl-mark, html body:no
   .ks-wrap { max-width: none; width: calc(100% + 48px); margin-right: -48px; }
 }
 /* the delivery line keeps its words; the button moves under it if space runs out */
-
 
 .kx-talk > *, .kx-paper, .kl, .kl-doc { min-width: 0; }
 @media (max-width: 640px) {

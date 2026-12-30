@@ -65,8 +65,7 @@ Styles load in this order, and later files win over earlier ones:
 | `hero.css` | the homepage hero only |
 | `growth-page.css` | Impact & Growth only |
 
-`redesign.css` still holds some rules for older designs. They have no effect on the site. Remove them only while working on that page,
-and compare the page before and after.
+When you remove something from a page, remove its styles too, and compare the page before and after.
 
 ## Adding a homepage section
 
