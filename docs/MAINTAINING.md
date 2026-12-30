@@ -78,7 +78,11 @@ When you remove something from a page, remove its styles too, and compare the pa
 
 1. Add its text to a file in `data/`.
 2. In `app.js`, write a function that returns `{ title, html }`, and add its address to `resolve()`.
-3. Add it to `MENU` if it belongs in the menu, and to `data/seo.js` for Google.
+3. Add it to `MENU` if it belongs in the menu, and to `data/seo.js` for Google. The build then writes its file and adds it to the sitemap.
+
+A new case study or blog needs a description in `data/seo.js` too, and a `.jpg` picture for link previews. The build stops if one is missing.
+
+**Links:** write `/services/ai-enablement/`, with `/` at the start and at the end. Pictures start with `/img/`.
 
 ## Before you ask for approval
 

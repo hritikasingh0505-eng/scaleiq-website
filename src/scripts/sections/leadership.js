@@ -3,8 +3,8 @@
    when it stops. It plays when the numbers come into view and again after a rest. Reduced motion: the numbers simply stand there.
    Below: two cards of equal size, each with a name, one line, a short text and a button. */
 const SXLEAD = [
-  { k: 'Leadership', h: 'Led by people from inside energy', p: 'Our leaders have spent their careers in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '#/about/leadership'] },
-  { k: 'People &amp; Culture', h: 'Specialist teams, backed by a group', p: 'People work in focused teams and can call on experts across the group.', cta: ['Read about our culture', '#/about/join-us'] }
+  { k: 'Leadership', h: 'Led by people from inside energy', p: 'Our leaders have spent their careers in energy and energy technology. They guide every company in the group.', cta: ['Meet our leadership', '/about/leadership/'] },
+  { k: 'People &amp; Culture', h: 'Specialist teams, backed by a group', p: 'People work in focused teams and can call on experts across the group.', cta: ['Read about our culture', '/about/join-us/'] }
 ];
 const SXLEAD_STATS = [[SITE.years, 'Years of combined leadership experience in energy'], [SITE.projects, 'Projects delivered'], [SITE.customers, 'Customers in energy and related industries']];
 const sxLeadAt = k => `translateY(${(-k * 1.24).toFixed(2)}em)`;          // 1.24em = height of one digit in hero.css

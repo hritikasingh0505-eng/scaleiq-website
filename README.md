@@ -66,8 +66,10 @@ docs/                       MAINTAINING.md, DEPLOYMENT.md and the content guides
 ## How it works
 
 1. `index.html` loads the text files, the section files, then `app.js`.
-2. `app.js` reads the address (for example `#/about/overview`) and finds that page in `resolve()`.
+2. `app.js` reads the address (for example `/about/overview/`) and finds that page in `resolve()`.
 3. The page function builds the page from the text in `data/`, and starts its animations.
+4. `npm run build` writes a real file for every page (`dist/services/index.html`) with its text, title and description,
+   so search engines and link previews can read it. It also writes `404.html`, `sitemap.xml` and `robots.txt`.
 
 The scripts are plain files that share one global space, so **the order in `index.html` matters**.
 Google Fonts, Three.js and GSAP are loaded from public servers. There are no keys or passwords in this project.

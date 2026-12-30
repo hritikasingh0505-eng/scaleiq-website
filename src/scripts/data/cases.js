@@ -1271,4 +1271,4 @@ window.SXCS = {
 (function (S) { S.cards.forEach(function (c) { c.img = SXPHOTO(c.slug); if (S.detail[c.slug]) S.detail[c.slug].heroImage = SXPHOTO(c.slug, 1600, 1000); }); })(window.SXCS);
 
 /* Blog pictures: the pictures used on scaleiqglobal.ogesone.com/resources/blogs, matched by title and kept in the project. Files: img/blog/<slug>.jpg */
-(function (S) { S.blogs.forEach(function (b) { b.img = 'img/blog/' + b.slug + '.jpg'; }); })(window.SXCS);
+(function (S) { S.blogs.forEach(function (b) { b.img = '/img/blog/' + b.slug + '.jpg'; }); })(window.SXCS);

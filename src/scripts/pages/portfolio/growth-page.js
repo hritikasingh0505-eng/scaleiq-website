@@ -104,7 +104,7 @@
   const html = `<section class="hero"><div class="wrap"><div class="txt">
   <h1><em class="gold-t">Enterprise scale</em> for specialist energy technology companies</h1>
   <p>ScaleIQ acquires established companies with proven technology and provides the market reach, investment and project capacity they need to secure larger contracts.</p>
-  <div class="btns"><a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
+  <div class="btns"><a class="btn gold" href="/contact/founders/">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
   <div class="viz" id="v-hero" role="img" aria-label="A specialist company's glass tower on the waterfront, with an offshore platform, a wind farm and a gas carrier around it"><canvas></canvas></div>
 </div></section>
 
@@ -132,7 +132,7 @@
 </div></section>
 
 <section class="oges" id="oges"><div class="wrap">
-  <div class="head"><h2>Oges: a specialist company <em class="gold-t">in action</em></h2><p>Oges, a ScaleIQ company, develops AI and software for oil and gas operations. Its results reflect the standard of work ScaleIQ looks for when it acquires a company. <a class="more" href="#/resources/case-studies">View Oges case studies</a></p></div>
+  <div class="head"><h2>Oges: a specialist company <em class="gold-t">in action</em></h2><p>Oges, a ScaleIQ company, develops AI and software for oil and gas operations. Its results reflect the standard of work ScaleIQ looks for when it acquires a company. <a class="more" href="/resources/case-studies/">View Oges case studies</a></p></div>
   <ul class="proof">
     <li><div class="viz" id="v-p1" role="img" aria-label="Eight oil fields joined by gold lines to one control room"><canvas></canvas></div><b>50+ fields</b><h3>Connected operations</h3><p>A major operator now monitors performance across all its fields through a single, real-time view.</p></li>
     <li><div class="viz" id="v-p2" role="img" aria-label="A block of ground cut open to show its layers, with a well reaching the gold one"><canvas></canvas></div><b>6 weeks to 3 days</b><h3>Faster planning</h3><p>An energy operator reduced the time required to build the models that guide its field development decisions.</p></li>
@@ -143,7 +143,7 @@
 <section class="end"><div class="wrap">
   <h2>The next stage of growth <em class="gold-t">starts here</em></h2>
   <p>ScaleIQ acquires profitable energy technology companies with strong leadership and a clear specialty. Each discussion begins in confidence and focuses on the founder's long-term goals for the business.</p>
-  <a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
+  <a class="btn gold" href="/contact/founders/">Become a portfolio company <span class="arrow"></span></a>
 </div></section>`;
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;
@@ -154,5 +154,5 @@
     ROOT = host.attachShadow({ mode: 'open' }); ROOT.innerHTML = `<link rel="stylesheet" href="${css}"><div class="igp" style="visibility:hidden">${html}</div>`;
     ROOT.querySelector('a[href="#oges"]').addEventListener('click', e => { e.preventDefault(); ROOT.getElementById('oges').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
     growth(); }
-  window.GROWTH = { html: () => crumb() + '<div id="growth"></div>', mount };
+  window.GROWTH = { html: () => crumb() + '<div id="growth"></div>', page: html, mount };
 })();

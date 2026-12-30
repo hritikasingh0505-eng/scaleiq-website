@@ -1,4 +1,4 @@
-/* Terms of Use (#/terms) and Privacy Policy (#/privacy).
+/* Terms of Use (/terms) and Privacy Policy (/privacy).
    Text carried over from the previous ScaleIQ website (last updated March 2026), tidied in December 2026.
    Each section: { h: heading, b: blocks }. A block is a paragraph (string), a sub-heading ({ s: '…' }) or a list (array). */
 window.SXLEGAL = (() => {
