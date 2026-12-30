@@ -26,16 +26,15 @@ The hub is a white building with the ScaleIQ wordmark on its front face, never a
 - **Why a letter:** a serious first contact. It reads like correspondence, not a survey, and the fields sit inside sentences.
 - **Greeting:** a team, never a person ("Dear ScaleIQ team", "Dear ScaleIQ leadership", "Dear ScaleIQ partnerships team"). Only the To line shows the email.
 - **Header:**
-  - To, the right inbox, with a *Confidential* tag on Investors and Founders.
+  - To, only the email address (the same on all four pages), with a *Confidential* tag on Investors and Founders.
   - Subject, written automatically from the answers.
-  - A small route line (Your letter → ScaleIQ → the right team), whose signal runs again whenever the letter changes.
-- **Layout:** punctuation stays with its blank, so a line never starts with a comma. Each sentence is its own line, blanks grow with what is typed, and spacing is even.
-- **Choices:** every dropdown ends with "other, type your own", which turns it into a blank for the visitor's own words, with a small arrow to go back to the list.
-- **Letterhead:** the ScaleIQ wordmark (gold Orbitron), Gurugram and the website, and today's date, set like real correspondence. The body is in a serif with fine underlined blanks.
+- **Layout:** punctuation stays with its blank, so a line never starts with a comma. The message reads like an email: To and Subject rows, one flowing paragraph, then the closing line. Each blank is a soft stone box as wide as its text, and spacing is even.
+- **Choices:** every dropdown starts with "choose one" and ends with "other, type your own", which turns it into a blank for the visitor's own words, with a small arrow to go back to the list.
+- **Letterhead:** the ScaleIQ wordmark (gold Orbitron), Gurugram and the website, and today's date, set like real correspondence. Everything is in Inter.
 - **Reference:** `SIQ-<page>-<YYMMDD>`. The page codes are BD (Contact Us), INV (Investors), FDR (Founders) and PTR (Partners), and the date is the day the letter is sent, for example `SIQ-INV-261203`. It shows on the letter and starts the email subject (`[SIQ-INV-261203] Investor conversation`), so the team can search for it and log it. A running number can replace the date once the backend exists (decision 2026-12-03).
-- **Footer (one line):** *Let's scale with intelligence.* (the deck's closing line) · scaleiqglobal.com · contact@scaleiqglobal.com · Page 1 of 1. Narrower screens drop the website, then everything except the page number.
-- **Signature:** the email sits in a signature block (name, role and organisation filled from the letter, then the work email), the way a real letter ends. There is no "you can reach me at", so nothing reads as a task for our team.
-- **Sending:** the letter goes out as written, to the right person: Contact Us → chitwan.garg@, Investors → rajeev.sonthalia@, Founders → contact@, Partners → rajvardhan.singh@. For now it opens the visitor's email app; a backend can replace that step later without changing the page.
+- **Footer (one line):** *The Future, Built Together* (the site's closing line) on the left, scaleiqglobal.com on the right.
+- **Signature:** the email sits in a signature block (name, filled in from the first sentence, work email under it, with the role and organisation filled in from the letter below), the way a real letter ends. There is no "you can reach me at", so nothing reads as a task for our team.
+- **Sending:** the letter goes out as written, to contact@scaleiqglobal.com on all four pages (each address is set in `site.js`). For now it opens the visitor's email app; a backend can replace that step later without changing the page.
 
 ## Contact Us (reader: an energy company)
 *Their question: can they solve my problem with people who know my domain?*
@@ -73,7 +72,7 @@ The hub is a white building with the ScaleIQ wordmark on its front face, never a
 | Three promises | *No commitment* · *Confidential* · *With leadership* | Ours | The biggest reason a founder doesn't write is fear of exposure, so this comes straight after the hero. |
 | Stays / adds | leaders and team, clients, name and IP / sell more, sell new, deliver for less | Deck | The deal logic, both sides at once. |
 | Steps | *From first conversation to day one*: conversation → domain-led assessment → day-one value plan → join | Deck framework terms | Nothing hidden about what happens next. |
-| Letter | role, company, team size, area, what they build, their priority, *I would like a confidential first conversation.* Marked Confidential, *Send in confidence*. | Ours | Lets a founder open the door without exposing much. |
+| Letter | role, company, team size, area, what they build, their priority, *I would like a confidential first conversation.* Marked Confidential, *Send email*. | Ours | Lets a founder open the door without exposing much. |
 | FAQ | commitment, will clients or team hear, control, name, people, gains beyond capital, valuation, not yet profitable | Deck logic / Ours | The founder's private worries, answered plainly. |
 
 ## For Partners

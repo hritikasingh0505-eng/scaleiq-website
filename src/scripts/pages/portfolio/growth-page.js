@@ -143,7 +143,7 @@
 <section class="end"><div class="wrap">
   <h2>The next stage of growth <em class="gold-t">starts here</em></h2>
   <p>ScaleIQ acquires profitable energy technology companies with strong leadership and a clear specialty. Each discussion begins in confidence and focuses on the founder's long-term goals for the business.</p>
-  <a class="btn gold" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
+  <a class="btn navy" href="#/contact/founders">Become a portfolio company <span class="arrow"></span></a>
 </div></section>`;
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;
