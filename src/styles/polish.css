@@ -25,7 +25,7 @@ html body #view#view section.lg-body { padding-top: 24px !important; }
 #view .lg-prose a, .lg-choice { color: #0A1726; text-decoration: underline; text-underline-offset: 3px; }
 .lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
 
-/* ---------- Closing band ("Tomorrow is built together."): the same on every page ---------- */
+/* ---------- Closing band ("The future, built together"): the same on every page ---------- */
 html body #view#view#view > section#rethink { padding: clamp(48px, 4.4vw, 64px) 0 !important; }
 html body #view#view#view #rethink .rt-in { align-items: center; }
 html body #view#view#view #rethink h2 { font-size: var(--fs-l, 48px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
@@ -374,3 +374,23 @@ html body #view#view#view#view#view#view#view .lkc-light .sec-head h2 :is(.gold-
 /* Terms of Use and Privacy Policy keep their own text color. */
 body:has(.lg-body) #view#view#view :is(.phero .lead, .lg-date),
 body:has(.lg-body) #view .toc a:not(:hover, .on, .active, [aria-current]) { color: #46586E !important; }
+
+/* ---------- One corner for every card: 16px ----------
+   Cards, card pictures and panels. Buttons stay round; drawings inside pictures keep their own corners. */
+html body #view#view#view#view#view#view#view#view#view#view :is(
+  .sx-card, .company-card, .cslide, .lpn-card, .ab-step, .yx-side, .ab-panel, .lxs-card, .ld-photo, .jx-any,
+  .oc-oges, .oc-img, .pr-card, .cr-card, .sv-card, .ogw, .ibk,
+  .rx-card, .rx-img, .rx-bimg, .rx-hero-img, .rx-quote, .rx-cta, .blog-viz,
+  .kx-col, .kx-side, .kx-both, .kx-cards > li, .pg-three > div, .cx-pic) { border-radius: 16px !important; }
+
+/* ---------- Side margin and the gap between cards ----------
+   Side margin: phone 16, tablet 36, desktop 64. Gap between cards: phone 16, tablet and desktop 36.
+   Stacks that slide over each other while scrolling, and drawings, keep their own spacing. */
+:root { --card-gap: 16px; }
+@media (min-width: 600px) { :root { --pad: 36px; --card-gap: 36px; } }
+@media (min-width: 1136px) { :root { --pad: 64px; } }
+html body #view#view#view#view#view#view#view#view#view#view :is(.sx-cards, .lpn-cards, .sv-cards, .kx-cards, .kx-split, .ib-grid, .pg-three, .wy2-grid, .ld-grid, .lxs-row, .cx-steps, .cards) { gap: var(--card-gap) !important; }
+html body #view#view#view#view#view#view#view#view#view#view .rx-grid { column-gap: var(--card-gap) !important; }   /* the text under each picture has no box, so rows stay further apart */
+
+/* Case study cards: the text fills the full width of the card on both sides; long words may break so the gaps stay even */
+html body #view#view#view .rx-card .rx-sum p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }

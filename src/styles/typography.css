@@ -3,7 +3,7 @@
    Inter also sets the ScaleIQ wordmark (two typefaces only).
    Tracking tightens as size grows (Inter values follow Inter's dynamic metrics); leading loosens as size shrinks. */
 :root {
-  --pad: clamp(20px, 4vw, 64px);                 /* side margin, desktop 64 → phone 20 */
+  --pad: 16px;                 /* side margin: phone 16, tablet 36, desktop 64 */
   --frame: 1280px;                               /* one content width for every section */
   --t-display: clamp(2.75rem, 5vw, 4.5rem);      /* 72 / 44 */
   --t-h2: clamp(2.25rem, 3.9vw, 3.5rem);         /* 56 / 36 */
