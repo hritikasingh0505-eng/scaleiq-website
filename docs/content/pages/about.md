@@ -146,7 +146,7 @@ Subheading: *Every company is scored on the same four things before it joins.* (
 | Line | Source | Why |
 |---|---|---|
 | *Our leadership team comes from SLB, Cairn India and SAS.* + Meet our leadership | Deck (management backgrounds) | Credibility in one line. The full founder's note now closes the Leadership page (People & Culture), since it has no menu item of its own. |
-| Closing band (shared, every page): **Let's scale with intelligence.** *For founders ready for their next stage, and for energy companies with a hard problem to solve.* Buttons: *Talk to us about joining* · *Bring us a problem* | Deck (closing slide, verbatim) + Ours | The deck's approved closing line ends every page. One way in for each side. It replaces "Rethink Your Digital Roadmap" (consultancy language). |
+| Closing band (shared, every page): **The Future, Built Together** *For founders ready for their next stage, and for energy companies with a hard problem to solve.* Buttons: *Talk to us about joining* · *Bring us a problem* | Deck (closing slide, verbatim) + Ours | The deck's approved closing line ends every page. One way in for each side. It replaces "Rethink Your Digital Roadmap" (consultancy language). |
 
 ---
 

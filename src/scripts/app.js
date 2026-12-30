@@ -55,7 +55,7 @@ const cardsGrid = (arr, o = {}) => `<div class="cards sm">${arr.map((c, i) => `<
 const secHead = (h, extra = '') => `<div class="sec-head"><div><h2 class="rv">${h}</h2></div>${extra}</div>`;
 const cta = () => '';
 // the closing section (answers the hero: Investing today, building for tomorrow) — the same on every page; added once per page in navigate()
-const rethink = () => sec(`<div class="wrap rt-in"><h2>The future,<br>built together</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn btn-line" href="/contact/founders/">Talk to us about joining ${A}</a><a class="btn btn-lt" href="/contact/">Bring us a problem ${A}</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+const rethink = () => sec(`<div class="wrap rt-in"><h2>The Future,<br>Built Together</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn btn-line" href="/contact/founders/">Talk to us about joining ${A}</a><a class="btn btn-lt" href="/contact/">Bring us a problem ${A}</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
 // Previous / Next at the end of a page. The list has a first and a last page: there, the link that would go round again is faded and cannot be clicked.
 const pager = (list, names, base, key) => {
   const i = list.indexOf(key), p = list[i - 1], n = list[i + 1];
@@ -447,7 +447,7 @@ function blog(slug) {
     viz: `<div class="blog-viz"><img src="/img/blog/${E(b.slug)}.jpg" alt="" decoding="async"></div>` });
   h = h.replace('</div><div class="ph-viz', `<div class="byline rv"><b>${E(b.author)}</b><span>·</span><span>${E(b.date)}</span><span>·</span><span>${E(b.mins)}</span></div></div><div class="ph-viz`);
   h += sec(`<div class="wrap article"><aside class="toc" aria-label="In this blog"><p class="toc-h">In this blog</p>${b.toc.map(t => `<a href="/resources/blogs/${b.slug}/" data-to="${id(t)}">${E(t)}</a>`).join('')}</aside><div class="prose">${b.sections.map(s => `<h2 id="${id(s.h)}" class="rv">${E(s.h)}</h2>${s.p.map(p => `<p class="rv">${E(p)}</p>`).join('')}`).join('')}</div></div>`);
-  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="/contact/">Talk to us ${A}</a><a class="btn btn-line" href="/services/">See our services ${A}</a></div></div></div>`);
+  h += sec(`<div class="wrap"><div class="quote rv"><blockquote style="font-size:clamp(2rem,3.6vw,3rem)">${E(b.cta)}</blockquote><p class="lead" style="margin:24px auto 34px">${E(b.cta_p)}</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-lt" href="/contact/">Talk to us ${A}</a><a class="btn btn-line" href="/services/">See our services ${A}</a></div></div></div>`);
   return { title: b.title + ' | ScaleIQ', html: h };
 }
 
@@ -727,7 +727,7 @@ function join() {
       <div class="cx-pic">${cxArt(i)}<span class="cx-n">${pad(i + 1)}</span><h3>${E(x.t)}</h3></div><p>${E(x.d)}</p></article>`).join('')}</div></div>`, { id: 'jx-how', cls: 'cx-steps-sec jx-how' });
   h = goldWords(h, ['ScaleIQ universe'], 'p');
   h += sec(`<div class="wrap">${secHead(E(j.find_h))}<p class="lead rv jx-find-p">${E(j.find_p)}</p>${pgVTabs('area', j.areas, x => `<div class="jx-area"><h3>${E(x.h)}</h3><p>${E(x.p)}</p>${pgChecks(x.b)}
-      <div class="jx-open"><div class="jx-st"><i class="jx-dot" aria-hidden="true"></i><div><b>${E(j.none_h)}</b><p>${E(j.none_p)}</p></div></div><a class="btn btn-gold" href="/contact/">${E(j.none_cta)} ${A}</a></div></div>`)}
+      <div class="jx-open"><div class="jx-st"><i class="jx-dot" aria-hidden="true"></i><div><b>${E(j.none_h)}</b><p>${E(j.none_p)}</p></div></div><a class="btn btn-lt" href="/contact/">${E(j.none_cta)} ${A}</a></div></div>`)}
     <div class="jx-any rv"><div><b>${E(j.any_h)}</b><p>${E(j.any_p)}</p></div><a class="btn btn-line" href="/contact/">${E(j.any_cta)} ${A}</a></div></div>`, { id: 'jx-roles', cls: 'jx-roles' });
   h += sec(`<div class="wrap split"><div><h2 class="rv">${E(j.every_h)}</h2></div><div class="rv">${pgChecks(j.every)}</div></div>`, { cls: 'dark', scene: 'none' });
   return { title: 'Join Us | ScaleIQ', html: h };
@@ -745,7 +745,7 @@ function companies() {
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="/img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
   h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="/resources/case-studies/">See all case studies ${A}</a></div>${CASERING.html(CS)}
-     <div class="rv" style="margin-top:20px;text-align:center"><a class="btn btn-gold" href="/contact/founders/">See what's next for your company ${A}</a></div></div>`, { cls: 'cr-sec' });
+     <div class="rv" style="margin-top:20px;text-align:center"><a class="btn btn-lt" href="/contact/founders/">See what's next for your company ${A}</a></div></div>`, { cls: 'cr-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
 
@@ -911,34 +911,32 @@ const KS = {
     chips: [{ at: 'y2', text: s.you, side: 'l' }, { at: 'mid', text: s.both, g: 1, side: 't' }, { at: 'w1', text: s.we, side: 'r' }] }, 'Illustration: your strengths and the ScaleIQ group joined by a bridge, with value flowing in both directions')
 };
 const kxHero = (c, key, last, to) => phero({ crumb: last === 'Contact Us' ? [['Home', '/'], [last]] : [['Home', '/'], ['Contact', '/contact'], [last]], titleHtml: ctGold(c.h, c.gold), leads: [c.p],
-  btns: `<button type="button" class="btn btn-gold" data-to="${to}">${E(c.cta)} ${A}</button>`, viz: `<div class="ks-wrap">${KS[key](c.scene)}</div>`, cls: 'kx-hero' })
+  btns: `<button type="button" class="btn btn-lt" data-to="${to}">${E(c.cta)} ${A}</button>`, viz: `<div class="ks-wrap">${KS[key](c.scene)}</div>`, cls: 'kx-hero' })
   .replace('<div class="wrap ph-grid">', '<canvas class="kx-bg" aria-hidden="true"></canvas><div class="wrap ph-grid">');
 
 /* ---- the letter: a short letter with blanks, addressed to the right inbox ---- */
 function kxLetter(key, c) {
   const L = c.letter;
-  const fld = t => t.s ? `<span class="kl-pick"><select class="kl-in kl-sel" data-k="${t.s}" aria-label="${E(t.s)}"><option value="" selected></option>${t.o.map(o => `<option>${E(o)}</option>`).join('')}<option value="__o">other, type your own</option></select><input class="kl-in kl-oth" data-o="${t.s}" placeholder="type your answer" aria-label="Your own answer" autocomplete="off" hidden><button type="button" class="kl-back" aria-label="Back to the list" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></span>`
+  const fld = t => t.s ? `<span class="kl-pick"><select class="kl-in kl-sel" data-k="${t.s}" aria-label="${E(t.s)}"><option value="" selected>choose one</option>${t.o.map(o => `<option>${E(o)}</option>`).join('')}<option value="__o">other, type your own</option></select><input class="kl-in kl-oth" data-o="${t.s}" placeholder="type your answer" aria-label="Your own answer" autocomplete="off" hidden><button type="button" class="kl-back" aria-label="Back to the list" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></span>`
     : `<input class="kl-in${t.w ? ' w' : ''}" data-k="${t.i}" placeholder="${E(t.p)}" aria-label="${E(t.p)}" autocomplete="off">`;
   // keep punctuation with the blank before it, so a line never starts with a comma or full stop
   const line = toks => { let h = ''; for (let i = 0; i < toks.length; i++) { const t = toks[i];
     if (typeof t === 'string') { h += E(t); continue; }
     const nx = toks[i + 1], m = typeof nx === 'string' && nx.match(/^[.,:;]+/);
     if (m) { h += `<span class="kl-nb">${fld(t)}${E(m[0])}</span>`; toks = toks.slice(); toks[i + 1] = nx.slice(m[0].length); } else h += fld(t); }
-    return `<p class="kl-l">${h}</p>`; };
+    return `<p class="kl-l">${h}</p>`; };   // the message reads as an email: one paragraph, then the closing line
   const now = new Date(), today = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
   // reference for the team's records: page code + date sent (YYMMDD); a running number can replace the date once the backend exists
   const ref = `SIQ-${L.ref}-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
   return `<form class="kl" data-kl="${key}" novalidate><div class="kl-doc">
     <div class="kl-lh"><span class="kl-mark">SCALE<b>IQ</b></span><address>${CT.HQ.map(E).join('<br>')}<br>scaleiqglobal.com</address></div>
     <div class="kl-ref"><span>Ref. ${ref}</span>${L.conf ? '<span class="kl-conf">Confidential</span>' : ''}<span>${today}</span></div>
-    <div class="kl-to"><b>${E(L.toName)}</b><span>${E(L.to)}</span></div>
-    <p class="kl-subj"><span>Subject:</span> <b data-kl-sub></b></p>
-    <div class="kl-body"><p class="kl-l kl-dear">${E(L.dear)}</p>${L.lines.map(line).join('')}
-      <div class="kl-sig"><p class="kl-l">${E(L.sign)}</p><input class="kl-in kl-name" data-k="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
-        <p class="kl-auto" data-kl-auto></p><input class="kl-in" data-k="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required></div></div>
-    <div class="kl-df"><em>Let’s scale with intelligence.</em><span>scaleiqglobal.com</span><i aria-hidden="true">·</i><span>${SITE.email.general}</span><i aria-hidden="true">·</i><span>Page 1 of 1</span></div></div>
-    <div class="kl-act"><div class="kl-route" aria-hidden="true"><span>Your letter</span><i><s></s></i><span>ScaleIQ</span><i><s></s></i><span class="g" data-kl-route></span></div>
-      <p class="kl-err" role="alert" hidden></p><p class="kl-ok" role="status" hidden></p><button type="submit" class="btn btn-gold">${E(L.btn)} ${A}</button></div></form>`;
+    <dl class="kl-hd"><dt>To</dt><dd><b>${E(L.to)}</b></dd><dt>Subject</dt><dd><b data-kl-sub></b></dd></dl>
+    <div class="kl-body"><p class="kl-l kl-dear">${E(L.dear)}</p>${line(L.lines.slice(0, -1).flatMap((l, i) => i ? [' ', ...l] : l))}${line(L.lines.at(-1))}
+      <div class="kl-sig"><p class="kl-l">${E(L.sign)}</p><div class="kl-from"><input class="kl-in" data-k="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required><input class="kl-in" data-k="email" type="email" placeholder="Contact me at name@company.com" aria-label="Work email" autocomplete="email" required></div>
+        <p class="kl-auto" data-kl-auto></p></div></div>
+    <div class="kl-df"><em>The Future, Built Together</em><span>scaleiqglobal.com</span></div></div>
+    <div class="kl-act"><p class="kl-err" role="alert" hidden></p><p class="kl-ok" role="status" hidden></p><button type="submit" class="btn btn-gold">Send email ${A}</button></div></form>`;
 }
 function kxLetterInit(f) {
   const L = CT[f.dataset.kl].letter, ins = $$('.kl-in', f), err = $('.kl-err', f), ok = $('.kl-ok', f);
@@ -947,21 +945,23 @@ function kxLetterInit(f) {
   const vals = () => { const v = {}; ins.forEach(i => { if (i.dataset.k) v[i.dataset.k] = valOf(i); }); return v; };
   $$('.kl-pick', f).forEach(pk => { const sel = $('.kl-sel', pk), oth = $('.kl-oth', pk), back = $('.kl-back', pk);
     sel.addEventListener('change', () => { if (sel.value !== '__o') return; sel.hidden = true; oth.hidden = false; back.hidden = false; oth.focus(); });
-    back.addEventListener('click', () => { sel.selectedIndex = 0; sel.hidden = false; oth.hidden = true; back.hidden = true; oth.value = ''; sel.focus(); upd(); }); });
-  // blanks and choices are as wide as their text; an empty choice is a short line
-  const fit = i => { if (i.tagName === 'SELECT') { const t = i.value && i.value !== '__o' ? i.options[i.selectedIndex].text : ''; i.style.width = `calc(${Math.max(t.length, 9)}ch + 30px)`; return; }
-    const n = Math.max((i.value || i.placeholder).length, 6); i.style.width = `calc(${n}ch + 14px)`; };
-  const upd = () => { const v = vals(); $('[data-kl-sub]', f).textContent = L.sub(v); $('[data-kl-route]', f).textContent = L.route(v);
-    $('[data-kl-auto]', f).textContent = [v.role, v.co].filter(Boolean).join(', ') || 'Role, organization'; $('[data-kl-auto]', f).classList.toggle('set', !!(v.role || v.co));
-    f.classList.remove('run'); void f.offsetWidth; f.classList.add('run'); };
-  ins.forEach(i => { fit(i); i.addEventListener('input', () => { fit(i); err.hidden = true; i.classList.remove('bad'); upd(); }); i.addEventListener('change', () => { fit(i); upd(); }); });
-  upd();
+    back.addEventListener('click', () => { sel.selectedIndex = 0; sel.hidden = false; oth.hidden = true; back.hidden = true; oth.value = ''; fit(sel); sel.focus(); upd(); }); });
+  // blanks and choices are exactly as wide as their text, so the punctuation after them stays close
+  const pen = document.createElement('canvas').getContext('2d');
+  const fit = i => { const sel = i.tagName === 'SELECT', c = getComputedStyle(i); i.classList.toggle('set', !!i.value);
+    pen.font = `600 ${c.fontSize} ${c.fontFamily}`; i.style.width = `${Math.ceil(pen.measureText(sel ? i.options[i.selectedIndex].text : i.value || i.placeholder).width) + (sel ? 38 : 20)}px`; };
+  const upd = () => { const v = vals(); $('[data-kl-sub]', f).textContent = L.sub(v);
+    $('[data-kl-auto]', f).textContent = [v.role, v.co].filter(Boolean).join(', '); };
+  // the name is asked in the first sentence and signs the letter: typing it in one place fills the other
+  const same = i => i.dataset.k === 'name' ? ins.filter(x => x.dataset.k === 'name') : [i];
+  ins.forEach(i => { fit(i); i.addEventListener('input', () => { same(i).forEach(x => { x.value = i.value; fit(x); x.classList.remove('bad'); }); err.hidden = true; upd(); }); i.addEventListener('change', () => { fit(i); upd(); }); });
+  upd(); document.fonts.ready.then(() => ins.forEach(fit));
   f.addEventListener('submit', e => { e.preventDefault(); const v = vals();
     const bad = !v.name ? ['name', 'Add your name to sign the letter.'] : !/^\S+@\S+\.\S+$/.test(v.email) ? ['email', 'Add your work email under your name.'] : null;
     if (bad) { const i = $(`[data-k="${bad[0]}"]`, f); i.classList.add('bad'); i.focus(); err.textContent = bad[1]; err.hidden = false; return; }
     // the letter as plain text, exactly as written
     const txt = p => p.querySelectorAll ? [...p.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.matches('.kl-nb') ? txt(n) : n.matches('.kl-pick') ? (valOf($('.kl-sel', n)) || '…') : n.matches('.kl-in') ? (n.value.trim() || '…') : n.textContent).join('') : '';
-    const body = `Ref. ${$('.kl-ref span', f).textContent.replace('Ref. ', '')}\nTo: ${L.toName}\nSubject: ${L.sub(v)}\n\n` + [...$$('.kl-body > .kl-l', f)].map(txt).join('\n') + `\n\n${L.sign}\n${v.name}\n${[v.role, v.co].filter(Boolean).join(', ')}\n${v.email}`;
+    const body = `Ref. ${$('.kl-ref span', f).textContent.replace('Ref. ', '')}\nTo: ${L.to}\nSubject: ${L.sub(v)}\n\n` + [...$$('.kl-body > .kl-l', f)].map(txt).join('\n\n') + `\n\n${L.sign}\n${v.name}\n${[v.role, v.co].filter(Boolean).join(', ')}\n${v.email}`;
     const refId = $('.kl-ref span', f).textContent.replace('Ref. ', '');
     location.href = `mailto:${L.to}?subject=${encodeURIComponent(`[${refId}] ${L.sub(v)}`)}&body=${encodeURIComponent(body)}`;
     f.classList.add('sent'); ok.textContent = `Your email app is opening with the letter addressed to ${L.to}.`; ok.hidden = false; });
@@ -1094,7 +1094,7 @@ function initPg() {
     h.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); }); });
   // equal spacing: a section that sits on the same background as the one before it drops its top padding,
   // so the gap between two sections is always one spacing step (see "Section rhythm" in redesign.css)
-  { const bgOf = s => { const c = getComputedStyle(s); return c.backgroundImage !== 'none' ? 'img:' + s.className : (c.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'page' : c.backgroundColor); };
+  { const bgOf = s => { const c = getComputedStyle(s); return c.backgroundImage !== 'none' ? 'img:' + s.className : (/^rgba\(0, 0, 0, 0\)$|^rgb\(255, 255, 255\)$/.test(c.backgroundColor) ? 'page' : c.backgroundColor); };
     let prev = null; $$('#view > section').forEach(s => { s.classList.remove('sp-join'); const b = bgOf(s); if (prev && b === prev && !s.matches('.phero,.wr-strip-sec,.band,.rx-body')) s.classList.add('sp-join'); prev = b; }); }
   $$('[data-tabs]').forEach(t => {
     const bs = $$('[role="tab"]', t), ps = $$('[role="tabpanel"]', t), cv = $('canvas.wire', t);
