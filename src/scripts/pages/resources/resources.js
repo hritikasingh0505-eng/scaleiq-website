@@ -130,7 +130,7 @@ const SXRES = (() => {
           <div id="rx-solution" class="rx-sec"><h2>The Solution</h2>${paras(d.solutionIntro)}<div class="rx-groups">${(d.solutionGroups || []).map((g, k) => `<div class="rx-group"><span class="rx-gn">${String(k + 1).padStart(2, '0')}</span><div><h3>${esc(g.head)}</h3>${g.points.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`).join('')}</div></div>
           <div id="rx-impact" class="rx-sec"><h2>The Business Impact</h2><ul class="rx-impact">${(d.businessImpact || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
             ${d.sidebarQuote ? `<blockquote class="rx-quote"><p>“${esc(d.sidebarQuote)}”</p></blockquote>` : ''}</div>
-          <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-lt" href="/contact/">Visit Contact Page <span class="arrow"></span></a></div>
+          <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-lt" href="/contact/">Bring us a problem <span class="arrow"></span></a></div>
         </div></div></section>`;
     return { title: d.title + ' | ScaleIQ', html };
   }

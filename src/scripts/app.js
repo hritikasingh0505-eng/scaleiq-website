@@ -335,7 +335,7 @@ function home() {
   ${sxModel()}
   ${sxHow()}
   ${sxImpact()}
-  ${sec(`<div class="wrap">${secHead('Companies in <em class="gold-t">the ScaleIQ group</em>')}
+  ${sec(`<div class="wrap">${secHead('Companies on <em class="gold-t">the ScaleIQ platform</em>')}
     <article class="company-card rv"><div class="company-image"><img src="/img/oges.jpg" alt="Oges logo over an oil field at dusk" loading="lazy" decoding="async"></div><div class="company-copy"><span class="company-k">Oil &amp; gas</span><h3>Oges</h3><p>Software for oil and gas operations.</p><a href="/about/companies/">See all our companies ${A}</a></div></article></div>`, { scene: 'page', id: 'oges', cls: 'company-group' })}
   ${sxCases()}
   ${sxLeadStats()}
@@ -382,7 +382,7 @@ function topic(kind, key) {
   else if (!isServe && window.SVCSEC) h += sec(`<div class="wrap ls"><h2 class="rv">${E(d.ctitle)}</h2>${SVCSEC.last(key, d.cards, E)}</div>`);
   else h += sec(`<div class="wrap">${secHead(E(d.ctitle).replace(/^(.*)$/, '<span>$1</span>'))}${cardsGrid(d.cards)}</div>`);
   if (gcc) { /* no case studies */ }
-  else if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : 'Related case studies'}</h2></div><a class="pg-link rv" href="/resources/case-studies/">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
+  else if (isServe && window.CASERING) h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">${og ? 'Oil and gas case studies' : key === 'renewables' ? 'Case studies from energy operations' : 'Related case studies'}</h2></div><a class="pg-link rv" href="/resources/case-studies/">See all case studies ${A}</a></div>${CASERING.html(og ? OG_CASES : indCases(key))}</div>`, { cls: 'cr-sec' });
   else if (d.case && isServe) h += caseCallout(d.case);
   if (d.quotes) h += quoteSlides(d.quotes);
   else if (d.quote) h += quote(d.quote.text, d.quote.by, !isServe);
@@ -501,7 +501,7 @@ function overview() {
   // Text: aboutStory in data/pages.js.
   const s = PG().aboutStory;
   const head = (o, cls = '') => `<div class="vs-split vs-head ${cls}"><div><h2 class="rv">${E(o.h)}</h2></div>${o.p ? `<p class="lead rv">${E(o.p)}</p>` : ''}</div>`;
-  let h = phero({ crumb: [['Home', '/'], ['About']], titleHtml: E(s.hero.h), leads: [s.hero.p], viz: '<div class="co-viz ab-viz" id="v-about" role="img" aria-label="Separate tiles with company buildings and energy sites come together around one tower and form a single group"><canvas></canvas></div>', cls: 'co-head ab-head' });
+  let h = phero({ crumb: [['Home', '/'], ['About']], titleHtml: E(s.hero.h), leads: [s.hero.p], viz: '<div class="co-viz ab-viz" id="v-about" role="img" aria-label="Separate tiles with company buildings and energy sites come together around one tower on a single platform"><canvas></canvas></div>', cls: 'co-head ab-head' });
   // Why ScaleIQ exists: the two sides, and the bridge between them that rises from the ScaleIQ strip (.yx, polish.css)
   const side = x => `<article class="yx-side"><img src="${x[2]}" width="396" height="346" alt="${E(x[3])}" decoding="async"><h3>${E(x[0])}</h3><p>${E(x[1])}</p></article>`;
   h += sec(`<div class="wrap"><h2 class="rv">${E(s.why.h)}</h2><div class="yx" data-yx>${side(s.why.sides[0])}<div class="yx-mid" aria-hidden="true"><i class="yx-l"></i><i class="yx-r"></i><i class="yx-v"></i><b></b></div>${side(s.why.sides[1])}
@@ -512,7 +512,7 @@ function overview() {
       <div class="ab-tablist" role="tablist" aria-label="Who we work with">${sd.tabs.map((t, i) => `<button type="button" role="tab" id="ab-t-${t.id}" aria-controls="ab-p-${t.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${E(t.k)}</button>`).join('')}</div>
       ${sd.tabs.map((t, i) => `<div class="ab-panel" role="tabpanel" id="ab-p-${t.id}" aria-labelledby="ab-t-${t.id}" tabindex="0"${i ? ' hidden' : ''}>
         <div class="ab-pn-top"><span class="ab-pn-ico">${abIco(t.id === 'f' ? 'connect' : 'energy')}</span><h3 class="ab-pn-h">${E(t.sub)}</h3></div>
-        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who they are</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">What holds them back</span><p>${E(t.gap)}</p></div></div>
+        <div class="ab-pn-l"><div class="ab-pn-b"><span class="ab-pn-k">Who this is for</span><p>${E(t.who)}</p></div><div class="ab-pn-b"><span class="ab-pn-k">The challenge</span><p>${E(t.gap)}</p></div></div>
         <div class="ab-pn-r"><span class="ab-pn-k">What ScaleIQ brings</span><ul class="ab-pn-list">${t.brings.map(b => `<li><b>${E(b[0])}</b><p>${E(b[1])}</p></li>`).join('')}</ul>
           ${t.note ? `<p class="ab-pn-note">${E(t.note)}</p>` : ''}
           <div class="ab-pn-go"><p>${E(t.start)}</p><a class="btn btn-gold" href="${U(t.cta[1])}">${E(t.cta[0])} ${A}</a></div></div></div>`).join('')}
@@ -545,7 +545,7 @@ function leadership() {
       <div class="wrap lxs-intro">${crumb([['Home', '/'], ['People & Culture'], ['Leadership']])}
         <p class="lxs-name">${E(f[0])}</p><p class="lxs-quote">${E(fn.h)}</p><p class="lxs-why">${E(l.why)}</p>
         <button type="button" class="btn btn-lt" data-fn-open>Read the founder's note ${A}</button></div>
-      <div class="wrap lxs-head"><h1>The Leadership</h1><p class="lead">${E(l.intro)}</p></div>
+      <div class="wrap lxs-head"><h1>Leadership</h1><p class="lead">${E(l.intro)}</p></div>
       <h2 class="sx-vh">Leadership team</h2><div class="wrap lxs-row">${row}</div></div>`, { cls: 'lxs-sec', id: 'lx-scene' });
   // the founder's note: opening shown, the rest opens in place (no second portrait: his photo is in the scene above)
   h += sec(`<div class="wrap fn-wrap"><div class="fn-l"><blockquote class="rv">${E(fn.h)}</blockquote>
@@ -635,15 +635,15 @@ function initLeaders() {
    one per idea. Labels describe the idea only; there are no figures or claims in them.
    0 decisions close to the work: a team board with three people, one owned task and its progress
    1 depth in one domain: one problem taken down through layers to the root cause
-   2 sharing what works: two companies in the group joined by one link */
+   2 sharing what works: two companies on the platform joined by one link */
 function cxArt(k) {
   const av = (t, c = '') => `<i class="cu-av ${c}">${t}</i>`;
   const chk = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   let h = '';
   if (k === 0) {
-    // Each company keeps its own way: a company profile where leaders, team, clients and IP all stay its own
-    h = `<div class="cu-panel cu-main"><div class="cu-bar"><b>Company in the group</b><span class="cu-pill">Independent</span></div>
-        <ul class="cu-list"><li>${chk}Its own leaders</li><li>${chk}Its own team</li><li>${chk}Its own clients and IP</li></ul></div>
+    // Decisions close to the work: a company profile with specialist teams, domain knowledge and client contact
+    h = `<div class="cu-panel cu-main"><div class="cu-bar"><b>A ScaleIQ company</b><span class="cu-pill">Specialist</span></div>
+        <ul class="cu-list"><li>${chk}Specialist teams</li><li>${chk}Deep domain knowledge</li><li>${chk}Close to the client</li></ul></div>
       <div class="cu-panel cu-float cu-f1 cu-back"><i class="cu-mark" aria-hidden="true"></i><small>Backed by ScaleIQ</small></div>`;
   } else if (k === 1) {
     // Specialists in one part of energy: energy, narrowed step by step to one specialism
@@ -708,7 +708,7 @@ function culture() {
   return { title: 'Our Culture | ScaleIQ', html: h };
 }
 /* Join Us hero picture: product-style panels in the Culture-card style. A person's profile is matched to teams
-   across the group; a small panel shows the group's size. Labels describe the idea; no job is claimed as open. */
+   across the platform; a small panel shows the number of projects delivered. Labels describe the idea; no job is claimed as open. */
 function joinArt() {
   const av = (t, c = '') => `<i class="cu-av ${c}">${t}</i>`;
   const team = (t, sub, m) => `<div class="cu-panel jx-team${m ? ' m' : ''}"><div class="cu-bar"><b>${t}</b>${m ? '<span class="cu-pill">Good fit</span>' : '<span class="cu-dot"></span>'}</div><small>${sub}</small></div>`;
@@ -716,8 +716,8 @@ function joinArt() {
     <svg class="jx-lines" viewBox="0 0 400 400" preserveAspectRatio="none"><path d="M188 160C206 160 204 84 220 84"/><path d="M188 176C206 176 204 200 220 200"/><path d="M188 192C206 192 204 314 220 314"/></svg>
     <div class="cu-panel jx-me"><div class="cu-row">${av('Y', 'g')}<div><b>Your profile</b><small>Production engineer · 9 yrs</small></div></div>
       <div class="jx-chips"><span>Production</span><span>Data &amp; AI</span><span>Field ops</span></div></div>
-    <div class="jx-teams">${team('Production analytics', 'A company in the group', true)}${team('Drilling software', 'A company in the group')}${team('Corporate development', 'ScaleIQ')}</div>
-    <div class="cu-panel jx-stat"><b>${SITE.projects}+</b><small>projects delivered across the group</small></div></div>`;
+    <div class="jx-teams">${team('Production analytics', 'A ScaleIQ company', true)}${team('Drilling software', 'A ScaleIQ company')}${team('Corporate development', 'ScaleIQ')}</div>
+    <div class="cu-panel jx-stat"><b>${SITE.projects}+</b><small>projects delivered across the platform</small></div></div>`;
 }
 function join() {
   const j = C.join;
@@ -737,14 +737,14 @@ function join() {
 function companies() {
   const o = C.companies.oges, P = PG();
   const CS = ['hvms-heavy-vehicle-management', 'udbhav-ai-innovation-ecosystem', 'well-intervention-planning-unit-utilization', 'ai-reservoir-modelling', 'upstream-command-control-center'].map(s => OG_CASES.find(c => c[0] === s) || [s, (SXCS.cards.find(c => c.slug === s) || {}).title || '']);
-  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], title: ['Companies that keep their name, and gain', 'everything else.'], leads: [o.intro], viz: '<div class="co-viz" id="v-company" role="img" aria-label="A glass tower comes together floor by floor and turns slowly as gold light climbs it"><canvas></canvas></div>', cls: 'stack-head co-head' });
+  let h = phero({ crumb: [['Home', '/'], ['Portfolio'], ['Our Companies']], title: ['Specialist companies, built for', 'larger work'], leads: [o.intro], viz: '<div class="co-viz" id="v-company" role="img" aria-label="A glass tower comes together floor by floor and turns slowly as gold light climbs it"><canvas></canvas></div>', cls: 'stack-head co-head' });
   h += sec(`<div class="wrap"><article class="oc-oges rv"><div class="oc-txt"><span class="oc-chip">${E(o.tag)}</span><h2>${E(o.name)}</h2><p>${E(o.d)}</p><a class="oc-visit" href="https://oges.co" target="_blank" rel="noopener">Visit oges.co <span aria-hidden="true">&#8599;</span></a></div><div class="oc-img"><img src="/img/portfolio/oges-visual.jpg" alt="Oges logo over a refinery at dusk" loading="lazy"></div></article></div>`, { id: 'oges' });
   // "What Oges has built": same scroll motion as "Our Model" on About: the heading stays put on the left while
   // one card per product slides up and stacks over the one before
   h += sec(`<div class="wrap"><div class="pr-head"><h2 class="rv">${E(o.built_h)}</h2></div>
     <div class="pr-stack">${P.products.map((p, i) => `<article class="pr-card" style="--i:${i}"><div class="pr-img"><img src="/img/portfolio/${p.k}.jpg" alt="${E(p.n)}" loading="lazy"></div><div class="pr-body"><span class="pr-n">${pad(i + 1)}</span><h3>${E(p.n)}</h3><p>${E(p.d)}</p><ul class="pr-dots">${p.b.map(b => `<li>${E(b)}</li>`).join('')}</ul></div></article>`).join('')}</div></div>`, { cls: 'pr-sec' });
   h += sec(`<div class="wrap split stack-head"><div><h2 class="rv">${E(o.change_h)}</h2></div><div>${o.change_p.map((x, i) => `<p class="lead rv${i === o.change_p.length - 1 ? ' pg-pull' : ''}">${E(x)}</p>`).join('')}</div></div>`, { cls: 'dark oc-change', scene: 'none' });
-  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Proof, not a <em class="gold-t">pitch deck</em></h2></div><a class="pg-link rv" href="/resources/case-studies/">See all case studies ${A}</a></div>${CASERING.html(CS)}
+  h += sec(`<div class="wrap"><div class="sec-head"><div><h2 class="rv">Results from <em class="gold-t">live operations</em></h2></div><a class="pg-link rv" href="/resources/case-studies/">See all case studies ${A}</a></div>${CASERING.html(CS)}
      <div class="rv" style="margin-top:20px;text-align:center"><a class="btn btn-lt" href="/contact/founders/">See what's next for your company ${A}</a></div></div>`, { cls: 'cr-sec' });
   return { title: 'Our Companies | ScaleIQ', html: h, deg: 0 };
 }
@@ -893,7 +893,7 @@ const KS = {
       { id: 'hub', x: 5, y: 3, w: 4, d: 4, h: 1.5, k: 'hub', delay: .35 },
       { id: 'c1', x: 10.5, y: 0, w: 2, d: 2, h: .9, icon: 'chip', delay: .5 }, { id: 'c2', x: 10.5, y: 3.4, w: 2, d: 2, h: .9, icon: 'people', delay: .6 }, { id: 'c3', x: 10.5, y: 6.8, w: 2, d: 2, h: .9, icon: 'grid', delay: .7 }],
     routes: [{ p: ['a1', 'hub', 'c1'] }, { p: ['a2', 'hub', 'c2'] }, { p: ['a3', 'hub', 'c3'] }],
-    chips: [{ at: 'a3', text: s.you, side: 'l' }, { at: 'c1', text: s.to, g: 1, side: 'r' }] }, 'Illustration: energy assets with a problem send a signal to ScaleIQ, which routes it to the right specialist company in the group'),
+    chips: [{ at: 'a3', text: s.you, side: 'l' }, { at: 'c1', text: s.to, g: 1, side: 'r' }] }, 'Illustration: energy assets with a problem send a signal to ScaleIQ, which routes it to the right specialist company on the platform'),
   investors: s => ksScene({ tiles: [{ id: 'hub', x: 4.2, y: 4.2, w: 4, d: 4, h: 1.5, k: 'hub' },
       { id: 'c1', x: 0, y: 1, w: 2, d: 2, h: .9, icon: 'rig', delay: .4 }, { id: 'c2', x: 1, y: 8.6, w: 2, d: 2, h: .9, icon: 'chip', delay: .8 }, { id: 'c3', x: 9, y: 0, w: 2, d: 2, h: .9, icon: 'turbine', delay: 1.2 }, { id: 'c4', x: 8.6, y: 8.6, w: 2, d: 2, h: .9, icon: 'people', delay: 1.6 },
       { id: 'b1', x: 13.2, y: 5.2, w: 1, d: 1, h: 1, k: 'bar', delay: 2 }, { id: 'b2', x: 14.6, y: 5.2, w: 1, d: 1, h: 2.1, k: 'bar', delay: 2.2 }, { id: 'b3', x: 16, y: 5.2, w: 1, d: 1, h: 3.6, k: 'bar', delay: 2.4 }],
@@ -903,12 +903,12 @@ const KS = {
       { id: 'k1', x: 7.2, y: 0, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'globe', delay: .3 }, { id: 'k2', x: 7.2, y: 3.6, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'chip', delay: .45 }, { id: 'k3', x: 0, y: 7.4, w: 1.8, d: 1.8, h: .7, k: 'cap', icon: 'chart', delay: .6 },
       { id: 'you', x: 7.6, y: 8, w: 2.8, d: 2.8, h: 1, k: 'you', ring: 1, icon: 'rig', delay: .9 }],
     routes: [{ p: ['k1', 'hub', 'you'] }, { p: ['k2', 'hub', 'you'], beg: 1.6 }, { p: ['k3', 'hub', 'you'], beg: 2.4 }],
-    chips: [{ at: 'you', text: s.you, g: 1, side: 'b' }, { at: 'k1', text: s.caps[0], side: 'r' }, { at: 'k2', text: s.caps[1], side: 'r' }, { at: 'k3', text: s.caps[2], side: 'l' }] }, 'Illustration: your company keeps its own identity while ScaleIQ connects it to global sales, AI investment and new markets'),
+    chips: [{ at: 'you', text: s.you, g: 1, side: 'b' }, { at: 'k1', text: s.caps[0], side: 'r' }, { at: 'k2', text: s.caps[1], side: 'r' }, { at: 'k3', text: s.caps[2], side: 'l' }] }, 'Illustration: your company at the center, with ScaleIQ connecting it to global sales, AI investment and new markets'),
   partners: s => ksScene({ tiles: [{ id: 'y1', x: 0, y: 1.4, w: 2, d: 2, h: .9, k: 'you', icon: 'chip' }, { id: 'y2', x: 0, y: 5.2, w: 2, d: 2, h: .9, k: 'you', icon: 'globe', delay: .1 },
       { id: 'mid', x: 5.2, y: 3.4, w: 2.6, d: 1.6, h: .5, k: 'bridge', icon: 'link', delay: .4 },
       { id: 'w1', x: 11, y: 0, w: 2, d: 2, h: .9, icon: 'rig', delay: .6 }, { id: 'w2', x: 11, y: 3.4, w: 2, d: 2, h: .9, icon: 'people', delay: .7 }, { id: 'w3', x: 11, y: 6.8, w: 2, d: 2, h: .9, icon: 'turbine', delay: .8 }],
     routes: [{ p: ['y1', 'mid', 'w1'] }, { p: ['y2', 'mid', 'w3'], beg: 1.2 }, { p: ['y1', 'mid', 'w2'], beg: 2, back: 1 }, { p: ['y2', 'mid', 'w2'], beg: 3, back: 1 }],
-    chips: [{ at: 'y2', text: s.you, side: 'l' }, { at: 'mid', text: s.both, g: 1, side: 't' }, { at: 'w1', text: s.we, side: 'r' }] }, 'Illustration: your strengths and the ScaleIQ group joined by a bridge, with value flowing in both directions')
+    chips: [{ at: 'y2', text: s.you, side: 'l' }, { at: 'mid', text: s.both, g: 1, side: 't' }, { at: 'w1', text: s.we, side: 'r' }] }, 'Illustration: your strengths and the ScaleIQ platform joined by a bridge, with value flowing in both directions')
 };
 const kxHero = (c, key, last, to) => phero({ crumb: last === 'Contact Us' ? [['Home', '/'], [last]] : [['Home', '/'], ['Contact', '/contact'], [last]], titleHtml: ctGold(c.h, c.gold), leads: [c.p],
   btns: `<button type="button" class="btn btn-lt" data-to="${to}">${E(c.cta)} ${A}</button>`, viz: `<div class="ks-wrap">${KS[key](c.scene)}</div>`, cls: 'kx-hero' })
@@ -996,7 +996,7 @@ function founders() {
   h += sec(`<div class="wrap"><ul class="kx-pact">${c.pact.map(p => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>${E(p[0])}</b><span>${E(p[1])}</span></div></li>`).join('')}</ul></div>`, { cls: 'kx-sec kx-pact-sec' });
   const ico = { keep: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', add: '<path d="M12 5v14M5 12h14"/>' };
   const col = (k, cls, arr) => `<div class="kx-col ${cls} rv"><span class="kx-k">${E(k)}</span><ul>${arr.map(x => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico[cls]}</svg><div><b>${E(x[0])}</b><p>${E(x[1])}</p></div></li>`).join('')}</ul></div>`;
-  h += sec(`<div class="wrap">${secHead(E(c.sh))}<div class="kx-split">${col('Stays with the company', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
+  h += sec(`<div class="wrap">${secHead(E(c.sh))}<div class="kx-split">${col('You bring', 'keep', c.stays)}${col('ScaleIQ adds', 'add', c.adds)}</div></div>`, { cls: 'kx-sec' });
   h += kxSteps(c.hk, c.hh, c.how);
   h += kxLetterSec('founders', c, 'fd-talk');
   h += kxFaq(c, 'fd');

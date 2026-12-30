@@ -5,15 +5,15 @@
 window.SXGOLD = (() => {
   const H = `
 What specialist companies *need to grow*
-Why energy companies *can't find them*
+What makes specialists *hard to find*
 How we build *the ScaleIQ platform*
 What our companies change *in energy operations*
-Companies in *the ScaleIQ group*
+Companies on *the ScaleIQ platform*
 Proven results *from our companies*
 *ScaleIQ* in numbers
-Specialist AI companies for energy, *in one group*
+Specialist AI companies for energy, *on one platform*
 Why *ScaleIQ exists*
-How we *close the gap*
+How we *bring them together*
 Acquire, federate, *re-rate*
 What we *look for*
 The ScaleIQ *Model*
@@ -22,14 +22,14 @@ A buy-and-build model *built for energy technology*
 Five principles behind *every investment*
 What founders gain by *joining ScaleIQ*
 How ScaleIQ *is led*
-Careers across *the ScaleIQ group*
-How we work *across the group*
+Careers across *the ScaleIQ platform*
+How we work *across the platform*
 Find where *you fit*
 What *every role* offers
-Companies that keep their name, and gain *everything else.*
+Specialist companies, built for *larger work*
 What Oges *has built*
-What changes, *and what doesn't*
-Proof, not a *pitch deck*
+What *scale changes*
+Results from *live operations*
 How companies grow inside ScaleIQ, and *the impact they deliver.*
 What changes for a company *after it joins*
 Every company that joins makes *the portfolio stronger.*
@@ -38,7 +38,7 @@ Built to hold *more than one company.*
 Curious what this looks like for *your company?*
 We already speak your *industry's language.*
 *Industries* we serve
-Why teams choose to work with *ScaleIQ*
+Why energy companies choose *ScaleIQ*
 Work we have *already delivered*
 Software and AI for oil and gas, from *reservoir to retail*
 How we help at each stage of *oil and gas*
@@ -50,6 +50,7 @@ How we build *a GCC*
 One capability center, *connected to operations worldwide.*
 Why energy companies choose *ScaleIQ for GCCs*
 Related *case studies*
+Case studies from *energy operations*
 Run a diversified energy business *as one*
 How we help across *the energy business*
 What we bring to *energy companies*
@@ -94,7 +95,6 @@ Why Companies Adopt *WIPA*
 Integrated *App Ecosystem*
 Digital *Oilfield*
 Core Platform *Capabilities*
-The *Leadership*
 Why Digital Transformation *Fails to Deliver* Expected Outcomes in Complex Operations
 The Gap Between How *Operations Evolve* and How They Are Managed
 How *Decision Context* Breaks Down Across Teams
@@ -122,9 +122,9 @@ Well Intervention *Performance Analytics* and Reporting
 Bring us the problem. *We bring the specialists.*
 From your problem to *the right specialists*
 Tell us what *you are working on*
-What energy teams *ask us first*
-Run your company. Grow it with *a group behind you.*
-What stays with the company, *and what ScaleIQ adds*
+What energy companies *ask us first*
+Your expertise. *A platform to scale it.*
+What you bring, *and what ScaleIQ adds*
 From first conversation *to day one*
 Start a *confidential conversation*
 What founders *ask us first*

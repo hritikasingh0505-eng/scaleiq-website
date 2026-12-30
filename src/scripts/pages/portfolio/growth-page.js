@@ -104,7 +104,7 @@
   const html = `<section class="hero"><div class="wrap"><div class="txt">
   <h1><em class="gold-t">Enterprise scale</em> for specialist energy technology companies</h1>
   <p>ScaleIQ acquires established companies with proven technology and provides the market reach, investment and project capacity they need to secure larger contracts.</p>
-  <div class="btns"><a class="btn gold" href="/contact/founders/">Become a portfolio company <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
+  <div class="btns"><a class="btn gold" href="/contact/founders/">Talk to us about joining <span class="arrow"></span></a><a class="btn line" href="#oges">View the Oges example <span class="arrow"></span></a></div></div>
   <div class="viz" id="v-hero" role="img" aria-label="A specialist company's glass tower on the waterfront, with an offshore platform, a wind farm and a gas carrier around it"><canvas></canvas></div>
 </div></section>
 
@@ -116,18 +116,18 @@
     <div class="op-i"><button type="button" class="op-b" id="op-b1" aria-expanded="false" aria-controls="op-p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><span>Enterprise market access</span></button>
       <div class="op-p" id="op-p1" role="region" aria-labelledby="op-b1"><div><h3>Enterprise market access</h3><p>ScaleIQ's sales team introduces each company to larger clients and helps it bid for major projects in new regions.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg></div></div>
     <div class="op-i"><button type="button" class="op-b" id="op-b2" aria-expanded="false" aria-controls="op-p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10.500 10.500h3v3h-3zM10 7V3.500M14 7V3.500M10 20.500V17M14 20.500V17M7 10H3.500M7 14H3.500M20.500 10H17M20.500 14H17"/></svg><span>AI product development</span></button>
-      <div class="op-p" id="op-p2" role="region" aria-labelledby="op-b2"><div><h3>AI product development</h3><p>ScaleIQ invests in turning a company's specialist knowledge into AI products that clients across the group can use.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10.500 10.500h3v3h-3zM10 7V3.500M14 7V3.500M10 20.500V17M14 20.500V17M7 10H3.500M7 14H3.500M20.500 10H17M20.500 14H17"/></svg></div></div>
+      <div class="op-p" id="op-p2" role="region" aria-labelledby="op-b2"><div><h3>AI product development</h3><p>ScaleIQ invests in turning a company's specialist knowledge into AI products that clients across the platform can use.</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10.500 10.500h3v3h-3zM10 7V3.500M14 7V3.500M10 20.500V17M14 20.500V17M7 10H3.500M7 14H3.500M20.500 10H17M20.500 14H17"/></svg></div></div>
   </div></div>
 </div></section>
 
 <section class="keep"><div class="wrap">
-  <div class="head"><h2>Growth that <em class="gold-t">preserves identity</em></h2><p>Every company joins ScaleIQ with a reputation it has earned. The people, products and relationships behind that reputation remain with the company.</p></div>
+  <div class="head"><h2>Expertise that <em class="gold-t">travels further</em></h2><p>Every company joins ScaleIQ with expertise its clients already trust. Growth carries that expertise into larger projects and new markets.</p></div>
   <dl class="stay">
-    <div><dt>Brand</dt><dd>The company continues to operate under its established name.</dd></div>
-    <div><dt>Leadership</dt><dd>The existing leaders continue to run the business and set its direction.</dd></div>
-    <div><dt>Client relationships</dt><dd>Clients keep the same contacts and account managers.</dd></div>
-    <div><dt>Intellectual property</dt><dd>The software, designs and methods a company has developed remain with that company.</dd></div>
-    <div><dt>Delivery</dt><dd>The team that clients already trust continues to lead their projects.</dd></div>
+    <div><dt>Expertise</dt><dd>The company continues the work it knows best, on larger and more complex projects.</dd></div>
+    <div><dt>Leadership</dt><dd>ScaleIQ's leadership guides growth, together with the people who know the field.</dd></div>
+    <div><dt>Client relationships</dt><dd>Clients can call on more specialists as their projects grow.</dd></div>
+    <div><dt>Products</dt><dd>Software already proven in daily operations reaches new clients and new markets.</dd></div>
+    <div><dt>Delivery</dt><dd>The people who know each project remain central to the work.</dd></div>
   </dl>
 </div></section>
 
@@ -143,7 +143,7 @@
 <section class="end"><div class="wrap">
   <h2>The next stage of growth <em class="gold-t">starts here</em></h2>
   <p>ScaleIQ acquires profitable energy technology companies with strong leadership and a clear specialty. Each discussion begins in confidence and focuses on the founder's long-term goals for the business.</p>
-  <a class="btn navy" href="/contact/founders/">Become a portfolio company <span class="arrow"></span></a>
+  <a class="btn navy" href="/contact/founders/">Talk to us about joining <span class="arrow"></span></a>
 </div></section>`;
   const crumb = () => SXCRUMB([['Home', '/'], ['Portfolio'], ['Impact & Growth']]);
   function mount() { stops.splice(0).forEach(f => f()); ROOT = document;

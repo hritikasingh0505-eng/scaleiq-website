@@ -13,7 +13,7 @@ window.SXLEGAL = (() => {
       'By using this website, you agree to these Terms of Use. If you do not agree with them, please do not use the website.'],
     secs: [
       { h: 'Using this website', b: [
-        'This website provides information about ScaleIQ, the companies in its group, their work and the energy industry.',
+        'This website provides information about ScaleIQ, the companies on its platform, their work and the energy industry.',
         'By using the website, you confirm that:',
         ['You have read and understood these Terms of Use', 'You will follow all applicable laws and regulations', 'You will use the website only for lawful and legitimate purposes'],
         'We may restrict or end access for anyone who breaks these Terms of Use.'] },
@@ -85,13 +85,13 @@ window.SXLEGAL = (() => {
       { h: 'How we collect it', b: [
         { s: 'Information you give us' },
         'We collect information that you provide when you:',
-        ['Write to us from the contact pages', 'Communicate with us by email or other channels', 'Request information about ScaleIQ or the companies in its group', 'Take part in surveys or give feedback'],
+        ['Write to us from the contact pages', 'Communicate with us by email or other channels', 'Request information about ScaleIQ or the companies on its platform', 'Take part in surveys or give feedback'],
         { s: 'Information collected automatically' },
         'Some information may be collected through technologies such as:',
         ['Cookies and similar browser storage', 'Web analytics tools', 'Server logs']] },
       { h: 'How we use it', b: [
         'We may use the information we collect to:',
-        ['Respond to your inquiries and requests', 'Provide information about ScaleIQ and the companies in its group', 'Improve how the website works and performs', 'Understand how visitors use our content', 'Share relevant updates and insights'],
+        ['Respond to your inquiries and requests', 'Provide information about ScaleIQ and the companies on its platform', 'Improve how the website works and performs', 'Understand how visitors use our content', 'Share relevant updates and insights'],
         'In some cases, we may also use information to analyze trends, improve website security and support internal business operations.'] },
       { h: 'When we share it', b: [
         'ScaleIQ does not sell or rent personal information to third parties. We may share information in limited circumstances.',

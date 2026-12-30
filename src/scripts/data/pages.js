@@ -25,11 +25,11 @@ window.SXPG = {
       },
       {
         t: 'One leader for each lever',
-        d: 'Business, solutions, new markets and corporate development each have a leader. Together they cover what a company needs to grow inside the group.'
+        d: 'Business, solutions, new markets and corporate development each have a leader. Together they cover what a company needs to grow.'
       },
       {
         t: 'Working beside company leaders',
-        d: "We work alongside each company's own leaders. They run their company, and ScaleIQ brings sales, investment and shared services."
+        d: "We work alongside each company's own leaders. They bring deep knowledge of their field, and ScaleIQ brings direction, sales, investment and shared services."
       }
     ],
     approach_h: 'How ScaleIQ is led'
@@ -139,20 +139,20 @@ window.SXPG = {
 
   /* Whom We Serve: "Why teams choose to work with ScaleIQ" */
   serve_why: {
-    h: 'Why teams choose to work with ScaleIQ',
+    h: 'Why energy companies choose ScaleIQ',
     lead: '',
     cards: [
       [
         'Energy knowledge from day one',
-        "Our teams are dedicated to the energy industry. They bring first-hand knowledge of sites, crews and equipment, so discussions focus on the client's goals from the first meeting."
+        'Our companies work only in energy. They already know the sites, the crews and the equipment, so the first meeting can start with your goals.'
       ],
       [
         'Proven delivery at scale',
-        'Large projects succeed when the right people work together. Clients get a complete team, from software engineers to energy specialists.'
+        'Software engineers and energy specialists work as one team, so nothing gets lost between the field and the code.'
       ],
       [
         'Shaped around each client',
-        'Projects are planned around the people, systems and targets already in place, so new technology fits naturally into everyday work.'
+        'Projects are planned around the people, systems and targets you already have, so new technology fits into everyday work.'
       ]
     ],
     p: [
@@ -172,7 +172,7 @@ window.SXPG = {
       b: ['From pilot to production', 'Each model tied to a KPI', 'Monitoring and retraining after go-live']
     },
     'staff-augmentation': {
-      d: "Our specialists already know energy systems and work inside the client's team from the start.",
+      d: 'Our specialists already know energy systems and work inside your team from the start.',
       b: ['Engineers, data and AI specialists', 'Oil and gas domain and process experts', 'Short-term, long-term or mixed teams']
     },
     'product-eng': {
@@ -190,7 +190,7 @@ window.SXPG = {
   },
 
   /* Our Services: closing line */
-  services_close: 'These results come from Oges, a ScaleIQ company. Tell us what you need, and we will bring in the company in our group that has done it before.',
+  services_close: 'These results come from Oges, a ScaleIQ company. Tell us what you need, and we will bring in the people who have done it before.',
 
   /* Case study cards on inner pages: slug, then [label, summary] */
   cases: {
@@ -228,8 +228,8 @@ window.SXPG = {
   aboutStory: {
     hero: {
       k: 'About ScaleIQ',
-      h: 'Specialist AI companies for energy, in one group',
-      p: 'ScaleIQ acquires AI and software companies built for the energy industry and helps them grow. Energy companies gain direct access to specialists in their field.'
+      h: 'Specialist AI companies for energy, on one platform',
+      p: 'ScaleIQ acquires AI and software companies that serve the energy industry and helps them grow. Energy companies can reach all of these specialists in one place.'
     },
     why: {
       k: 'Why ScaleIQ',
@@ -237,35 +237,35 @@ window.SXPG = {
       sides: [
         [
           'Energy companies',
-          'Energy companies now use AI in their daily operations. For it to work well, the people who build it must understand how those operations run.',
+          'Energy companies now use AI in their daily operations. The best results come when it is built by specialists who know those operations.',
           '/img/about/energy-company.svg',
           'An energy site with tanks, process columns and a control building'
         ],
         [
           'Specialist companies',
-          'Specialist companies understand these operations well. To win larger projects, they need wider recognition and greater scale.',
+          'Specialist companies understand these operations well. With wider reach, they can bring that knowledge to larger projects.',
           '/img/about/specialist-companies.svg',
           'Four separate specialist companies, each on its own site'
         ]
       ],
-      close: ['ScaleIQ', 'closes that gap', ', for both sides.']
+      close: ['ScaleIQ', 'brings the two together', '.']
     },
     model: {
       k: 'Our model',
       h: 'Acquire, federate, re-rate',
-      p: 'For energy companies, each new company in the group adds another specialist to call on.',
+      p: 'The three steps each company follows, from joining the platform to taking on higher-value work.',
       btn: 'See what we look for',
       steps: [
         [
           'Acquire',
-          'ScaleIQ acquires companies with a proven business and clear room to grow.',
-          ['Profitable', 'Domain-focused', 'Right-sized'],
+          'ScaleIQ acquires energy AI and software companies with a proven business and room to grow.',
+          ['Profitable', 'Domain-focused', 'Ready to scale'],
           'acquire'
         ],
         [
           'Federate',
-          'Each company keeps its own identity and reaches larger clients through a shared sales team.',
-          ['Own identity', 'One sales team', 'Shared governance'],
+          'Each company continues the work it is known for and reaches larger clients through a shared sales team.',
+          ['Own specialty', 'One sales team', 'Shared governance'],
           'connect'
         ],
         [
@@ -278,18 +278,18 @@ window.SXPG = {
     },
     sides: {
       k: 'Who we work with',
-      h: 'How we close the gap',
+      h: 'How we bring them together',
       tabs: [
         {
           id: 'e',
           k: 'For energy companies',
-          sub: 'Energy teams with complex problems',
-          who: 'Companies that run energy operations, or the technology behind them: oil and gas operators, refining and downstream, renewables and utilities, energy majors and their global capability centers.',
+          sub: 'Energy companies with complex problems',
+          who: 'Companies that run energy operations, or the technology behind them: oil and gas operators, refining and downstream companies, renewable energy companies, utilities, and energy majors with their global capability centers.',
           gap: 'Complex projects often need several specialists, each with a separate team and contract.',
           brings: [
-            ['Specialists', 'Teams that have delivered similar projects for other energy companies.'],
-            ['One contact', 'One point of contact for every company in the group.'],
-            ['Scale', 'Companies combine their teams for larger projects, with the group behind them.']
+            ['Specialists', 'Teams that already deliver projects for energy companies.'],
+            ['One contact', 'One conversation reaches every company on the platform.'],
+            ['Scale', 'For larger projects, companies can combine their teams and work as one.']
           ],
           start: 'Tell us the problem. We bring in the company best placed to solve it, or several together.',
           cta: ['Bring us a problem', '/contact']
@@ -299,13 +299,13 @@ window.SXPG = {
           k: 'For founders',
           sub: 'Specialist energy AI companies',
           who: 'Founders of AI and software companies that serve the energy industry.',
-          gap: 'Building a global sales team takes years and a large investment.',
+          gap: 'Reaching larger clients and building new AI products take years and a large investment.',
           brings: [
-            ['Sell more', 'One sales team reaches larger clients and tenders.'],
-            ['Sell new', 'Investment in new AI products.'],
-            ['Deliver for less', 'AI lowers the cost of each project.']
+            ['Sell more', 'A shared sales team opens doors to larger clients and tenders.'],
+            ['Sell new', 'Investment turns domain knowledge into new AI products.'],
+            ['Deliver for less', 'AI in day-to-day delivery lowers the cost of each project.']
           ],
-          start: 'The leaders, the clients and the IP stay with the company.',
+          start: "Your expertise and ScaleIQ's reach, working as one.",
           cta: ['Start a confidential conversation', '/contact/founders']
         }
       ]
@@ -314,19 +314,19 @@ window.SXPG = {
       k: 'How we invest',
       h: 'What we look for',
       items: [
-        ['Profitable', 'A profitable business with an established client base.'],
+        ['Profitability', 'Healthy earnings from an established client base.'],
         ['Domain strength', 'Deep expertise in one part of the energy industry.'],
         ['Delivery', 'A record of delivering complex projects for energy companies.'],
-        ['Fit', 'A strong addition to what the group already offers.']
+        ['Fit', 'A strong addition to what the platform already offers.']
       ]
     },
     proof: {
-      k: 'The group today',
+      k: 'The platform today',
       h: 'ScaleIQ in numbers',
       nums: [
-        [SITE.years, 'Years of cumulative energy tech and leadership experience'],
+        [SITE.years, 'Years of combined leadership experience in energy'],
         ['378', 'Projects delivered'],
-        ['171', 'Customers in energy and associated companies']
+        ['171', 'Customers in energy and related industries']
       ]
     },
     lead: {

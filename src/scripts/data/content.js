@@ -100,7 +100,7 @@ window.CONTENT = {
       title: ['Build an energy', 'capability center', 'in India'],
       intro: [
         'A Global Capability Center (GCC) gives an energy company its own engineering, data and digital team in India, close to a large pool of technical talent.',
-        "We plan the center, hire specialists with energy experience and connect it with the company's global operations."
+        "We plan the center, hire specialists with energy experience and connect it with your global operations."
       ],
       pills: ['GCC Design', 'Capability Build-out', 'Staffing & Talent Sourcing', 'Tooling & Security', 'Compliance'],
       dtitle: 'GCC Setup & Operating Model Design',
@@ -117,7 +117,7 @@ window.CONTENT = {
       ctitle: 'Why energy companies choose ScaleIQ for GCCs',
       cards: [
         {
-          t: 'Trusted GCC partnerships',
+          t: 'Experienced GCC partners',
           d: 'We work with established GCC consultants and global delivery partners to set up and scale centers in India.',
           short: 'We work with established GCC consultants and global delivery partners to set up and scale centers in India.'
         },
@@ -152,19 +152,19 @@ window.CONTENT = {
         {
           t: 'Capability Build-out',
           title: 'Capability Build-out',
-          d: "We build on the team's energy experience with training in the company's own methods, so it can take on complex engineering work alongside headquarters.",
+          d: 'We train the team in your methods, so it can take on complex engineering work alongside headquarters.',
           b: ['Skills plan for each team', 'Knowledge transfer from headquarters', 'Shared delivery methods and quality standards']
         },
         {
           t: 'Staffing & Talent Sourcing',
           title: 'Staffing & Talent Sourcing',
-          d: "Energy roles call for specialized skills. We find people with the right technical background, introduce them to the company's way of working and plan their long-term growth.",
+          d: 'Energy roles call for specialized skills. We find people with the right technical background, introduce them to your way of working and plan their long-term growth.',
           b: ['Search for specialist energy roles', 'Structured onboarding', 'Career growth and retention plans']
         },
         {
           t: 'Tooling & Security',
           title: 'Tooling & Security',
-          d: "We set up the technology the center needs to work securely, in line with the company's global standards.",
+          d: "We set up the technology the center needs to work securely, in line with your global standards.",
           b: [
             'Secure network and cloud setup',
             'Tools for software teams and automation',
@@ -176,7 +176,7 @@ window.CONTENT = {
         {
           t: 'Compliance',
           title: 'Compliance',
-          d: 'We guide the company through legal, tax and regulatory requirements in India and align them with its global reporting and audit needs.',
+          d: 'We guide you through legal, tax and regulatory requirements in India and align them with your global reporting and audit needs.',
           b: ['Legal entity setup', 'Tax and corporate filings', 'HR policies and local governance', 'Audit and board reporting']
         }
       ],
@@ -248,10 +248,10 @@ window.CONTENT = {
           title: 'Multi-Energy Portfolio Integration',
           d: 'You have to keep legacy assets performing while new low-carbon businesses grow fast. We design the architecture and data rules that let both run on one foundation.',
           b: [
-            'Enterprise digital strategy and architecture for multi-energy transition',
-            'Unified data governance spanning traditional, low-carbon, and new assets',
-            'Digital foundations for portfolio optimization and strategic investment',
-            'Integration across engineering, finance, and operational business units'
+            'One digital plan for old and new energy businesses',
+            'Shared data rules across every asset',
+            'Data that supports investment decisions',
+            'Links between engineering, finance and operations'
           ]
         },
         {
@@ -259,10 +259,10 @@ window.CONTENT = {
           title: 'Enterprise-Wide Operational Visibility',
           d: 'Leaders need one view across assets, regions and business units, without forcing every unit to work the same way.',
           b: [
-            'Federated data architectures across multi-energy business units',
-            'Enterprise integration of complex operations, finance, and ESG systems',
-            'Standardized integration patterns across diverse and distributed assets',
-            'Executive dashboards powered by unified data for business optimization'
+            "Every unit's data in one view",
+            'Operations, finance and ESG systems connected',
+            'One integration standard for every site',
+            'Dashboards built for leadership decisions'
           ]
         },
         {
@@ -270,10 +270,10 @@ window.CONTENT = {
           title: 'Sustainability, Reporting & Compliance',
           d: 'Emissions reporting has to be complete and auditable across every asset you own. We bring ESG and emissions data into one place, ready for audit.',
           b: [
-            'Enterprise ESG and emissions data integration across the value chain',
-            'Data platforms for sustainability reporting and continuous audit readiness',
-            'Digital foundations supporting enterprise-level carbon management tasks',
-            'Regulatory compliance frameworks for global sustainability standards'
+            'Emissions and ESG data from every asset',
+            'Reports ready for audit',
+            'Data to support carbon management',
+            'Reporting in line with global standards'
           ]
         }
       ]
@@ -329,10 +329,10 @@ window.CONTENT = {
           title: 'Renewable Generation: Solar, Wind & Hybrid Fleets',
           d: 'Solar, wind and hybrid sites are spread out, and their output changes by the hour. We bring them onto one platform for monitoring, forecasting and performance.',
           b: [
-            'Standardized integration across multi-site portfolios for scalable management',
-            'Platforms enabling hybrid generation and storage-integrated fleet operations',
-            'Performance optimization and predictive analytics for renewable assets',
-            'Grid integration and forecasting for variable renewable energy sources'
+            'One integration standard for every site',
+            'Solar, wind and storage managed together',
+            'Performance tracked and predicted for each site',
+            'Output forecasts that support the grid'
           ]
         },
         {
@@ -340,10 +340,10 @@ window.CONTENT = {
           title: 'Grid Operations: Transmission & Distribution',
           d: 'Grid operators run real-time networks under strict reliability rules. We connect SCADA, DMS and OMS data so operators see the network as one.',
           b: [
-            'Integration of SCADA, DMS, OMS, and enterprise platforms for grid visibility',
-            'Unified data models and governance across complex transmission systems',
-            'Real-time data platforms for network oversight and predictive management',
-            'Distributed energy resource management and grid-edge intelligence'
+            'SCADA, DMS, OMS and enterprise systems connected',
+            'One data model across the network',
+            'A live view of network conditions',
+            'Support for smaller, distributed energy sources'
           ]
         },
         {
@@ -351,10 +351,10 @@ window.CONTENT = {
           title: 'Utility Enterprise & Customer Systems',
           d: 'Billing, CRM and service systems hold regulated customer data. We connect them with operations, so new service models launch on reliable data.',
           b: [
-            'Integration of billing, CRM, and operational platforms for seamless data flow',
-            'Data platforms for deep customer analytics and proactive program management',
-            'API ecosystems enabling distributed energy resources and partner models',
-            'Standardized integration architectures for evolving utility service models'
+            'Billing, CRM and operations connected',
+            'A clearer view of each customer',
+            'APIs for new energy partners',
+            'Ready for new service models'
           ]
         },
         {
@@ -362,10 +362,10 @@ window.CONTENT = {
           title: 'Asset Performance & Reliability',
           d: 'Long-life generation and grid assets face changing loads and weather. We use their data to predict failures and plan maintenance before an outage.',
           b: [
-            'Integration of asset management systems with real-time operational platforms',
-            'Data platforms supporting predictive maintenance and reliability engineering',
-            'Reliability analytics for long-life generation, transmission, and grid assets',
-            'Condition-based monitoring and remaining useful life estimation'
+            'Asset data connected to maintenance systems',
+            'Early signs of failure, seen in the data',
+            'Reliability tracked for generation and grid assets',
+            'Remaining useful life estimated for each asset'
           ]
         }
       ]
@@ -374,8 +374,8 @@ window.CONTENT = {
       name: 'Energy ISVs',
       title: ['Get your software', 'ready for real', 'energy sites'],
       intro: [
-        'Energy software works alongside established systems, safety rules and field conditions. Our companies help prepare it for each site.',
-        'Our companies build and run energy software of their own. We bring that knowledge to your product: testing, performance, integration and new features.'
+        'Energy software has to work alongside older systems, strict safety rules and real field conditions.',
+        'Our companies build and run energy software of their own, so they know what a site will ask of yours. They bring that knowledge to testing, performance, integration and new features.'
       ],
       pills: ['Quality Assurance', 'Performance Engineering', 'Enterprise Integration & Deployment', 'Product Co-Innovation'],
       dtitle: 'Quality Assurance',
@@ -647,23 +647,23 @@ window.CONTENT = {
       ctitle: 'How we work on enterprise applications',
       cards: [
         {
-          t: 'Domain-Aware Design',
+          t: 'Domain-aware design',
           d: 'We design and enhance applications around the workflows they support and real operational needs.'
         },
         {
-          t: 'Lifecycle Ownership',
+          t: 'Lifecycle ownership',
           d: 'We stay accountable from development to maintenance, so build and run teams stay connected.'
         },
         {
-          t: 'Integration-First',
+          t: 'Integration first',
           d: 'Applications work with your existing systems, data platforms, and interfaces, with less disruption.'
         },
         {
-          t: 'Operational Stability',
+          t: 'Operational stability',
           d: 'We upgrade, enhance, and fix applications in live environments without impacting critical operations.'
         },
         {
-          t: 'Continuous Improvement',
+          t: 'Continuous improvement',
           d: 'We monitor performance and user feedback to keep systems aligned with your business needs.'
         }
       ],
@@ -677,7 +677,7 @@ window.CONTENT = {
       name: 'AI Enablement',
       title: ['Taking energy AI', 'from pilot to production'],
       intro: [
-        'Connected data and traceable decisions help energy companies move AI from pilots into daily operations.',
+        'A pilot proves that a model can work. Daily operations ask for more: connected data, and decisions people can trace.',
         "Our companies fix the data first, tie each model to a KPI and keep it accurate after go-live. Oges, a ScaleIQ company, cut one operator's reservoir modeling cycle from 6 weeks to 3 days, with 95% forecast accuracy."
       ],
       tabs: [
@@ -767,20 +767,20 @@ window.CONTENT = {
       ctitle: 'How we take AI to production',
       cards: [
         {
-          t: 'Outcomes-First Scoping',
-          d: 'We set the KPI improvement to aim for, such as less unplanned downtime or better forecast accuracy, before the heavy lifting.'
+          t: 'Start with the outcome',
+          d: 'We agree which KPI to improve, such as downtime or forecast accuracy, before any model is built.'
         },
         {
-          t: 'Lighthouse Deployments',
-          d: 'We deliver a high-confidence pilot with the full stack of data, model, integration and governance, so you can see the ROI.'
+          t: 'Prove it once',
+          d: 'We deliver one pilot from end to end, with data, model, integration and governance, so you see the return before you scale.'
         },
         {
-          t: 'MLOps for Operations',
-          d: 'We deploy, monitor, retrain and roll back models with production-grade procedures tailored to OT and IT constraints.'
+          t: 'Keep it accurate',
+          d: 'We deploy, monitor, retrain and roll back models with procedures that suit both plant systems and IT.'
         },
         {
-          t: 'Scale with Reuse',
-          d: 'We turn successful models into reusable services, feature stores and integration patterns across sites and assets.'
+          t: 'Repeat what works',
+          d: 'We turn successful models into reusable building blocks for other sites and assets.'
         }
       ],
       case: {
@@ -845,10 +845,10 @@ window.CONTENT = {
       ],
       ctitle: 'How we place specialists',
       cards: [
-        { t: 'Domain-Aligned Talent', d: 'People who know oil and gas, so they ramp up faster.' },
-        { t: 'Flexible Engagement Models', d: 'Short-term, long-term or hybrid teams.' },
-        { t: 'Seamless Team Integration', d: 'Part of your team, using your processes and tools.' },
-        { t: 'Continuity and Knowledge Retention', d: 'Structured handover and documents, so no knowledge is lost.' }
+        { t: 'People who know the field', d: 'They know oil and gas, so they are useful sooner.' },
+        { t: 'Flexible engagement models', d: 'Short-term, long-term or hybrid teams.' },
+        { t: 'Part of your team', d: 'They work with your processes and your tools.' },
+        { t: 'Continuity and knowledge retention', d: 'Structured handover and documents, so no knowledge is lost.' }
       ],
       case: {
         title: 'Upstream Command & Control – Executive Visibility at Scale',
@@ -867,7 +867,7 @@ window.CONTENT = {
         {
           t: 'Core Product Engineering',
           title: 'Core Product Engineering',
-          d: 'We build robust, scalable foundations with your team, so your product can grow, adapt to the market, and carry less technical debt.',
+          d: 'We build the foundation with your team, so your product can grow and adapt with less technical debt.',
           b: [
             'Scalable platform architecture for multi-tenant deployments',
             'Legacy components refactored into modular services',
@@ -921,10 +921,10 @@ window.CONTENT = {
       ],
       ctitle: 'How we work with product teams',
       cards: [
-        { t: 'Product-Centric Thinking', d: 'Part of your team, in line with your roadmap and architecture.' },
-        { t: 'Energy-Domain Context', d: 'Practical decisions, based on where energy software runs.' },
-        { t: 'Scalable Engineering Capacity', d: 'Flexible teams, so ISVs deliver faster without long hiring.' },
-        { t: 'Quality and Reliability Focus', d: 'Robust, maintainable solutions for mission-critical sites.' }
+        { t: 'Product-centric thinking', d: 'Part of your team, in line with your roadmap and architecture.' },
+        { t: 'Energy-domain context', d: 'Practical decisions, based on where energy software runs.' },
+        { t: 'Scalable engineering capacity', d: 'Flexible teams, so ISVs deliver faster without long hiring.' },
+        { t: 'Quality and reliability focus', d: 'Software that is easy to maintain and dependable on critical sites.' }
       ],
       case: {
         title: 'HVMS – Transforming Fleet Operations into a Data-Driven Capability',
@@ -1016,10 +1016,10 @@ window.CONTENT = {
       ],
       ctitle: 'How we work with ISV teams',
       cards: [
-        { t: 'Product-Aligned Delivery', d: "In line with the ISV's architecture, standards and roadmap." },
-        { t: 'Domain-Aware Implementation', d: 'Knowledge of energy operations, for smoother customer work.' },
-        { t: 'Integration-Led Thinking', d: 'Connects with existing customer systems, for faster adoption.' },
-        { t: 'Scalable Services Model', d: 'More delivery capacity without a large in-house team.' }
+        { t: 'Product-aligned delivery', d: "In line with the ISV's architecture, standards and roadmap." },
+        { t: 'Domain-aware implementation', d: 'Knowledge of energy operations, for smoother customer work.' },
+        { t: 'Integration-led thinking', d: 'Connects with existing customer systems, for faster adoption.' },
+        { t: 'Scalable services model', d: 'More delivery capacity without a large in-house team.' }
       ],
       case: {
         title: 'HVMS – Transforming Fleet Operations into a Data-Driven Capability',
@@ -1031,7 +1031,7 @@ window.CONTENT = {
       name: 'Technical Consulting',
       title: ['Changing critical systems', 'without risking production'],
       intro: [
-        'In oil and gas, production, safety and continuity depend on well-connected systems. Careful planning keeps each change smooth.',
+        'In oil and gas, a change to one system can stop another. Every change needs a plan that protects production and safety.',
         'We assess your systems, find the single points of failure and plan each change in phases that keep production running.'
       ],
       tabs: [
@@ -1128,10 +1128,10 @@ window.CONTENT = {
       ],
       ctitle: 'How we approach technical consulting',
       cards: [
-        { t: 'Operations-Aware Consulting', d: 'Advice based on production, safety and continuity needs.' },
-        { t: 'Architecture-Led Thinking', d: 'Simpler systems, less risk and room for long-term change.' },
-        { t: 'Integration-First Approach', d: 'Works with existing systems, for faster adoption.' },
-        { t: 'Practical Modernization', d: 'Phased improvements with low disruption to operations.' },
+        { t: 'Operations-aware consulting', d: 'Advice based on production, safety and continuity needs.' },
+        { t: 'Architecture-led thinking', d: 'Simpler systems, less risk and room for long-term change.' },
+        { t: 'Integration-first approach', d: 'Works with existing systems, for faster adoption.' },
+        { t: 'Practical modernization', d: 'Phased improvements with low disruption to operations.' },
         { t: 'Clear roadmaps', d: 'Recommendations you can act on, in order of operational impact.' }
       ],
       case: {
@@ -1346,13 +1346,13 @@ window.CONTENT = {
 
   /* Leadership (/about/leadership): people and their bios */
   leadership: {
-    intro: 'ScaleIQ is led by people who have spent their careers in energy and energy technology. They bring that experience to every company in the group.',
+    intro: 'ScaleIQ is led by people who have spent their careers in energy and energy technology. They bring that experience to every company on the platform.',
     leaders: [
       ['Rajeev Sonthalia', 'Founder & CEO'],
       ['Chitwan Garg', 'Chief Business Officer'],
       ['Amit Ranjan', 'Chief Solutions Architect'],
-      ['Kapil Tyagi', 'Head - New Markets'],
-      ['Rajvardhan Singh', 'Head - Corporate Development & Growth']
+      ['Kapil Tyagi', 'Head, New Markets'],
+      ['Rajvardhan Singh', 'Head, Corporate Development & Growth']
     ],
     why: 'He founded ScaleIQ to bring specialist energy AI companies together, so they grow faster and energy companies can find them.'
   },
@@ -1360,8 +1360,8 @@ window.CONTENT = {
   /* Our Companies (/about/companies) */
   companies: {
     oges: {
-      intro: 'ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.',
-      tag: 'OIL & GAS · FIRST TO JOIN',
+      intro: 'ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leaders who want to take them further. Oges is a ScaleIQ company.',
+      tag: 'OIL & GAS · A SCALEIQ COMPANY',
       name: 'Oges',
       d: 'Oges builds software for oil and gas operations, used by public sector operators and oilfield service companies. Its products turn upstream domain knowledge into tools that field and office teams rely on.',
       built_h: 'What Oges has built',
@@ -1372,11 +1372,11 @@ window.CONTENT = {
         'Cross-domain analytics across geology, drilling, and production',
         'Modular architecture, deployed and scaled incrementally'
       ],
-      change_h: "What changes, and what doesn't",
+      change_h: 'What scale changes',
       change_p: [
-        'A specialist energy technology company can be excellent at its work and still need greater scale to grow. Large clients prefer partners with the people and reach to deliver major projects, and new AI products take sustained investment.',
-        "Joining ScaleIQ changes what a company can reach, not what it is known for. Clients see the same name and work with the same experts. The products and the IP remain with the company. What's new is a sales team that opens doors to larger clients, capital to build new products, and shared services that cut the cost of growth.",
-        'The same leaders run the business. ScaleIQ helps them take it further.'
+        'A specialist company earns client trust through excellent work. Scale lets it bring that work to larger clients. Large clients prefer partners with the people and reach to deliver major projects, and new AI products take sustained investment.',
+        'ScaleIQ brings that scale: a sales team that opens doors to larger clients, investment in new products, and shared services that support growth.',
+        "The expertise clients already value now reaches further, with ScaleIQ's leadership guiding its growth."
       ]
     }
   },
@@ -1485,21 +1485,21 @@ window.CONTENT = {
 
   /* Join Us (/about/join-us) */
   join: {
-    h: 'Careers across the ScaleIQ group',
-    p: 'Join specialists who turn deep energy knowledge into AI and software that energy companies run on. Open roles across the group are posted here as they open.',
+    h: 'Careers across the ScaleIQ platform',
+    p: 'Join specialists who turn deep energy knowledge into AI and software that energy companies run on. Open roles across the platform are posted here as they open.',
     every_h: 'What every role offers',
     every: [
       'Work in energy, alongside people who know it well.',
       'Direct access to senior leaders with decades in the industry.',
-      'Work on real projects for energy companies across the world.'
+      'Work on real projects for energy companies in India, the Middle East and Africa.'
     ],
     none_p: "New roles are posted here first. Send us your profile and we'll keep it in mind for future roles.",
-    how_h: 'How we work across the group',
-    how_p: 'ScaleIQ is a group of specialist energy technology companies. Here is what that means for the people in it.',
+    how_h: 'How we work across the platform',
+    how_p: 'ScaleIQ brings specialist energy technology companies onto one platform. Here is what that means if you work in one of them.',
     how: [
       {
-        t: 'Each company keeps its own way',
-        d: 'Every company in the group keeps its own leaders, its own team and its own way of working. ScaleIQ backs it.'
+        t: 'Decisions close to the work',
+        d: 'The people who know the field shape how the work is done, so good ideas reach the right people quickly.'
       },
       {
         t: 'Specialists in one part of energy',
@@ -1507,16 +1507,16 @@ window.CONTENT = {
       },
       {
         t: 'Companies work together',
-        d: 'Companies in the group bring each other in on larger projects. We call this the ScaleIQ universe: specialist companies, connected as one group.'
+        d: 'When a project needs more than one specialism, companies on the platform bring each other in. You work with experts you would not meet in a single company.'
       }
     ],
     find_h: 'Find where you fit',
-    find_p: 'Pick your field to see the work we do across the group and the roles open right now.',
+    find_p: 'Pick your field to see the work and the open roles.',
     areas: [
       {
         t: 'Energy operations',
         h: 'Turn field knowledge into working software',
-        p: 'You know how drilling, production, maintenance or the grid really run. In the group, that knowledge shapes the AI and software energy companies use.',
+        p: 'You know how drilling, production, maintenance or the grid really run. Here, that knowledge shapes the AI and software energy companies use.',
         b: [
           'Shape products with the people who build them.',
           'Work with operators, contractors and utilities.',
@@ -1525,7 +1525,7 @@ window.CONTENT = {
       },
       {
         t: 'Software and product',
-        h: 'Build products energy teams use every day',
+        h: 'Build products energy companies use every day',
         p: 'Field data systems, planning tools and platforms that run inside energy operations.',
         b: [
           'Own real production systems.',
@@ -1547,12 +1547,12 @@ window.CONTENT = {
         t: 'Projects and clients',
         h: 'Lead work with energy companies',
         p: 'Scope, plan and deliver projects with energy companies, from the first conversation to rollout in the field.',
-        b: ['Own client relationships.', 'Bring in other companies in the group on larger projects.', 'See the result in the field.']
+        b: ['Own client relationships.', 'Bring in other ScaleIQ companies on larger projects.', 'See the result in the field.']
       },
       {
         t: 'Corporate development',
         h: 'Find and grow specialist companies',
-        p: 'Find and assess specialist energy technology companies, open new markets and help the companies in the group grow.',
+        p: 'Find and assess specialist energy technology companies, open new markets and help ScaleIQ companies grow.',
         b: ['Assess companies and the founders behind them.', 'Open new markets and new clients.', 'Support companies as they grow.']
       }
     ],
@@ -1566,7 +1566,7 @@ window.CONTENT = {
   /* Whom We Serve, overview (/serve) */
   serve_index: {
     h: "We already speak your industry's language.",
-    p: `ScaleIQ companies have spent over a decade building software for energy operations, with ${SITE.projects}+ projects delivered for ${SITE.customers}+ customers across the group. Find your part of the industry below and see what we have done there.`,
+    p: `ScaleIQ companies build software for energy operations, with ${SITE.projects}+ projects delivered for ${SITE.customers}+ customers. Find your part of the industry below and see what we have done there.`,
     proof_h: 'Work we have already delivered'
   },
 
