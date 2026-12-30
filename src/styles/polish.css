@@ -383,6 +383,9 @@ html body #view#view#view#view#view#view#view#view#view#view :is(
   .rx-card, .rx-img, .rx-bimg, .rx-hero-img, .rx-quote, .rx-cta, .blog-viz,
   .kx-col, .kx-side, .kx-both, .kx-cards > li, .pg-three > div, .cx-pic) { border-radius: 16px !important; }
 
+/* Previous on the first page and Next on the last page: faded, not clickable */
+#view .pager .pg-off { align-self: flex-start; align-items: center; opacity: .35; pointer-events: none; cursor: default; }
+
 /* ---------- Side margin and the gap between cards ----------
    Side margin: phone 16, tablet 36, desktop 64. Gap between cards: phone 16, tablet and desktop 36.
    Stacks that slide over each other while scrolling, and drawings, keep their own spacing. */

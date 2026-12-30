@@ -6,7 +6,7 @@
 window.SXCT = (() => {
   const MAIL = { bd: 'chitwan.garg@scaleiqglobal.com', inv: 'rajeev.sonthalia@scaleiqglobal.com', pt: 'rajvardhan.singh@scaleiqglobal.com', gen: 'contact@scaleiqglobal.com' };
   const PHONE = ['(+91) 98211 06466', '+919821106466'];
-  const HQ = ['5th Floor, Tower B, Pioneer Urban Square', 'Golf Course Ext Rd, Sector 62, Gurugram 122098, India'];
+  const HQ = ['506A&B, 5th Floor, Tower B, Pioneer Urban Square', 'Golf Course Ext Rd, Sector 62, Gurugram 122011, India'];
   // letter fields: { i: id, p: placeholder } is a blank; { s: id, o: options } is a choice
   const F = (i, p, w) => ({ i, p, w }), S = (s, o) => ({ s, o });
 
