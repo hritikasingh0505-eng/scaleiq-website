@@ -27,7 +27,11 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
     res.write('retry: 500\n\n'); clients.add(res); req.on('close', () => clients.delete(res)); return;
   }
-  let path = decodeURIComponent(url.pathname); if (path.endsWith('/')) path += 'index.html';
+  let path = decodeURIComponent(url.pathname);
+  const isPage = !extname(path), found = existsSync(join(BASE, path));
+  // like the live server: /services goes to /services/. In src/ every page is index.html, which builds the page from the address
+  if (isPage && !path.endsWith('/') && (LIVE || found)) { res.writeHead(301, { Location: path + '/' + url.search }).end(); return; }
+  if (isPage) path = LIVE ? '/index.html' : path + 'index.html';
   const file = normalize(join(BASE, path));
   if (!file.startsWith(BASE + sep) && file !== BASE) { res.writeHead(403).end(); return; }
   try {
@@ -36,7 +40,10 @@ createServer(async (req, res) => {
     if (LIVE && extname(file) === '.html') body = Buffer.from(body.toString().replace('</body>', RELOAD + '</body>'));
     res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(body);
-  } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }).end(`Not found: ${path}`); }
+  } catch {
+    const page = join(BASE, '404.html'), own = isPage && existsSync(page);
+    res.writeHead(404, { 'Content-Type': own ? TYPES['.html'] : 'text/plain' }).end(own ? await readFile(page) : `Not found: ${path}`);
+  }
 }).listen(PORT, () => console.log(`ScaleIQ site (${DIR}/) → http://localhost:${PORT}${LIVE ? '   — reloads when you save a file' : ''}\nPress Ctrl+C to stop.`));
 
 if (LIVE) {

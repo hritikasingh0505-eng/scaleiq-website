@@ -2,14 +2,14 @@
    What you read here is exactly what the site shows. The pages are built in app.js. */
 window.SXPG = {
 
-  /* Leadership (#/about/leadership): portraits, LinkedIn links and approach cards */
+  /* Leadership (/about/leadership): portraits, LinkedIn links and approach cards */
   leadership: {
     photos: {
-      'Rajeev Sonthalia': 'img/rajeev.jpg',
-      'Chitwan Garg': 'img/leaders/chitwan.jpg',
-      'Amit Ranjan': 'img/leaders/amit.jpg',
-      'Kapil Tyagi': 'img/leaders/kapil.jpg',
-      'Rajvardhan Singh': 'img/leaders/rajvardhan.jpg'
+      'Rajeev Sonthalia': '/img/rajeev.jpg',
+      'Chitwan Garg': '/img/leaders/chitwan.jpg',
+      'Amit Ranjan': '/img/leaders/amit.jpg',
+      'Kapil Tyagi': '/img/leaders/kapil.jpg',
+      'Rajvardhan Singh': '/img/leaders/rajvardhan.jpg'
     },
     linkedin: {
       'Rajeev Sonthalia': 'https://www.linkedin.com/in/rajeev-sonthalia-aa030a/',
@@ -224,7 +224,7 @@ window.SXPG = {
     ]
   },
 
-  /* About (#/about/overview): the whole page, in reading order */
+  /* About (/about/overview): the whole page, in reading order */
   aboutStory: {
     hero: {
       k: 'About ScaleIQ',
@@ -238,13 +238,13 @@ window.SXPG = {
         [
           'Energy companies',
           'Energy companies now use AI in their daily operations. For it to work well, the people who build it must understand how those operations run.',
-          'img/about/energy-company.svg',
+          '/img/about/energy-company.svg',
           'An energy site with tanks, process columns and a control building'
         ],
         [
           'Specialist companies',
           'Specialist companies understand these operations well. To win larger projects, they need wider recognition and greater scale.',
-          'img/about/specialist-companies.svg',
+          '/img/about/specialist-companies.svg',
           'Four separate specialist companies, each on its own site'
         ]
       ],

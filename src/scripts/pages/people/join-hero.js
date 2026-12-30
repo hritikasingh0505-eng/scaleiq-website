@@ -53,5 +53,5 @@ void main() {
   // about 30 pictures a second is enough for such slow movement
   function loop(t) { raf = 0; if (!cv.isConnected) return stop(); if (!seen) return; if (t - last > 32) { last = t; draw(t); } raf = requestAnimationFrame(loop); }
   size(); ro.observe(hero); io.observe(hero);
-  addEventListener('hashchange', function gone() { setTimeout(() => { if (!cv.isConnected) { removeEventListener('hashchange', gone); stop(); } }, 1500); });
+  addEventListener('sx:page', function gone() { setTimeout(() => { if (!cv.isConnected) { removeEventListener('sx:page', gone); stop(); } }, 1500); });
 } };

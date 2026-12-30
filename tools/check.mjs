@@ -2,12 +2,13 @@
 // ScaleIQ site checker — runs before every build and in GitHub CI.
 // Fails (exit 1) on: JavaScript syntax errors, missing local files referenced from HTML/CSS/JS,
 // scripts or stylesheets that index.html does not load,
-// and in-site links (#/...) that point to a page the router doesn't have.
+// and in-site links (/services/ ...) on any page that point to a page the site doesn't have.
 // No dependencies: Node 18+ only.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative, extname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { readSite } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, process.argv.includes('--dist') ? 'dist' : 'src');
@@ -39,40 +40,33 @@ const imgs = new Set(files.filter(f => /\.(jpe?g|png|svg|webp|gif|avif)$/i.test(
 const imgNames = new Set([...imgs].map(p => p.split('/').pop()));
 for (const f of files.filter(f => extname(f) === '.js')) {
   const code = readFileSync(f, 'utf8');
-  for (const [, p] of code.matchAll(/['"`(]((?:img)\/[\w\-./]+\.(?:jpe?g|png|svg|webp|gif|avif))/gi)) if (!imgs.has(p)) errors.push(`${rel(f)} references missing image: ${p}`);
+  for (const [, p] of code.matchAll(/['"`(]\/((?:img)\/[\w\-./]+\.(?:jpe?g|png|svg|webp|gif|avif))/gi)) if (!imgs.has(p)) errors.push(`${rel(f)} references missing image: ${p}`);
   for (const [, n] of code.matchAll(/['"`]([\w-]+\.(?:jpe?g|png|svg|webp|gif|avif))['"`]/gi)) if (!imgNames.has(n)) errors.push(`${rel(f)} references missing image: ${n}`);
 }
 
 // every script and stylesheet is loaded by index.html, so no unused file is left behind
-for (const f of files.filter(f => /\.(js|css)$/.test(f))) { const p = rel(f).replace(/^(src|dist)\//, ''); if (!html.includes(`"${p}`)) errors.push(`${rel(f)} is not loaded by index.html: add it there, or delete the file`); }
+for (const f of files.filter(f => /\.(js|css)$/.test(f))) { const p = rel(f).replace(/^(src|dist)\//, ''); if (!html.includes(`"/${p}`)) errors.push(`${rel(f)} is not loaded by index.html: add it there, or delete the file`); }
 
-// 3. In-site links resolve to a page the router knows
-const sandbox = {}; sandbox.window = sandbox; vm.createContext(sandbox);
-for (const f of ['site.js', 'content.js']) vm.runInContext(readFileSync(join(SRC, 'scripts/data', f), 'utf8'), sandbox);
-const C = sandbox.window.CONTENT || {};
-const app = readFileSync(join(SRC, 'scripts/app.js'), 'utf8');
-const exact = new Set([...app.matchAll(/p === '([^']+)'/g)].map(m => m[1]));
-const keyed = { serve: C.serve, services: C.services, products: C.products };
-const routeOk = p => exact.has(p) || /^\/resources\/blogs\/[\w-]+$/.test(p)
-  || Object.entries(keyed).some(([k, obj]) => { const m = p.match(new RegExp(`^/${k}/([\\w-]+)$`)); return m && obj && obj[m[1]]; });
-const linkSources = files.filter(f => /\.(js|html)$/.test(f)).map(f => [rel(f), readFileSync(f, 'utf8')]);
-const seen = new Set();
-for (const [name, code] of linkSources) for (const [, p] of code.matchAll(/["'`(]#(\/[\w\-/]*)/g)) {
-  const path = p.replace(/\/$/, '') || '/';
-  if (seen.has(path)) continue; seen.add(path);
-  if (!routeOk(path)) errors.push(`Link to an unknown page: #${path} (in ${name})`);
-}
-// content-driven links like ['Contact', '/contact'] inside data arrays
-for (const [, p] of app.matchAll(/,\s*'(\/(?:about|serve|services|products|resources|contact)[\w\-/]*)'\s*\]/g)) {
-  if (seen.has(p)) continue; seen.add(p);
-  if (!routeOk(p)) errors.push(`Menu link to an unknown page: ${p}`);
-}
+// 3. Every link in the menu, the footer and all pages opens a page of the site
+const seen = new Set(); let pages = 0, products = [];
+if (!errors.length) try {
+  const site = readSite(SRC), known = new Set([...site.list, ...site.extra]);
+  products = site.list.filter(p => p.startsWith('/products/')).map(p => p.split('/').pop()); pages = known.size;
+  const links = (from, h) => { for (const [, u] of h.matchAll(/(?:href|data-href)="([/#][^"]*)"/g)) {
+    if (u.startsWith('#/')) { errors.push(`Old kind of link on ${from}: ${u} (write ${u.slice(1)}/)`); continue; }
+    if (u[0] === '#' || seen.has(u)) continue; seen.add(u);
+    if (u !== '/' && !u.endsWith('/')) errors.push(`Link without / at the end on ${from}: ${u}`);
+    if (!known.has(u.replace(/\/$/, '') || '/')) errors.push(`Link to an unknown page on ${from}: ${u}`);
+  } };
+  links('the menu', site.nav); links('the footer', site.footer);
+  for (const path of known) { const p = site.page(path); links(path, p.html); if (/<h1>Page not found/.test(p.html)) errors.push(`${path} is in data/seo.js, but the site has no such page`); }
+} catch (e) { errors.push('The pages could not be read: ' + (e.stack || e)); }
 
 // every product needs its picture (the Products page builds img/<product-key>.jpg)
-for (const k of Object.keys(C.products || {})) if (!imgs.has(`img/${k}.jpg`)) errors.push(`Product "${k}" has no picture: add src/img/${k}.jpg`);
+for (const k of products) if (!imgs.has(`img/${k}.jpg`)) errors.push(`Product "${k}" has no picture: add src/img/${k}.jpg`);
 
 // report
 const n = files.length;
 if (warnings.length) console.warn(warnings.map(w => '  ! ' + w).join('\n'));
 if (errors.length) { console.error(`✗ ${errors.length} problem(s) found in ${rel(SRC)}/:\n` + errors.map(e => '  - ' + e).join('\n')); process.exit(1); }
-console.log(`✓ ${rel(SRC)}/: ${n} files, ${imgs.size} images, ${seen.size} in-site links — JavaScript parses, every referenced file exists, every link has a page.`);
+console.log(`✓ ${rel(SRC)}/: ${n} files, ${imgs.size} images, ${pages} pages, ${seen.size} in-site links — JavaScript parses, every referenced file exists, every link has a page.`);
