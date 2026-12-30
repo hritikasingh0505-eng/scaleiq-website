@@ -8,7 +8,7 @@
 .kx-n { font-weight: 600; letter-spacing: .08em; color: #D8B25A; font-variant-numeric: tabular-nums; }
 
 /* ---------- hero ---------- */
-#view > section.kx-hero { position: relative; overflow: hidden; background: #F7F5F1; }
+#view > section.kx-hero { position: relative; overflow: hidden; background: #F3F3F1; }
 .kx-bg { position: absolute; inset: 0; pointer-events: none; }
 #view .kx-hero .wrap { position: relative; z-index: 1; }
 #view .kx-hero .ph-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
