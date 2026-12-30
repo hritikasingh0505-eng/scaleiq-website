@@ -7,13 +7,13 @@ window.SXSEO = (() => {
   const P = {
     '/': ['Acquiring and Scaling AI Companies for Energy', 'ScaleIQ acquires and scales specialist AI companies for the energy industry, and gives energy companies one place to find them.'],
     '/about/overview': ['Specialist AI Companies for Energy', 'ScaleIQ acquires and scales domain-driven AI and software companies for the energy industry, and helps each one grow.'],
-    '/about/model': ['The ScaleIQ Model', 'The ScaleIQ model explains how specialist energy technology companies join one group and grow together.'],
+    '/about/model': ['The ScaleIQ Model', 'The ScaleIQ model explains how specialist energy technology companies join one platform and grow together.'],
     '/about/how-we-grow': ['How We Grow', 'See how the ScaleIQ buy-and-build approach helps energy technology companies grow, and what we look for in a company.'],
     '/about/leadership': ['Leadership Team in Energy Technology', 'Meet the ScaleIQ leadership team, led by founder and CEO Rajeev Sonthalia, and read why he started ScaleIQ.'],
     '/about/founders-note': ["Founder's Note", 'Founder and CEO Rajeev Sonthalia explains why ScaleIQ exists, after three decades in the energy industry.'],
-    '/about/join-us': ['Careers in Energy Technology and AI', 'See open roles and how people work across the ScaleIQ group of specialist energy technology companies.'],
+    '/about/join-us': ['Careers in Energy Technology and AI', 'See open roles and how people work across the ScaleIQ platform of specialist energy technology companies.'],
     '/about/companies': ['Our Companies: Oil and Gas Software', 'Meet Oges, a ScaleIQ company, and its products for oil and gas operations: OgesOne, WIPA, HVMS and AI-Dynamis.'],
-    '/about/impact': ['How Energy Technology Companies Grow', 'How specialist energy technology companies grow with ScaleIQ: market access, AI-led products and scalable delivery, under their own brand.'],
+    '/about/impact': ['How Energy Technology Companies Grow', 'How specialist energy technology companies grow with ScaleIQ: market access, AI-led products and scalable delivery.'],
     '/serve': ['Energy Industries We Serve', 'ScaleIQ companies work with oil and gas, GCCs, energy companies, renewables and utilities, energy ISVs and oil service companies.'],
     '/serve/oil-gas': ['AI and Software for Oil and Gas Companies', 'Digital and AI work for oil and gas companies, across upstream, midstream, downstream and retail.'],
     '/serve/gccs': ['Energy Capability Centers (GCCs) in India', 'Support for global energy companies that design, launch and run Global Capability Centers in India.'],
@@ -36,9 +36,9 @@ window.SXSEO = (() => {
     '/resources/case-studies': ['Energy AI and Software Case Studies', 'Case studies from live energy operations: drilling, reservoir modeling, safety, well intervention, fleet and innovation.'],
     '/resources/blogs': ['Energy AI and Digital Transformation Blogs', 'Articles on AI, digital transformation and engineering in the energy industry.'],
     '/contact': ['Contact Us', 'Tell ScaleIQ about a problem in the reservoir, the well, the plant or the grid, and reach the right specialists.'],
-    '/contact/founders': ['For Founders of Energy AI Companies', 'See what stays with the company and what ScaleIQ adds when your energy AI or software company joins the group.'],
+    '/contact/founders': ['For Founders of Energy AI Companies', 'See what you bring and what ScaleIQ adds when your energy AI or software company joins the platform.'],
     '/contact/investors': ['For Investors in Energy AI Companies', 'See why ScaleIQ acquires and scales AI companies for energy, and how to request the investor deck.'],
-    '/contact/partners': ['Partner with Energy AI Companies', 'Partner with ScaleIQ to reach the specialist energy AI companies in the group and the energy clients they serve.'],
+    '/contact/partners': ['Partner with Energy AI Companies', 'Partner with ScaleIQ to reach the specialist energy AI companies on the platform and the energy clients they serve.'],
     '/terms': ['Terms of Use', 'The terms that cover how you may use the ScaleIQ website and its content.'],
     '/privacy': ['Privacy Policy', 'What information the ScaleIQ website collects, why it is collected and the choices you have.']
   };
