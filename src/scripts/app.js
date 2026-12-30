@@ -66,9 +66,12 @@ const secHead = (h, extra = '') => `<div class="sec-head"><div><h2 class="rv">${
 const cta = () => '';
 // the closing section (answers the hero: Investing today, building for tomorrow) — the same on every page; added once per page in navigate()
 const rethink = () => sec(`<div class="wrap rt-in"><h2>The future,<br>built together</h2><div class="rt-side"><p class="lead">Founders ready for their next stage can talk to us about joining. Energy companies with a hard problem can tell us what they need.</p><div class="rt-btns"><a class="btn btn-line" href="#/contact/founders">Talk to us about joining ${A}</a><a class="btn btn-lt" href="#/contact">Bring us a problem ${A}</a></div></div></div>`, { cls: 'rethink', scene: 'page', id: 'rethink' });
+// Previous / Next at the end of a page. The list has a first and a last page: there, the link that would go round again is faded and cannot be clicked.
 const pager = (list, names, base, key) => {
-  const i = list.indexOf(key), p = list[(i - 1 + list.length) % list.length], n = list[(i + 1) % list.length];
-  return sec(`<div class="wrap"><div class="pager rv"><a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a><a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a></div></div>`, { cls: 'pg', scene: 'page' });
+  const i = list.indexOf(key), p = list[i - 1], n = list[i + 1];
+  const prev = p ? `<a href="#${base}/${p}"><span><small>Previous</small>${E(names[p])}</span></a>` : '<a class="pg-off" role="link" aria-disabled="true"><span><small>Previous</small></span></a>';
+  const next = n ? `<a class="r" href="#${base}/${n}"><span><small>Next</small>${E(names[n])}</span> ${A}</a>` : `<a class="r pg-off" role="link" aria-disabled="true"><span><small>Next</small></span> ${A}</a>`;
+  return sec(`<div class="wrap"><div class="pager rv">${prev}${next}</div></div>`, { cls: 'pg', scene: 'page' });
 };
 const quote = (q, by, dark) => sec(`<div class="wrap"><div class="quote rv"><blockquote>${E(q)}</blockquote><cite>${E(by)}</cite></div></div>`, { cls: dark ? 'dark' : '', scene: dark ? 'none' : 'page' });
 const METRICS = [

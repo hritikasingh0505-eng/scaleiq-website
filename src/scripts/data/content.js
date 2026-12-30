@@ -1381,9 +1381,9 @@ window.CONTENT = {
   "email": "contact@scaleiqglobal.com",
   "phone": "(+91) 98211 06466",
   "hq": [
-   "5th Floor, Tower B, Pioneer Urban Square,",
+   "506A&B, 5th Floor, Tower B, Pioneer Urban Square,",
    "Golf Course Ext Rd, Sector 62,",
-   "Gurugram, Haryana 122098"
+   "Gurugram, Haryana 122011"
   ],
   "sp_h": "Looking for something specific?",
   "sp_p": "A few kinds of conversations are common enough that we've given them their own page.",
