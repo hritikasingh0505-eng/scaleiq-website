@@ -3,8 +3,8 @@
 window.SITE = {
   company: 'ScaleIQ Private Limited',
   year: '2026',                                  // copyright year in the footer
-  // the live address. It is also written in index.html, robots.txt and sitemap.xml (those files cannot read this one)
-  url: 'https://scaleiqglobal.ogesone.com',
+  // the live address. npm run build writes it into every page, robots.txt and sitemap.xml
+  url: 'https://scaleiqglobal.com',
   email: {
     general: 'contact@scaleiqglobal.com',        // Contact, For Founders, legal pages
     business: 'chitwan.garg@scaleiqglobal.com',  // Contact Us letter

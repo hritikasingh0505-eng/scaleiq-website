@@ -32,7 +32,7 @@ function sxCasesInit() {
   // V2: each "Read case study" opens that case study's own page
   const cards = (window.SXCS && window.SXCS.cards) || [];
   root.querySelectorAll('[data-sx-case]').forEach(b => { const cs = cards.find(x => x.slug === b.dataset.sxCase || x.title.startsWith(b.dataset.sxCase));
-    b.addEventListener('click', () => { location.hash = cs ? '#/resources/case-studies/' + cs.slug : '#/resources/case-studies'; }); });
+    b.addEventListener('click', () => { SXGO(cs ? '/resources/case-studies/' + cs.slug + '/' : '/resources/case-studies/'); }); });
 
   /* The n cards stand at equal distances on a circle seen slightly from above.
      p = position in cards (unbounded float); card k stands at the angle (k - p) / n of a full turn, 0 = in front.

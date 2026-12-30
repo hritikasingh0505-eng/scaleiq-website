@@ -5,7 +5,7 @@
    The full list is in docs/MAINTAINING.md. */
 window.CONTENT = {
 
-  /* Whom We Serve: one entry per industry page (#/serve/<key>). tabs: t = tab label, title = panel heading, d = intro line, b = bullets, short = short points */
+  /* Whom We Serve: one entry per industry page (/serve/<key>). tabs: t = tab label, title = panel heading, d = intro line, b = bullets, short = short points */
   serve: {
     'oil-gas': {
       name: 'Oil & Gas Companies',
@@ -551,7 +551,7 @@ window.CONTENT = {
     }
   },
 
-  /* Our Services: one entry per service page (#/services/<key>) */
+  /* Our Services: one entry per service page (/services/<key>) */
   services: {
     'application-development-management': {
       name: 'Application Development & Management',
@@ -1142,7 +1142,7 @@ window.CONTENT = {
     }
   },
 
-  /* Products: one entry per product page (#/products/<key>). Each key also needs a picture: img/<key>.jpg */
+  /* Products: one entry per product page (/products/<key>). Each key also needs a picture: img/<key>.jpg */
   products: {
     hvms: {
       name: 'HVMS',
@@ -1316,7 +1316,7 @@ window.CONTENT = {
     }
   },
 
-  /* The ScaleIQ Model (#/about/model) */
+  /* The ScaleIQ Model (/about/model) */
   model: {
     intro: 'Technology investments often exist, talent is in place, and data is available, yet operational impact remains uneven because change is introduced in pieces rather than as a coherent system.The ScaleIQ Model addresses this by providing a unifying structure that connects digital initiatives to how transformation happens on the ground.',
     pills: ['Domain Driven', 'Focused High Impact AI', 'Solutions Oriented', 'One Cohesive System', 'Deep Data Engineering'],
@@ -1344,7 +1344,7 @@ window.CONTENT = {
     ]
   },
 
-  /* Leadership (#/about/leadership): people and their bios */
+  /* Leadership (/about/leadership): people and their bios */
   leadership: {
     intro: 'ScaleIQ is led by people who have spent their careers in energy and energy technology. They bring that experience to every company in the group.',
     leaders: [
@@ -1357,7 +1357,7 @@ window.CONTENT = {
     why: 'He founded ScaleIQ to bring specialist energy AI companies together, so they grow faster and energy companies can find them.'
   },
 
-  /* Our Companies (#/about/companies) */
+  /* Our Companies (/about/companies) */
   companies: {
     oges: {
       intro: 'ScaleIQ acquires and grows energy technology companies with strong products, loyal customers, and leadership teams ready to grow further. Oges is the first company to join the portfolio.',
@@ -1381,7 +1381,7 @@ window.CONTENT = {
     }
   },
 
-  /* How We Grow (#/about/how-we-grow) */
+  /* How We Grow (/about/how-we-grow) */
   grow: {
     h: 'How we grow companies: buy-and-build, for energy only',
     gm_h: 'A buy-and-build model built for energy technology',
@@ -1443,7 +1443,7 @@ window.CONTENT = {
     role: 'Founder & CEO'
   },
 
-  /* Our Culture: kept for a future page. #/about/culture opens Join Us today */
+  /* Our Culture: kept for a future page. /about/culture opens Join Us today */
   culture: {
     h: 'How we work across the group',
     p: [
@@ -1483,7 +1483,7 @@ window.CONTENT = {
     close_p: 'Open roles at ScaleIQ and at companies in the group are posted on our careers page.'
   },
 
-  /* Join Us (#/about/join-us) */
+  /* Join Us (/about/join-us) */
   join: {
     h: 'Careers across the ScaleIQ group',
     p: 'Join specialists who turn deep energy knowledge into AI and software that energy companies run on. Open roles across the group are posted here as they open.',
@@ -1563,14 +1563,14 @@ window.CONTENT = {
     any_cta: 'Introduce yourself'
   },
 
-  /* Whom We Serve, overview (#/serve) */
+  /* Whom We Serve, overview (/serve) */
   serve_index: {
     h: "We already speak your industry's language.",
     p: `ScaleIQ companies have spent over a decade building software for energy operations, with ${SITE.projects}+ projects delivered for ${SITE.customers}+ customers across the group. Find your part of the industry below and see what we have done there.`,
     proof_h: 'Work we have already delivered'
   },
 
-  /* Our Services, overview (#/services) */
+  /* Our Services, overview (/services) */
   services_index: {
     h: 'From one specialist to a full AI program.',
     p: 'Hire a specialist, build an application, take an AI model into production or plan a major system change. ScaleIQ companies provide all six services, for energy only.',
