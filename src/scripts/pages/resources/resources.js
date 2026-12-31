@@ -201,7 +201,8 @@ const SXRES = (() => {
     // case-study cards: summary ⇄ details on each card's own clock
     const cards = [...document.querySelectorAll('.rx-card')];
     const st = cards.map(() => ({ det: false, t: 0, held: false, vis: false }));
-    const set = (k, det) => { const c = cards[k]; st[k].det = det; c.classList.toggle('det', det);
+    const phone = matchMedia('(max-width: 700px)');   // phones show the summary only (polish.css)
+    const set = (k, det) => { det = det && !phone.matches; const c = cards[k]; st[k].det = det; c.classList.toggle('det', det);
       c.querySelector('.rx-sum').setAttribute('aria-hidden', det); c.querySelector('.rx-det').setAttribute('aria-hidden', !det); };
     const arm = (k, first) => { clearTimeout(st[k].t); if (reduce || st[k].held || !st[k].vis || document.hidden) return;
       st[k].t = setTimeout(() => { set(k, !st[k].det); arm(k); }, first ? 600 + ((k * 977) % 3000) : 3600 + ((k * 433) % 1000)); };
