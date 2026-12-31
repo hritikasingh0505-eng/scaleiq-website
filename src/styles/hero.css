@@ -1,17 +1,17 @@
 /* Homepage hero (scripts/sections/hero.js): a pinned 3D scene; headline bottom left */
 #view > section#top.hv { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; background: #ECF1F7; overflow: visible; }
-#view#view #top .hv-track { position: relative; height: 790vh; }
+#view#view #top .hv-track { position: relative; height: 947vh; }
 #view#view #top.hv-still .hv-track { height: auto; }
 #view#view #top .hv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(180deg, #C9D6E4, #ECF1F7); color: #0A1726; }
 #view .hv-scene, #view .hv-hud, #view .hv-vig { position: absolute; inset: 0; pointer-events: none; }
 #view .hv-cv { display: block; width: 100%; height: 100%; }
 #view .hv-vig { background: radial-gradient(120% 90% at 60% 40%, rgba(255, 255, 255, 0) 55%, rgba(150, 168, 192, .3) 100%); }
-#view .hv-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .92) 48%, #FFFFFF 70%); }   /* white behind the tagline, so the gold line reads clearly */
+#view .hv-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: linear-gradient(180deg, rgba(236, 241, 247, 0) 0%, rgba(236, 241, 247, .85) 58%, #ECF1F7 100%); }
 
 /* text */
 #view#view #top .hv-copy { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4.4vh, 44px); z-index: 3; pointer-events: none; }
 #view#view #top .hv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; align-items: end; }
-html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { max-width: none; margin: 0 !important; font-weight: 600; font-size: var(--fs-xl) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; text-transform: uppercase; color: #0A1726; white-space: nowrap; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { max-width: none; margin: 0 !important; font-weight: 600; font-size: min(5.1vw, 76px) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; text-transform: uppercase; color: #0A1726; white-space: nowrap; }
 html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 :is(span, em) { display: block; font: inherit !important; letter-spacing: inherit !important; }
 html body #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 em.hv-l2 { background: none !important; color: #D8B25A !important; -webkit-text-fill-color: #D8B25A !important; font-style: normal !important; }   /* solid gold from the first frame */
 
@@ -22,7 +22,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 em
 #view .hv-br::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
 #view .hv-br b { right: -1px; top: -1px; border-left: 0; border-bottom: 0; }
 #view .hv-br s { left: -1px; bottom: -1px; border-right: 0; border-top: 0; }
-#view .hv-lens { position: absolute; left: 0; top: 0; width: 168px; height: 168px; outline: 1px solid rgba(10, 23, 38, .35); box-shadow: 0 18px 40px rgba(10, 23, 38, .18); will-change: transform; opacity: 0; }
+#view .hv-lens { position: absolute; left: 0; top: 0; width: 168px; height: 168px; outline: 1px solid rgba(10, 23, 38, .35); box-shadow: 0 18px 40px rgba(10, 23, 38, .18); will-change: transform; opacity: 0; transition: opacity .35s ease-out; }
 #view .hv-lens .hv-br { inset: -7px; }
 #view .hv-lens .hv-br::before, #view .hv-lens .hv-br::after, #view .hv-lens .hv-br b, #view .hv-lens .hv-br s { width: 14px; height: 14px; border-color: #0A1726; border-width: 2px; }
 #view .hv-lens .hv-br::before, #view .hv-lens .hv-br s { border-right-width: 0; }
@@ -42,34 +42,53 @@ html body #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 em
 
 /* phones and small tablets: the city above, the text below */
 @media (max-width: 980px) {
-  #view#view #top .hv-track { height: 600vh; }
+  #view#view #top .hv-track { height: 713vh; }
+  #view .hv-fade { height: 48%; background: linear-gradient(180deg, rgba(236, 241, 247, 0) 0%, rgba(236, 241, 247, .9) 34%, #ECF1F7 60%); }
   #view .hv-lens { display: none; }
   #view#view #top .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { white-space: normal; }
+  html body.sx-home #view#view#view#view#view#view#view#view#view#view#view #top #sx-h1 { font-size: clamp(30px, 8.9vw, 57px) !important; white-space: normal; }
 }
 
 /* ---------- Decision tags (2026-12-07): as each scan passes, a few companies say what ScaleIQ decided ----------
    Each tag is its own small white box, in sentence case, all in the same size, weight and colour, also on the gold companies.
-   .hv-say is the scan's own line: small, carried by the radar arm, edged in the arm's gold so the two read as one. */
+   .hv-say is the scan's own message, carried by the radar arm: larger, in two lines, slightly rounded and edged in the arm's gold, so it is never taken for a company's tag. */
 #view .hv-notes { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 #view .hv-note { position: absolute; left: 0; top: 0; display: grid; gap: 4px; justify-items: start; white-space: nowrap; opacity: 0; will-change: transform, opacity; transition: opacity .2s ease-out; }
 #view .hv-note > * { padding: 4px 9px; background: rgba(255, 255, 255, .96); border: 1px solid rgba(22, 48, 75, .16); box-shadow: 0 10px 22px -16px rgba(10, 23, 38, .45); }
 html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note :is(b, span, small) { font: 500 .75rem/1.35 var(--f-body) !important; letter-spacing: 0 !important; color: #0A1726; }   /* every tag looks the same: none is louder than another */
+/* ScaleIQ's own tag: the logo's lettering, colour and capitals (.logo in base.css) */
+#view .hv-note.me > b { padding: 8px 12px; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note.me b { font: 700 1.0625rem/1 'Orbitron', sans-serif !important; letter-spacing: .04em !important; color: #D8B25A; }
 /* the tags add up, one box under the other. A tag that is not there yet takes no room; when it arrives it fades in */
-#view .hv-say { position: absolute; left: 0; top: 0; z-index: 1; padding: 6px 11px; background: rgba(255, 255, 255, .96); border: 1.5px solid #D8B25A; white-space: nowrap; text-align: center; opacity: 0; will-change: transform, opacity; transition: opacity .2s ease-out; }
-html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say { font: 600 .8125rem/1.35 var(--f-body) !important; letter-spacing: 0 !important; color: #0A1726; }
+#view .hv-say { position: absolute; left: 0; top: 0; z-index: 1; display: grid; gap: 1px; padding: 8px 14px 9px; background: #fff; border: 1.5px solid #D8B25A; border-radius: 8px; box-shadow: 0 12px 24px -14px rgba(10, 23, 38, .45); white-space: nowrap; text-align: left; opacity: 0; will-change: transform, opacity; transition: opacity .2s ease-out; }
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say small { font: 400 .75rem/1.4 var(--f-body) !important; letter-spacing: 0 !important; color: #4A5B72; }   /* quiet, the size of a company's tag: where */
+html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say b { font: 600 1rem/1.35 var(--f-body) !important; letter-spacing: 0 !important; color: #0A1726; }   /* the message, in the site's text size */
 #view .hv-note > :empty { display: none; }
 #view .hv-note > span, #view .hv-note > small { animation: hvLine .4s cubic-bezier(.22, 1, .36, 1); }
+/* a scan's result: after the first scan the second tag (.res), after the second scan the third one (.res2). Once the second scan starts, the first result turns quiet (.old), so only the newest one is outlined in gold. It takes the scan message's gold outline and its words, and is drawn from the magnifier outwards behind a gold line, as the arm draws the city */
+#view .hv-note.res > span, #view .hv-note.res2 > small { position: relative; padding: 4px 9px; background: #fff; border: 1.5px solid #D8B25A; transition: border-color .4s ease-out; animation: hvFound .7s cubic-bezier(.3, .7, .3, 1) both; }
+#view .hv-note.res > span::after, #view .hv-note.res2 > small::after { content: ""; position: absolute; top: -2px; bottom: -2px; left: 0; width: 4px; background: #D8B25A; animation: hvFoundLine .7s cubic-bezier(.3, .7, .3, 1) both; }
+#view .hv-note.lft.res > span, #view .hv-note.lft.res2 > small { animation-name: hvFoundL; }
+#view .hv-note.lft.res > span::after, #view .hv-note.lft.res2 > small::after { animation-name: hvFoundLineL; }
+#view .hv-note.res.old > span { border-color: rgba(22, 48, 75, .16); }
+#view .hv-note.res2 > span { padding: 4px 9px; background: #fff; border-width: 1.5px; animation: none; }
+@keyframes hvFound { from { clip-path: inset(-24px 100% -24px 0); } to { clip-path: inset(-24px 0 -24px 0); } }
+@keyframes hvFoundL { from { clip-path: inset(-24px 0 -24px 100%); } to { clip-path: inset(-24px 0 -24px 0); } }
+@keyframes hvFoundLine { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 4px); opacity: 0; } }
+@keyframes hvFoundLineL { 0% { left: calc(100% - 4px); opacity: 1; } 85% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+/* and the magnifier's corners light up in gold at that moment */
+#view .hv-lens:has(.hv-note.res.in) .hv-br :is(b, s), #view .hv-lens:has(.hv-note.res.in) .hv-br::before, #view .hv-lens:has(.hv-note.res.in) .hv-br::after { animation: hvHit 1.2s ease-out; }
+#view .hv-lens:has(.hv-note.res2.in) .hv-br :is(b, s), #view .hv-lens:has(.hv-note.res2.in) .hv-br::before, #view .hv-lens:has(.hv-note.res2.in) .hv-br::after { animation: hvHit2 1.2s ease-out; }
+@keyframes hvHit2 { 0%, 45% { border-color: #D8B25A; } 100% { border-color: #0A1726; } }
+@keyframes hvHit { 0%, 45% { border-color: #D8B25A; } 100% { border-color: #0A1726; } }
 @keyframes hvLine { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
-@media (max-width: 980px) { #view .hv-note { justify-items: center; } #view .hv-note > * { padding: 3px 8px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note :is(b, span, small) { font-size: .6875rem !important; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say { font-size: .75rem !important; } }
+@media (max-width: 980px) { #view .hv-note { justify-items: center; } #view .hv-note > * { padding: 3px 8px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-note :is(b, span, small) { font-size: .6875rem !important; } #view .hv-say { padding: 6px 13px 7px; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say small { font-size: .6875rem !important; } html body.sx-home #view#view#view#view#view#view#view#view#view#view#view .hv-say b { font-size: .9375rem !important; } }
 @media (prefers-reduced-motion: reduce) { #view .hv-note, #view .hv-say { display: none; } }
 /* focus at the end of the story: the sharp group layer sits exactly over the (softened) city */
-#view .hv-cv2 { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+#view .hv-cv2 { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
 
-/* once the platform has risen, it floats: the sharp canvas, the tags and the magnifier drift up and down together, a few pixels, very slowly */
-#view .hv-up :is(.hv-cv2, .hv-notes, .hv-lens) { animation: hvFloat 3.6s ease-in-out infinite alternate; }
-@keyframes hvFloat { from { translate: 0 0; } to { translate: 0 -7px; } }
-@media (prefers-reduced-motion: reduce) { #view .hv-up :is(.hv-cv2, .hv-notes, .hv-lens) { animation: none; } }
+/* the magnifier's own small canvas fills its window */
+#view .hv-cv3 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* Menu on the homepage: "Talk to us" comes in with the hero's fourth scene (class set in sections/hero.js). Its space is kept, so the menu
    does not move; keyboard focus always brings it in */
