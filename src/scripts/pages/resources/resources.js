@@ -10,9 +10,9 @@ const SXRES = (() => {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ARW = '<svg class="rx-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
   const D = () => window.SXCS || { cards: [], detail: {}, blogs: [], base: '' };
-  const src = p => (/^(https?:|img\/)/.test(p) ? p : D().base + p);   // img/… = a local picture
+  const src = p => (/^(https?:|\/img\/)/.test(p) ? p : D().base + p);   // /img/… = a local picture
   // a local photo stands in if a remote image cannot load
-  const FALL = ['img/hero-plant.jpg', 'img/digital-plant.jpg', 'img/engineers.jpg', 'img/impact.jpg', 'img/refinery.jpg', 'img/oges.jpg'];
+  const FALL = ['/img/hero-plant.jpg', '/img/digital-plant.jpg', '/img/engineers.jpg', '/img/impact.jpg', '/img/refinery.jpg', '/img/oges.jpg'];
   const img = (p, i, alt, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src(p))}" alt="${esc(alt || '')}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${FALL[i % FALL.length]}'">`;
   const TABS = {
     cases: { h: 'Case Studies', p: 'Case studies from live energy operations: the problem, what was built, and the results.', path: '/resources/case-studies', title: 'Case Studies | ScaleIQ' },
@@ -79,13 +79,13 @@ const SXRES = (() => {
         return `<fieldset class="rx-f-grp${many ? ' rx-f-many' : ''}" data-k="${k}"><legend>${h}</legend>
           <ul>${o.map(([v, n], j) => optRow(v, n, many && j >= 6)).join('')}</ul>
           ${many ? `<button type="button" class="rx-f-more" aria-expanded="false">+ ${o.length - 6} more</button>` : ''}</fieldset>`; }).join('')}</aside>`; };
-  const card = (c, i) => `<a class="rx-card rv" href="#/resources/case-studies/${c.slug}" style="--i:${i}" data-f='${esc(JSON.stringify(facets(c))).replace(/'/g, '&#39;')}'>
+  const card = (c, i) => `<a class="rx-card rv" href="/resources/case-studies/${c.slug}/" style="--i:${i}" data-f='${esc(JSON.stringify(facets(c))).replace(/'/g, '&#39;')}'>
       <div class="rx-img">${img(c.img, i, c.title)}</div>
       <h3>${esc(c.title)}</h3>
       <div class="rx-box"><div class="rx-sum"><p>${esc(c.summary)}</p></div>
         <div class="rx-det" aria-hidden="true">${detRow('Category', [tax(c)[0]])}${detRow('Sub-Category', [tax(c)[1]])}${detRow('Technologies Used', c.tech)}${detRow('ROI', c.roi)}</div></div>
       <div class="rx-foot"><span class="btn btn-lt rx-go">Read Full Case Study <span class="arrow"></span></span></div><i class="rx-rule" aria-hidden="true"></i></a>`;
-  const blogRow = (b, x, i) => `<a class="rx-blog rv" href="#/resources/blogs/${b.slug}">
+  const blogRow = (b, x, i) => `<a class="rx-blog rv" href="/resources/blogs/${b.slug}/">
       <div class="rx-bimg">${img(x ? x.img : '', i + 2, '')}</div>
       <div class="rx-bcopy"><p class="rx-meta"><span>${esc(b.mins)}</span><i>·</i><span>${esc(b.date)}</span><i>·</i><span>${esc(b.author)}</span></p>
         <h3>${esc(b.title)}</h3><p class="rx-ex">${esc(x ? x.excerpt : b.sub)}</p><span class="btn btn-lt rx-go">Read Full Blog <span class="arrow"></span></span></div></a>`;
@@ -123,14 +123,14 @@ const SXRES = (() => {
             <button type="button" class="rx-act" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6h-3"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button></div></div>
         <div class="rx-hero-img">${img(d.heroImage, i < 0 ? 0 : i, d.title)}</div></div></section>
       <section class="rx-article" data-scene="none"><div class="wrap rx-art-in">
-        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="#/resources/case-studies/${slug}" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
+        <aside class="rx-toc" aria-label="On this page"><p>On this page</p>${SECS.map(([id, t], k) => `<a href="/resources/case-studies/${slug}/" data-to="rx-${id}"${k === 0 ? ' class="on"' : ''}>${t}</a>`).join('')}</aside>
         <div class="rx-prose">
           <div id="rx-overview" class="rx-sec"><h2>Overview</h2>${paras(d.description)}${d.secondaryText ? `<p>${esc(d.secondaryText)}</p>` : ''}</div>
           <div id="rx-problem" class="rx-sec"><h2>The Core Business Problem</h2>${paras(d.coreProblem)}<ul class="rx-ul">${[...new Set(d.problemBullets || [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul>${d.extraText ? `<p class="rx-note">${esc(d.extraText)}</p>` : ''}</div>
           <div id="rx-solution" class="rx-sec"><h2>The Solution</h2>${paras(d.solutionIntro)}<div class="rx-groups">${(d.solutionGroups || []).map((g, k) => `<div class="rx-group"><span class="rx-gn">${String(k + 1).padStart(2, '0')}</span><div><h3>${esc(g.head)}</h3>${g.points.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`).join('')}</div></div>
           <div id="rx-impact" class="rx-sec"><h2>The Business Impact</h2><ul class="rx-impact">${(d.businessImpact || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
             ${d.sidebarQuote ? `<blockquote class="rx-quote"><p>“${esc(d.sidebarQuote)}”</p></blockquote>` : ''}</div>
-          <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-gold" href="#/contact">Visit Contact Page <span class="arrow"></span></a></div>
+          <div class="rx-cta"><div><h3>Explore Similar Solutions for Your Organization</h3><p>Connect with us and get a detailed analysis of your digital transformation needs.</p></div><a class="btn btn-lt" href="/contact/">Bring us a problem <span class="arrow"></span></a></div>
         </div></div></section>`;
     return { title: d.title + ' | ScaleIQ', html };
   }
@@ -148,7 +148,7 @@ const SXRES = (() => {
       const h1 = document.querySelector('.rx-h1'), lead = document.querySelector('.rx-lead'), cur = document.querySelector('#crumbs b');
       if (h1) { h1.innerHTML = T.h; SXGOLD.mark(h1); } if (lead) lead.innerHTML = T.p; if (cur) cur.innerHTML = T.h;
       SXSEO.apply(T.path, T.title);
-      if (location.hash !== '#' + T.path) { history.replaceState(null, '', '#' + T.path); window.__rxPath = T.path; }
+      SXGO.show(T.path);
       if (window.ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
     };
     tabs.forEach((b, i) => { b.addEventListener('click', () => swap(b.dataset.tab));

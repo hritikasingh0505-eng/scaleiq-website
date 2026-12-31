@@ -3,13 +3,13 @@
 window.SITE = {
   company: 'ScaleIQ Private Limited',
   year: '2026',                                  // copyright year in the footer
-  // the live address. It is also written in index.html, robots.txt and sitemap.xml (those files cannot read this one)
-  url: 'https://scaleiqglobal.ogesone.com',
+  // the live address. npm run build writes it into every page, robots.txt and sitemap.xml
+  url: 'https://scaleiqglobal.com',
   email: {
     general: 'contact@scaleiqglobal.com',        // Contact, For Founders, legal pages
-    business: 'chitwan.garg@scaleiqglobal.com',  // Contact Us letter
-    investors: 'rajeev.sonthalia@scaleiqglobal.com',
-    partners: 'rajvardhan.singh@scaleiqglobal.com'
+    business: 'contact@scaleiqglobal.com',       // Contact Us letter
+    investors: 'contact@scaleiqglobal.com',      // For Investors letter
+    partners: 'contact@scaleiqglobal.com'        // For Partners letter
   },
   phone: { shown: '(+91) 98211 06466', dial: '+919821106466' },
   address: ['506A&B, 5th Floor, Tower B, Pioneer Urban Square', 'Golf Course Ext Rd, Sector 62, Gurugram 122011, India'],

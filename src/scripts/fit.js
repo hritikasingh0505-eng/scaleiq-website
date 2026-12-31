@@ -11,13 +11,16 @@ window.SXFIT = (() => {
   function run() {
     const view = document.getElementById('view'); if (!view) return;
     const all = [...view.children].filter(s => s.matches('section'));
-    all.forEach(s => { s.classList.remove('scr', 'scr-1', 'scr-part'); s.style.removeProperty('--share'); s.style.removeProperty('--air'); s.querySelectorAll('.scr-z').forEach(e => { e.classList.remove('scr-z'); e.style.removeProperty('--z'); }); });
+    all.forEach(s => { s.classList.remove('scr', 'scr-1', 'scr-part'); s.style.removeProperty('--share'); s.style.removeProperty('--air'); s.style.removeProperty('--join'); s.querySelectorAll('.scr-z').forEach(e => { e.classList.remove('scr-z'); e.style.removeProperty('--z'); }); });
     if (!wide()) return;
     const on = all.filter(s => !s.matches(SKIP));
     on.forEach(s => { s.classList.add('scr'); if (s === all[0]) s.classList.add('scr-1'); if (s.matches(GROUP)) s.classList.add('scr-part'); });
     // strips: the neighbour gives up the height they need
     on.filter(s => s.matches('.scr-part')).forEach(p => { const i = all.indexOf(p), n = i === 1 ? all[0] : all[i + 1]; if (!n || !n.matches('.scr')) return; n.style.setProperty('--share', (parseFloat(n.style.getPropertyValue('--share')) || 0) + p.offsetHeight + 'px'); });
-    on.filter(s => !s.matches('.scr-part')).forEach(s => {
+    // two sections on the same background: one 80px gap between them, so the second adds only what the first is short of
+    const join = s => { if (s.matches('.sp-join')) s.style.setProperty('--join', Math.max(0, 80 - parseFloat(getComputedStyle(all[all.indexOf(s) - 1]).paddingBottom)) + 'px'); };
+    on.forEach(s => {
+      join(s); if (s.matches('.scr-part')) return;
       const room = () => (s.matches('.scr-1') ? innerHeight : innerHeight - 76) - (parseFloat(s.style.getPropertyValue('--share')) || 0);
       // short sections: the same 80px above and below everywhere, as far as the screen has room
       const h = s.offsetHeight; if (h <= room() + 1) { const pad = s.matches('.scr-1') ? 40 : parseFloat(getComputedStyle(s).paddingBottom); s.style.setProperty('--air', Math.max(0, Math.min(80 - pad, (room() - h) / 2)) + 'px'); return; }

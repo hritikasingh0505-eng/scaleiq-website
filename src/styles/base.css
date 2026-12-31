@@ -49,7 +49,7 @@ nav.hide{transform:translateY(-100%)}
 .links a{position:relative;padding:4px 0;color:#0A1726}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold-dk);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-fast) var(--ease-smooth-out)}
 .links a:hover::after{transform:scaleX(1)}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast);isolation:isolate}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast);isolation:isolate}
 .btn-gold{background:var(--navy);color:#fff}
 .btn-gold::before{content:"";position:absolute;inset:0;background:var(--gold-grad);transform:translateY(101%);transition:transform var(--duration-slow) var(--ease-smooth-out);z-index:-1}
 .btn-gold:hover{color:var(--navy);box-shadow:0 12px 32px -8px rgba(216,178,90,.55)}
@@ -234,7 +234,7 @@ nav .links{gap:6px}
 .dd.cols{grid-auto-flow:column;grid-template-columns:repeat(3,minmax(190px,1fr));gap:6px;min-width:660px;padding:18px}
 .links>li:hover .dd,.links>li:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity var(--duration-fast) var(--ease-smooth-out),transform var(--duration-fast) var(--ease-smooth-out),visibility 0s}
 .dd h6{font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.2em;color:var(--gold-dk);text-transform:uppercase;padding:8px 12px 6px}
-.dd a{display:block;padding:10px 12px;border-radius:12px;font-size:.9rem;font-weight:700;color:#0A1726;transition:background var(--duration-quick),color var(--duration-quick),padding var(--duration-fast) var(--ease-smooth-out)}
+.dd a{display:block;padding:10px 12px;border-radius:12px;font-size:.9rem;font-weight:500;color:#0A1726;transition:background var(--duration-quick),color var(--duration-quick),padding var(--duration-fast) var(--ease-smooth-out)}
 .dd a:hover,.dd a.act{background:linear-gradient(90deg,var(--gold-pale),#fff);color:var(--navy);padding-left:18px}
 .nav-in .logo{margin-right:12px}
 .nav-in{flex-wrap:nowrap;gap:12px}.links{flex-wrap:nowrap;align-items:center}.links>li>a{white-space:nowrap}.nav-cta{flex:none;white-space:nowrap}
@@ -247,7 +247,7 @@ nav .links{gap:6px}
 #drawer summary::after{content:"+";color:var(--gold-lt);font-family:var(--f-mono)}
 #drawer details[open] summary::after{content:"–"}
 #drawer a{display:block;padding:9px 0 9px 4px;color:#FFFFFF;font-size:1rem}
-#drawer .x{position:absolute;top:24px;right:24px;all:unset;cursor:pointer;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.18em;color:var(--gold-lt);position:absolute}
+#drawer .x{position:absolute;top:24px;right:24px;all:unset;cursor:pointer;font-family:var(--f-mono);font-weight:600;font-size:.78rem;letter-spacing:.18em;color:var(--gold-lt);position:absolute}
 
 /* inner page hero */
 .phero{min-height:84vh;display:flex;align-items:center;padding:150px 0 90px}
@@ -264,7 +264,7 @@ nav .links{gap:6px}
 
 /* chips ribbon */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{font-family:var(--f-body);font-size:.88rem;font-weight:700;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid rgba(216,178,90,.45);color:#0A1726;transition:background var(--duration-fast),color var(--duration-fast),transform var(--duration-medium) var(--ease-bounce),box-shadow var(--duration-fast);display:inline-flex;gap:10px;align-items:center;cursor:default}
+.chip{font-family:var(--f-body);font-size:.88rem;font-weight:500;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid rgba(216,178,90,.45);color:#0A1726;transition:background var(--duration-fast),color var(--duration-fast),transform var(--duration-medium) var(--ease-bounce),box-shadow var(--duration-fast);display:inline-flex;gap:10px;align-items:center;cursor:default}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-grad)}
 .chip:hover{background:var(--navy);color:#fff;transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(10,23,38,.5)}
 .dark .chip{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(216,178,90,.4)}

@@ -8,7 +8,7 @@ const sxAbout = () => `<section class="sx sx-about" id="about" data-scene="none"
     <article class="sx-ch" data-arm="investors"><svg class="sx-fig" data-fig="investors" viewBox="430 110 1000 900" aria-hidden="true"></svg><img class="sx-fig-img" alt="" aria-hidden="true"><h2>What specialist companies need to grow</h2>
       <p>The product is rarely the problem. Growing alone is.</p>
       <ul class="sx-points"><li>Large contracts call for bigger teams and wider market reach.</li><li>Industry-wide recognition takes years to build.</li><li>AI products need funding long before they earn revenue.</li><li>Clients want the whole solution, and a specialist covers one part.</li></ul></article>
-    <article class="sx-ch" data-arm="partners"><svg class="sx-fig" data-fig="partners" viewBox="430 110 1000 900" aria-hidden="true"></svg><img class="sx-fig-img" alt="" aria-hidden="true"><h2>Why energy companies can't find them</h2>
+    <article class="sx-ch" data-arm="partners"><svg class="sx-fig" data-fig="partners" viewBox="430 110 1000 900" aria-hidden="true"></svg><img class="sx-fig-img" alt="" aria-hidden="true"><h2>What makes specialists hard to find</h2>
       <p>The other side feels the same gap.</p>
       <ul class="sx-points"><li>The right specialists are spread across many countries.</li><li>Few specialists know both AI and energy operations.</li><li>Finding and assessing the right specialist takes time.</li><li>Each project calls for a different specialist, so every search starts afresh.</li></ul>
     </article>

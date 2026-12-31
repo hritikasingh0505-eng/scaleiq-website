@@ -335,7 +335,7 @@ const SXSCH = (() => {
     for (let k = 0; k < 4; k++) { const y = 70 + k * 18, a = 14 - k * 2.5; w += `<path d="M0 ${y}${Array.from({ length: 12 }, (_, i) => `q60 ${i % 2 ? a : -a} 120 0`).join('')}" stroke="#D8B25A" stroke-width="${1.4 - k * .2}" fill="none" opacity="${.9 - k * .18}"/>`; }
     const defs = `<defs>${g('pbS', '#F3F5F8', '#9AAABD')}${g('pbD', '#B9C4D1', '#7E8EA2')}${g('pbF', '#DCE3EA', '#AEBBCA')}${g('pbT', '#EEF1F5', '#A7B4C4')}${g('pbW', '#C9D6E3', '#FFFFFF', 0, 1)}</defs>`;
     // the two structures are pictures (img/bg/), from the reference the client supplied; the drawn versions above stay as a fallback-free source
-    return `<div class="pf-bg${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="pf-l" src="img/bg/${left}.jpg" alt="" decoding="async"><img class="pf-r" src="img/bg/${right}.jpg" alt="" decoding="async">`
+    return `<div class="pf-bg${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="pf-l" src="/img/bg/${left}.jpg" alt="" decoding="async"><img class="pf-r" src="/img/bg/${right}.jpg" alt="" decoding="async">`
       + `<div class="pf-w"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg><svg viewBox="0 0 1440 140" preserveAspectRatio="none">${w}</svg></div></div>`;
   }
 

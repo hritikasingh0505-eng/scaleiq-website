@@ -385,7 +385,7 @@ const SXBB = (() => {
     note(2, 'New clients', () => eclients[0].top, () => EC_T[0] + .5, () => EC_SERVE[0] + .6);
     note(2, 'Bigger projects', () => eclients[2].top, () => EC_SERVE[2] + .5, () => PACK_AT - 1.1);   // the client served by several companies together
     note(2, 'Higher value', () => [0, 5.6, 0], () => PACK_AT - .5, () => PACK_AT + 1.1);
-    note(2, 'The ScaleIQ universe', () => [0, 5.6, 0], () => PACK_AT + 1.6, () => 99);
+    note(2, 'The ScaleIQ platform', () => [0, 5.6, 0], () => PACK_AT + 1.6, () => 99);
 
     // ---------- sizing and the camera ----------
     let W = 1, H = 1, yaw = 0, vel = 0, drag = null, raf = 0, visible = false, last = 0;

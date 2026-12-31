@@ -18,26 +18,26 @@ html body #view#view section.lg-body { padding-top: 24px !important; }
 .toc .toc-h { font: 600 16px/1.4 var(--f-body); color: #0A1726; margin: 0 0 12px; }
 #view .lg-prose h2 { scroll-margin-top: 110px; }
 #view .lg-prose h3 { margin: 24px 0 8px; }
-#view .lg-prose p, #view .lg-prose li { font-size: 16px; line-height: 1.7; color: #16304B; max-width: 68ch; margin: 0 0 14px; }
+#view .lg-prose p, #view .lg-prose li { font-size: 16px; line-height: 1.6; color: #16304B; max-width: 68ch; margin: 0 0 14px; }
 #view .lg-prose ul { margin: 0 0 18px; padding-left: 20px; }
 #view .lg-prose li { margin-bottom: 6px; padding-left: 4px; }
 #view .lg-prose li::marker { color: #D8B25A; }
 #view .lg-prose a, .lg-choice { color: #0A1726; text-decoration: underline; text-underline-offset: 3px; }
 .lg-choice { padding: 0; border: 0; background: none; font: 600 16px/1.7 var(--f-body); cursor: pointer; }
 
-/* ---------- Closing band ("The future, built together"): the same on every page ---------- */
+/* ---------- Closing band ("The Future, Built Together"): the same on every page ---------- */
 html body #view#view#view > section#rethink { padding: clamp(72px, 9.6vw, 140px) 0 clamp(64px, 6.7vw, 96px) !important; }
 html body #view#view#view #rethink .rt-in { align-items: start; }
-@media (min-width: 768px) { html body #view#view#view #rethink .rt-in { grid-template-columns: 1fr 1fr; } }
-/* larger than the other headings on purpose; the repeated #view beats the site-wide heading size below */
-html body #view#view#view#view#view#view#view#view #rethink h2 { font-size: clamp(44px, 5.6vw, 72px) !important; line-height: 1.05 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+@media (min-width: 981px) { html body #view#view#view #rethink .rt-in { grid-template-columns: 1fr 1fr; } }
+/* the same size as the home headline; the repeated #view beats the site-wide heading size below */
+html body #view#view#view#view#view#view#view#view #rethink h2 { font-size: var(--fs-xl) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
 html body #view#view#view #rethink .lead { margin: 0 0 32px !important; max-width: 52ch !important; }
 
 /* ---------- Buttons: one shape, two ranks ----------
    .btn-gold  primary: gold, only for the most important action, one per section
    .btn-lt    secondary: navy (white on dark sections)
    .btn-line  secondary: white */
-html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 48px !important; padding: 0 26px !important; border: 1px solid transparent !important; border-radius: 999px !important; font: 600 16px/1 var(--f-body) !important; letter-spacing: -.01em !important; text-transform: none !important; white-space: nowrap !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; }
+html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 48px !important; padding: 0 26px !important; border: 1px solid transparent !important; border-radius: 999px !important; font: 500 16px/1 var(--f-body) !important; letter-spacing: -.01em !important; text-transform: none !important; white-space: nowrap !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-gold { background: #D8B25A !important; color: #0A1726 !important; border-color: #D8B25A !important; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-lt { background: #0A1726 !important; color: #fff !important; border-color: #0A1726 !important; }
 html body :is(#view#view#view#view#view, #nav#nav, #modal#modal) .btn-line { background: #fff !important; color: #0A1726 !important; border-color: rgba(10, 23, 38, .2) !important; }
@@ -58,8 +58,9 @@ html body #view#view#view#view :is(.sx-cs-prev, .sx-cs-next) { background: #0A17
 @media (max-width: 420px) { html body #view#view#view#view#view .btn { padding: 0 20px !important; gap: 10px; } }
 @media (max-width: 980px) { html body #nav#nav#nav .nav-cta { display: none !important; } }
 
-/* ---------- Headings: every h1 and h2 looks the same, and so does every h3 ---------- */
+/* ---------- Headings: every page heading (h1) looks the same, and so does every section heading (h2) and every h3 ---------- */
 html body #view#view#view#view#view#view#view#view :is(h1, h2):not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-l) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }
+html body #view#view#view#view#view#view#view#view h2:not(.sx-vh, .sr, .sxn-sr) { font-size: var(--fs-h2) !important; }
 html body #view#view#view#view#view#view#view#view h3:not(.sx-vh, .sr, .sxn-sr) { font-family: var(--f-body) !important; font-size: var(--fs-m) !important; line-height: 1.3 !important; letter-spacing: -.01em !important; font-weight: 600 !important; }
 #view :is(button, input, select, textarea) { font-family: var(--f-body); }
 /* the gold phrase (scripts/data/highlights.js) */
@@ -72,7 +73,7 @@ html body #view#view#view#view#view#view#view#view :is(h1, h2) em.gold-t, html b
 #crumbs a { color: #4A5B72; pointer-events: auto; text-decoration: none; border-radius: 4px; transition: color .2s ease; }
 #crumbs a:hover { color: #0A1726; text-decoration: underline; text-underline-offset: 4px; }
 #crumbs i { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #D8B25A; }
-#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #0A1726; }
+#crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: #0A1726; }
 
 /* ---------- Small label above a section heading: one style, one distance ---------- */
 html body #view#view#view#view#view#view .eyebrow { display: flex !important; align-items: center; width: auto; margin: 0 0 16px !important; font: 600 14px/1.4 var(--f-body) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #4A5B72 !important; }
@@ -82,7 +83,8 @@ html body #view#view#view#view#view#view :is(.vs-stack-l > h2, .kx-faq-head > h2
 html body #view#view#view#view#view#view section.dark .eyebrow { color: #D8B25A !important; }
 /* Every other small label (step numbers, card tags, side notes, pager words) tracks like the eyebrow.
    Sizes, colours and capitals stay as each page set them; only weight and letter spacing line up. */
-html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-tab-num, .sx-num, .company-k, .cnt2, .oc-chip, .cx-n, .sv-n, .fn-toggle span, .btitle, .longs .n, .idx .n, .ab-pn-k, .kx-k, .kx-n, .toc-h, .card > .num, .pager small, .quote cite, .eng-note) { font-weight: 600 !important; letter-spacing: .06em !important; }
+html body #view#view#view#view#view#view#view#view#view#view :is(.sx-ask-k, .sx-tab-num, .sx-num, .oc-chip, .cx-n, .sv-n, .fn-toggle span, .btitle, .longs .n, .idx .n, .ab-pn-k, .kx-k, .kx-n, .toc-h, .card > .num, .quote cite) { font-weight: 600 !important; letter-spacing: .06em !important; }
+html body #view#view#view#view#view#view#view#view#view#view :is(.company-k, .cnt2, .pager small, .eng-note) { font-weight: 500 !important; letter-spacing: .06em !important; }
 /* labels inside the product pictures (dashboards, letter, layer cards) keep their weight, so they still read as software */
 html body #view#view#view#view#view#view#view#view#view#view :is(.wb, .wb b, .twin-top .live, .twin-top .clock, .dp-k, .dg small, .cu-layer span, .kl-conf) { letter-spacing: .06em !important; }
 /* case study pages open on a dark photo banner */
@@ -101,12 +103,13 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
 
 /* ---------- A section never gets taller than one screen (desktop) ----------
    Each section is as tall as its content, with the same space above and below on every page (--air tops the padding up to 80px).
+   Where two sections share a background there is one 80px gap between them, not two: the second one adds only what the first one is short of (--join).
    scripts/fit.js marks the sections and shrinks the visual part of a section only when it would not fit. */
 @media (min-width: 981px) {
-  :root { --fs-l: clamp(32px, min(3.4vw, 5.4svh), 48px); --scr: calc(100svh - var(--nav-h)); --scr-pad: clamp(24px, 5.4svh, 64px); }
+  :root { --fs-l: clamp(32px, min(3.4vw, 5.4svh), 48px); --fs-h2: clamp(28px, min(2.8vw, 4.5svh), 40px); --scr: calc(100svh - var(--nav-h)); --scr-pad: clamp(24px, 5.4svh, 64px); }
   html body #view#view#view#view#view#view#view#view > section.scr { box-sizing: border-box !important; display: flex !important; flex-direction: column; justify-content: center; min-height: 0 !important; padding-top: calc(var(--scr-pad) + var(--air, 0px)) !important; padding-bottom: calc(var(--scr-pad) + var(--air, 0px)) !important; margin-top: 0 !important; margin-bottom: 0 !important; }
   html body #view#view#view#view#view#view#view#view > section.scr.scr-1 { min-height: 0 !important; padding-top: calc(var(--nav-h) + 60px + var(--air, 0px)) !important; padding-bottom: calc(40px + var(--air, 0px)) !important; }
-  html body #view#view#view#view#view#view#view#view > section:not(.scr-part) + section.scr.sp-join:not(.scr-part) { padding-top: 40px !important; }   /* same background as the section before it: one gap, not two */
+  html body #view#view#view#view#view#view#view#view > section.scr.sp-join { padding-top: var(--join, 0px) !important; }
   html body #view#view#view#view#view#view#view#view > section.scr.scr-part { min-height: 0 !important; }
   html body #view#view#view#view#view#view > section.scr > .wrap { flex: none; }
   #view .scr-z { zoom: var(--z, 1); }
@@ -134,8 +137,7 @@ html body .sx-linear #how .sx-how-head, html body.sx-linear #how .sx-how-head, h
   #view .pg-case-img { aspect-ratio: auto; height: clamp(110px, 20svh, 230px); flex: none; }
   #view .pg-case-body { padding: 20px 22px 22px; }
   /* letters */
-  .kl-doc { padding-top: 32px; } .kl-lh { padding-bottom: 14px; } .kl-ref, .kl-subj { margin-top: 14px; } .kl-to { margin-top: 16px; } .kl-body { padding: 14px 0 4px; } .kl-sig { margin-top: 12px; } .kl-df { margin-top: 16px; padding: 10px 0 14px; } .kl-act { margin-top: 14px; }
-  #view .kl .kl-l, #view .kl .kl-auto { line-height: 2.05 !important; }
+  .kl-doc { padding-top: 32px; } .kl-lh { padding-bottom: 14px; } .kl-ref { margin-top: 14px; } .kl-df { margin-top: 16px; padding: 10px 0 14px; } .kl-act { margin-top: 14px; }
 }
 @media (min-width: 981px) {
   /* heads: one line where it fits, less space below on shorter screens */
@@ -183,7 +185,7 @@ html body #view .rx-head .rx-sch { top: auto; bottom: 42px; }
 /* Home, About ScaleIQ: the closing line stands beside the scene, at heading size */
 @media (min-width: 981px) {
   html body #view .sx-about:not(.sx-linear) .sx-conclusion { left: 76%; width: min(560px, 40vw); }
-  html body #view#view#view#view#view#view#view .sx-conclusion :is(.sx-conclusion-brand, .sx-conclusion-words, .sx-conclusion-words > span) { font-size: var(--fs-l) !important; line-height: 1.15 !important; font-weight: 600 !important; }
+  html body #view#view#view#view#view#view#view .sx-conclusion :is(.sx-conclusion-brand, .sx-conclusion-words, .sx-conclusion-words > span) { font-size: var(--fs-h2) !important; line-height: 1.15 !important; font-weight: 600 !important; }
 }
 /* Home, Companies: the picture keeps to its own column on tablets */
 html body.sx-home #view .company-image { width: 100%; min-width: 0; height: 100%; }
@@ -246,7 +248,7 @@ html body #view#view#view#view#view#view#view#view#view #how#how .sx-card-txt { 
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card .sx-num { display: flex; align-items: center; gap: 14px; margin-bottom: calc(22px * var(--fs, 1)); font-size: 18px !important; font-weight: 600; color: #D8B25A; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card .sx-num::after { content: ''; width: 44px; height: 2px; background: #D8B25A; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card h3 { margin: 0 0 calc(20px * var(--fs, 1)) !important; font-family: var(--f-body) !important; font-size: clamp(24px, min(2.3vw, 3.8svh), 32px) !important; line-height: 1.1 !important; letter-spacing: -.02em !important; font-weight: 600 !important; }   /* a card title: below the section headings, above the small titles */
-html body #view#view#view#view#view#view#view#view#view #how#how .sx-card p { max-width: 36ch; font-size: calc(clamp(17px, 1.42vw, 20px) * var(--fs, 1)) !important; line-height: 1.55 !important; color: #4A5B72; }
+html body #view#view#view#view#view#view#view#view#view #how#how .sx-card p { max-width: 36ch; font-size: calc(clamp(17px, 1.42vw, 20px) * var(--fs, 1)) !important; line-height: 1.6 !important; color: #4A5B72; }
 html body #view#view#view#view#view#view#view#view#view #how#how .sx-card-vis { border-left: 0; overflow: hidden; background: radial-gradient(90% 80% at 50% 45%, #fff, #EEF2F6); }
 #how .sx-card-vis:has(.cos-cv) .sx-card-ph { display: none; }   /* the photograph shows only where 3D is not available */
 #view .cos-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -377,6 +379,13 @@ html body #view#view#view#view#view#view#view#view#view#view :is(
 
 /* Previous on the first page and Next on the last page: faded, not clickable */
 #view .pager .pg-off { align-self: flex-start; align-items: center; opacity: .35; pointer-events: none; cursor: default; }
+
+/* ---------- 80px above and below the long reading sections ----------
+   The one-screen sections already aim for 80px (scripts/fit.js). A section on the same background as the one before it (.sp-join) adds no space above. */
+@media (min-width: 981px) {
+  html body #view#view#view#view#view#view#view#view#view > section:is(#ab-model, #ab-invest, .ibk-sec, .rx-article) { padding-top: 80px !important; padding-bottom: 80px !important; }
+  html body #view#view#view#view#view#view#view#view#view > section:is(.sv-sec, .pr-sec, .rx-body, .rx-hero, .phero.compact, .sp-join:has(> .article)) { padding-bottom: 80px !important; }
+}
 
 /* ---------- Side margin and the gap between cards ----------
    Side margin: phone 16, tablet 36, desktop 64. Gap between cards: phone 16, tablet and desktop 36.
