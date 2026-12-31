@@ -601,7 +601,8 @@ footer .foot .foot-h{font-size:clamp(1.15rem,.7vw + .8rem,1.5rem)!important;marg
 footer .copy{font-size:clamp(1rem,.4vw + .8rem,1.15rem)!important}
 /* top menu: larger links (22px on full HD) */
 #nav .links>li>a{font-size:clamp(1rem,1.15vw,22px)!important;padding-left:clamp(10px,.8vw,18px);padding-right:clamp(10px,.8vw,18px)}
-#nav .logo{font-size:clamp(1.45rem,1.5vw,1.9rem)}
+#nav .logo{font-size:clamp(1.65rem,1.71vw,2.15rem)}
+@media(min-width:981px) and (max-width:1060px){#nav .logo{font-size:1.45rem}} /* narrow laptops: the full menu needs the room */
 #nav .nav-cta{font-size:clamp(.82rem,.75vw,.95rem)}
 
 /* photos */

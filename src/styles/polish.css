@@ -263,6 +263,7 @@ html body:has(#rethink) footer#footer#footer { margin-top: -1px; padding-top: 12
 html body #footer#footer .foot { margin-bottom: 16px; }
 
 /* Case study and blog pages: the title starts below the breadcrumb */
+@media (max-width: 1000px) { html body #view#view > section.rx-head { padding-top: calc(var(--nav-h) + 60px) !important; } }
 html body #view#view#view#view > section.rx-hero { padding-top: calc(var(--nav-h) + 72px) !important; }
 
 /* Round case study carousel on Whom We Serve: short text instead of the metric rings, and a link beside the arrows */
@@ -398,3 +399,8 @@ html body #view#view#view#view#view#view#view#view#view#view .rx-grid { column-g
 
 /* Case study cards: the text fills the full width of the card on both sides; long words may break so the gaps stay even */
 html body #view#view#view .rx-card .rx-sum p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+/* Phones: the text starts on the left with even word gaps, and a case study card shows its summary only, so no empty space is kept for the details (they are on the case study's own page) */
+@media (max-width: 700px) {
+  html body #view#view#view .rx-card .rx-sum p, html body[data-route="/serve"] #view#view#view#view#view#view .wy2-body p { text-align: left !important; hyphens: manual; -webkit-hyphens: manual; }
+  #view .rx-card .rx-det { display: none; }
+}
